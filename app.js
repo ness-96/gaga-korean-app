@@ -1,0 +1,763 @@
+(function () {
+  "use strict";
+
+  const STORE_KEY = "gaga_korean_app_v1";
+  const UI = {
+    ru: {
+      navHome: "Главная", navCourses: "Курсы", navMedia: "Чтение·Подкаст", navCulture: "Культура", navReview: "Повтор",
+      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, подкастов и 6-го уровня по стандарту NIKL.",
+      dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение · Подкаст · Культура",
+      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", fcTab: "Карточки",
+      playAll: "▶ Слушать синхронно", stop: "■ Стоп", toggleTr: "Перевод", clickHint: "Нажмите на любое слово для перевода или на строку для прослушивания.",
+      saveSrs: "+ В повтор", savedSrs: "✓ В повторе", quizTitle: "Проверка понимания",
+      srsEmpty: "Нет слов для повторения! Сохраняйте слова из уроков или чтения.", srsTitle: "Умное повторение (SRS)",
+      again: "Снова", good: "Хорошо", easy: "Легко", flipHint: "Нажмите на карточку, чтобы перевернуть",
+      allMedia: "Все", readerOnly: "📖 Книги и мифы", podOnly: "🎙 Подкасты", cultureTitle: "Культура Кореи", keywords: "Ключевые слова"
+    },
+    uk: {
+      navHome: "Головна", navCourses: "Курси", navMedia: "Читання·Подкаст", navCulture: "Культура", navReview: "Повтор",
+      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейська крок за кроком", heroDesc: "Від фонетики з AI до міфів, подкастів і 6-го рівня за стандартом NIKL.",
+      dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання · Подкаст · Культура",
+      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", fcTab: "Картки",
+      playAll: "▶ Слухати синхронно", stop: "■ Стоп", toggleTr: "Переклад", clickHint: "Натисніть на будь-яке слово для перекладу або на рядок для прослуховування.",
+      saveSrs: "+ У повтор", savedSrs: "✓ У повторі", quizTitle: "Перевірка розуміння",
+      srsEmpty: "Немає слів для повторення! Зберігайте слова з уроків або читання.", srsTitle: "Розумне повторення (SRS)",
+      again: "Знову", good: "Добре", easy: "Легко", flipHint: "Натисніть на картку, щоб перевернути",
+      allMedia: "Усі", readerOnly: "📖 Книги та міфи", podOnly: "🎙 Подкасти", cultureTitle: "Культура Кореї", keywords: "Ключові слова"
+    },
+    en: {
+      navHome: "Home", navCourses: "Courses", navMedia: "Read·Pod", navCulture: "Culture", navReview: "Review",
+      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Master Korean, Step by Step", heroDesc: "From AI pronunciation coaching to Korean myths, podcasts, and NIKL Levels 1–6.",
+      dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reader · Podcast · Culture",
+      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", fcTab: "Flashcards",
+      playAll: "▶ Play Sync Audio", stop: "■ Stop", toggleTr: "Translation", clickHint: "Tap any word for instant meaning, or tap a line to listen.",
+      saveSrs: "+ Save to SRS", savedSrs: "✓ Saved", quizTitle: "Comprehension Check",
+      srsEmpty: "No words due for review! Save words from lessons or stories.", srsTitle: "Smart Review (SRS)",
+      again: "Again", good: "Good", easy: "Easy", flipHint: "Tap card to flip",
+      allMedia: "All", readerOnly: "📖 Myths & Tales", podOnly: "🎙 Podcasts", cultureTitle: "Korean Culture", keywords: "Key Expressions"
+    },
+    ko: {
+      navHome: "홈", navCourses: "커리큘럼", navMedia: "읽기·팟캐스트", navCulture: "문화", navReview: "SRS 복습",
+      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "기초 발음부터 고급·문화까지", heroDesc: "국립국어원 1~6급 표준 자체 커리큘럼 + 신화·민담 읽기 + 팟캐스트 올인원.",
+      dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "책읽기 · 팟캐스트 · 문화",
+      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", fcTab: "플래시카드",
+      playAll: "▶ 싱크 재생", stop: "■ 정지", toggleTr: "번역 보기", clickHint: "본문 속 단어를 클릭하면 뜻이 뜨고, 문장을 누르면 해당 구간을 들을 수 있어요.",
+      saveSrs: "+ 복습함 저장", savedSrs: "✓ 저장됨", quizTitle: "내용 이해 퀴즈",
+      srsEmpty: "복습할 단어가 없습니다! 단어장이나 책읽기에서 단어를 저장해 보세요.", srsTitle: "망각곡선 복습 (SRS)",
+      again: "다시", good: "보통", easy: "쉬움", flipHint: "카드를 눌러 뜻 확인하기",
+      allMedia: "전체", readerOnly: "📖 신화·민담", podOnly: "🎙 팟캐스트", cultureTitle: "한국 문화 허브", keywords: "핵심 표현"
+    }
+  };
+
+  // Minimal geometric custom SVG icons (100% original, zero emoji copyright risk)
+  const CUSTOM_SVG = {
+    person: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>`,
+    globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
+    book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg>`,
+    work: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+    home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>`,
+    pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>`,
+    cup: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2"/></svg>`,
+    heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-9-8.5A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 9 5.5C19 15.5 12 20 12 20z"/></svg>`
+  };
+
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (_) { return {}; }
+  }
+  const saved = loadStore();
+  const todayStr = new Date().toISOString().slice(0, 10);
+
+  const state = {
+    lang: saved.lang || "ru",
+    theme: saved.theme || "light",
+    rate: saved.rate || 1.0,
+    nav: "home", // home | courses | media | culture | review
+    subView: null, // null | { type: 'stage', id } | { type: 'lesson', id } | { type: 'mediaItem', id } | { type: 'cultureItem', id }
+    lessonTab: "words",
+    mediaFilter: "all",
+    showTrans: true,
+    playingMediaId: null,
+    activeLineIdx: -1,
+    streak: saved.streak || 1,
+    todayCount: saved.lastDate === todayStr ? (saved.todayCount || 0) : 0,
+    mastered: new Set(saved.mastered || []),
+    srs: saved.srs || {}, // { wordKey: { word, ru, uk, en, ko, ex, due, box } }
+    fcIdx: 0,
+    fcFlipped: false
+  };
+
+  function saveStore() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        lang: state.lang,
+        theme: state.theme,
+        rate: state.rate,
+        streak: state.streak,
+        lastDate: todayStr,
+        todayCount: state.todayCount,
+        mastered: Array.from(state.mastered),
+        srs: state.srs
+      }));
+    } catch (_) {}
+  }
+
+  function t() { return UI[state.lang] || UI.ru; }
+  function L(obj) { return obj ? (obj[state.lang] || obj.ru || obj.ko || "") : ""; }
+  function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.add("hidden"), 2000);
+  }
+
+  // Audio engine: prefers pre-generated commercial MP3 (`audio/{key}.mp3`), falls back to Web Speech API
+  let currentAudio = null;
+  let syncStopFlag = false;
+
+  function stopAudio() {
+    syncStopFlag = true;
+    if (currentAudio) { try { currentAudio.pause(); } catch (_) {} currentAudio = null; }
+    if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+    state.playingMediaId = null;
+    state.activeLineIdx = -1;
+  }
+
+  function speakText(text, onEnd) {
+    if (!("speechSynthesis" in window) || !text) { if (onEnd) onEnd(); return; }
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ko-KR";
+    u.rate = state.rate;
+    const voices = window.speechSynthesis.getVoices();
+    const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ko"));
+    if (koVoice) u.voice = koVoice;
+    u.onend = () => { if (onEnd) onEnd(); };
+    u.onerror = () => { if (onEnd) onEnd(); };
+    window.speechSynthesis.speak(u);
+  }
+
+  function playWordAudio(id, text) {
+    stopAudio();
+    const audio = new Audio(`audio/${id}.mp3`);
+    audio.playbackRate = state.rate;
+    currentAudio = audio;
+    audio.onerror = () => { if (currentAudio === audio) { currentAudio = null; speakText(text); } };
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => { if (currentAudio === audio) { currentAudio = null; speakText(text); } });
+  }
+
+  function playSyncFrom(item, startIdx) {
+    stopAudio();
+    syncStopFlag = false;
+    state.playingMediaId = item.id;
+    let idx = startIdx;
+
+    function nextLine() {
+      if (syncStopFlag || idx >= item.lines.length) {
+        state.playingMediaId = null;
+        state.activeLineIdx = -1;
+        updateSyncHighlights();
+        return;
+      }
+      state.activeLineIdx = idx;
+      updateSyncHighlights();
+      const lineEl = document.querySelector(`[data-line-idx="${idx}"]`);
+      if (lineEl) lineEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      speakText(item.lines[idx].ko, () => {
+        if (!syncStopFlag) { idx++; nextLine(); }
+      });
+    }
+    nextLine();
+  }
+
+  function updateSyncHighlights() {
+    document.querySelectorAll(".sync-line").forEach(el => {
+      const i = Number(el.dataset.lineIdx);
+      el.classList.toggle("active-line", i === state.activeLineIdx);
+    });
+    const btn = document.getElementById("syncPlayBtn");
+    if (btn) btn.textContent = state.playingMediaId ? t().stop : t().playAll;
+  }
+
+  function addToSRS(entry) {
+    const key = entry.word;
+    if (!state.srs[key]) {
+      state.srs[key] = { ...entry, box: 1, due: Date.now() };
+      state.todayCount++;
+      saveStore();
+      updateHeaderAndNav();
+      showToast(`${entry.word} — ${t().savedSrs}`);
+    } else {
+      showToast(t().savedSrs);
+    }
+  }
+
+  function getDueSrsList() {
+    const now = Date.now();
+    return Object.values(state.srs).filter(item => (item.due || 0) <= now);
+  }
+
+  function hidePopover() {
+    document.getElementById("wordPopover").classList.add("hidden");
+    document.querySelectorAll(".tok.active-tok").forEach(el => el.classList.remove("active-tok"));
+  }
+
+  function showWordPopover(el, rawTok, item, x, y) {
+    const clean = rawTok.replace(/[.,!?'"“”‘’]/g, "");
+    const g = (item.glossary && (item.glossary[clean] || item.glossary[rawTok])) || null;
+    const pop = document.getElementById("wordPopover");
+    const base = g ? g.base : clean;
+    const meaning = g ? L(g) : (state.lang === "ko" ? "사전 준비 중" : "Tap 🔊 to listen");
+    const inSrs = Boolean(state.srs[base]);
+
+    pop.innerHTML = `
+      <div class="pop-head">
+        <span class="pop-word">${esc(base)}</span>
+        <div style="display:flex;gap:5px;">
+          <button class="mini-btn" id="popSpeakBtn">🔊</button>
+          <button class="mini-btn ${inSrs ? "active" : ""}" id="popSrsBtn">${inSrs ? t().savedSrs : t().saveSrs}</button>
+        </div>
+      </div>
+      <div class="pop-body">
+        <div><strong>${esc(meaning)}</strong></div>
+        ${g && g.ko && state.lang !== "ko" ? `<div>🇰🇷 ${esc(g.ko)}</div>` : ""}
+      </div>
+    `;
+    pop.classList.remove("hidden");
+    const left = Math.min(window.innerWidth - 292, Math.max(12, x - 40));
+    const top = Math.min(window.innerHeight - 160, Math.max(66, y + 14));
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+
+    document.querySelectorAll(".tok.active-tok").forEach(tEl => tEl.classList.remove("active-tok"));
+    el.classList.add("active-tok");
+
+    document.getElementById("popSpeakBtn").onclick = () => speakText(base);
+    document.getElementById("popSrsBtn").onclick = () => {
+      addToSRS({ word: base, ru: g?.ru || "", uk: g?.uk || "", en: g?.en || "", ko: g?.ko || "", ex: "" });
+      hidePopover();
+    };
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+  }
+
+  function updateHeaderAndNav() {
+    document.getElementById("langBtn").textContent = state.lang.toUpperCase();
+    document.getElementById("speedBtn").textContent = `${state.rate}x`;
+    document.getElementById("streakCount").textContent = state.streak;
+    document.getElementById("backBtn").classList.toggle("hidden", !state.subView);
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n;
+      if (t()[k]) el.textContent = t()[k];
+    });
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.nav === state.nav);
+    });
+    const dueCount = getDueSrsList().length;
+    const badge = document.getElementById("reviewBadge");
+    badge.textContent = dueCount;
+    badge.classList.toggle("hidden", dueCount === 0);
+  }
+
+  // ==================== VIEWS ====================
+  function renderHome(root) {
+    const pct = Math.min(100, Math.round((state.todayCount / 10) * 100));
+    const stages = window.GAGA_CURRICULUM.stages;
+    root.innerHTML = `
+      <section class="hero-card">
+        <div class="hero-eyebrow">${t().heroEyebrow}</div>
+        <h1>${t().heroTitle}</h1>
+        <p>${t().heroDesc}</p>
+        <div class="goal-bar-wrap">
+          <div class="goal-row">
+            <span>${t().dailyGoal}</span>
+            <span>${state.todayCount} / 10 ${t().wordsDone}</span>
+          </div>
+          <div class="goal-track"><div class="goal-fill" style="width:${pct}%"></div></div>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <h2>${t().stagesTitle}</h2>
+        <span class="section-sub">NIKL 1~6급</span>
+      </div>
+      <div class="grid-2">
+        ${stages.map(s => `
+          <div class="card stage-card clickable" data-open-stage="${s.id}">
+            <div class="stage-card-head">
+              <span class="pill">${L(s.badge)}</span>
+              <span class="pill ${s.id === "foundation" || s.id === "beginner" ? "green" : "gray"}">
+                ${s.id === "foundation" || s.id === "beginner" ? "LIVE" : t().soon}
+              </span>
+            </div>
+            <h3>${L(s.title)}</h3>
+            <p>${L(s.desc)}</p>
+            <div class="stage-meta">
+              <span>${s.targetWords} ${t().wordsDone}</span>
+              <span>${t().open}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="section-title">
+        <h2>${t().immersionTitle}</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card clickable" data-jump-nav="media" data-filter="reader">
+          <span class="pill">📖 Reader</span>
+          <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().readerOnly}</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);">호랑이와 곶감 · 단군신화</p>
+        </div>
+        <div class="card clickable" data-jump-nav="media" data-filter="podcast">
+          <span class="pill warn">🎙 Podcast</span>
+          <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().podOnly}</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);">EP.01 한국 편의점 간식</p>
+        </div>
+        <div class="card clickable" data-jump-nav="culture">
+          <span class="pill green">🏮 Culture</span>
+          <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().cultureTitle}</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);">나이 문화 · 식당 호출벨</p>
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll("[data-open-stage]").forEach(el => {
+      el.onclick = () => {
+        state.nav = "courses";
+        state.subView = { type: "stage", id: el.dataset.openStage };
+        render();
+      };
+    });
+    root.querySelectorAll("[data-jump-nav]").forEach(el => {
+      el.onclick = () => {
+        state.nav = el.dataset.jumpNav;
+        if (el.dataset.filter) state.mediaFilter = el.dataset.filter;
+        state.subView = null;
+        render();
+      };
+    });
+  }
+
+  function renderStageDetail(root, stageId) {
+    const stage = window.GAGA_CURRICULUM.stages.find(s => s.id === stageId);
+    if (!stage) return;
+
+    if (stageId === "foundation") {
+      root.innerHTML = `
+        <div class="section-title"><h2>${L(stage.title)}</h2></div>
+        ${stage.modules.map(m => `
+          <div class="lesson-row ${m.status === "external" ? "live" : "soon"}" ${m.url ? `data-ext-url="${m.url}"` : ""}>
+            <div>
+              <div class="lesson-title">${esc(m.titleKo)}</div>
+              <div class="lesson-sub">${esc(L(m.sub))}</div>
+            </div>
+            <span class="pill ${m.status === "external" ? "green" : "gray"}">${m.status === "external" ? t().open : t().soon}</span>
+          </div>
+        `).join("")}
+      `;
+      root.querySelectorAll("[data-ext-url]").forEach(el => {
+        el.onclick = () => window.open(el.dataset.extUrl, "_blank");
+      });
+      return;
+    }
+
+    if (stageId === "beginner") {
+      const lessons = window.GAGA_BEGINNER1;
+      root.innerHTML = `
+        <div class="section-title">
+          <h2>${L(stage.title)}</h2>
+          <span class="section-sub">초급 1 (1~12과)</span>
+        </div>
+        ${lessons.map(l => `
+          <div class="lesson-row ${l.status}" ${l.status === "live" ? `data-open-lesson="${l.id}"` : ""}>
+            <div>
+              <div class="lesson-num">${esc(l.level)} · Lesson ${l.num}</div>
+              <div class="lesson-title">${esc(L(l.title))}</div>
+            </div>
+            <span class="pill ${l.status === "live" ? "green" : "gray"}">${l.status === "live" ? `${l.words.length} ${t().wordsDone}` : t().soon}</span>
+          </div>
+        `).join("")}
+      `;
+      root.querySelectorAll("[data-open-lesson]").forEach(el => {
+        el.onclick = () => {
+          state.subView = { type: "lesson", id: el.dataset.openLesson };
+          state.lessonTab = "words";
+          render();
+        };
+      });
+      return;
+    }
+
+    // Intermediate / Advanced Roadmap Preview
+    root.innerHTML = `
+      <div class="section-title"><h2>${L(stage.title)}</h2><span class="pill gray">${t().soon}</span></div>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">${L(stage.desc)}</p>
+      ${(stage.roadmap || []).map(item => `
+        <div class="lesson-row soon">
+          <div class="lesson-title">${esc(item)}</div>
+          <span class="pill gray">${t().soon}</span>
+        </div>
+      `).join("")}
+    `;
+  }
+
+  function renderLesson(root, lessonId) {
+    const lesson = window.GAGA_BEGINNER1.find(l => l.id === lessonId);
+    if (!lesson) return;
+
+    root.innerHTML = `
+      <div class="section-title"><h2>${esc(L(lesson.title))}</h2></div>
+      <div class="tabs">
+        <button class="tab-btn ${state.lessonTab === "words" ? "active" : ""}" data-ltab="words">${t().wordsTab}</button>
+        <button class="tab-btn ${state.lessonTab === "fc" ? "active" : ""}" data-ltab="fc">${t().fcTab}</button>
+      </div>
+      <div id="lessonBody"></div>
+    `;
+    root.querySelectorAll("[data-ltab]").forEach(btn => {
+      btn.onclick = () => { state.lessonTab = btn.dataset.ltab; state.fcIdx = 0; state.fcFlipped = false; renderLesson(root, lessonId); };
+    });
+
+    const body = document.getElementById("lessonBody");
+    if (state.lessonTab === "words") {
+      body.innerHTML = `
+        <div class="grammar-box">
+          <div style="font-weight:800;margin-bottom:6px;">📘 ${t().grammar}</div>
+          ${lesson.grammar.map(g => `
+            <div class="grammar-item">
+              <div class="grammar-pat">${esc(g.pattern)}</div>
+              <div class="grammar-desc">${esc(L(g.desc))}</div>
+              <div class="grammar-ex">예: ${esc(g.ex)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="grid-2">
+          ${lesson.words.map(w => {
+            const mastered = state.mastered.has(w.id);
+            const inSrs = Boolean(state.srs[w.word]);
+            const svg = CUSTOM_SVG[w.artKey] || `<span>${esc(w.word[0])}</span>`;
+            const exTr = state.lang === "uk" ? w.exUk : state.lang === "en" ? w.exEn : state.lang === "ko" ? "" : w.exRu;
+            return `
+              <div class="word-card ${mastered ? "mastered" : ""}">
+                <div class="word-top">
+                  <div class="word-head-left">
+                    <div class="art-slot" title="Custom Illustration Slot">${svg}</div>
+                    <div>
+                      <div class="word-ko">${esc(w.word)}</div>
+                      <div class="word-pos">${esc(w.pos)}</div>
+                    </div>
+                  </div>
+                  <div class="word-actions">
+                    <button class="mini-btn" data-speak-id="${w.id}" data-speak-txt="${esc(w.word)}">🔊</button>
+                    <button class="mini-btn ${inSrs ? "active" : ""}" data-srs-word="${w.id}">🧠</button>
+                  </div>
+                </div>
+                <div class="word-meaning">${esc(L(w))}</div>
+                <div class="word-ex-box">
+                  <div class="word-ex-ko" style="cursor:pointer;" data-speak-id="${w.id}_ex" data-speak-txt="${esc(w.ex)}">🔊 ${esc(w.ex)}</div>
+                  ${exTr ? `<div class="word-ex-tr">${esc(exTr)}</div>` : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      body.querySelectorAll("[data-speak-txt]").forEach(el => {
+        el.onclick = () => playWordAudio(el.dataset.speakId, el.dataset.speakTxt);
+      });
+      body.querySelectorAll("[data-srs-word]").forEach(el => {
+        el.onclick = () => {
+          const w = lesson.words.find(x => x.id === el.dataset.srsWord);
+          if (w) { addToSRS({ word: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko, ex: w.ex }); renderLesson(root, lessonId); }
+        };
+      });
+    } else {
+      const w = lesson.words[state.fcIdx % lesson.words.length];
+      body.innerHTML = `
+        <div class="fc-card" id="lessonFc">
+          <span class="pill">${state.fcIdx + 1} / ${lesson.words.length}</span>
+          <div class="fc-word">${esc(w.word)}</div>
+          ${state.fcFlipped
+            ? `<div style="font-size:18px;font-weight:700;color:var(--primary);">${esc(L(w))}</div>
+               <div style="font-size:13.5px;color:var(--text-muted);">${esc(w.ex)}</div>`
+            : `<div style="font-size:12.5px;color:var(--text-light);">${t().flipHint}</div>`
+          }
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;">
+          <button class="mini-btn" id="fcListen">🔊 Listen</button>
+          <button class="mini-btn active" id="fcNext">Next →</button>
+        </div>
+      `;
+      document.getElementById("lessonFc").onclick = () => { state.fcFlipped = !state.fcFlipped; renderLesson(root, lessonId); };
+      document.getElementById("fcListen").onclick = () => playWordAudio(w.id, w.word);
+      document.getElementById("fcNext").onclick = () => { state.fcIdx = (state.fcIdx + 1) % lesson.words.length; state.fcFlipped = false; renderLesson(root, lessonId); };
+    }
+  }
+
+  function renderMediaList(root) {
+    const items = window.GAGA_MEDIA.filter(m => state.mediaFilter === "all" || m.type === state.mediaFilter);
+    root.innerHTML = `
+      <div class="tabs">
+        <button class="tab-btn ${state.mediaFilter === "all" ? "active" : ""}" data-mf="all">${t().allMedia}</button>
+        <button class="tab-btn ${state.mediaFilter === "reader" ? "active" : ""}" data-mf="reader">${t().readerOnly}</button>
+        <button class="tab-btn ${state.mediaFilter === "podcast" ? "active" : ""}" data-mf="podcast">${t().podOnly}</button>
+      </div>
+      <div class="grid-2">
+        ${items.map(m => `
+          <div class="card clickable" data-open-media="${m.id}">
+            <div class="stage-card-head">
+              <span class="pill ${m.type === "podcast" ? "warn" : ""}">${esc(L(m.category))}</span>
+              <span class="pill green">${esc(m.level)} · ${esc(m.duration)}</span>
+            </div>
+            <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(m.titleKo)}</h3>
+            <p style="font-size:13px;color:var(--text-muted);">${esc(L(m.title))}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    root.querySelectorAll("[data-mf]").forEach(btn => {
+      btn.onclick = () => { state.mediaFilter = btn.dataset.mf; renderMediaList(root); };
+    });
+    root.querySelectorAll("[data-open-media]").forEach(el => {
+      el.onclick = () => { state.subView = { type: "mediaItem", id: el.dataset.openMedia }; render(); };
+    });
+  }
+
+  function renderMediaPlayer(root, mediaId) {
+    const item = window.GAGA_MEDIA.find(m => m.id === mediaId);
+    if (!item) return;
+
+    root.innerHTML = `
+      <div class="section-title">
+        <h2>${esc(item.titleKo)}</h2>
+        <span class="pill">${esc(item.level)}</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">💡 ${t().clickHint}</p>
+
+      <div class="player-bar">
+        <div class="player-controls">
+          <button class="play-main-btn" id="syncPlayBtn">${state.playingMediaId === item.id ? t().stop : t().playAll}</button>
+        </div>
+        <button class="mini-btn ${state.showTrans ? "active" : ""}" id="toggleTrBtn">${t().toggleTr}</button>
+      </div>
+
+      <div id="syncLines">
+        ${item.lines.map((ln, idx) => {
+          const tokens = ln.ko.split(/(\s+)/).map(part => {
+            if (!part.trim()) return part;
+            return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
+          }).join("");
+          return `
+            <div class="sync-line ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}">
+              <div class="sync-line-head">
+                <span>${ln.speaker ? `🎙 ${esc(ln.speaker)}` : `#${idx + 1}`}</span>
+                <button class="mini-btn" data-jump-line="${idx}">🔊</button>
+              </div>
+              <div class="sync-ko">${tokens}</div>
+              ${state.lang !== "ko" ? `<div class="sync-tr ${state.showTrans ? "" : "masked"}">${esc(L(ln))}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      ${item.quiz ? `
+        <div class="quiz-box">
+          <div style="font-weight:800;margin-bottom:6px;">✅ ${t().quizTitle}</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:6px;">${esc(L(item.quiz.question))}</div>
+          ${item.quiz.options.map((opt, oi) => `<button class="quiz-opt" data-qopt="${oi}">${esc(opt)}</button>`).join("")}
+        </div>
+      ` : ""}
+    `;
+
+    document.getElementById("syncPlayBtn").onclick = () => {
+      if (state.playingMediaId === item.id) { stopAudio(); updateSyncHighlights(); }
+      else playSyncFrom(item, 0);
+    };
+    document.getElementById("toggleTrBtn").onclick = () => {
+      state.showTrans = !state.showTrans;
+      renderMediaPlayer(root, mediaId);
+    };
+    root.querySelectorAll("[data-jump-line]").forEach(btn => {
+      btn.onclick = (e) => { e.stopPropagation(); playSyncFrom(item, Number(btn.dataset.jumpLine)); };
+    });
+    root.querySelectorAll(".tok").forEach(tokEl => {
+      tokEl.onclick = (e) => {
+        e.stopPropagation();
+        showWordPopover(tokEl, tokEl.dataset.tok, item, e.clientX, e.clientY);
+      };
+    });
+    root.querySelectorAll("[data-qopt]").forEach(btn => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.qopt);
+        const ok = idx === item.quiz.answer;
+        btn.classList.add(ok ? "ok" : "bad");
+        if (ok) showToast("정답이에요! 🎉");
+      };
+    });
+  }
+
+  function renderCulture(root) {
+    if (state.subView && state.subView.type === "cultureItem") {
+      const c = window.GAGA_CULTURE.find(x => x.id === state.subView.id);
+      if (!c) return;
+      root.innerHTML = `
+        <div class="card">
+          <div class="stage-card-head">
+            <span class="pill green">${esc(L(c.tag))}</span>
+            <span class="pill">${esc(c.level)}</span>
+          </div>
+          <h2 style="font-family:var(--font-ko);margin:8px 0 10px;">${esc(L(c.title))}</h2>
+          <p style="font-size:14.5px;line-height:1.7;color:var(--text);">${esc(L(c.body))}</p>
+        </div>
+
+        <div class="section-title"><h2>${t().keywords}</h2></div>
+        <div class="grid-3">
+          ${c.keywords.map(k => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-family:var(--font-ko);font-size:16px;">${esc(k.word)}</strong>
+                <button class="mini-btn" data-cul-speak="${esc(k.word)}">🔊</button>
+              </div>
+              <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">${esc(L(k.meaning))}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="quiz-box">
+          <div style="font-weight:800;margin-bottom:6px;">🏮 OX Quiz</div>
+          <div style="font-size:14px;font-weight:700;">${esc(L(c.quiz.q))}</div>
+          ${c.quiz.options.map((o, i) => `<button class="quiz-opt" data-cq="${i}">${esc(o)}</button>`).join("")}
+        </div>
+      `;
+      root.querySelectorAll("[data-cul-speak]").forEach(b => { b.onclick = () => speakText(b.dataset.culSpeak); });
+      root.querySelectorAll("[data-cq]").forEach(b => {
+        b.onclick = () => b.classList.add(Number(b.dataset.cq) === c.quiz.answer ? "ok" : "bad");
+      });
+      return;
+    }
+
+    root.innerHTML = `
+      <div class="section-title"><h2>${t().cultureTitle}</h2></div>
+      <div class="grid-2">
+        ${window.GAGA_CULTURE.map(c => `
+          <div class="card clickable" data-open-cul="${c.id}">
+            <div class="stage-card-head">
+              <span class="pill green">${esc(L(c.tag))}</span>
+              <span class="pill">${esc(c.level)}</span>
+            </div>
+            <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(L(c.title))}</h3>
+            <p style="font-size:13px;color:var(--text-muted);">${esc(L(c.summary))}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    root.querySelectorAll("[data-open-cul]").forEach(el => {
+      el.onclick = () => { state.subView = { type: "cultureItem", id: el.dataset.openCul }; render(); };
+    });
+  }
+
+  function renderReview(root) {
+    const due = getDueSrsList();
+    if (!due.length) {
+      root.innerHTML = `
+        <div class="card" style="text-align:center;padding:36px 20px;">
+          <div style="font-size:32px;margin-bottom:10px;">🧠</div>
+          <h2 style="font-family:var(--font-ko);margin-bottom:6px;">${t().srsTitle}</h2>
+          <p style="font-size:13.5px;color:var(--text-muted);">${t().srsEmpty}</p>
+        </div>
+      `;
+      return;
+    }
+    const cur = due[0];
+    root.innerHTML = `
+      <div class="section-title">
+        <h2>${t().srsTitle}</h2>
+        <span class="pill">${due.length} due</span>
+      </div>
+      <div class="fc-card" id="srsCard">
+        <div class="fc-word">${esc(cur.word)}</div>
+        ${state.fcFlipped
+          ? `<div style="font-size:18px;font-weight:700;color:var(--primary);">${esc(L(cur))}</div>
+             ${cur.ex ? `<div style="font-size:13px;color:var(--text-muted);">${esc(cur.ex)}</div>` : ""}`
+          : `<div style="font-size:12.5px;color:var(--text-light);">${t().flipHint}</div>`
+        }
+      </div>
+      <div class="srs-btns">
+        <button class="srs-btn again" data-srs-grade="again">${t().again} (1m)</button>
+        <button class="srs-btn good" data-srs-grade="good">${t().good} (1d)</button>
+        <button class="srs-btn easy" data-srs-grade="easy">${t().easy} (3d)</button>
+      </div>
+    `;
+    document.getElementById("srsCard").onclick = () => { state.fcFlipped = !state.fcFlipped; speakText(cur.word); renderReview(root); };
+    root.querySelectorAll("[data-srs-grade]").forEach(btn => {
+      btn.onclick = () => {
+        const g = btn.dataset.srsGrade;
+        const addMs = g === "again" ? 60 * 1000 : g === "good" ? 24 * 3600 * 1000 : 72 * 3600 * 1000;
+        state.srs[cur.word].due = Date.now() + addMs;
+        state.srs[cur.word].box = g === "again" ? 1 : (state.srs[cur.word].box || 1) + 1;
+        state.todayCount++;
+        state.fcFlipped = false;
+        saveStore();
+        updateHeaderAndNav();
+        renderReview(root);
+      };
+    });
+  }
+
+  function render() {
+    hidePopover();
+    updateHeaderAndNav();
+    const root = document.getElementById("mainView");
+
+    if (state.subView) {
+      if (state.subView.type === "stage") { renderStageDetail(root, state.subView.id); return; }
+      if (state.subView.type === "lesson") { renderLesson(root, state.subView.id); return; }
+      if (state.subView.type === "mediaItem") { renderMediaPlayer(root, state.subView.id); return; }
+      if (state.subView.type === "cultureItem") { renderCulture(root); return; }
+    }
+
+    if (state.nav === "home") renderHome(root);
+    else if (state.nav === "courses") renderStageDetail(root, "beginner");
+    else if (state.nav === "media") renderMediaList(root);
+    else if (state.nav === "culture") renderCulture(root);
+    else if (state.nav === "review") renderReview(root);
+  }
+
+  // ==================== EVENTS ====================
+  document.getElementById("brandHomeBtn").onclick = () => { stopAudio(); state.nav = "home"; state.subView = null; render(); };
+  document.getElementById("backBtn").onclick = () => {
+    stopAudio();
+    if (state.subView && state.subView.type === "lesson") state.subView = { type: "stage", id: "beginner" };
+    else state.subView = null;
+    render();
+  };
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.onclick = () => { stopAudio(); state.nav = btn.dataset.nav; state.subView = null; state.fcFlipped = false; render(); };
+  });
+  document.getElementById("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveStore(); };
+  document.getElementById("speedBtn").onclick = () => {
+    const rates = [0.75, 1.0, 1.25];
+    state.rate = rates[(rates.indexOf(state.rate) + 1) % rates.length];
+    saveStore();
+    updateHeaderAndNav();
+  };
+  const langMenu = document.getElementById("langMenu");
+  document.getElementById("langBtn").onclick = (e) => { e.stopPropagation(); langMenu.classList.toggle("hidden"); };
+  langMenu.querySelectorAll("[data-lang]").forEach(btn => {
+    btn.onclick = () => { state.lang = btn.dataset.lang; langMenu.classList.add("hidden"); saveStore(); render(); };
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".lang-wrap")) langMenu.classList.add("hidden");
+    if (!e.target.closest("#wordPopover") && !e.target.closest(".tok")) hidePopover();
+  });
+
+  applyTheme();
+  render();
+})();
