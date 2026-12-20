@@ -527,7 +527,7 @@
     }
     const dir = state.gender === "male" ? "m" : "f";
     const fallbackText = resolveKoreanTextByKey(key);
-    const a = new Audio(`audio/${dir}/${key}.mp3`);
+    const a = new Audio(`audio/${dir}/${key}.mp3?v=2`);
     activeAudio = a;
     a.onerror = () => {
       if (activeAudio === a) {

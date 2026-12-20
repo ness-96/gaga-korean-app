@@ -21,10 +21,11 @@ const modelIdx = args.indexOf("--model");
 const model = modelIdx >= 0 ? (args[modelIdx + 1] || "neural2").toLowerCase() : "neural2";
 
 const VOICES = {
-  neural2: { f: "ko-KR-Neural2-A", m: "ko-KR-Neural2-C" },
+  wavenet: { f: "ko-KR-Wavenet-B", m: "ko-KR-Wavenet-D" },
+  neural2: { f: "ko-KR-Neural2-B", m: "ko-KR-Neural2-C" },
   chirp3: { f: "ko-KR-Chirp3-HD-Aoede", m: "ko-KR-Chirp3-HD-Charon" }
 };
-const selectedVoices = VOICES[model] || VOICES.neural2;
+const selectedVoices = VOICES[model] || VOICES.wavenet;
 
 function extractAudioEntries(source) {
   const map = new Map();
