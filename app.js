@@ -411,16 +411,18 @@
           </div>
           <button class="play-main-btn" id="openAiCoachTop">${t().hgAiBtn}</button>
         </div>
-        ${hgList.map(m => `
+        ${hgList.map(m => {
+          const cnt = m.sections ? m.sections.reduce((a, s) => a + s.items.length, 0) : m.items.length;
+          return `
           <div class="lesson-row live" data-open-hg="${m.id}">
             <div>
               <div class="lesson-num">Foundation · ${esc(m.num)}</div>
               <div class="lesson-title">${esc(L(m.title))}</div>
               <div class="lesson-sub">${esc(L(m.sub))}</div>
             </div>
-            <span class="pill green">${m.items.length} · ${t().open}</span>
+            <span class="pill green">${cnt} · ${t().open}</span>
           </div>
-        `).join("")}
+        `; }).join("")}
       `;
       document.getElementById("openAiCoachTop").onclick = () => window.open("https://ness-96.github.io/gaga-korean/vowels/", "_blank");
       root.querySelectorAll("[data-open-hg]").forEach(el => {
@@ -557,10 +559,9 @@
         `;
       }
 
-      body.innerHTML = `
-        ${builderHtml}
+      const renderHgCards = (items) => `
         <div class="hg-grid">
-          ${mod.items.map(it => `
+          ${items.map(it => `
             <div class="hg-card">
               <div class="hg-top">
                 <div class="hg-glyph" data-hg-speak="${esc(it.read)}">${esc(it.char)}</div>
@@ -576,6 +577,18 @@
           `).join("")}
         </div>
       `;
+
+      const sectionsHtml = mod.sections && mod.sections.length
+        ? mod.sections.map((sec, si) => `
+            <div class="section-title" style="margin-top:${si === 0 ? "4px" : "24px"};">
+              <h2>${esc(L(sec.heading))}</h2>
+              <span class="pill">${sec.items.length}</span>
+            </div>
+            ${renderHgCards(sec.items)}
+          `).join("")
+        : renderHgCards(mod.items);
+
+      body.innerHTML = `${builderHtml}${sectionsHtml}`;
 
       const spBuilt = document.getElementById("speakBuiltBtn");
       if (spBuilt) spBuilt.onclick = () => speakText(document.getElementById("builtSyl").textContent);
@@ -605,7 +618,7 @@
       });
     } else {
       // Hangul Sound Quiz
-      const list = mod.items;
+      const list = mod.sections && mod.sections.length ? mod.sections.flatMap(s => s.items) : mod.items;
       const cur = list[state.pIdx % list.length];
       if (state.pState.qKey !== cur.char) {
         const others = shuffleArr(list.filter(x => x.char !== cur.char)).slice(0, 3);
