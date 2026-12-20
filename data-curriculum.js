@@ -4,12 +4,12 @@ window.GAGA_CURRICULUM = {
     {
       id: "foundation",
       badge: { ru: "Этап 0 · База", uk: "Етап 0 · База", en: "Stage 0 · Foundation", ko: "기초 · 발음" },
-      title: { ru: "Хангыль и AI-тренажёр произношения", uk: "Хангиль та AI-тренажер вимови", en: "Hangul & AI Pronunciation Coach", ko: "기초 한글 & AI 발음 코치" },
+      title: { ru: "Хангыль и тренировка произношения", uk: "Хангиль і тренування вимови", en: "Hangul & Pronunciation Practice", ko: "기초 한글 & 모음 발음 연습" },
       desc: {
-        ru: "8 гласных с анализом формант (F1/F2), дифтонги, согласные (ㄱ/ㄲ/ㅋ), патчим и правила ассимиляции.",
-        uk: "8 голосних з аналізом формант (F1/F2), дифтонги, приголосні (ㄱ/ㄲ/ㅋ), патчим і правила асиміляції.",
-        en: "8 vowels with F1/F2 formant coaching, diphthongs, 3-way consonants, batchim, and sound-change rules.",
-        ko: "포먼트(F1/F2) 기반 단모음 8개 코치, 이중모음, 자음 3중 대립, 받침, 필수 음운 변동."
+        ru: "Хангыль с нуля, тренировка 8 гласных с микрофоном, согласные (ㄱ/ㄲ/ㅋ), патчим и правила чтения.",
+        uk: "Хангиль із нуля, тренування 8 голосних із мікрофоном, приголосні (ㄱ/ㄲ/ㅋ), патчим і правила читання.",
+        en: "Hangul from scratch, interactive vowel practice with mic, 3-way consonants, batchim, and sound rules.",
+        ko: "한글 원리·글자 조합기, 마이크 모음 발음 연습, 자음 3중 대립, 받침 및 필수 음운 변동."
       },
       targetWords: 120,
       modules: [

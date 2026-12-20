@@ -16,7 +16,7 @@
       writeHint: "Напишите своё предложение с каждым словом (сохраняется автоматически).", writePh: "Ваше предложение на корейском...", refEx: "Пример", savedNote: "Сохранено",
       wrongSrs: "Неверно — добавлено в SRS для повторения!", correctMsg: "Верно! 🎉",
       hgCardsTab: "🔤 Буквы", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Интерактивный конструктор слогов",
-      hgCons: "Согласная (초성)", hgVow: "Гласная (중성)", hgFin: "Патчим (받침)", hgAiBtn: "🎙 Открыть AI-коуч гласных →",
+      hgCons: "Согласная (초성)", hgVow: "Гласная (중성)", hgFin: "Патчим (받침)", hgAiBtn: "🎙 Тренировка гласных →",
       hgQuizPrompt: "Послушайте звук и выберите правильную букву/слог:",
       playAll: "▶ Слушать синхронно", stop: "■ Стоп", toggleTr: "Перевод", clickHint: "Нажмите на любое слово для перевода или на строку для прослушивания.",
       saveSrs: "+ В повтор", savedSrs: "✓ В повторе", quizTitle: "Проверка понимания",
@@ -37,7 +37,7 @@
       writeHint: "Напишіть власне речення з кожним словом (зберігається автоматично).", writePh: "Ваше речення корейською...", refEx: "Приклад", savedNote: "Збережено",
       wrongSrs: "Невірно — додано до SRS для повторення!", correctMsg: "Вірно! 🎉",
       hgCardsTab: "🔤 Літери", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Інтерактивний конструктор складів",
-      hgCons: "Приголосний (초성)", hgVow: "Голосний (중성)", hgFin: "Патчим (받침)", hgAiBtn: "🎙 Відкрити AI-коуч голосних →",
+      hgCons: "Приголосний (초성)", hgVow: "Голосний (중성)", hgFin: "Патчим (받침)", hgAiBtn: "🎙 Тренування голосних →",
       hgQuizPrompt: "Послухайте звук і оберіть правильну літеру/склад:",
       playAll: "▶ Слухати синхронно", stop: "■ Стоп", toggleTr: "Переклад", clickHint: "Натисніть на будь-яке слово для перекладу або на рядок для прослуховування.",
       saveSrs: "+ У повтор", savedSrs: "✓ У повторі", quizTitle: "Перевірка розуміння",
@@ -58,7 +58,7 @@
       writeHint: "Write your own sentence with each word (auto-saved).", writePh: "Write your Korean sentence...", refEx: "Reference", savedNote: "Saved",
       wrongSrs: "Missed — added to your SRS review queue!", correctMsg: "Correct! 🎉",
       hgCardsTab: "🔤 Letters", hgQuizTab: "🎧 Sound Quiz", hgBuilderTitle: "Interactive Syllable Builder",
-      hgCons: "Consonant (초성)", hgVow: "Vowel (중성)", hgFin: "Final / Batchim (받침)", hgAiBtn: "🎙 Open AI Vowel Coach →",
+      hgCons: "Consonant (초성)", hgVow: "Vowel (중성)", hgFin: "Final / Batchim (받침)", hgAiBtn: "🎙 Open Vowel Practice →",
       hgQuizPrompt: "Listen and pick the matching Hangul character:",
       playAll: "▶ Play Sync Audio", stop: "■ Stop", toggleTr: "Translation", clickHint: "Tap any word for instant meaning, or tap a line to listen.",
       saveSrs: "+ Save to SRS", savedSrs: "✓ Saved", quizTitle: "Comprehension Check",
@@ -79,7 +79,7 @@
       writeHint: "배운 단어를 사용해 직접 나만의 문장을 써 보세요. (자동 저장)", writePh: "한국어 문장을 작성해 보세요...", refEx: "참고 예문", savedNote: "저장됨",
       wrongSrs: "오답 — SRS 복습함에 자동 추가되었어요!", correctMsg: "정답이에요! 🎉",
       hgCardsTab: "🔤 글자 익히기", hgQuizTab: "🎧 듣기 퀴즈", hgBuilderTitle: "인터랙티브 한글 글자 조합기",
-      hgCons: "초성 (자음)", hgVow: "중성 (모음)", hgFin: "종성 (받침)", hgAiBtn: "🎙 AI 모음 포먼트 코치 열기 →",
+      hgCons: "초성 (자음)", hgVow: "중성 (모음)", hgFin: "종성 (받침)", hgAiBtn: "🎙 모음 발음 연습 열기 →",
       hgQuizPrompt: "소리를 듣고 알맞은 한글 글자를 고르세요:",
       playAll: "▶ 싱크 재생", stop: "■ 정지", toggleTr: "번역 보기", clickHint: "본문 속 단어를 클릭하면 뜻이 뜨고, 문장을 누르면 해당 구간을 들을 수 있어요.",
       saveSrs: "+ 복습함 저장", savedSrs: "✓ 저장됨", quizTitle: "내용 이해 퀴즈",
@@ -406,8 +406,8 @@
         </div>
         <div class="ai-banner">
           <div>
-            <div style="font-size:11px;font-weight:800;opacity:0.8;">AI FORMANT COACH</div>
-            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">실시간 마이크 모음 발음 분석 (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)</div>
+            <div style="font-size:11px;font-weight:800;opacity:0.8;">VOWEL PRACTICE</div>
+            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">마이크로 따라 말하는 모음 발음 연습 (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)</div>
           </div>
           <button class="play-main-btn" id="openAiCoachTop">${t().hgAiBtn}</button>
         </div>
@@ -505,7 +505,7 @@
       ${mod.intro ? `<div class="grammar-box" style="font-size:13.5px;">${esc(L(mod.intro))}</div>` : ""}
       ${mod.aiCoachUrl ? `
         <div class="ai-banner">
-          <div style="font-size:13.5px;font-weight:700;">🎙 마이크 실시간 F1/F2 포먼트 모음 분석 코치</div>
+          <div style="font-size:13.5px;font-weight:700;">🎙 마이크로 따라 말하며 확인하는 모음 발음 연습</div>
           <button class="play-main-btn" id="hgAiCoachBtn">${t().hgAiBtn}</button>
         </div>
       ` : ""}

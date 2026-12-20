@@ -250,8 +250,10 @@
   const UI = {
     ru: {
       back: "← Все курсы",
-      title: "Тренер корейских гласных",
-      tabs: { guide: "Гласные и гид", coach: "🎤 AI-тренер (микрофон)", quiz: "🎧 Тест на слух" },
+      title: "Тренировка корейских гласных",
+      tabs: { guide: "Гласные и гид", coach: "🎤 Тренировка произношения", quiz: "🎧 Тест на слух" },
+      mapGuideTitle: "🗺️ Что показывает эта схема?",
+      mapGuideDesc: "Это карта того, <strong>насколько широко открыт рот (вверх–вниз)</strong> и <strong>где находится язык — впереди или сзади (влево–вправо)</strong>, когда корейцы произносят гласные. Если зелёная точка (ваш голос) попадает в цветную зону — вы звучите как носитель!",
       gateTitle: "Сначала выберите тип вашего голоса",
       gateDesc: "У мужчин и женщин разная длина голосовых связок, поэтому диапазоны частот (F1·F2) и голос носителя настраиваются отдельно для точного анализа.",
       female: "Женский",
@@ -302,8 +304,10 @@
     },
     uk: {
       back: "← Усі курси",
-      title: "Тренер корейських голосних",
-      tabs: { guide: "Голосні та гід", coach: "🎤 AI-тренер (мікрофон)", quiz: "🎧 Тест на слух" },
+      title: "Тренування корейських голосних",
+      tabs: { guide: "Голосні та гід", coach: "🎤 Тренування вимови", quiz: "🎧 Тест на слух" },
+      mapGuideTitle: "🗺️ Що показує ця схема?",
+      mapGuideDesc: "Це карта того, <strong>наскільки широко відкритий рот (угору–вниз)</strong> і <strong>де знаходиться язик — попереду чи позаду (вліво–вправо)</strong>, коли корейці вимовляють голосні. Якщо зелена точка (ваш голос) потрапляє у кольорову зону — ви звучите як носій!",
       gateTitle: "Спочатку оберіть тип вашого голосу",
       gateDesc: "У чоловіків і жінок різна довжина голосових зв'язок, тому діапазони частот (F1·F2) та голос носія налаштовуються окремо для точного аналізу.",
       female: "Жіночий",
@@ -354,8 +358,10 @@
     },
     en: {
       back: "← All Courses",
-      title: "Korean Vowel Pronunciation Coach",
-      tabs: { guide: "Vowels & Guide", coach: "🎤 Live AI Mic Coach", quiz: "🎧 Confusing Vowels Quiz" },
+      title: "Korean Vowel Practice",
+      tabs: { guide: "Vowels & Guide", coach: "🎤 Vowel Practice (Mic)", quiz: "🎧 Confusing Vowels Quiz" },
+      mapGuideTitle: "🗺️ What is this chart?",
+      mapGuideDesc: "This picture maps <strong>how wide your mouth opens (up & down)</strong> and <strong>whether your tongue is forward or back (left & right)</strong> when native Koreans speak. When the green dot (your voice) lands inside the shaded zone, your vowel sounds natural!",
       gateTitle: "First, choose your voice type",
       gateDesc: "Female and male voices have different vocal tract lengths, so native F1·F2 reference zones and example audio adapt to your selection for high accuracy.",
       female: "Female",
@@ -406,8 +412,10 @@
     },
     ko: {
       back: "← 전체 코스 선택",
-      title: "한글 모음 발음 코치",
-      tabs: { guide: "모음 가이드 & 듣기", coach: "🎤 실시간 AI 발음 코치", quiz: "🎧 헷갈리는 모음 퀴즈" },
+      title: "모음 발음 연습",
+      tabs: { guide: "모음 가이드 & 듣기", coach: "🎤 모음 발음 연습 (마이크)", quiz: "🎧 헷갈리는 모음 퀴즈" },
+      mapGuideTitle: "🗺️ 이 그림(모음 분포도)은 무엇인가요?",
+      mapGuideDesc: "한국 사람들이 말할 때 <strong>입이 벌어지는 정도(위·아래)</strong>와 <strong>혀의 앞·뒤 위치(왼쪽·오른쪽)</strong>를 그림으로 나타낸 결과입니다. 내가 말할 때 움직이는 <strong>초록 점(●)</strong>이 <strong>색칠된 영역</strong> 안에 들어가면 한국인 발음에 가까워요!",
       gateTitle: "먼저 내 목소리(성별)를 선택해 주세요",
       gateDesc: "여성과 남성은 성대 길이가 달라 모음 주파수(F1·F2) 기준 범위와 원어민 안내 음성이 다르게 적용됩니다. 정확한 발음 측정을 위해 먼저 선택해 주세요.",
       female: "여성",
@@ -1022,35 +1030,67 @@
 
   function renderCoachDynamic() {
     const mapBox = document.getElementById("coachMapBox");
-    const fbBox = document.getElementById("coachFeedbackBox");
+    const fbHero = document.getElementById("coachFeedbackHero");
     const tryBox = document.getElementById("coachTryBox");
-    if (!mapBox || !fbBox) return;
+    if (!mapBox || !fbHero) return;
     mapBox.innerHTML = renderVowelMapSvg();
     const ui = t();
+    const v = currentVowelObj();
+
+    const controlsHtml = `
+      <div class="feedback-hero-actions">
+        ${AUDIO_ENABLED ? `<button class="btn" id="coachListenBtn">${ui.listenFirst} (${v.syl})</button>` : ""}
+        <button class="btn ${state.micOn ? "btn-danger" : "btn-primary"}" id="micToggleBtn" style="padding:11px 18px;font-size:14.5px">
+          ${state.micOn ? ui.micStop : ui.micStart}
+        </button>
+      </div>
+    `;
 
     if (!state.lastResult || state.lastResult.vowel !== state.vowel) {
-      fbBox.className = "coach-feedback";
-      fbBox.innerHTML = `
-        <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px">
-          <span class="live-dot ${state.micOn ? "on" : ""}"></span>
-          <span>${state.micStatus || ui.micReady}</span>
+      fbHero.className = "feedback-hero";
+      fbHero.innerHTML = `
+        <div class="feedback-hero-left">
+          <div class="hero-score-badge" style="background:var(--surface-soft);color:var(--primary);border:2px solid var(--border)">
+            <span style="font-size:26px;font-family:var(--font-ko)">${v.v}</span>
+          </div>
+          <div>
+            <div class="hero-fb-text" style="display:flex;align-items:center;gap:8px">
+              <span class="live-dot ${state.micOn ? "on" : ""}"></span>
+              <span>${state.micStatus || ui.micReady}</span>
+            </div>
+            <div class="hero-fb-sub">${v.tip[state.lang] || v.tip.ru}</div>
+          </div>
         </div>
+        ${controlsHtml}
       `;
     } else {
       const ev = evaluatePronunciation(state.lastResult, state.vowel, state.gender);
-      fbBox.className = `coach-feedback ${ev.isGood ? "good" : "warn"}`;
-      fbBox.innerHTML = `
-        <div class="score-row">
-          <span style="font-size:12.5px;font-weight:800;color:var(--text-muted)">${ui.scoreLabel}</span>
-          <span class="score-num">${ev.score}%</span>
+      fbHero.className = `feedback-hero ${ev.isGood ? "good" : "warn"}`;
+      fbHero.innerHTML = `
+        <div class="feedback-hero-left">
+          <div class="hero-score-badge">
+            <span>${ev.score}%</span>
+            <span class="hero-score-sub">${ev.isGood ? ui.inZone : ui.adjust}</span>
+          </div>
+          <div>
+            <div class="hero-fb-text">${ev.tips.map(x => `<div>${x}</div>`).join("")}</div>
+            <details style="margin-top:6px;font-size:12px;color:var(--text-muted)">
+              <summary style="cursor:pointer;font-weight:700">${ui.techToggle}</summary>
+              <div style="margin-top:4px">Your F1: <strong>${Math.round(state.lastResult.f1)} Hz</strong> · F2: <strong>${Math.round(state.lastResult.f2)} Hz</strong> (${state.gender === "male" ? ui.male : ui.female} avg: ${ev.ref.f1} / ${ev.ref.f2} Hz)</div>
+            </details>
+          </div>
         </div>
-        <div class="coach-msg">${ev.tips.map(x => `<div>${x}</div>`).join("")}</div>
-        <details style="margin-top:10px;font-size:12px;color:var(--text-muted)">
-          <summary style="cursor:pointer;font-weight:700">${ui.techToggle}</summary>
-          <div style="margin-top:5px">Your F1: <strong>${Math.round(state.lastResult.f1)} Hz</strong> · F2: <strong>${Math.round(state.lastResult.f2)} Hz</strong> (${state.gender === "male" ? ui.male : ui.female} avg: ${ev.ref.f1} / ${ev.ref.f2} Hz)</div>
-        </details>
+        ${controlsHtml}
       `;
     }
+
+    const coachListen = document.getElementById("coachListenBtn");
+    if (coachListen) coachListen.addEventListener("click", () => playMp3(v.audio));
+    const micBtn = document.getElementById("micToggleBtn");
+    if (micBtn) micBtn.addEventListener("click", () => {
+      if (state.micOn) stopMic();
+      else startMic();
+    });
 
     if (tryBox) {
       const canRecord = Boolean(state.lastResult && state.lastResult.vowel === state.vowel && state.attempts.length < 3);
@@ -1203,9 +1243,10 @@
     const zoneColor = state.gender === "male" ? "#4e7cf3" : "#9e87c9";
     root.innerHTML = `
       ${renderVowelStrip()}
+      <div id="coachFeedbackHero" class="feedback-hero"></div>
       <div class="coach-grid">
         <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
             <div style="font-family:var(--font-ko);font-size:20px;font-weight:900">
               ${v.v} (${v.syl}) · <span style="color:var(--primary-hover)">${state.gender === "male" ? "♂ " + ui.male : "♀ " + ui.female}</span>
             </div>
@@ -1215,34 +1256,25 @@
               <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7656c5;margin-right:4px"></span>${ui.legendSaved}</span>
             </div>
           </div>
+          <div class="map-guide-box">
+            <div style="font-weight:800;color:var(--text);margin-bottom:3px">${ui.mapGuideTitle}</div>
+            <div>${ui.mapGuideDesc}</div>
+          </div>
           <div class="map-wrap" id="coachMapBox"></div>
         </div>
 
         <div class="card">
-          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
-            ${AUDIO_ENABLED ? `<button class="btn" id="coachListenBtn" style="justify-content:center">${ui.listenFirst} (${v.syl})</button>` : ""}
-            <button class="btn ${state.micOn ? "btn-danger" : "btn-primary"}" id="micToggleBtn" style="justify-content:center;padding:12px 18px;font-size:15px">
-              ${state.micOn ? ui.micStop : ui.micStart}
-            </button>
-          </div>
           <div class="meter-wrap">
             <span>${ui.micLevel}</span>
             <div class="meter-track"><div class="meter-fill" id="micMeterFill"></div></div>
           </div>
-          <div id="coachFeedbackBox"></div>
-          <div id="coachTryBox" style="margin-bottom:12px"></div>
-          <div class="tip-box" style="margin-bottom:0;font-size:13px">${v.tip[state.lang] || v.tip.ru}</div>
+          <div id="coachTryBox" style="margin-bottom:14px"></div>
+          <div class="tip-box" style="margin-bottom:0;font-size:13.5px">${v.tip[state.lang] || v.tip.ru}</div>
         </div>
       </div>
     `;
     bindVowelStrip();
     renderCoachDynamic();
-    const coachListen = document.getElementById("coachListenBtn");
-    if (coachListen) coachListen.addEventListener("click", () => playMp3(v.audio));
-    document.getElementById("micToggleBtn").addEventListener("click", () => {
-      if (state.micOn) stopMic();
-      else startMic();
-    });
   }
 
   function initQuiz() {
