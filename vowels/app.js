@@ -584,7 +584,7 @@
   }
 
   // ==================== SHARED NATIVE SPEAKER DATA + CONVEX HULL (KoreanVowel exact logic) ====================
-  const MAP_W = 540, MAP_H = 380, PAD_L = 46, PAD_R = 24, PAD_T = 32, PAD_B = 38;
+  const MAP_W = 720, MAP_H = 520, PAD_L = 36, PAD_R = 24, PAD_T = 34, PAD_B = 30;
   function xMap(f2) {
     return PAD_L + ((2950 - Math.max(550, Math.min(2950, f2))) / (2950 - 550)) * (MAP_W - PAD_L - PAD_R);
   }
