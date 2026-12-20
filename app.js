@@ -15,6 +15,9 @@
       dictHint: "Послушайте слово и введите его на хангыле.", dictPh: "Введите слово на корейском...",
       writeHint: "Напишите своё предложение с каждым словом (сохраняется автоматически).", writePh: "Ваше предложение на корейском...", refEx: "Пример", savedNote: "Сохранено",
       wrongSrs: "Неверно — добавлено в SRS для повторения!", correctMsg: "Верно! 🎉",
+      hgCardsTab: "🔤 Буквы", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Интерактивный конструктор слогов",
+      hgCons: "Согласная (초성)", hgVow: "Гласная (중성)", hgFin: "Патчим (받침)", hgAiBtn: "🎙 Открыть AI-коуч гласных →",
+      hgQuizPrompt: "Послушайте звук и выберите правильную букву/слог:",
       playAll: "▶ Слушать синхронно", stop: "■ Стоп", toggleTr: "Перевод", clickHint: "Нажмите на любое слово для перевода или на строку для прослушивания.",
       saveSrs: "+ В повтор", savedSrs: "✓ В повторе", quizTitle: "Проверка понимания",
       srsEmpty: "Нет слов для повторения! Сохраняйте слова из уроков или чтения.", srsTitle: "Умное повторение (SRS)",
@@ -33,6 +36,9 @@
       dictHint: "Послухайте слово та введіть його хангилем.", dictPh: "Введіть слово корейською...",
       writeHint: "Напишіть власне речення з кожним словом (зберігається автоматично).", writePh: "Ваше речення корейською...", refEx: "Приклад", savedNote: "Збережено",
       wrongSrs: "Невірно — додано до SRS для повторення!", correctMsg: "Вірно! 🎉",
+      hgCardsTab: "🔤 Літери", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Інтерактивний конструктор складів",
+      hgCons: "Приголосний (초성)", hgVow: "Голосний (중성)", hgFin: "Патчим (받침)", hgAiBtn: "🎙 Відкрити AI-коуч голосних →",
+      hgQuizPrompt: "Послухайте звук і оберіть правильну літеру/склад:",
       playAll: "▶ Слухати синхронно", stop: "■ Стоп", toggleTr: "Переклад", clickHint: "Натисніть на будь-яке слово для перекладу або на рядок для прослуховування.",
       saveSrs: "+ У повтор", savedSrs: "✓ У повторі", quizTitle: "Перевірка розуміння",
       srsEmpty: "Немає слів для повторення! Зберігайте слова з уроків або читання.", srsTitle: "Розумне повторення (SRS)",
@@ -51,6 +57,9 @@
       dictHint: "Listen to the word and type it in Hangul.", dictPh: "Type the Korean word...",
       writeHint: "Write your own sentence with each word (auto-saved).", writePh: "Write your Korean sentence...", refEx: "Reference", savedNote: "Saved",
       wrongSrs: "Missed — added to your SRS review queue!", correctMsg: "Correct! 🎉",
+      hgCardsTab: "🔤 Letters", hgQuizTab: "🎧 Sound Quiz", hgBuilderTitle: "Interactive Syllable Builder",
+      hgCons: "Consonant (초성)", hgVow: "Vowel (중성)", hgFin: "Final / Batchim (받침)", hgAiBtn: "🎙 Open AI Vowel Coach →",
+      hgQuizPrompt: "Listen and pick the matching Hangul character:",
       playAll: "▶ Play Sync Audio", stop: "■ Stop", toggleTr: "Translation", clickHint: "Tap any word for instant meaning, or tap a line to listen.",
       saveSrs: "+ Save to SRS", savedSrs: "✓ Saved", quizTitle: "Comprehension Check",
       srsEmpty: "No words due for review! Save words from lessons or stories.", srsTitle: "Smart Review (SRS)",
@@ -69,6 +78,9 @@
       dictHint: "발음을 듣고 한글로 정확하게 받아 써 보세요.", dictPh: "한국어 단어를 입력하세요...",
       writeHint: "배운 단어를 사용해 직접 나만의 문장을 써 보세요. (자동 저장)", writePh: "한국어 문장을 작성해 보세요...", refEx: "참고 예문", savedNote: "저장됨",
       wrongSrs: "오답 — SRS 복습함에 자동 추가되었어요!", correctMsg: "정답이에요! 🎉",
+      hgCardsTab: "🔤 글자 익히기", hgQuizTab: "🎧 듣기 퀴즈", hgBuilderTitle: "인터랙티브 한글 글자 조합기",
+      hgCons: "초성 (자음)", hgVow: "중성 (모음)", hgFin: "종성 (받침)", hgAiBtn: "🎙 AI 모음 포먼트 코치 열기 →",
+      hgQuizPrompt: "소리를 듣고 알맞은 한글 글자를 고르세요:",
       playAll: "▶ 싱크 재생", stop: "■ 정지", toggleTr: "번역 보기", clickHint: "본문 속 단어를 클릭하면 뜻이 뜨고, 문장을 누르면 해당 구간을 들을 수 있어요.",
       saveSrs: "+ 복습함 저장", savedSrs: "✓ 저장됨", quizTitle: "내용 이해 퀴즈",
       srsEmpty: "복습할 단어가 없습니다! 단어장이나 책읽기에서 단어를 저장해 보세요.", srsTitle: "망각곡선 복습 (SRS)",
@@ -112,6 +124,8 @@
     srs: saved.srs || {}, // { wordKey: { word, ru, uk, en, ko, ex, due, box } }
     writing: saved.writing || {},
     practiceMode: "match", // match | cloze | scramble | dict | write
+    hgTab: "cards", // cards | quiz
+    hgBuilder: { cho: 0, jung: 0, jong: 0 },
     pIdx: 0,
     pState: {},
     fcIdx: 0,
@@ -384,20 +398,38 @@
     if (!stage) return;
 
     if (stageId === "foundation") {
+      const hgList = window.GAGA_HANGUL || [];
       root.innerHTML = `
-        <div class="section-title"><h2>${L(stage.title)}</h2></div>
-        ${stage.modules.map(m => `
-          <div class="lesson-row ${m.status === "external" ? "live" : "soon"}" ${m.url ? `data-ext-url="${m.url}"` : ""}>
+        <div class="section-title">
+          <h2>${L(stage.title)}</h2>
+          <span class="pill green">LIVE · 5</span>
+        </div>
+        <div class="ai-banner">
+          <div>
+            <div style="font-size:11px;font-weight:800;opacity:0.8;">AI FORMANT COACH</div>
+            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">실시간 마이크 모음 발음 분석 (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)</div>
+          </div>
+          <button class="play-main-btn" id="openAiCoachTop">${t().hgAiBtn}</button>
+        </div>
+        ${hgList.map(m => `
+          <div class="lesson-row live" data-open-hg="${m.id}">
             <div>
-              <div class="lesson-title">${esc(m.titleKo)}</div>
+              <div class="lesson-num">Foundation · ${esc(m.num)}</div>
+              <div class="lesson-title">${esc(L(m.title))}</div>
               <div class="lesson-sub">${esc(L(m.sub))}</div>
             </div>
-            <span class="pill ${m.status === "external" ? "green" : "gray"}">${m.status === "external" ? t().open : t().soon}</span>
+            <span class="pill green">${m.items.length} · ${t().open}</span>
           </div>
         `).join("")}
       `;
-      root.querySelectorAll("[data-ext-url]").forEach(el => {
-        el.onclick = () => window.open(el.dataset.extUrl, "_blank");
+      document.getElementById("openAiCoachTop").onclick = () => window.open("https://ness-96.github.io/gaga-korean/vowels/", "_blank");
+      root.querySelectorAll("[data-open-hg]").forEach(el => {
+        el.onclick = () => {
+          state.subView = { type: "hangul", id: el.dataset.openHg };
+          state.hgTab = "cards";
+          state.pIdx = 0; state.pState = {};
+          render();
+        };
       });
       return;
     }
@@ -440,6 +472,186 @@
         </div>
       `).join("")}
     `;
+  }
+
+  // ==================== STAGE 0: HANGUL LESSON + SYLLABLE BUILDER + QUIZ ====================
+  const CHO_LIST = [
+    { ch: "ㄱ", idx: 0 }, { ch: "ㄴ", idx: 2 }, { ch: "ㄷ", idx: 3 }, { ch: "ㄹ", idx: 5 },
+    { ch: "ㅁ", idx: 6 }, { ch: "ㅂ", idx: 7 }, { ch: "ㅅ", idx: 9 }, { ch: "ㅇ", idx: 11 },
+    { ch: "ㅈ", idx: 12 }, { ch: "ㅊ", idx: 14 }, { ch: "ㅋ", idx: 15 }, { ch: "ㅌ", idx: 16 },
+    { ch: "ㅍ", idx: 17 }, { ch: "ㅎ", idx: 18 }
+  ];
+  const JUNG_LIST = [
+    { ch: "ㅏ", idx: 0 }, { ch: "ㅑ", idx: 2 }, { ch: "ㅓ", idx: 4 }, { ch: "ㅕ", idx: 6 },
+    { ch: "ㅗ", idx: 8 }, { ch: "ㅛ", idx: 12 }, { ch: "ㅜ", idx: 13 }, { ch: "ㅠ", idx: 17 },
+    { ch: "ㅡ", idx: 18 }, { ch: "ㅣ", idx: 20 }
+  ];
+  const JONG_LIST = [
+    { ch: "∅", idx: 0 }, { ch: "ㄱ", idx: 1 }, { ch: "ㄴ", idx: 4 }, { ch: "ㄹ", idx: 8 },
+    { ch: "ㅁ", idx: 16 }, { ch: "ㅂ", idx: 17 }, { ch: "ㅇ", idx: 21 }
+  ];
+
+  function renderHangulLesson(root, hgId) {
+    const mod = (window.GAGA_HANGUL || []).find(x => x.id === hgId);
+    if (!mod) return;
+
+    root.innerHTML = `
+      <div class="section-title">
+        <h2>${esc(L(mod.title))}</h2>
+        <span class="pill green">${esc(mod.num)}</span>
+      </div>
+      ${mod.intro ? `<div class="grammar-box" style="font-size:13.5px;">${esc(L(mod.intro))}</div>` : ""}
+      ${mod.aiCoachUrl ? `
+        <div class="ai-banner">
+          <div style="font-size:13.5px;font-weight:700;">🎙 마이크 실시간 F1/F2 포먼트 모음 분석 코치</div>
+          <button class="play-main-btn" id="hgAiCoachBtn">${t().hgAiBtn}</button>
+        </div>
+      ` : ""}
+      <div class="tabs">
+        <button class="tab-btn ${state.hgTab === "cards" ? "active" : ""}" data-hgtab="cards">${t().hgCardsTab}</button>
+        <button class="tab-btn ${state.hgTab === "quiz" ? "active" : ""}" data-hgtab="quiz">${t().hgQuizTab}</button>
+      </div>
+      <div id="hgBody"></div>
+    `;
+
+    const aiBtn = document.getElementById("hgAiCoachBtn");
+    if (aiBtn) aiBtn.onclick = () => window.open(mod.aiCoachUrl, "_blank");
+    root.querySelectorAll("[data-hgtab]").forEach(btn => {
+      btn.onclick = () => { state.hgTab = btn.dataset.hgtab; state.pIdx = 0; state.pState = {}; renderHangulLesson(root, hgId); };
+    });
+
+    const body = document.getElementById("hgBody");
+    if (state.hgTab === "cards") {
+      let builderHtml = "";
+      if (mod.hasBuilder) {
+        const b = state.hgBuilder;
+        const cho = CHO_LIST[b.cho] || CHO_LIST[0];
+        const jung = JUNG_LIST[b.jung] || JUNG_LIST[0];
+        const jong = JONG_LIST[b.jong] || JONG_LIST[0];
+        const syl = String.fromCharCode(0xAC00 + (cho.idx * 21 + jung.idx) * 28 + jong.idx);
+        builderHtml = `
+          <div class="builder-box">
+            <div style="font-weight:800;margin-bottom:10px;">🧩 ${t().hgBuilderTitle}</div>
+            <div class="builder-preview">
+              <div class="builder-char" id="builtSyl">${syl}</div>
+              <div>
+                <div style="font-family:var(--font-ko);font-weight:800;font-size:14px;margin-bottom:6px;">
+                  ${cho.ch} + ${jung.ch}${jong.idx ? ` + ${jong.ch}` : ""} = ${syl}
+                </div>
+                <button class="play-main-btn" id="speakBuiltBtn">🔊 Listen (${syl})</button>
+              </div>
+            </div>
+            <div class="builder-row-lbl">${t().hgCons}</div>
+            <div class="builder-keys">
+              ${CHO_LIST.map((c, i) => `<button class="b-key ${b.cho === i ? "active" : ""}" data-bcho="${i}">${c.ch}</button>`).join("")}
+            </div>
+            <div class="builder-row-lbl">${t().hgVow}</div>
+            <div class="builder-keys">
+              ${JUNG_LIST.map((v, i) => `<button class="b-key ${b.jung === i ? "active" : ""}" data-bjung="${i}">${v.ch}</button>`).join("")}
+            </div>
+            <div class="builder-row-lbl">${t().hgFin}</div>
+            <div class="builder-keys">
+              ${JONG_LIST.map((f, i) => `<button class="b-key ${b.jong === i ? "active" : ""}" data-bjong="${i}">${f.ch}</button>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        ${builderHtml}
+        <div class="hg-grid">
+          ${mod.items.map(it => `
+            <div class="hg-card">
+              <div class="hg-top">
+                <div class="hg-glyph" data-hg-speak="${esc(it.read)}">${esc(it.char)}</div>
+                <div style="flex:1;">
+                  <div class="hg-phon">[${esc(it.cyr)}] · ${esc(it.rom)}</div>
+                  <div style="font-size:12px;color:var(--text-light);font-family:var(--font-ko);">${esc(it.read)}</div>
+                </div>
+                <button class="mini-btn" data-hg-speak="${esc(it.read)}">🔊</button>
+              </div>
+              <div class="hg-tip">${esc(L(it.tip))}</div>
+              <div class="hg-ex" data-hg-speak="${esc(it.ex.split('(')[0].split('[')[0].trim())}">🔊 ${esc(it.ex)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const spBuilt = document.getElementById("speakBuiltBtn");
+      if (spBuilt) spBuilt.onclick = () => speakText(document.getElementById("builtSyl").textContent);
+      body.querySelectorAll("[data-bcho]").forEach(btn => {
+        btn.onclick = () => {
+          state.hgBuilder.cho = Number(btn.dataset.bcho);
+          renderHangulLesson(root, hgId);
+          speakText(document.getElementById("builtSyl").textContent);
+        };
+      });
+      body.querySelectorAll("[data-bjung]").forEach(btn => {
+        btn.onclick = () => {
+          state.hgBuilder.jung = Number(btn.dataset.bjung);
+          renderHangulLesson(root, hgId);
+          speakText(document.getElementById("builtSyl").textContent);
+        };
+      });
+      body.querySelectorAll("[data-bjong]").forEach(btn => {
+        btn.onclick = () => {
+          state.hgBuilder.jong = Number(btn.dataset.bjong);
+          renderHangulLesson(root, hgId);
+          speakText(document.getElementById("builtSyl").textContent);
+        };
+      });
+      body.querySelectorAll("[data-hg-speak]").forEach(el => {
+        el.onclick = () => speakText(el.dataset.hgSpeak);
+      });
+    } else {
+      // Hangul Sound Quiz
+      const list = mod.items;
+      const cur = list[state.pIdx % list.length];
+      if (state.pState.qKey !== cur.char) {
+        const others = shuffleArr(list.filter(x => x.char !== cur.char)).slice(0, 3);
+        state.pState = { qKey: cur.char, opts: shuffleArr([cur, ...others]), picked: null };
+      }
+      const ps = state.pState;
+      body.innerHTML = `
+        <div class="practice-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="pill">${(state.pIdx % list.length) + 1} / ${list.length}</span>
+            <span style="font-size:12.5px;color:var(--text-muted);">${t().hgQuizPrompt}</span>
+          </div>
+          <div style="text-align:center;margin:14px 0;">
+            <button class="play-main-btn" id="hgQuizPlay">🔊 Listen</button>
+          </div>
+          <div class="grid-2">
+            ${ps.opts.map(o => {
+              let cls = "";
+              if (ps.picked) {
+                if (o.char === cur.char) cls = "ok";
+                else if (o.char === ps.picked) cls = "bad";
+              }
+              return `<button class="quiz-opt ${cls}" style="text-align:center;font-size:22px;font-weight:900;" data-hgopt="${esc(o.char)}" ${ps.picked ? "disabled" : ""}>${esc(o.char)}</button>`;
+            }).join("")}
+          </div>
+          ${ps.picked ? `
+            <div class="feedback-banner ${ps.picked === cur.char ? "ok" : "bad"}">
+              ${ps.picked === cur.char ? t().correctMsg : `${esc(cur.char)} [${esc(cur.cyr)} / ${esc(cur.rom)}]`}
+            </div>
+            <div style="margin-top:12px;text-align:right;">
+              <button class="mini-btn active" id="hgQuizNext">${t().next}</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+      document.getElementById("hgQuizPlay").onclick = () => speakText(cur.read);
+      body.querySelectorAll("[data-hgopt]").forEach(btn => {
+        btn.onclick = () => {
+          ps.picked = btn.dataset.hgopt;
+          if (ps.picked === cur.char) { state.todayCount++; saveStore(); updateHeaderAndNav(); }
+          renderHangulLesson(root, hgId);
+        };
+      });
+      const nx = document.getElementById("hgQuizNext");
+      if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderHangulLesson(root, hgId); };
+    }
   }
 
   function renderLesson(root, lessonId) {
@@ -1023,6 +1235,7 @@
 
     if (state.subView) {
       if (state.subView.type === "stage") { renderStageDetail(root, state.subView.id); return; }
+      if (state.subView.type === "hangul") { renderHangulLesson(root, state.subView.id); return; }
       if (state.subView.type === "lesson") { renderLesson(root, state.subView.id); return; }
       if (state.subView.type === "mediaItem") { renderMediaPlayer(root, state.subView.id); return; }
       if (state.subView.type === "cultureItem") { renderCulture(root); return; }
@@ -1040,6 +1253,7 @@
   document.getElementById("backBtn").onclick = () => {
     stopAudio();
     if (state.subView && state.subView.type === "lesson") state.subView = { type: "stage", id: "beginner" };
+    else if (state.subView && state.subView.type === "hangul") state.subView = { type: "stage", id: "foundation" };
     else state.subView = null;
     render();
   };
