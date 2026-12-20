@@ -235,11 +235,11 @@
   const QUIZ_PAIRS = [
     { q: { ko: "커피", audio: "w_keopi", ru: "кофе", uk: "кава", en: "coffee" }, alt: { ko: "코피", audio: "w_kopi", ru: "кровь из носа", uk: "кров із носа", en: "nosebleed" }, contrast: "ㅓ vs ㅗ" },
     { q: { ko: "코피", audio: "w_kopi", ru: "кровь из носа", uk: "кров із носа", en: "nosebleed" }, alt: { ko: "커피", audio: "w_keopi", ru: "кофе", uk: "кава", en: "coffee" }, contrast: "ㅓ vs ㅗ" },
-    { q: { ko: "벌", audio: "w_beol", ru: "пчела", uk: "бджола", en: "bee" }, alt: { ko: "볼", audio: "w_bol", ru: "щека", uk: "щока", en: "cheek" }, contrast: "ㅓ vs ㅗ" },
-    { q: { ko: "볼", audio: "w_bol", ru: "щека", uk: "щока", en: "cheek" }, alt: { ko: "벌", audio: "w_beol", ru: "пчела", uk: "бджола", en: "bee" }, contrast: "ㅓ vs ㅗ" },
+    { q: { ko: "거기", audio: "w_geogi", ru: "там", uk: "там", en: "there" }, alt: { ko: "고기", audio: "w_gogi", ru: "мясо", uk: "м'ясо", en: "meat" }, contrast: "ㅓ vs ㅗ" },
+    { q: { ko: "고기", audio: "w_gogi", ru: "мясо", uk: "м'ясо", en: "meat" }, alt: { ko: "거기", audio: "w_geogi", ru: "там", uk: "там", en: "there" }, contrast: "ㅓ vs ㅗ" },
     { q: { ko: "멀다", audio: "w_meolda", ru: "далёкий", uk: "далекий", en: "far" }, alt: { ko: "몰다", audio: "w_molda", ru: "водить (машину)", uk: "керувати авто", en: "to drive" }, contrast: "ㅓ vs ㅗ" },
-    { q: { ko: "글", audio: "w_geul", ru: "текст", uk: "текст", en: "text" }, alt: { ko: "굴", audio: "w_gul", ru: "устрица", uk: "устриця", en: "oyster" }, contrast: "ㅡ vs ㅜ" },
-    { q: { ko: "굴", audio: "w_gul", ru: "устрица", uk: "устриця", en: "oyster" }, alt: { ko: "글", audio: "w_geul", ru: "текст", uk: "текст", en: "text" }, contrast: "ㅡ vs ㅜ" },
+    { q: { ko: "그분", audio: "w_geubun", ru: "тот человек", uk: "та людина", en: "that person" }, alt: { ko: "구분", audio: "w_gubun", ru: "разделение", uk: "розрізнення", en: "distinction" }, contrast: "ㅡ vs ㅜ" },
+    { q: { ko: "구분", audio: "w_gubun", ru: "разделение", uk: "розрізнення", en: "distinction" }, alt: { ko: "그분", audio: "w_geubun", ru: "тот человек", uk: "та людина", en: "that person" }, contrast: "ㅡ vs ㅜ" },
     { q: { ko: "그", audio: "w_geu", ru: "тот", uk: "той", en: "that" }, alt: { ko: "구", audio: "w_gu", ru: "девять (9)", uk: "дев'ять (9)", en: "nine (9)" }, contrast: "ㅡ vs ㅜ" },
     { q: { ko: "발", audio: "w_bal", ru: "нога (ступня)", uk: "ступня", en: "foot" }, alt: { ko: "벌", audio: "w_beol", ru: "пчела", uk: "бджола", en: "bee" }, contrast: "ㅏ vs ㅓ" },
     { q: { ko: "산", audio: "w_san", ru: "гора", uk: "гора", en: "mountain" }, alt: { ko: "선", audio: "w_seon", ru: "линия", uk: "лінія", en: "line" }, contrast: "ㅏ vs ㅓ" },
@@ -527,7 +527,7 @@
     }
     const dir = state.gender === "male" ? "m" : "f";
     const fallbackText = resolveKoreanTextByKey(key);
-    const a = new Audio(`audio/${dir}/${key}.mp3?v=2`);
+    const a = new Audio(`audio/${dir}/${key}.mp3?v=3`);
     activeAudio = a;
     a.onerror = () => {
       if (activeAudio === a) {
