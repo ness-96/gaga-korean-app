@@ -520,30 +520,59 @@
     if (koVoice) u.voice = koVoice;
     window.speechSynthesis.speak(u);
   }
-  function playMp3(key) {
-    if (!key) return;
+  let playSeqId = 0;
+  let playGapTimer = null;
+  function stopActivePlayback() {
+    playSeqId++;
+    if (playGapTimer) { clearTimeout(playGapTimer); playGapTimer = null; }
     if (activeAudio) {
       try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
+      activeAudio = null;
     }
-    const dir = state.gender === "male" ? "m" : "f";
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+  }
+  function playMp3(key) {
+    if (!key) return;
+    stopActivePlayback();
+    const mySeq = playSeqId;
     const fallbackText = resolveKoreanTextByKey(key);
-    const a = new Audio(`audio/${dir}/${key}.mp3?v=3`);
-    activeAudio = a;
-    a.onerror = () => {
-      if (activeAudio === a) {
-        activeAudio = null;
-        speakFallback(fallbackText);
-      }
-    };
-    const p = a.play();
-    if (p && typeof p.catch === "function") {
-      p.catch(() => {
-        if (activeAudio === a) {
-          activeAudio = null;
+
+    function playOne(dir, onDone) {
+      if (mySeq !== playSeqId) return;
+      const a = new Audio(`audio/${dir}/${key}.mp3?v=3`);
+      activeAudio = a;
+      let finished = false;
+      const finish = (failed) => {
+        if (finished || mySeq !== playSeqId) return;
+        finished = true;
+        if (activeAudio === a) activeAudio = null;
+        if (failed && dir === "m") {
+          // If male MP3 failed, still try female or fallback
+          if (onDone) onDone();
+        } else if (failed) {
           speakFallback(fallbackText);
+        } else if (onDone) {
+          onDone();
         }
-      });
+      };
+      a.onended = () => finish(false);
+      a.onerror = () => finish(true);
+      const p = a.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => finish(true));
+      }
     }
+
+    // Play male voice first, then female voice after a brief pause
+    playOne("m", () => {
+      if (mySeq !== playSeqId) return;
+      playGapTimer = setTimeout(() => {
+        playGapTimer = null;
+        playOne("f", null);
+      }, 280);
+    });
   }
 
   // ==================== SHARED NATIVE SPEAKER DATA + CONVEX HULL (KoreanVowel exact logic) ====================
