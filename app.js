@@ -7,7 +7,14 @@
       navHome: "Главная", navCourses: "Курсы", navMedia: "Чтение·Подкаст", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, подкастов и 6-го уровня по стандарту NIKL.",
       dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение · Подкаст · Культура",
-      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", fcTab: "Карточки",
+      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", fcTab: "Карточки", practiceTab: "🎯 Практика (5)",
+      pmMatch: "⚡ Пары", pmCloze: "🧩 Пропуск", pmScramble: "🔀 Порядок слов", pmDict: "✍️ Диктант", pmWrite: "📝 Свои фразы",
+      check: "Проверить", next: "Далее →", reset: "Сбросить", hint: "Подсказка",
+      matchHint: "Соедините корейские слова с переводом.", matchDone: "Отлично! Все пары найдены!",
+      clozeHint: "Выберите слово, подходящее по смыслу в примере.", scrambleHint: "Соберите корейское предложение в правильном порядке.",
+      dictHint: "Послушайте слово и введите его на хангыле.", dictPh: "Введите слово на корейском...",
+      writeHint: "Напишите своё предложение с каждым словом (сохраняется автоматически).", writePh: "Ваше предложение на корейском...", refEx: "Пример", savedNote: "Сохранено",
+      wrongSrs: "Неверно — добавлено в SRS для повторения!", correctMsg: "Верно! 🎉",
       playAll: "▶ Слушать синхронно", stop: "■ Стоп", toggleTr: "Перевод", clickHint: "Нажмите на любое слово для перевода или на строку для прослушивания.",
       saveSrs: "+ В повтор", savedSrs: "✓ В повторе", quizTitle: "Проверка понимания",
       srsEmpty: "Нет слов для повторения! Сохраняйте слова из уроков или чтения.", srsTitle: "Умное повторение (SRS)",
@@ -18,7 +25,14 @@
       navHome: "Головна", navCourses: "Курси", navMedia: "Читання·Подкаст", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейська крок за кроком", heroDesc: "Від фонетики з AI до міфів, подкастів і 6-го рівня за стандартом NIKL.",
       dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання · Подкаст · Культура",
-      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", fcTab: "Картки",
+      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", fcTab: "Картки", practiceTab: "🎯 Практика (5)",
+      pmMatch: "⚡ Пари", pmCloze: "🧩 Пропуск", pmScramble: "🔀 Порядок слів", pmDict: "✍️ Диктант", pmWrite: "📝 Свої фрази",
+      check: "Перевірити", next: "Далі →", reset: "Скинути", hint: "Підказка",
+      matchHint: "З'єднайте корейські слова з перекладом.", matchDone: "Чудово! Усі пари знайдено!",
+      clozeHint: "Оберіть слово, яке підходить за змістом у прикладі.", scrambleHint: "Зберіть корейське речення у правильному порядку.",
+      dictHint: "Послухайте слово та введіть його хангилем.", dictPh: "Введіть слово корейською...",
+      writeHint: "Напишіть власне речення з кожним словом (зберігається автоматично).", writePh: "Ваше речення корейською...", refEx: "Приклад", savedNote: "Збережено",
+      wrongSrs: "Невірно — додано до SRS для повторення!", correctMsg: "Вірно! 🎉",
       playAll: "▶ Слухати синхронно", stop: "■ Стоп", toggleTr: "Переклад", clickHint: "Натисніть на будь-яке слово для перекладу або на рядок для прослуховування.",
       saveSrs: "+ У повтор", savedSrs: "✓ У повторі", quizTitle: "Перевірка розуміння",
       srsEmpty: "Немає слів для повторення! Зберігайте слова з уроків або читання.", srsTitle: "Розумне повторення (SRS)",
@@ -29,7 +43,14 @@
       navHome: "Home", navCourses: "Courses", navMedia: "Read·Pod", navCulture: "Culture", navReview: "Review",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Master Korean, Step by Step", heroDesc: "From AI pronunciation coaching to Korean myths, podcasts, and NIKL Levels 1–6.",
       dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reader · Podcast · Culture",
-      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", fcTab: "Flashcards",
+      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", fcTab: "Flashcards", practiceTab: "🎯 Practice (5)",
+      pmMatch: "⚡ Speed Match", pmCloze: "🧩 Fill Blank", pmScramble: "🔀 Sentence Order", pmDict: "✍️ Dictation", pmWrite: "📝 Writing",
+      check: "Check", next: "Next →", reset: "Reset", hint: "Hint",
+      matchHint: "Match each Korean word with its meaning.", matchDone: "Great job! All pairs matched!",
+      clozeHint: "Choose the word that fits the example sentence.", scrambleHint: "Tap the Korean chunks in the right order.",
+      dictHint: "Listen to the word and type it in Hangul.", dictPh: "Type the Korean word...",
+      writeHint: "Write your own sentence with each word (auto-saved).", writePh: "Write your Korean sentence...", refEx: "Reference", savedNote: "Saved",
+      wrongSrs: "Missed — added to your SRS review queue!", correctMsg: "Correct! 🎉",
       playAll: "▶ Play Sync Audio", stop: "■ Stop", toggleTr: "Translation", clickHint: "Tap any word for instant meaning, or tap a line to listen.",
       saveSrs: "+ Save to SRS", savedSrs: "✓ Saved", quizTitle: "Comprehension Check",
       srsEmpty: "No words due for review! Save words from lessons or stories.", srsTitle: "Smart Review (SRS)",
@@ -40,7 +61,14 @@
       navHome: "홈", navCourses: "커리큘럼", navMedia: "읽기·팟캐스트", navCulture: "문화", navReview: "SRS 복습",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "기초 발음부터 고급·문화까지", heroDesc: "국립국어원 1~6급 표준 자체 커리큘럼 + 신화·민담 읽기 + 팟캐스트 올인원.",
       dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "책읽기 · 팟캐스트 · 문화",
-      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", fcTab: "플래시카드",
+      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", fcTab: "플래시카드", practiceTab: "🎯 연습 5종",
+      pmMatch: "⚡ 스피드 매칭", pmCloze: "🧩 예문 빈칸", pmScramble: "🔀 문장 배열", pmDict: "✍️ 받아쓰기", pmWrite: "📝 한 줄 쓰기",
+      check: "정답 확인", next: "다음 →", reset: "다시", hint: "힌트",
+      matchHint: "왼쪽 한국어 단어와 오른쪽 뜻을 빠르게 연결하세요.", matchDone: "완료! 모든 짝을 맞혔어요!",
+      clozeHint: "예문 빈칸에 문맥상 가장 알맞은 단어를 고르세요.", scrambleHint: "섞인 어절을 순서대로 눌러 한국어 문장을 완성하세요.",
+      dictHint: "발음을 듣고 한글로 정확하게 받아 써 보세요.", dictPh: "한국어 단어를 입력하세요...",
+      writeHint: "배운 단어를 사용해 직접 나만의 문장을 써 보세요. (자동 저장)", writePh: "한국어 문장을 작성해 보세요...", refEx: "참고 예문", savedNote: "저장됨",
+      wrongSrs: "오답 — SRS 복습함에 자동 추가되었어요!", correctMsg: "정답이에요! 🎉",
       playAll: "▶ 싱크 재생", stop: "■ 정지", toggleTr: "번역 보기", clickHint: "본문 속 단어를 클릭하면 뜻이 뜨고, 문장을 누르면 해당 구간을 들을 수 있어요.",
       saveSrs: "+ 복습함 저장", savedSrs: "✓ 저장됨", quizTitle: "내용 이해 퀴즈",
       srsEmpty: "복습할 단어가 없습니다! 단어장이나 책읽기에서 단어를 저장해 보세요.", srsTitle: "망각곡선 복습 (SRS)",
@@ -82,6 +110,10 @@
     todayCount: saved.lastDate === todayStr ? (saved.todayCount || 0) : 0,
     mastered: new Set(saved.mastered || []),
     srs: saved.srs || {}, // { wordKey: { word, ru, uk, en, ko, ex, due, box } }
+    writing: saved.writing || {},
+    practiceMode: "match", // match | cloze | scramble | dict | write
+    pIdx: 0,
+    pState: {},
     fcIdx: 0,
     fcFlipped: false
   };
@@ -96,7 +128,8 @@
         lastDate: todayStr,
         todayCount: state.todayCount,
         mastered: Array.from(state.mastered),
-        srs: state.srs
+        srs: state.srs,
+        writing: state.writing
       }));
     } catch (_) {}
   }
@@ -418,11 +451,17 @@
       <div class="tabs">
         <button class="tab-btn ${state.lessonTab === "words" ? "active" : ""}" data-ltab="words">${t().wordsTab}</button>
         <button class="tab-btn ${state.lessonTab === "fc" ? "active" : ""}" data-ltab="fc">${t().fcTab}</button>
+        <button class="tab-btn ${state.lessonTab === "practice" ? "active" : ""}" data-ltab="practice">${t().practiceTab}</button>
       </div>
       <div id="lessonBody"></div>
     `;
     root.querySelectorAll("[data-ltab]").forEach(btn => {
-      btn.onclick = () => { state.lessonTab = btn.dataset.ltab; state.fcIdx = 0; state.fcFlipped = false; renderLesson(root, lessonId); };
+      btn.onclick = () => {
+        state.lessonTab = btn.dataset.ltab;
+        state.fcIdx = 0; state.fcFlipped = false;
+        state.pIdx = 0; state.pState = {};
+        renderLesson(root, lessonId);
+      };
     });
 
     const body = document.getElementById("lessonBody");
@@ -478,7 +517,7 @@
           if (w) { addToSRS({ word: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko, ex: w.ex }); renderLesson(root, lessonId); }
         };
       });
-    } else {
+    } else if (state.lessonTab === "fc") {
       const w = lesson.words[state.fcIdx % lesson.words.length];
       body.innerHTML = `
         <div class="fc-card" id="lessonFc">
@@ -498,7 +537,273 @@
       document.getElementById("lessonFc").onclick = () => { state.fcFlipped = !state.fcFlipped; renderLesson(root, lessonId); };
       document.getElementById("fcListen").onclick = () => playWordAudio(w.id, w.word);
       document.getElementById("fcNext").onclick = () => { state.fcIdx = (state.fcIdx + 1) % lesson.words.length; state.fcFlipped = false; renderLesson(root, lessonId); };
+    } else {
+      renderPracticeSuite(body, lesson);
     }
+  }
+
+  // ==================== 5-ACTIVITY SLA PRACTICE SUITE ====================
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function renderPracticeSuite(container, lesson) {
+    const modes = [
+      { id: "match", label: t().pmMatch },
+      { id: "cloze", label: t().pmCloze },
+      { id: "scramble", label: t().pmScramble },
+      { id: "dict", label: t().pmDict },
+      { id: "write", label: t().pmWrite }
+    ];
+    container.innerHTML = `
+      <div class="practice-pills">
+        ${modes.map(m => `<button class="practice-pill ${state.practiceMode === m.id ? "active" : ""}" data-pm="${m.id}">${m.label}</button>`).join("")}
+      </div>
+      <div class="practice-stage" id="practiceStage"></div>
+    `;
+    container.querySelectorAll("[data-pm]").forEach(btn => {
+      btn.onclick = () => {
+        state.practiceMode = btn.dataset.pm;
+        state.pIdx = 0; state.pState = {};
+        renderPracticeSuite(container, lesson);
+      };
+    });
+    const stage = document.getElementById("practiceStage");
+    if (state.practiceMode === "match") renderSpeedMatch(stage, lesson);
+    else if (state.practiceMode === "cloze") renderClozeQuiz(stage, lesson);
+    else if (state.practiceMode === "scramble") renderScrambleQuiz(stage, lesson);
+    else if (state.practiceMode === "dict") renderDictationQuiz(stage, lesson);
+    else renderWritingActivity(stage, lesson);
+  }
+
+  function renderSpeedMatch(stage, lesson) {
+    if (!state.pState.left) {
+      const pool = shuffleArr(lesson.words).slice(0, Math.min(5, lesson.words.length));
+      state.pState = { left: pool, right: shuffleArr(pool), selL: null, selR: null, matched: new Set(), errPair: null };
+    }
+    const ps = state.pState;
+    const allDone = ps.matched.size === ps.left.length;
+
+    stage.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span style="font-size:13px;color:var(--text-muted);font-weight:700;">${t().matchHint}</span>
+        <button class="mini-btn" id="matchNewBtn">↻ ${t().reset}</button>
+      </div>
+      ${allDone ? `<div class="feedback-banner ok">${t().matchDone}</div>` : ""}
+      <div class="match-grid">
+        <div class="match-col">
+          ${ps.left.map(w => {
+            const cls = ps.matched.has(w.id) ? "done" : (ps.errPair && ps.errPair[0] === w.id ? "err" : (ps.selL === w.id ? "sel" : ""));
+            return `<button class="match-btn ${cls}" style="font-family:var(--font-ko);" data-ml="${w.id}" ${ps.matched.has(w.id) ? "disabled" : ""}>${esc(w.word)}</button>`;
+          }).join("")}
+        </div>
+        <div class="match-col">
+          ${ps.right.map(w => {
+            const cls = ps.matched.has(w.id) ? "done" : (ps.errPair && ps.errPair[1] === w.id ? "err" : (ps.selR === w.id ? "sel" : ""));
+            return `<button class="match-btn ${cls}" data-mr="${w.id}" ${ps.matched.has(w.id) ? "disabled" : ""}>${esc(L(w))}</button>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+    document.getElementById("matchNewBtn").onclick = () => { state.pState = {}; renderSpeedMatch(stage, lesson); };
+
+    function checkPair() {
+      if (ps.selL && ps.selR) {
+        if (ps.selL === ps.selR) {
+          ps.matched.add(ps.selL);
+          const w = ps.left.find(x => x.id === ps.selL);
+          if (w) speakText(w.word);
+          ps.selL = null; ps.selR = null; ps.errPair = null;
+          state.todayCount++; saveStore(); updateHeaderAndNav();
+          renderSpeedMatch(stage, lesson);
+        } else {
+          ps.errPair = [ps.selL, ps.selR];
+          renderSpeedMatch(stage, lesson);
+          setTimeout(() => { ps.selL = null; ps.selR = null; ps.errPair = null; renderSpeedMatch(stage, lesson); }, 450);
+        }
+      } else {
+        renderSpeedMatch(stage, lesson);
+      }
+    }
+    stage.querySelectorAll("[data-ml]").forEach(b => { b.onclick = () => { ps.selL = b.dataset.ml; checkPair(); }; });
+    stage.querySelectorAll("[data-mr]").forEach(b => { b.onclick = () => { ps.selR = b.dataset.mr; checkPair(); }; });
+  }
+
+  function renderClozeQuiz(stage, lesson) {
+    const pool = lesson.words.filter(w => w.ex && w.ex.includes(w.word));
+    const list = pool.length ? pool : lesson.words;
+    const w = list[state.pIdx % list.length];
+    if (state.pState.qId !== w.id) {
+      const distractors = shuffleArr(lesson.words.filter(x => x.id !== w.id)).slice(0, 3);
+      state.pState = { qId: w.id, opts: shuffleArr([w, ...distractors]), picked: null };
+    }
+    const ps = state.pState;
+    const blanked = w.ex.includes(w.word)
+      ? esc(w.ex).replace(esc(w.word), `<span class="cloze-blank">${ps.picked ? esc(w.word) : "____"}</span>`)
+      : `${esc(w.ex)} (<span class="cloze-blank">${ps.picked ? esc(w.word) : "____"}</span>)`;
+    const exTr = state.lang === "uk" ? w.exUk : state.lang === "en" ? w.exEn : state.lang === "ko" ? "" : w.exRu;
+
+    stage.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="pill">${(state.pIdx % list.length) + 1} / ${list.length}</span>
+        <span style="font-size:12.5px;color:var(--text-muted);">${t().clozeHint}</span>
+      </div>
+      <div class="cloze-sent">${blanked}</div>
+      ${exTr ? `<div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">💬 ${esc(exTr)}</div>` : ""}
+      ${ps.opts.map(o => {
+        let cls = "";
+        if (ps.picked) {
+          if (o.id === w.id) cls = "ok";
+          else if (o.id === ps.picked) cls = "bad";
+        }
+        return `<button class="quiz-opt ${cls}" data-copt="${o.id}" ${ps.picked ? "disabled" : ""}>${esc(o.word)}</button>`;
+      }).join("")}
+      ${ps.picked ? `
+        <div class="feedback-banner ${ps.picked === w.id ? "ok" : "bad"}">${ps.picked === w.id ? t().correctMsg : t().wrongSrs}</div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
+          <button class="mini-btn" id="clozeSpeak">🔊</button>
+          <button class="mini-btn active" id="clozeNext">${t().next}</button>
+        </div>
+      ` : ""}
+    `;
+    stage.querySelectorAll("[data-copt]").forEach(btn => {
+      btn.onclick = () => {
+        ps.picked = btn.dataset.copt;
+        if (ps.picked === w.id) { state.todayCount++; saveStore(); updateHeaderAndNav(); speakText(w.ex); }
+        else addToSRS({ word: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko, ex: w.ex });
+        renderClozeQuiz(stage, lesson);
+      };
+    });
+    const sp = document.getElementById("clozeSpeak");
+    if (sp) sp.onclick = () => speakText(w.ex);
+    const nx = document.getElementById("clozeNext");
+    if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderClozeQuiz(stage, lesson); };
+  }
+
+  function renderScrambleQuiz(stage, lesson) {
+    const list = lesson.words.filter(w => w.ex && w.ex.trim().split(/\s+/).length >= 3);
+    const w = list[state.pIdx % list.length];
+    if (state.pState.qId !== w.id) {
+      const tokens = w.ex.trim().split(/\s+/);
+      state.pState = { qId: w.id, tokens, bank: shuffleArr(tokens.map((txt, i) => ({ txt, i }))), picked: [], status: null };
+    }
+    const ps = state.pState;
+    const exTr = state.lang === "uk" ? w.exUk : state.lang === "en" ? w.exEn : state.lang === "ko" ? L(w) : w.exRu;
+
+    stage.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="pill">${(state.pIdx % list.length) + 1} / ${list.length}</span>
+        <span style="font-size:12.5px;color:var(--text-muted);">${t().scrambleHint}</span>
+      </div>
+      <div style="font-size:14.5px;font-weight:700;margin-bottom:6px;">💬 ${esc(exTr)}</div>
+      <div class="scramble-answer ${ps.status || ""}">
+        ${ps.picked.length
+          ? ps.picked.map((p, idx) => `<button class="tile-btn picked" data-unpick="${idx}">${esc(p.txt)}</button>`).join("")
+          : `<span style="font-size:12.5px;color:var(--text-light);">...</span>`
+        }
+      </div>
+      <div class="scramble-bank">
+        ${ps.bank.map((b, bi) => {
+          const used = ps.picked.some(p => p.i === b.i);
+          return `<button class="tile-btn ${used ? "used" : ""}" data-pick="${bi}">${esc(b.txt)}</button>`;
+        }).join("")}
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="mini-btn" id="scrReset">${t().reset}</button>
+        <button class="mini-btn active" id="scrCheck">${t().check}</button>
+        ${ps.status ? `<button class="mini-btn active" id="scrNext">${t().next}</button>` : ""}
+      </div>
+      ${ps.status ? `<div class="feedback-banner ${ps.status}">${ps.status === "ok" ? t().correctMsg : `${t().wrongSrs} → ${esc(w.ex)}`}</div>` : ""}
+    `;
+    stage.querySelectorAll("[data-pick]").forEach(b => {
+      b.onclick = () => { ps.picked.push(ps.bank[Number(b.dataset.pick)]); ps.status = null; renderScrambleQuiz(stage, lesson); };
+    });
+    stage.querySelectorAll("[data-unpick]").forEach(b => {
+      b.onclick = () => { ps.picked.splice(Number(b.dataset.unpick), 1); ps.status = null; renderScrambleQuiz(stage, lesson); };
+    });
+    document.getElementById("scrReset").onclick = () => { ps.picked = []; ps.status = null; renderScrambleQuiz(stage, lesson); };
+    document.getElementById("scrCheck").onclick = () => {
+      const built = ps.picked.map(p => p.txt).join(" ");
+      if (built === w.ex.trim()) {
+        ps.status = "ok"; speakText(w.ex); state.todayCount++; saveStore(); updateHeaderAndNav();
+      } else {
+        ps.status = "bad"; addToSRS({ word: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko, ex: w.ex });
+      }
+      renderScrambleQuiz(stage, lesson);
+    };
+    const nx = document.getElementById("scrNext");
+    if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderScrambleQuiz(stage, lesson); };
+  }
+
+  function renderDictationQuiz(stage, lesson) {
+    const w = lesson.words[state.pIdx % lesson.words.length];
+    if (state.pState.qId !== w.id) state.pState = { qId: w.id, val: "", status: null, showHint: false };
+    const ps = state.pState;
+
+    stage.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="pill">${(state.pIdx % lesson.words.length) + 1} / ${lesson.words.length}</span>
+        <span style="font-size:12.5px;color:var(--text-muted);">${t().dictHint}</span>
+      </div>
+      <div style="text-align:center;margin:14px 0;">
+        <button class="play-main-btn" id="dictPlayBtn">🔊 Listen</button>
+        <div style="margin-top:8px;font-size:14px;color:var(--text-muted);font-weight:700;">${esc(L(w))}</div>
+        ${ps.showHint ? `<div style="margin-top:4px;font-family:var(--font-ko);color:var(--primary);font-weight:800;">${esc(w.word[0])} ${"○".repeat(Math.max(0, w.word.length - 1))}</div>` : ""}
+      </div>
+      <input class="dict-input" id="dictInput" type="text" value="${esc(ps.val)}" placeholder="${t().dictPh}" autocomplete="off" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button class="mini-btn" id="dictHintBtn">${t().hint}</button>
+        <button class="mini-btn active" id="dictCheckBtn">${t().check}</button>
+        ${ps.status ? `<button class="mini-btn active" id="dictNextBtn">${t().next}</button>` : ""}
+      </div>
+      ${ps.status ? `<div class="feedback-banner ${ps.status}">${ps.status === "ok" ? `${t().correctMsg} (${esc(w.word)})` : `${t().wrongSrs} → ${esc(w.word)}`}</div>` : ""}
+    `;
+    document.getElementById("dictPlayBtn").onclick = () => playWordAudio(w.id, w.word);
+    document.getElementById("dictHintBtn").onclick = () => { ps.showHint = true; renderDictationQuiz(stage, lesson); };
+    const inp = document.getElementById("dictInput");
+    inp.oninput = () => { ps.val = inp.value; };
+    document.getElementById("dictCheckBtn").onclick = () => {
+      const cleanIn = ps.val.trim().replace(/\s+/g, "");
+      const cleanAns = w.word.trim().replace(/\s+/g, "");
+      if (cleanIn === cleanAns) {
+        ps.status = "ok"; state.todayCount++; saveStore(); updateHeaderAndNav();
+      } else {
+        ps.status = "bad"; addToSRS({ word: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko, ex: w.ex });
+      }
+      renderDictationQuiz(stage, lesson);
+    };
+    const nx = document.getElementById("dictNextBtn");
+    if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderDictationQuiz(stage, lesson); };
+  }
+
+  function renderWritingActivity(stage, lesson) {
+    const sampleWords = lesson.words.slice(0, 4);
+    stage.innerHTML = `
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">${t().writeHint}</p>
+      ${sampleWords.map(w => {
+        const savedTxt = state.writing[w.id] || "";
+        return `
+          <div class="write-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <div><strong style="font-family:var(--font-ko);font-size:16px;color:var(--primary);">${esc(w.word)}</strong> <span style="font-size:12.5px;color:var(--text-muted);">— ${esc(L(w))}</span></div>
+              <button class="mini-btn" data-wex="${esc(w.ex)}">🔊 ${t().refEx}</button>
+            </div>
+            <input class="write-input" data-wid="${w.id}" type="text" value="${esc(savedTxt)}" placeholder="${t().writePh}" />
+            <div style="font-size:11.5px;color:var(--text-light);margin-top:5px;">${t().refEx}: ${esc(w.ex)}</div>
+          </div>
+        `;
+      }).join("")}
+    `;
+    stage.querySelectorAll("[data-wex]").forEach(b => { b.onclick = () => speakText(b.dataset.wex); });
+    stage.querySelectorAll("[data-wid]").forEach(inp => {
+      inp.oninput = () => { state.writing[inp.dataset.wid] = inp.value; saveStore(); };
+      inp.onblur = () => { if (inp.value.trim()) showToast(t().savedNote); };
+    });
   }
 
   function renderMediaList(root) {
