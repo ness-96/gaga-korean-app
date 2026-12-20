@@ -13,7 +13,7 @@ window.GAGA_CURRICULUM = {
       },
       targetWords: 120,
       modules: [
-        { id: "f1", titleKo: "0-1. 단모음 8개 (AI 포먼트 코치)", sub: { ru: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · Анализ микрофоном", uk: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · Аналіз мікрофоном", en: "8 Vowels · Live Formant Coach", ko: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · 실시간 발음 분석" }, status: "external", url: "https://ness-96.github.io/gaga-korean/vowels/" },
+        { id: "f1", titleKo: "0-1. 단모음 8개 (AI 포먼트 코치)", sub: { ru: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · Анализ микрофоном", uk: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · Аналіз мікрофоном", en: "8 Vowels · Live Formant Coach", ko: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · 실시간 발음 분석" }, status: "live", url: "vowels/index.html" },
         { id: "f2", titleKo: "0-2. 이중모음 11개", sub: { ru: "ㅑ ㅕ ㅛ ㅠ ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ", uk: "ㅑ ㅕ ㅛ ㅠ ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ", en: "11 Compound Vowels", ko: "입 모양 변화로 익히는 이중모음" }, status: "soon" },
         { id: "f3", titleKo: "0-3. 자음 3중 대립 (평음·경음·격음)", sub: { ru: "ㄱ/ㄲ/ㅋ · ㄷ/ㄸ/ㅌ · ㅂ/ㅃ/ㅍ · ㅈ/ㅉ/ㅊ", uk: "ㄱ/ㄲ/ㅋ · ㄷ/ㄸ/ㅌ · ㅂ/ㅃ/ㅍ · ㅈ/ㅉ/ㅊ", en: "Plain / Tense / Aspirated Consonants", ko: "슬라브어권 취약 자음 집중 훈련" }, status: "soon" },
         { id: "f4", titleKo: "0-4. 받침 7대표음", sub: { ru: "ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ + чтение слогов", uk: "ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ + читання складів", en: "7 Final Consonant Sounds", ko: "받침 미파음 발음과 글자 조합" }, status: "soon" },

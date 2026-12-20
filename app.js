@@ -111,8 +111,8 @@
     lang: saved.lang || "ru",
     theme: saved.theme || "light",
     rate: saved.rate || 1.0,
-    nav: "home", // home | courses | media | culture | review
-    subView: null, // null | { type: 'stage', id } | { type: 'lesson', id } | { type: 'mediaItem', id } | { type: 'cultureItem', id }
+    nav: window.location.hash === "#foundation" ? "courses" : "home", // home | courses | media | culture | review
+    subView: window.location.hash === "#foundation" ? { type: "stage", id: "foundation" } : null, // null | { type: 'stage', id } | { type: 'lesson', id } | { type: 'mediaItem', id } | { type: 'cultureItem', id }
     lessonTab: "words",
     mediaFilter: "all",
     showTrans: true,
@@ -424,7 +424,7 @@
           </div>
         `; }).join("")}
       `;
-      document.getElementById("openAiCoachTop").onclick = () => window.open("https://ness-96.github.io/gaga-korean/vowels/", "_blank");
+      document.getElementById("openAiCoachTop").onclick = () => { window.location.href = "vowels/index.html"; };
       root.querySelectorAll("[data-open-hg]").forEach(el => {
         el.onclick = () => {
           state.subView = { type: "hangul", id: el.dataset.openHg };
@@ -517,7 +517,7 @@
     `;
 
     const aiBtn = document.getElementById("hgAiCoachBtn");
-    if (aiBtn) aiBtn.onclick = () => window.open(mod.aiCoachUrl, "_blank");
+    if (aiBtn) aiBtn.onclick = () => { window.location.href = mod.aiCoachUrl; };
     root.querySelectorAll("[data-hgtab]").forEach(btn => {
       btn.onclick = () => { state.hgTab = btn.dataset.hgtab; state.pIdx = 0; state.pState = {}; renderHangulLesson(root, hgId); };
     });

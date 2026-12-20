@@ -47,7 +47,7 @@ window.GAGA_HANGUL = [
       en: "8 pure monophthongs (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ) + ㅑ ㅕ ㅛ ㅠ · AI Formant Coach",
       ko: "단모음 8개 (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ) + ㅑ ㅕ ㅛ ㅠ · 실시간 AI 발음 분석"
     },
-    aiCoachUrl: "https://ness-96.github.io/gaga-korean/vowels/",
+    aiCoachUrl: "vowels/index.html",
     sections: [
       {
         heading: { ru: "단모음 · 8 чистых гласных (Монофтонги)", uk: "단모음 · 8 чистих голосних (Монофтонги)", en: "8 Pure Monophthongs (단모음)", ko: "단모음 8개 (AI 포먼트 코치 연동)" },
