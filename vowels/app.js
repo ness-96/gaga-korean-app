@@ -47,7 +47,7 @@
 
   const VOWEL_LIST = [
     {
-      v: "ㅏ", syl: "아", audio: "v_a", rom: "a", cyr: "а",
+      v: "ㅏ", syl: "아", audio: "v_a", rom: "a", ipa: "[a]",
       mouth: { ru: "Рот широко открыт", uk: "Рот широко відкритий", en: "Wide open mouth", ko: "입 크게 벌림" },
       lips: { ru: "Губы расслаблены", uk: "Губи розслаблені", en: "Unrounded lips", ko: "입술 평순" },
       tongue: { ru: "Язык внизу", uk: "Язик унизу", en: "Low central tongue", ko: "혀 낮게" },
@@ -70,7 +70,7 @@
       ]
     },
     {
-      v: "ㅓ", syl: "어", audio: "v_eo", rom: "eo", cyr: "о (открытый)",
+      v: "ㅓ", syl: "어", audio: "v_eo", rom: "eo", ipa: "[ʌ]",
       mouth: { ru: "Рот полуоткрыт", uk: "Рот напіввідкритий", en: "Half-open mouth", ko: "입 중간 열림" },
       lips: { ru: "Губы НЕ округлены!", uk: "Губи НЕ округлені!", en: "Unrounded lips!", ko: "입술 둥글지 않게!" },
       tongue: { ru: "Язык сзади", uk: "Язик позаду", en: "Back tongue", ko: "혀 뒤쪽" },
@@ -93,7 +93,7 @@
       ]
     },
     {
-      v: "ㅗ", syl: "오", audio: "v_o", rom: "o", cyr: "о (круглый)",
+      v: "ㅗ", syl: "오", audio: "v_o", rom: "o", ipa: "[o]",
       mouth: { ru: "Рот узкий", uk: "Рот вузький", en: "Small opening", ko: "입 작게" },
       lips: { ru: "Губы трубочкой (O)", uk: "Губи трубочкою (O)", en: "Tightly rounded lips", ko: "입술 동그랗게" },
       tongue: { ru: "Язык сзади", uk: "Язик позаду", en: "Back tongue", ko: "혀 뒤쪽" },
@@ -116,7 +116,7 @@
       ]
     },
     {
-      v: "ㅜ", syl: "우", audio: "v_u", rom: "u", cyr: "у",
+      v: "ㅜ", syl: "우", audio: "v_u", rom: "u", ipa: "[u]",
       mouth: { ru: "Рот очень узкий", uk: "Рот дуже вузький", en: "Very small opening", ko: "입 아주 작게" },
       lips: { ru: "Губы сильно вперёд", uk: "Губи сильно вперед", en: "Protruded rounded lips", ko: "입술 쭉 내밈" },
       tongue: { ru: "Язык высоко сзади", uk: "Язик високо позаду", en: "High back tongue", ko: "혀 높고 뒤쪽" },
@@ -139,7 +139,7 @@
       ]
     },
     {
-      v: "ㅡ", syl: "으", audio: "v_eu", rom: "eu", cyr: "ы (мягче)",
+      v: "ㅡ", syl: "으", audio: "v_eu", rom: "eu", ipa: "[ɯ]",
       mouth: { ru: "Рот узкий", uk: "Рот вузький", en: "Narrow opening", ko: "입 좁게" },
       lips: { ru: "Губы в плоскую улыбку", uk: "Губи в пласку усмішку", en: "Flat spread lips", ko: "입술 옆으로 평평하게" },
       tongue: { ru: "Язык высоко", uk: "Язик високо", en: "High central-back", ko: "혀 높게" },
@@ -162,7 +162,7 @@
       ]
     },
     {
-      v: "ㅣ", syl: "이", audio: "v_i", rom: "i", cyr: "и",
+      v: "ㅣ", syl: "이", audio: "v_i", rom: "i", ipa: "[i]",
       mouth: { ru: "Рот узкий", uk: "Рот вузький", en: "Narrow opening", ko: "입 좁게" },
       lips: { ru: "Улыбка в стороны", uk: "Усмішка в сторони", en: "Wide smile", ko: "입꼬리 옆으로" },
       tongue: { ru: "Язык высоко впереди", uk: "Язик високо спереду", en: "High front tongue", ko: "혀 높고 앞쪽" },
@@ -185,7 +185,7 @@
       ]
     },
     {
-      v: "ㅐ", syl: "애", audio: "v_ae", rom: "ae", cyr: "э (шире)",
+      v: "ㅐ", syl: "애", audio: "v_ae", rom: "ae", ipa: "[ɛ]",
       mouth: { ru: "Рот открыт шире ㅔ", uk: "Рот відкритий ширше за ㅔ", en: "Slightly wider than ㅔ", ko: "에보다 입 살짝 크게" },
       lips: { ru: "Губы расслаблены", uk: "Губи розслаблені", en: "Unrounded lips", ko: "입술 평순" },
       tongue: { ru: "Язык впереди", uk: "Язик спереду", en: "Front tongue", ko: "혀 앞쪽" },
@@ -208,7 +208,7 @@
       ]
     },
     {
-      v: "ㅔ", syl: "에", audio: "v_e", rom: "e", cyr: "э (уже)",
+      v: "ㅔ", syl: "에", audio: "v_e", rom: "e", ipa: "[e]",
       mouth: { ru: "Рот полуоткрыт", uk: "Рот напіввідкритий", en: "Mid-open mouth", ko: "입 중간 열림" },
       lips: { ru: "Губы расслаблены", uk: "Губи розслаблені", en: "Unrounded lips", ko: "입술 평순" },
       tongue: { ru: "Язык впереди", uk: "Язик спереду", en: "Mid-front tongue", ko: "혀 앞쪽" },
@@ -1134,7 +1134,7 @@
         ${VOWEL_LIST.map(v => `
           <button class="vowel-tile ${v.v === state.vowel ? "active" : ""}" data-v="${v.v}">
             <span class="v-char">${v.v}</span>
-            <span class="v-sub">${v.syl} · ${state.lang === "en" ? v.rom : v.cyr}</span>
+            <span class="v-sub">${v.syl} · ${v.ipa}</span>
           </button>
         `).join("")}
       </div>
@@ -1200,7 +1200,7 @@
               <div class="big-vowel-badge">${v.v}</div>
               <div>
                 <div style="font-family:var(--font-ko);font-size:28px;font-weight:900;line-height:1.1">${v.syl}</div>
-                <div style="font-size:14px;font-weight:700;color:var(--text-muted);margin-top:4px">[${v.rom}] · ${v.cyr}</div>
+                <div style="font-size:14px;font-weight:700;color:var(--text-muted);margin-top:4px">${v.ipa} · ${v.rom}</div>
               </div>
             </div>
             ${AUDIO_ENABLED ? `<button class="btn btn-primary" id="playMainVowelBtn">🔊 ${ui.listenVowel}</button>` : ""}

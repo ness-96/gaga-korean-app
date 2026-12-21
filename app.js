@@ -575,7 +575,7 @@
               <div class="hg-top">
                 <div class="hg-glyph" data-hg-speak="${esc(it.read)}">${esc(it.char)}</div>
                 <div style="flex:1;">
-                  <div class="hg-phon">[${esc(it.cyr)}] · ${esc(it.rom)}</div>
+                  <div class="hg-phon">${esc(it.ipa)} · ${esc(it.rom)}</div>
                   <div style="font-size:12px;color:var(--text-light);font-family:var(--font-ko);">${esc(it.read)}</div>
                 </div>
                 <button class="mini-btn" data-hg-speak="${esc(it.read)}">🔊</button>
@@ -655,7 +655,7 @@
           </div>
           ${ps.picked ? `
             <div class="feedback-banner ${ps.picked === cur.char ? "ok" : "bad"}">
-              ${ps.picked === cur.char ? t().correctMsg : `${esc(cur.char)} [${esc(cur.cyr)} / ${esc(cur.rom)}]`}
+              ${ps.picked === cur.char ? t().correctMsg : `${esc(cur.char)} ${esc(cur.ipa)} · ${esc(cur.rom)}`}
             </div>
             <div style="margin-top:12px;text-align:right;">
               <button class="mini-btn active" id="hgQuizNext">${t().next}</button>
