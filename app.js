@@ -139,6 +139,7 @@
     writing: saved.writing || {},
     practiceMode: "match", // match | cloze | scramble | dict | write
     hgTab: "cards", // cards | trace | builder | quiz
+    hgPartIdx: 0,
     hgTraceChar: null,
     hgShowGuide: true,
     hgBuilder: { cho: 0, jung: 0, jong: 0 },
@@ -605,7 +606,27 @@
         </div>
       `;
 
-      const sectionsHtml = mod.sections && mod.sections.length
+      const sectionsHtml = mod.partTabs && mod.sections && mod.sections.length
+        ? (() => {
+            const pIdx = Math.min(state.hgPartIdx || 0, mod.sections.length - 1);
+            const sec = mod.sections[pIdx];
+            return `
+              <div class="practice-pills" style="margin-top:4px;">
+                ${mod.sections.map((s, si) => `
+                  <button class="practice-pill ${si === pIdx ? "active" : ""}" data-hgpart="${si}">
+                    ${esc(L(s.tabLabel || s.heading))}
+                  </button>
+                `).join("")}
+              </div>
+              <div class="section-title" style="margin-top:8px;">
+                <h2>${esc(L(sec.heading))}</h2>
+                <span class="pill">${sec.items.length}</span>
+              </div>
+              ${sec.ruleDesc ? `<div class="grammar-box" style="font-size:13.5px;margin-bottom:14px;">📌 ${esc(L(sec.ruleDesc))}</div>` : ""}
+              ${renderHgCards(sec.items)}
+            `;
+          })()
+        : mod.sections && mod.sections.length
         ? mod.sections.map((sec, si) => `
             <div class="section-title" style="margin-top:${si === 0 ? "4px" : "24px"};">
               <h2>${esc(L(sec.heading))}</h2>
@@ -616,6 +637,12 @@
         : renderHgCards(mod.items);
 
       body.innerHTML = sectionsHtml;
+      body.querySelectorAll("[data-hgpart]").forEach(btn => {
+        btn.onclick = () => {
+          state.hgPartIdx = Number(btn.dataset.hgpart);
+          renderHangulLesson(root, hgId);
+        };
+      });
       body.querySelectorAll("[data-hg-speak]").forEach(el => {
         el.onclick = () => speakText(el.dataset.hgSpeak);
       });

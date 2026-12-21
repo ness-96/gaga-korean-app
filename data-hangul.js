@@ -226,8 +226,16 @@ window.GAGA_HANGUL = [
     builderMode: null,
     hideTrace: true,
     phonologyQuiz: true,
+    partTabs: true,
     sections: [
       {
+        tabLabel: { ru: "PART 1 · 연음 (Связывание)", uk: "PART 1 · 연음 (Зв'язування)", en: "PART 1 · 연음 (Liaison)", ko: "PART 1 · 연음" },
+        ruleDesc: {
+          ru: "Когда после слога с патчимом идёт слог на гласную (ㅇ), патчим переходит в начало следующего слога и звучит связно.",
+          uk: "Коли після складу з патчимом іде склад на голосний (ㅇ), патчим переходить у початок наступного складу.",
+          en: "When a syllable with a final consonant is followed by a vowel (ㅇ), the final consonant carries over into the next syllable.",
+          ko: "받침 뒤에 모음(ㅇ)이 오면 받침이 뒤 음절의 첫소리로 그대로 이어져 발음됩니다. (예: 한국어 → [한구거])"
+        },
         heading: { ru: "PART 1 · 연음 — Связывание (патчим + гласная ㅇ)", uk: "PART 1 · 연음 — Зв'язування (патчим + голосний ㅇ)", en: "PART 1 · Liaison (연음: Batchim + Vowel ㅇ)", ko: "PART 1 · 연음 (받침 + 모음 ㅇ → 이어서 발음)" },
         items: [
           { char: "한국어", read: "한국어", spoken: "[한구거]", distractors: ["[한국어]", "[한궁어]"], ipa: "[han.ɡu.ɡʌ]", rom: "han-gu-geo", tip: { ru: "Патчим ㄱ переходит в слог 어 → [한구거]", uk: "Патчим ㄱ переходить у склад 어 → [한구거]", en: "Final ㄱ moves into 어 → [한구거]", ko: "받침 ㄱ이 뒤 모음 어로 이어짐 → [한구거]" }, ex: "한국어를 공부해요." },
@@ -237,6 +245,13 @@ window.GAGA_HANGUL = [
         ]
       },
       {
+        tabLabel: { ru: "PART 2 · 비음화 (Назализация)", uk: "PART 2 · 비음화 (Назалізація)", en: "PART 2 · 비음화 (Nasalization)", ko: "PART 2 · 비음화" },
+        ruleDesc: {
+          ru: "Патчимы ㄱ [k̚], ㄷ [t̚], ㅂ [p̚] перед носовыми ㄴ/ㅁ смягчаются и сами становятся носовыми: ㄱ→ㅇ [ŋ], ㄷ→ㄴ [n], ㅂ→ㅁ [m].",
+          uk: "Патчими ㄱ [k̚], ㄷ [t̚], ㅂ [p̚] перед носовими ㄴ/ㅁ самі стають носовими: ㄱ→ㅇ [ŋ], ㄷ→ㄴ [n], ㅂ→ㅁ [m].",
+          en: "Final stops ㄱ [k̚], ㄷ [t̚], ㅂ [p̚] before nasal ㄴ/ㅁ assimilate into nasals: ㄱ→ㅇ [ŋ], ㄷ→ㄴ [n], ㅂ→ㅁ [m].",
+          ko: "받침 ㄱ·ㄷ·ㅂ 뒤에 비음(ㄴ·ㅁ)이 오면 발음을 편하게 하기 위해 ㄱ→ㅇ[ŋ], ㄷ→ㄴ[n], ㅂ→ㅁ[m]으로 바뀝니다."
+        },
         heading: { ru: "PART 2 · 비음화 — Назализация ([k̚, t̚, p̚] + ㄴ/ㅁ → [ŋ, n, m])", uk: "PART 2 · 비음화 — Назалізація ([k̚, t̚, p̚] + ㄴ/ㅁ → [ŋ, n, m])", en: "PART 2 · Nasalization (비음화: ㄱ/ㄷ/ㅂ + ㄴ/ㅁ)", ko: "PART 2 · 비음화 (받침 ㄱ·ㄷ·ㅂ + ㄴ·ㅁ → ㅇ·ㄴ·ㅁ)" },
         items: [
           { char: "한국말", read: "한국말", spoken: "[한궁말]", distractors: ["[한국말]", "[한군말]"], ipa: "[han.ɡuŋ.mal]", rom: "han-gung-mal", tip: { ru: "ㄱ перед ㅁ становится носовым ㅇ [ŋ] → [한궁말]", uk: "ㄱ перед ㅁ стає носовим ㅇ [ŋ] → [한궁말]", en: "ㄱ before ㅁ assimilates to ㅇ [ŋ] → [한궁말]", ko: "받침 ㄱ + ㅁ → ㅇ [ŋ] → [한궁말]" }, ex: "한국말을 잘해요." },
@@ -246,6 +261,13 @@ window.GAGA_HANGUL = [
         ]
       },
       {
+        tabLabel: { ru: "PART 3 · 경음화 (Усиление)", uk: "PART 3 · 경음화 (Посилення)", en: "PART 3 · 경음화 (Tensification)", ko: "PART 3 · 경음화" },
+        ruleDesc: {
+          ru: "После патчимов ㄱ [k̚], ㄷ [t̚], ㅂ [p̚] следующие согласные ㄱ, ㄷ, ㅂ, ㅅ, ㅈ произносятся напряжённо (как ㄲ, ㄸ, ㅃ, ㅆ, ㅉ).",
+          uk: "Після патчимів ㄱ [k̚], ㄷ [t̚], ㅂ [p̚] наступні приголосні ㄱ, ㄷ, ㅂ, ㅅ, ㅈ вимовляються напружено (ㄲ, ㄸ, ㅃ, ㅆ, ㅉ).",
+          en: "After final stops ㄱ [k̚], ㄷ [t̚], ㅂ [p̚], following plain consonants ㄱ, ㄷ, ㅂ, ㅅ, ㅈ become tense (ㄲ, ㄸ, ㅃ, ㅆ, ㅉ).",
+          ko: "받침 ㄱ·ㄷ·ㅂ 뒤에 오는 예사소리(ㄱ·ㄷ·ㅂ·ㅅ·ㅈ)가 된소리(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ)로 강하게 발음됩니다."
+        },
         heading: { ru: "PART 3 · 경음화 — Усиление ([k̚, t̚, p̚] + ㄱ/ㄷ/ㅂ/ㅅ/ㅈ)", uk: "PART 3 · 경음화 — Посилення ([k̚, t̚, p̚] + ㄱ/ㄷ/ㅂ/ㅅ/ㅈ)", en: "PART 3 · Tensification (경음화: ㄱ/ㄷ/ㅂ + ㄱ/ㄷ/ㅂ/ㅅ/ㅈ)", ko: "PART 3 · 경음화 (받침 ㄱ·ㄷ·ㅂ 뒤 예사소리 → 된소리)" },
         items: [
           { char: "학교", read: "학교", spoken: "[학꾜]", distractors: ["[학교]", "[항교]"], ipa: "[hak̚.k͈jo]", rom: "hak-kkyo", tip: { ru: "ㄱ после патчима ㄱ усиливается в ㄲ → [학꾜]", uk: "ㄱ після патчима ㄱ посилюється в ㄲ → [학꾜]", en: "ㄱ after final ㄱ becomes tense ㄲ → [학꾜]", ko: "받침 ㄱ + ㄱ → ㄲ [k͈] → [학꾜]" }, ex: "아침에 학교에 가요." },
@@ -255,6 +277,13 @@ window.GAGA_HANGUL = [
         ]
       },
       {
+        tabLabel: { ru: "PART 4 · 격음화 (Аспирация)", uk: "PART 4 · 격음화 (Аспірація)", en: "PART 4 · 격음화 (Aspiration)", ko: "PART 4 · 격음화" },
+        ruleDesc: {
+          ru: "Когда ㅎ встречается с ㄱ, ㄷ, ㅂ или ㅈ (в любом порядке), они сливаются в придыхательный звук: ㅋ [kʰ], ㅌ [tʰ], ㅍ [pʰ], ㅊ [tɕʰ].",
+          uk: "Коли ㅎ зустрічається з ㄱ, ㄷ, ㅂ або ㅈ (у будь-якому порядку), вони зливаються у придиховий звук: ㅋ, ㅌ, ㅍ, ㅊ.",
+          en: "Whenever ㅎ meets ㄱ, ㄷ, ㅂ, or ㅈ (in either order), they merge into an aspirated consonant: ㅋ [kʰ], ㅌ [tʰ], ㅍ [pʰ], ㅊ [tɕʰ].",
+          ko: "ㅎ과 예사소리(ㄱ·ㄷ·ㅂ·ㅈ)가 앞뒤로 만나면 두 소리가 합쳐져 거센소리(ㅋ·ㅌ·ㅍ·ㅊ)로 발음됩니다."
+        },
         heading: { ru: "PART 4 · 격음화 — Аспирация (ㅎ + ㄱ/ㄷ/ㅂ/ㅈ → ㅋ/ㅌ/ㅍ/ㅊ)", uk: "PART 4 · 격음화 — Аспірація (ㅎ + ㄱ/ㄷ/ㅂ/ㅈ → ㅋ/ㅌ/ㅍ/ㅊ)", en: "PART 4 · Aspiration (격음화: ㅎ + ㄱ/ㄷ/ㅂ/ㅈ)", ko: "PART 4 · 격음화 (ㅎ + ㄱ·ㄷ·ㅂ·ㅈ → ㅋ·ㅌ·ㅍ·ㅊ)" },
         items: [
           { char: "좋다", read: "좋다", spoken: "[조타]", distractors: ["[좋다]", "[조따]"], ipa: "[tɕo.tʰa]", rom: "jo-ta", tip: { ru: "ㅎ + ㄷ сливаются в придыхательный ㅌ [tʰ] → [조타]", uk: "ㅎ + ㄷ зливаються у придиховий ㅌ [tʰ] → [조타]", en: "ㅎ + ㄷ merge into aspirated ㅌ [tʰ] → [조타]", ko: "받침 ㅎ + ㄷ → ㅌ [tʰ] → [조타]" }, ex: "오늘 날씨가 정말 좋다!" },
