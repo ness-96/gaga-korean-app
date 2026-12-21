@@ -13,7 +13,7 @@
       navHome: "Главная", navCourses: "Курсы", navMedia: "Чтение·Подкаст", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, подкастов и 6-го уровня по стандарту NIKL.",
       dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение · Подкаст · Культура",
-      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", fcTab: "Карточки", practiceTab: "🎯 Практика (5)",
+      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", fcTab: "Карточки", practiceTab: "🎯 Практика (5)", readingTab: "📖 Чтение",
       pmMatch: "⚡ Пары", pmCloze: "🧩 Пропуск", pmScramble: "🔀 Порядок слов", pmDict: "✍️ Диктант", pmWrite: "📝 Свои фразы",
       check: "Проверить", next: "Далее →", reset: "Сбросить", hint: "Подсказка",
       matchHint: "Соедините корейские слова с переводом.", matchDone: "Отлично! Все пары найдены!",
@@ -34,7 +34,7 @@
       navHome: "Головна", navCourses: "Курси", navMedia: "Читання·Подкаст", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейська крок за кроком", heroDesc: "Від фонетики з AI до міфів, подкастів і 6-го рівня за стандартом NIKL.",
       dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання · Подкаст · Культура",
-      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", fcTab: "Картки", practiceTab: "🎯 Практика (5)",
+      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", fcTab: "Картки", practiceTab: "🎯 Практика (5)", readingTab: "📖 Читання",
       pmMatch: "⚡ Пари", pmCloze: "🧩 Пропуск", pmScramble: "🔀 Порядок слів", pmDict: "✍️ Диктант", pmWrite: "📝 Свої фрази",
       check: "Перевірити", next: "Далі →", reset: "Скинути", hint: "Підказка",
       matchHint: "З'єднайте корейські слова з перекладом.", matchDone: "Чудово! Усі пари знайдено!",
@@ -55,7 +55,7 @@
       navHome: "Home", navCourses: "Courses", navMedia: "Read·Pod", navCulture: "Culture", navReview: "Review",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Master Korean, Step by Step", heroDesc: "From AI pronunciation coaching to Korean myths, podcasts, and NIKL Levels 1–6.",
       dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reader · Podcast · Culture",
-      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", fcTab: "Flashcards", practiceTab: "🎯 Practice (5)",
+      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", fcTab: "Flashcards", practiceTab: "🎯 Practice (5)", readingTab: "📖 Reading",
       pmMatch: "⚡ Speed Match", pmCloze: "🧩 Fill Blank", pmScramble: "🔀 Sentence Order", pmDict: "✍️ Dictation", pmWrite: "📝 Writing",
       check: "Check", next: "Next →", reset: "Reset", hint: "Hint",
       matchHint: "Match each Korean word with its meaning.", matchDone: "Great job! All pairs matched!",
@@ -76,7 +76,7 @@
       navHome: "홈", navCourses: "커리큘럼", navMedia: "읽기·팟캐스트", navCulture: "문화", navReview: "SRS 복습",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "기초 발음부터 고급·문화까지", heroDesc: "국립국어원 1~6급 표준 자체 커리큘럼 + 신화·민담 읽기 + 팟캐스트 올인원.",
       dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "책읽기 · 팟캐스트 · 문화",
-      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", fcTab: "플래시카드", practiceTab: "🎯 연습 5종",
+      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", fcTab: "플래시카드", practiceTab: "🎯 연습 5종", readingTab: "📖 읽기 과제",
       pmMatch: "⚡ 스피드 매칭", pmCloze: "🧩 예문 빈칸", pmScramble: "🔀 문장 배열", pmDict: "✍️ 받아쓰기", pmWrite: "📝 한 줄 쓰기",
       check: "정답 확인", next: "다음 →", reset: "다시", hint: "힌트",
       matchHint: "왼쪽 한국어 단어와 오른쪽 뜻을 빠르게 연결하세요.", matchDone: "완료! 모든 짝을 맞혔어요!",
@@ -686,6 +686,7 @@
         <button class="tab-btn ${state.lessonTab === "words" ? "active" : ""}" data-ltab="words">${t().wordsTab}</button>
         <button class="tab-btn ${state.lessonTab === "fc" ? "active" : ""}" data-ltab="fc">${t().fcTab}</button>
         <button class="tab-btn ${state.lessonTab === "practice" ? "active" : ""}" data-ltab="practice">${t().practiceTab}</button>
+        ${lesson.reading ? `<button class="tab-btn ${state.lessonTab === "reading" ? "active" : ""}" data-ltab="reading">${t().readingTab}</button>` : ""}
       </div>
       <div id="lessonBody"></div>
     `;
@@ -771,9 +772,107 @@
       document.getElementById("lessonFc").onclick = () => { state.fcFlipped = !state.fcFlipped; renderLesson(root, lessonId); };
       document.getElementById("fcListen").onclick = () => playWordAudio(w.id, w.word);
       document.getElementById("fcNext").onclick = () => { state.fcIdx = (state.fcIdx + 1) % lesson.words.length; state.fcFlipped = false; renderLesson(root, lessonId); };
-    } else {
+    } else if (state.lessonTab === "practice") {
       renderPracticeSuite(body, lesson);
+    } else {
+      renderLessonReading(body, lesson);
     }
+  }
+
+  function renderLessonReading(container, lesson) {
+    const rd = lesson.reading;
+    if (!rd) return;
+    const mediaLike = {
+      id: `rd_${lesson.id}`,
+      lines: rd.lines,
+      glossary: {}
+    };
+    // Build automatic dictionary lookup from all Beginner 1 words
+    (window.GAGA_BEGINNER1 || []).forEach(l => {
+      (l.words || []).forEach(w => {
+        mediaLike.glossary[w.word] = { base: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko };
+      });
+    });
+
+    container.innerHTML = `
+      <div class="section-title" style="margin-top:4px;">
+        <h2>📖 ${esc(L(rd.title))}</h2>
+        <span class="pill green">${esc(lesson.level)}</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">💡 ${t().clickHint}</p>
+
+      <div class="player-bar">
+        <div class="player-controls">
+          <button class="play-main-btn" id="syncPlayBtn">${state.playingMediaId === mediaLike.id ? t().stop : t().playAll}</button>
+        </div>
+        <button class="mini-btn ${state.showTrans ? "active" : ""}" id="toggleTrBtn">${t().toggleTr}</button>
+      </div>
+
+      <div id="syncLines">
+        ${rd.lines.map((ln, idx) => {
+          const tokens = ln.ko.split(/(\s+)/).map(part => {
+            if (!part.trim()) return part;
+            return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
+          }).join("");
+          return `
+            <div class="sync-line ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}">
+              <div class="sync-line-head">
+                <span>#${idx + 1}</span>
+                <button class="mini-btn" data-jump-line="${idx}">🔊</button>
+              </div>
+              <div class="sync-ko">${tokens}</div>
+              ${state.lang !== "ko" ? `<div class="sync-tr ${state.showTrans ? "" : "masked"}">${esc(L(ln))}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      ${(rd.questions || []).map((qItem, qi) => `
+        <div class="quiz-box">
+          <div style="font-weight:800;margin-bottom:6px;">✅ ${t().quizTitle} ${rd.questions.length > 1 ? `#${qi + 1}` : ""}</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:6px;">${esc(L(qItem.q))}</div>
+          ${qItem.opts.map((opt, oi) => `<button class="quiz-opt" data-rq="${qi}" data-ro="${oi}">${esc(opt)}</button>`).join("")}
+        </div>
+      `).join("")}
+    `;
+
+    document.getElementById("syncPlayBtn").onclick = () => {
+      if (state.playingMediaId === mediaLike.id) { stopAudio(); updateSyncHighlights(); }
+      else playSyncFrom(mediaLike, 0);
+    };
+    document.getElementById("toggleTrBtn").onclick = () => {
+      state.showTrans = !state.showTrans;
+      renderLessonReading(container, lesson);
+    };
+    container.querySelectorAll("[data-jump-line]").forEach(btn => {
+      btn.onclick = (e) => { e.stopPropagation(); playSyncFrom(mediaLike, Number(btn.dataset.jumpLine)); };
+    });
+    container.querySelectorAll(".tok").forEach(tokEl => {
+      tokEl.onclick = (e) => {
+        e.stopPropagation();
+        const raw = tokEl.dataset.tok;
+        const clean = raw.replace(/[.,!?'"“”‘’]/g, "");
+        // Smart stem/prefix lookup against Beginner 1 words
+        if (!mediaLike.glossary[clean]) {
+          const allB1 = (window.GAGA_BEGINNER1 || []).flatMap(l => l.words || []);
+          const found = allB1.find(w => {
+            const stem = w.word.endsWith("다") ? w.word.slice(0, -1) : w.word;
+            return stem.length >= 1 && (clean === w.word || clean.startsWith(stem));
+          });
+          if (found) mediaLike.glossary[clean] = { base: found.word, ru: found.ru, uk: found.uk, en: found.en, ko: found.ko };
+        }
+        showWordPopover(tokEl, raw, mediaLike, e.clientX, e.clientY);
+      };
+    });
+    container.querySelectorAll("[data-rq]").forEach(btn => {
+      btn.onclick = () => {
+        const qi = Number(btn.dataset.rq);
+        const oi = Number(btn.dataset.ro);
+        const ok = oi === rd.questions[qi].ans;
+        btn.classList.add(ok ? "ok" : "bad");
+        if (ok) showToast(t().correctMsg);
+      };
+    });
   }
 
   // ==================== 5-ACTIVITY SLA PRACTICE SUITE ====================
