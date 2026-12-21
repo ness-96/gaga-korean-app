@@ -148,34 +148,66 @@ window.GAGA_HANGUL = [
   {
     id: "hg_batchim",
     num: "0-4",
-    titleKo: "받침 7대표음 & 필수 음운 변동",
+    titleKo: "받침 (16) · 겹받침 (11) & 음운 변동",
     title: {
-      ru: "0-4. Патчим (7 звуков) и правила чтения",
-      uk: "0-4. Патчим (7 звуків) і правила читання",
-      en: "0-4. Final Consonants (7 Sounds) & Sound Rules",
-      ko: "0-4. 받침 7대표음 & 필수 음운 변동"
+      ru: "0-4. Патчим (16), двойной патчим (11) и правила чтения",
+      uk: "0-4. Патчим (16), подвійний патчим (11) і правила читання",
+      en: "0-4. Final Consonants (16), Double Batchim (11) & Rules",
+      ko: "0-4. 받침 (16) · 겹받침 (11) & 음운 변동"
     },
     sub: {
-      ru: "3-частная сборка [초성+중성+받침] + [k̚ n t̚ l m p̚ ŋ] + связывание",
-      uk: "3-частинна збірка [초성+중성+받침] + [k̚ n t̚ l m p̚ ŋ] + зв'язування",
-      en: "3-part block [C+V+Batchim] + 7 coda sounds + liaison & nasalization",
-      ko: "3단 글자 조합 [초성+중성+받침] + 받침 7대표음 & 필수 음운 변동"
+      ru: "Все 27 финальных согласных (7 звуков) + 11 двойных патчимов + ассимиляция",
+      uk: "Усі 27 фінальних приголосних (7 звуків) + 11 подвійних патчимів + асиміляція",
+      en: "All 27 codas (7 sounds) + 11 compound batchims + liaison & nasalization",
+      ko: "받침 27개 전체(단일 16 + 겹받침 11) · 7대표음 · 필수 음운 변동 · 3단 조합기"
     },
     intro: {
-      ru: "Принцип патчима: третья согласная добавляется в самый низ слога (ㄱ + ㅏ + ㅇ = 강 [kaŋ]). Все конечные согласные сводятся к 7 звукам [k̚, n, t̚, l, m, p̚, ŋ].",
-      uk: "Принцип патчима: третій приголосний додається в самий низ складу (ㄱ + ㅏ + ㅇ = 강 [kaŋ]). Усі кінцеві приголосні зводяться до 7 звуків [k̚, n, t̚, l, m, p̚, ŋ].",
-      en: "Batchim principle: a final consonant attaches at the bottom of the syllable (ㄱ + ㅏ + ㅇ = 강 [kaŋ]). All final consonants reduce to 7 sounds: [k̚, n, t̚, l, m, p̚, ŋ].",
-      ko: "받침 결합 원리: 초성+중성 아래에 종성(받침)이 붙어 3단 음절을 이룹니다(ㄱ + ㅏ + ㅇ = 강 [kaŋ]). 모든 받침은 끝소리에서 7대표음 [k̚, n, t̚, l, m, p̚, ŋ]으로 발음됩니다."
+      ru: "Принцип патчима: внизу слога может стоять 1 из 27 финальных согласных (16 одиночных + 11 двойных 겹받침), но на конце слога все они сводятся к 7 звукам: [k̚, n, t̚, l, m, p̚, ŋ].",
+      uk: "Принцип патчима: внизу складу може стояти 1 із 27 фінальних приголосних (16 одиночних + 11 подвійних 겹받침), але в кінці складу всі вони зводяться до 7 звуків: [k̚, n, t̚, l, m, p̚, ŋ].",
+      en: "Batchim principle: 27 final consonants (16 single + 11 double batchims) can appear at the bottom of a syllable, yet all neutralize to just 7 coda sounds: [k̚, n, t̚, l, m, p̚, ŋ].",
+      ko: "받침 원리: 음절 맨 아래에는 총 27개 받침(단일 받침 16개 + 겹받침 11개)이 올 수 있으며, 끝소리에서는 7대표음 [k̚, n, t̚, l, m, p̚, ŋ]으로 발음됩니다."
     },
     builderMode: "batchim",
-    missionPool: ["강", "밥", "산", "물", "집", "국", "달", "봄", "손", "방", "말", "문"],
-    items: [
-      { char: "ㄱ", read: "박", ipa: "[-k̚]", rom: "-k", tip: { ru: "ㄱ, ㅋ, ㄲ в конце слога нейтрализуются в неслышно-смычный [k̚]", uk: "ㄱ, ㅋ, ㄲ у кінці складу нейтралізуються в нерозкритий [k̚]", en: "ㄱ, ㅋ, ㄲ neutralize to unreleased velar stop [k̚]", ko: "대표음 [k̚]: ㄱ·ㅋ·ㄲ → 부엌 [pu.ʌk̚]" }, ex: "부엌 [pu.ʌk̚]" },
-      { char: "ㄷ", read: "꽃", ipa: "[-t̚]", rom: "-t", tip: { ru: "ㄷ, ㅌ, ㅅ, ㅆ, ㅈ, ㅊ, ㅎ в конце слога нейтрализуются в [t̚]", uk: "ㄷ, ㅌ, ㅅ, ㅆ, ㅈ, ㅊ, ㅎ у кінці складу нейтралізуються в [t̚]", en: "ㄷ, ㅌ, ㅅ, ㅆ, ㅈ, ㅊ, ㅎ neutralize to unreleased [t̚]", ko: "대표음 [t̚]: ㅅ·ㅈ·ㅊ·ㅌ 등 → 꽃 [k͈ot̚]" }, ex: "꽃 [k͈ot̚], 옷 [ot̚]" },
-      { char: "ㅂ", read: "앞", ipa: "[-p̚]", rom: "-p", tip: { ru: "ㅂ, ㅍ в конце слога нейтрализуются в нераскрытый губно-губной [p̚]", uk: "ㅂ, ㅍ у кінці складу нейтралізуються в нерозкритий [p̚]", en: "ㅂ, ㅍ neutralize to unreleased bilabial stop [p̚]", ko: "대표음 [p̚]: ㅂ·ㅍ → 앞 [ap̚], 입 [ip̚]" }, ex: "앞 [ap̚], 밥 [pap̚]" },
-      { char: "연음", read: "한국어", ipa: "[han.ɡu.ɡʌ]", rom: "han-gu-geo", tip: { ru: "Связывание: перед гласной (ㅇ) патчим переходит в начало следующего слога", uk: "Зв'язування: перед голосним (ㅇ) патчим переходить у початок наступного складу", en: "Liaison: coda consonant resyllabifies into the following vowel onset", ko: "뒤에 모음(ㅇ)이 오면 받침이 이어져 소리남: 한국어 [han.ɡu.ɡʌ]" }, ex: "한국어 [han.ɡu.ɡʌ], 이름이 [i.ɾɯ.mi]" },
-      { char: "비음화", read: "한국말", ipa: "[han.ɡuŋ.mal]", rom: "han-gung-mal", tip: { ru: "Назализация: смычные [k̚, t̚, p̚] перед [n, m] переходят в носовые [ŋ, n, m]", uk: "Назалізація: зімкнені [k̚, t̚, p̚] перед [n, m] переходять у носові [ŋ, n, m]", en: "Nasalization: stops [k̚, t̚, p̚] before [n, m] assimilate to [ŋ, n, m]", ko: "받침 [k̚, t̚, p̚] + ㄴ/ㅁ → [ŋ, n, m]: 한국말 [han.ɡuŋ.mal]" }, ex: "한국말 [han.ɡuŋ.mal], 합니다 [ham.ni.da]" },
-      { char: "격음화", read: "좋다", ipa: "[tɕo.tʰa]", rom: "jo-ta", tip: { ru: "Аспирация: слияние ㅎ с ㄱ/ㄷ/ㅂ/ㅈ даёт придыхательные [kʰ, tʰ, pʰ, tɕʰ]", uk: "Аспірація: злиття ㅎ із ㄱ/ㄷ/ㅂ/ㅈ дає придихові [kʰ, tʰ, pʰ, tɕʰ]", en: "Aspiration: ㅎ merges with ㄱ/ㄷ/ㅂ/ㅈ into [kʰ, tʰ, pʰ, tɕʰ]", ko: "ㅎ과 ㄱ/ㄷ/ㅂ/ㅈ이 만나 거센소리 [kʰ, tʰ, pʰ, tɕʰ]: 좋다 [tɕo.tʰa]" }, ex: "좋다 [tɕo.tʰa], 축하 [tɕʰu.kʰa]" }
-    ]
+    missionPool: ["강", "밥", "산", "물", "집", "국", "달", "꽃", "닭", "삶", "값", "앉"],
+    sections: [
+      {
+        heading: { ru: "PART 1 · 7 звуков патчима (все 16 одиночных)", uk: "PART 1 · 7 звуків патчима (усі 16 одиночних)", en: "PART 1 · 7 Representative Coda Sounds (16 Single Batchims)", ko: "PART 1 · 받침 7대표음 (단일 받침 16개 전체)" },
+        items: [
+          { char: "ㄱ·ㅋ·ㄲ", read: "부엌", ipa: "[-k̚]", rom: "-k", tip: { ru: "ㄱ, ㅋ, ㄲ в конце слога → нераскрытый [k̚]", uk: "ㄱ, ㅋ, ㄲ у кінці складу → нерозкритий [k̚]", en: "ㄱ, ㅋ, ㄲ neutralize to unreleased [k̚]", ko: "대표음 [k̚]: ㄱ, ㅋ, ㄲ → 부엌 [pu.ʌk̚], 밖 [pak̚]" }, ex: "부엌 [pu.ʌk̚], 밖 [pak̚]" },
+          { char: "ㄴ", read: "산", ipa: "[-n]", rom: "-n", tip: { ru: "ㄴ в конце слога → альвеолярный носовой [n]", uk: "ㄴ у кінці складу → альвеолярний носовий [n]", en: "ㄴ remains alveolar nasal [n]", ko: "대표음 [n]: ㄴ → 산 [san], 눈 [nun]" }, ex: "산 [san], 눈 [nun]" },
+          { char: "ㄷ·ㅌ·ㅅ·ㅆ·ㅈ·ㅊ·ㅎ", read: "꽃", ipa: "[-t̚]", rom: "-t", tip: { ru: "Все 7 букв (ㄷ, ㅌ, ㅅ, ㅆ, ㅈ, ㅊ, ㅎ) в конце слога → [t̚]", uk: "Усі 7 літер (ㄷ, ㅌ, ㅅ, ㅆ, ㅈ, ㅊ, ㅎ) у кінці складу → [t̚]", en: "All 7 letters (ㄷ, ㅌ, ㅅ, ㅆ, ㅈ, ㅊ, ㅎ) neutralize to [t̚]", ko: "대표음 [t̚]: ㄷ, ㅌ, ㅅ, ㅆ, ㅈ, ㅊ, ㅎ → 꽃 [k͈ot̚], 옷 [ot̚], 낮 [nat̚]" }, ex: "꽃 [k͈ot̚], 옷 [ot̚], 낮 [nat̚]" },
+          { char: "ㄹ", read: "물", ipa: "[-l]", rom: "-l", tip: { ru: "ㄹ в конце слога → боковой сонант [l] (НЕ [ɾ])", uk: "ㄹ у кінці складу → боковий сонант [l] (НЕ [ɾ])", en: "ㄹ in coda is always lateral [l] (never tap [ɾ])", ko: "대표음 [l]: ㄹ → 물 [mul], 달 [tal]" }, ex: "물 [mul], 달 [tal]" },
+          { char: "ㅁ", read: "밤", ipa: "[-m]", rom: "-m", tip: { ru: "ㅁ в конце слога → губно-губной носовой [m]", uk: "ㅁ у кінці складу → губно-губний носовий [m]", en: "ㅁ remains bilabial nasal [m]", ko: "대표음 [m]: ㅁ → 밤 [pam], 마음 [ma.ɯm]" }, ex: "밤 [pam], 마음 [ma.ɯm]" },
+          { char: "ㅂ·ㅍ", read: "앞", ipa: "[-p̚]", rom: "-p", tip: { ru: "ㅂ, ㅍ в конце слога → нераскрытый [p̚]", uk: "ㅂ, ㅍ у кінці складу → нерозкритий [p̚]", en: "ㅂ, ㅍ neutralize to unreleased [p̚]", ko: "대표음 [p̚]: ㅂ, ㅍ → 앞 [ap̚], 밥 [pap̚]" }, ex: "앞 [ap̚], 밥 [pap̚]" },
+          { char: "ㅇ", read: "강", ipa: "[-ŋ]", rom: "-ng", tip: { ru: "ㅇ в конце слога → велярный носовой [ŋ]", uk: "ㅇ у кінці складу → велярний носовий [ŋ]", en: "ㅇ in coda is velar nasal [ŋ]", ko: "대표음 [ŋ]: ㅇ → 강 [kaŋ], 방 [paŋ]" }, ex: "강 [kaŋ], 방 [paŋ]" }
+        ]
+      },
+      {
+        heading: { ru: "PART 2 · 겹받침 — 11 двойных патчимов (Упрощение кластеров)", uk: "PART 2 · 겹받침 — 11 подвійних патчимів (Спрощення кластерів)", en: "PART 2 · 11 Compound Batchims (겹받침)", ko: "PART 2 · 겹받침 11개 (자음군 단순화)" },
+        items: [
+          { char: "ㄳ", read: "넋", ipa: "[-k̚]", rom: "-k", tip: { ru: "Читается первый согласный ㄱ [k̚] (перед гласной ㅅ переходит в ㅆ)", uk: "Читається перший приголосний ㄱ [k̚]", en: "First consonant ㄱ [k̚] is pronounced", ko: "앞 자음 ㄱ [k̚] 발음 (넋 [nʌk̚])" }, ex: "넋 [nʌk̚]" },
+          { char: "ㄵ", read: "앉다", ipa: "[-n]", rom: "-n", tip: { ru: "Читается первый согласный ㄴ [n]: 앉다 [an.t͈a]", uk: "Читається перший приголосний ㄴ [n]: 앉다 [an.t͈a]", en: "First consonant ㄴ [n] is pronounced: 앉다 [an.t͈a]", ko: "앞 자음 ㄴ [n] 발음 (앉다 [an.t͈a], 앉아요 [an.dʑa.jo])" }, ex: "앉다 [an.t͈a]" },
+          { char: "ㄶ", read: "많다", ipa: "[-n]", rom: "-n", tip: { ru: "ㄴ [n] + ㅎ вызывает придыхание следующего согласного: 많다 [man.tʰa]", uk: "ㄴ [n] + ㅎ викликає придих наступного приголосного: 많다 [man.tʰa]", en: "ㄴ [n] pronounced; ㅎ aspirates following ㄱ/ㄷ/ㅈ: 많다 [man.tʰa]", ko: "앞 자음 ㄴ + 뒤 자음 거센소리화 (많다 [man.tʰa])" }, ex: "많다 [man.tʰa], 괜찮다 [kwɛn.tɕʰan.tʰa]" },
+          { char: "ㄺ", read: "닭", ipa: "[-k̚]", rom: "-k", tip: { ru: "Читается ВТОРОЙ согласный ㄱ [k̚] (닭 [tak̚]), но перед ㄱ читается ㄹ (맑고 [mal.k͈o])", uk: "Читається ДРУГИЙ приголосний ㄱ [k̚] (닭 [tak̚]), але перед ㄱ — ㄹ", en: "SECOND consonant ㄱ [k̚] pronounced (닭 [tak̚]), except [l] before ㄱ", ko: "뒤 자음 ㄱ [k̚] 발음 (닭 [tak̚], 읽다 [ik̚.t͈a] / 예외: 읽고 [il.k͈o])" }, ex: "닭 [tak̚], 읽다 [ik̚.t͈a]" },
+          { char: "ㄻ", read: "삶", ipa: "[-m]", rom: "-m", tip: { ru: "Читается ВТОРОЙ согласный ㅁ [m]: 삶 [sam], 젊다 [tɕʌm.t͈a]", uk: "Читається ДРУГИЙ приголосний ㅁ [m]: 삶 [sam], 젊다 [tɕʌm.t͈a]", en: "SECOND consonant ㅁ [m] is pronounced: 삶 [sam], 젊다 [tɕʌm.t͈a]", ko: "뒤 자음 ㅁ [m] 발음 (삶 [sam], 젊다 [tɕʌm.t͈a])" }, ex: "삶 [sam], 젊다 [tɕʌm.t͈a]" },
+          { char: "ㄼ", read: "여덟", ipa: "[-l / -p̚]", rom: "-l / -p", tip: { ru: "Обычно первый ㄹ [l] (여덟 [jʌ.dʌl], 넓다 [nʌl.t͈a]), исключение: 밟다 [pap̚.t͈a]", uk: "Зазвичай перший ㄹ [l] (여덟 [jʌ.dʌl]), виняток: 밟다 [pap̚.t͈a]", en: "Usually first ㄹ [l] (여덟 [jʌ.dʌl]), exception: 밟다 [pap̚.t͈a]", ko: "원칙 앞 자음 ㄹ [l] (여덟 [jʌ.dʌl], 넓다 [nʌl.t͈a] / 예외: 밟다 [pap̚.t͈a])" }, ex: "여덟 [jʌ.dʌl], 넓다 [nʌl.t͈a]" },
+          { char: "ㄽ", read: "외곬", ipa: "[-l]", rom: "-l", tip: { ru: "Читается первый согласный ㄹ [l]", uk: "Читається перший приголосний ㄹ [l]", en: "First consonant ㄹ [l] is pronounced", ko: "앞 자음 ㄹ [l] 발음 (외곬 [we.ɡol])" }, ex: "외곬 [we.ɡol]" },
+          { char: "ㄾ", read: "핥다", ipa: "[-l]", rom: "-l", tip: { ru: "Читается первый согласный ㄹ [l]: 핥다 [hal.t͈a]", uk: "Читається перший приголосний ㄹ [l]: 핥다 [hal.t͈a]", en: "First consonant ㄹ [l] is pronounced: 핥다 [hal.t͈a]", ko: "앞 자음 ㄹ [l] 발음 (핥다 [hal.t͈a])" }, ex: "핥다 [hal.t͈a]" },
+          { char: "ㄿ", read: "읊다", ipa: "[-p̚]", rom: "-p", tip: { ru: "Читается ВТОРОЙ согласный ㅍ → [p̚]: 읊다 [ɯp̚.t͈a]", uk: "Читається ДРУГИЙ приголосний ㅍ → [p̚]: 읊다 [ɯp̚.t͈a]", en: "SECOND consonant ㅍ → [p̚] is pronounced: 읊다 [ɯp̚.t͈a]", ko: "뒤 자음 ㅍ → [p̚] 발음 (읊다 [ɯp̚.t͈a])" }, ex: "읊다 [ɯp̚.t͈a]" },
+          { char: "ㅀ", read: "싫다", ipa: "[-l]", rom: "-l", tip: { ru: "ㄹ [l] + ㅎ вызывает придыхание следующего согласного: 싫다 [ɕil.tʰa]", uk: "ㄹ [l] + ㅎ викликає придих наступного приголосного: 싫다 [ɕil.tʰa]", en: "ㄹ [l] pronounced; ㅎ aspirates following ㄱ/ㄷ/ㅈ: 싫다 [ɕil.tʰa]", ko: "앞 자음 ㄹ + 뒤 자음 거센소리화 (싫다 [ɕil.tʰa], 잃다 [il.tʰa])" }, ex: "싫다 [ɕil.tʰa], 잃다 [il.tʰa]" },
+          { char: "ㅄ", read: "값", ipa: "[-p̚]", rom: "-p", tip: { ru: "Читается первый согласный ㅂ [p̚]: 값 [kap̚], 없다 [ʌp̚.t͈a]", uk: "Читається перший приголосний ㅂ [p̚]: 값 [kap̚], 없다 [ʌp̚.t͈a]", en: "First consonant ㅂ [p̚] is pronounced: 값 [kap̚], 없다 [ʌp̚.t͈a]", ko: "앞 자음 ㅂ [p̚] 발음 (값 [kap̚], 없다 [ʌp̚.t͈a])" }, ex: "값 [kap̚], 없다 [ʌp̚.t͈a]" }
+        ]
+      },
+      {
+        heading: { ru: "PART 3 · Главные правила изменения звуков", uk: "PART 3 · Головні правила зміни звуків", en: "PART 3 · Essential Sound Change Rules", ko: "PART 3 · 필수 음운 변동 4가지" },
+        items: [
+          { char: "연음", read: "한국어", ipa: "[han.ɡu.ɡʌ]", rom: "han-gu-geo", tip: { ru: "Связывание: перед гласной (ㅇ) патчим переходит в начало следующего слога", uk: "Зв'язування: перед голосним (ㅇ) патчим переходить у початок наступного складу", en: "Liaison: coda consonant resyllabifies into the following vowel onset", ko: "뒤에 모음(ㅇ)이 오면 받침이 이어져 소리남: 한국어 [han.ɡu.ɡʌ]" }, ex: "한국어 [han.ɡu.ɡʌ], 이름이 [i.ɾɯ.mi]" },
+          { char: "비음화", read: "한국말", ipa: "[han.ɡuŋ.mal]", rom: "han-gung-mal", tip: { ru: "Назализация: смычные [k̚, t̚, p̚] перед [n, m] переходят в носовые [ŋ, n, m]", uk: "Назалізація: зімкнені [k̚, t̚, p̚] перед [n, m] переходять у носові [ŋ, n, m]", en: "Nasalization: stops [k̚, t̚, p̚] before [n, m] assimilate to [ŋ, n, m]", ko: "받침 [k̚, t̚, p̚] + ㄴ/ㅁ → [ŋ, n, m]: 한국말 [han.ɡuŋ.mal]" }, ex: "한국말 [han.ɡuŋ.mal], 합니다 [ham.ni.da]" },
+          { char: "경음화", read: "학교", ipa: "[hak̚.k͈jo]", rom: "hak-kkyo", tip: { ru: "Усиление (тенсификация): после [k̚, t̚, p̚] согласные ㄱ/ㄷ/ㅂ/ㅅ/ㅈ становятся напряжёнными", uk: "Посилення (тенсифікація): після [k̚, t̚, p̚] приголосні ㄱ/ㄷ/ㅂ/ㅅ/ㅈ стають напруженими", en: "Tensification: ㄱ/ㄷ/ㅂ/ㅅ/ㅈ become fortis after [k̚, t̚, p̚]", ko: "받침 [k̚, t̚, p̚] 뒤의 예사소리가 된소리로: 학교 [hak̚.k͈jo], 식당 [ɕik̚.t͈aŋ]" }, ex: "학교 [hak̚.k͈jo], 식당 [ɕik̚.t͈aŋ]" },
+          { char: "격음화", read: "좋다", ipa: "[tɕo.tʰa]", rom: "jo-ta", tip: { ru: "Аспирация: слияние ㅎ с ㄱ/ㄷ/ㅂ/ㅈ даёт придыхательные [kʰ, tʰ, pʰ, tɕʰ]", uk: "Аспірація: злиття ㅎ із ㄱ/ㄷ/ㅂ/ㅈ дає придихові [kʰ, tʰ, pʰ, tɕʰ]", en: "Aspiration: ㅎ merges with ㄱ/ㄷ/ㅂ/ㅈ into [kʰ, tʰ, pʰ, tɕʰ]", ko: "ㅎ과 ㄱ/ㄷ/ㅂ/ㅈ이 만나 거센소리 [kʰ, tʰ, pʰ, tɕʰ]: 좋다 [tɕo.tʰa]" }, ex: "좋다 [tɕo.tʰa], 축하 [tɕʰu.kʰa]" }
+        ]
+      }
+    ],
+    items: []
   }
 ];

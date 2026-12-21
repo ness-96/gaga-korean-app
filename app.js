@@ -24,7 +24,7 @@
       hgCardsTab: "🔤 Буквы", hgTraceTab: "✍️ Пропись", hgBuilderTab: "🧩 Сборка слогов", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Интерактивный конструктор слогов",
       hgMissionTitle: "🎯 Миссия: услышьте и соберите слог", hgMissionPlay: "🔊 Слушать цель", hgMissionHint: "Соберите услышанный слог кнопками выше и нажмите «Проверить».",
       hgAnimBtn: "▶ Порядок штрихов", hgClearBtn: "Очистить", hgGuideBtn: "Подсказка",
-      hgCons: "Согласная (초성)", hgVow: "Гласная (중성)", hgFin: "Патчим (받침)", hgAiBtn: "🎙 Тренировка гласных →",
+      hgCons: "Согласная (초성)", hgVow: "Гласная (중성)", hgFin: "Одиночный патчим (단일 받침)", hgFinDouble: "Двойной патчим (겹받침)", hgAiBtn: "🎙 Тренировка гласных →",
       hgQuizPrompt: "Послушайте звук и выберите правильную букву/слог:",
       playAll: "▶ Слушать синхронно", stop: "■ Стоп", toggleTr: "Перевод", clickHint: "Нажмите на любое слово для перевода или на строку для прослушивания.",
       saveSrs: "+ В повтор", savedSrs: "✓ В повторе", quizTitle: "Проверка понимания",
@@ -47,7 +47,7 @@
       hgCardsTab: "🔤 Літери", hgTraceTab: "✍️ Пропис", hgBuilderTab: "🧩 Складання", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Інтерактивний конструктор складів",
       hgMissionTitle: "🎯 Місія: почуйте та складіть склад", hgMissionPlay: "🔊 Слухати ціль", hgMissionHint: "Складіть почутий склад кнопками вище та натисніть «Перевірити».",
       hgAnimBtn: "▶ Порядок штрихів", hgClearBtn: "Очистити", hgGuideBtn: "Підказка",
-      hgCons: "Приголосний (초성)", hgVow: "Голосний (중성)", hgFin: "Патчим (받침)", hgAiBtn: "🎙 Тренування голосних →",
+      hgCons: "Приголосний (초성)", hgVow: "Голосний (중성)", hgFin: "Одиночний патчим (단일 받침)", hgFinDouble: "Подвійний патчим (겹받침)", hgAiBtn: "🎙 Тренування голосних →",
       hgQuizPrompt: "Послухайте звук і оберіть правильну літеру/склад:",
       playAll: "▶ Слухати синхронно", stop: "■ Стоп", toggleTr: "Переклад", clickHint: "Натисніть на будь-яке слово для перекладу або на рядок для прослуховування.",
       saveSrs: "+ У повтор", savedSrs: "✓ У повторі", quizTitle: "Перевірка розуміння",
@@ -70,7 +70,7 @@
       hgCardsTab: "🔤 Letters", hgTraceTab: "✍️ Trace & Write", hgBuilderTab: "🧩 Build Syllables", hgQuizTab: "🎧 Sound Quiz", hgBuilderTitle: "Interactive Syllable Builder",
       hgMissionTitle: "🎯 Mission: Listen & Assemble", hgMissionPlay: "🔊 Play Target", hgMissionHint: "Build the syllable you hear using the keys above, then click Check.",
       hgAnimBtn: "▶ Animate Strokes", hgClearBtn: "Clear", hgGuideBtn: "Guide",
-      hgCons: "Consonant (초성)", hgVow: "Vowel (중성)", hgFin: "Final / Batchim (받침)", hgAiBtn: "🎙 Open Vowel Practice →",
+      hgCons: "Consonant (초성)", hgVow: "Vowel (중성)", hgFin: "Single Batchim (단일 받침)", hgFinDouble: "Double Batchim (겹받침)", hgAiBtn: "🎙 Open Vowel Practice →",
       hgQuizPrompt: "Listen and pick the matching Hangul character:",
       playAll: "▶ Play Sync Audio", stop: "■ Stop", toggleTr: "Translation", clickHint: "Tap any word for instant meaning, or tap a line to listen.",
       saveSrs: "+ Save to SRS", savedSrs: "✓ Saved", quizTitle: "Comprehension Check",
@@ -93,7 +93,7 @@
       hgCardsTab: "🔤 글자 익히기", hgTraceTab: "✍️ 따라 쓰기", hgBuilderTab: "🧩 글자 조합", hgQuizTab: "🎧 듣기 퀴즈", hgBuilderTitle: "단계별 한글 글자 조합기",
       hgMissionTitle: "🎯 미션: 소리 듣고 글자 조립하기", hgMissionPlay: "🔊 목표 소리 듣기", hgMissionHint: "소리를 듣고 위 자판으로 글자를 만든 뒤 '정답 확인'을 누르세요.",
       hgAnimBtn: "▶ 획순 보기", hgClearBtn: "지우기", hgGuideBtn: "가이드",
-      hgCons: "초성 (자음)", hgVow: "중성 (모음)", hgFin: "종성 (받침)", hgAiBtn: "🎙 모음 발음 연습 열기 →",
+      hgCons: "초성 (자음)", hgVow: "중성 (모음)", hgFin: "종성 · 단일 받침", hgFinDouble: "종성 · 겹받침", hgAiBtn: "🎙 모음 발음 연습 열기 →",
       hgQuizPrompt: "소리를 듣고 알맞은 한글 글자를 고르세요:",
       playAll: "▶ 싱크 재생", stop: "■ 정지", toggleTr: "번역 보기", clickHint: "본문 속 단어를 클릭하면 뜻이 뜨고, 문장을 누르면 해당 구간을 들을 수 있어요.",
       saveSrs: "+ 복습함 저장", savedSrs: "✓ 저장됨", quizTitle: "내용 이해 퀴즈",
@@ -528,10 +528,20 @@
     { ch: "ㅟ", idx: 16 }, { ch: "ㅠ", idx: 17 }, { ch: "ㅡ", idx: 18 }, { ch: "ㅢ", idx: 19 },
     { ch: "ㅣ", idx: 20 }
   ];
-  const JONG_LIST = [
-    { ch: "∅", idx: 0 }, { ch: "ㄱ", idx: 1 }, { ch: "ㄴ", idx: 4 }, { ch: "ㄷ", idx: 7 },
-    { ch: "ㄹ", idx: 8 }, { ch: "ㅁ", idx: 16 }, { ch: "ㅂ", idx: 17 }, { ch: "ㅇ", idx: 21 }
+  // All 27 standard Korean final consonants (Unicode Jongseong 1..27) + none (0)
+  const JONG_SINGLE = [
+    { ch: "∅", idx: 0 }, { ch: "ㄱ", idx: 1 }, { ch: "ㄲ", idx: 2 }, { ch: "ㄴ", idx: 4 },
+    { ch: "ㄷ", idx: 7 }, { ch: "ㄹ", idx: 8 }, { ch: "ㅁ", idx: 16 }, { ch: "ㅂ", idx: 17 },
+    { ch: "ㅅ", idx: 19 }, { ch: "ㅆ", idx: 20 }, { ch: "ㅇ", idx: 21 }, { ch: "ㅈ", idx: 22 },
+    { ch: "ㅊ", idx: 23 }, { ch: "ㅋ", idx: 24 }, { ch: "ㅌ", idx: 25 }, { ch: "ㅍ", idx: 26 },
+    { ch: "ㅎ", idx: 27 }
   ];
+  const JONG_DOUBLE = [
+    { ch: "ㄳ", idx: 3 }, { ch: "ㄵ", idx: 5 }, { ch: "ㄶ", idx: 6 }, { ch: "ㄺ", idx: 9 },
+    { ch: "ㄻ", idx: 10 }, { ch: "ㄼ", idx: 11 }, { ch: "ㄽ", idx: 12 }, { ch: "ㄾ", idx: 13 },
+    { ch: "ㄿ", idx: 14 }, { ch: "ㅀ", idx: 15 }, { ch: "ㅄ", idx: 18 }
+  ];
+  const JONG_LIST = [...JONG_SINGLE, ...JONG_DOUBLE];
   const BASIC_CHO = CHO_LIST.filter(c => !["ㄲ", "ㄸ", "ㅃ", "ㅆ", "ㅉ"].includes(c.ch));
   const BASIC_JUNG = JUNG_LIST.filter(v => ["ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅐ", "ㅔ", "ㅑ", "ㅕ", "ㅛ", "ㅠ"].includes(v.ch));
 
@@ -671,7 +681,7 @@
     const b = state.hgBuilder;
     const cho = choSet[b.cho] || choSet[0];
     const jung = jungSet[b.jung] || jungSet[0];
-    const jong = showJong ? (JONG_LIST[b.jong] || JONG_LIST[0]) : JONG_LIST[0];
+    const jong = showJong ? (JONG_LIST.find(x => x.idx === b.jong) || JONG_SINGLE[0]) : JONG_SINGLE[0];
     const syl = String.fromCharCode(0xAC00 + (cho.idx * 21 + jung.idx) * 28 + jong.idx);
 
     const pool = mod.missionPool && mod.missionPool.length ? mod.missionPool : ["가", "나", "고"];
@@ -681,7 +691,7 @@
       <div class="builder-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
           <span style="font-weight:800;">🧩 ${t().hgBuilderTitle}</span>
-          <span class="pill">${choSet.length} × ${jungSet.length}${showJong ? " × 7" : ""}</span>
+          <span class="pill">${choSet.length} × ${jungSet.length}${showJong ? " × 27" : ""}</span>
         </div>
         <div class="builder-preview">
           <div class="builder-char" id="builtSyl">${syl}</div>
@@ -701,9 +711,13 @@
           ${jungSet.map((v, i) => `<button class="b-key ${b.jung === i ? "active" : ""}" data-bjung="${i}">${v.ch}</button>`).join("")}
         </div>
         ${showJong ? `
-          <div class="builder-row-lbl">${t().hgFin} (7)</div>
+          <div class="builder-row-lbl">${t().hgFin} (16)</div>
           <div class="builder-keys">
-            ${JONG_LIST.map((f, i) => `<button class="b-key ${b.jong === i ? "active" : ""}" data-bjong="${i}">${f.ch}</button>`).join("")}
+            ${JONG_SINGLE.map(f => `<button class="b-key ${b.jong === f.idx ? "active" : ""}" data-bjong="${f.idx}">${f.ch}</button>`).join("")}
+          </div>
+          <div class="builder-row-lbl">${t().hgFinDouble} (11)</div>
+          <div class="builder-keys">
+            ${JONG_DOUBLE.map(f => `<button class="b-key ${b.jong === f.idx ? "active" : ""}" data-bjong="${f.idx}">${f.ch}</button>`).join("")}
           </div>
         ` : ""}
       </div>
