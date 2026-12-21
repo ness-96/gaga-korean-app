@@ -549,7 +549,7 @@
 
     function playOne(dir, onDone) {
       if (mySeq !== playSeqId) return;
-      const a = new Audio(`audio/${dir}/${key}.mp3?v=3`);
+      const a = new Audio(`audio/${dir}/${key}.mp3?v=4`);
       activeAudio = a;
       let finished = false;
       const finish = (failed) => {
