@@ -143,7 +143,7 @@
     hgTraceChar: null,
     hgShowGuide: true,
     hgBuilder: { cho: 0, jung: 0, jong: 0 },
-    hgTraceSylChar: "강",
+    hgTraceSyl: { cho: 0, jung: 0, jong: 21 }, // default: 강 (ㄱ + ㅏ + ㅇ)
     hgMissionIdx: 0,
     hgMissionStatus: null,
     pIdx: 0,
@@ -1042,124 +1042,51 @@
     "ㄿ": ["ㄹ", "ㅍ"], "ㅀ": ["ㄹ", "ㅎ"], "ㅄ": ["ㅂ", "ㅅ"]
   };
 
-  // Curated real Korean syllables covering all 16 single batchims + 11 double batchims (no nonsense like 쀏!)
-  const REAL_SINGLE_BATCHIM = [
-    { syl: "국", ex: "국 (суп / soup)" }, { syl: "밖", ex: "밖 (снаружи / outside)" },
-    { syl: "산", ex: "산 (гора / mountain)" }, { syl: "곧", ex: "곧 (скоро / soon)" },
-    { syl: "물", ex: "물 (вода / water)" }, { syl: "밤", ex: "밤 (ночь / night)" },
-    { syl: "집", ex: "집 (дом / house)" }, { syl: "옷", ex: "옷 (одежда / clothes)" },
-    { syl: "있", ex: "있다 (быть / exist)" }, { syl: "강", ex: "강 (река / river)" },
-    { syl: "낮", ex: "낮 (день / daytime)" }, { syl: "꽃", ex: "꽃 (цветок / flower)" },
-    { syl: "엌", ex: "부엌 (кухня / kitchen)" }, { syl: "밭", ex: "밭 (поле / field)" },
-    { syl: "앞", ex: "앞 (перед / front)" }, { syl: "좋", ex: "좋다 (хороший / good)" }
-  ];
-  const REAL_DOUBLE_BATCHIM = [
-    { syl: "넋", ex: "넋 (душа / spirit)" }, { syl: "앉", ex: "앉다 (сидеть / sit)" },
-    { syl: "많", ex: "많다 (много / many)" }, { syl: "닭", ex: "닭 (курица / chicken)" },
-    { syl: "읽", ex: "읽다 (читать / read)" }, { syl: "삶", ex: "삶 (жизнь / life)" },
-    { syl: "젊", ex: "젊다 (молодой / young)" }, { syl: "덟", ex: "여덟 (восемь / eight)" },
-    { syl: "밟", ex: "밟다 (наступать / step)" }, { syl: "곬", ex: "외곬 (один путь)" },
-    { syl: "핥", ex: "핥다 (лизать / lick)" }, { syl: "읊", ex: "읊다 (декламировать)" },
-    { syl: "싫", ex: "싫다 (не любить / dislike)" }, { syl: "값", ex: "값 (цена / price)" },
-    { syl: "없", ex: "없다 (нет / absent)" }
-  ];
-
-  const HORIZ_VOWELS = new Set(["ㅗ", "ㅛ", "ㅜ", "ㅠ", "ㅡ"]);
-  const COMP_VOWELS = new Set(["ㅘ", "ㅙ", "ㅚ", "ㅝ", "ㅞ", "ㅟ", "ㅢ"]);
-
-  function mapStrokesToBox(strokes, box, role) {
-    const [bx, by, bw, bh] = box;
-    // Original coordinates in HANGUL_STROKES span roughly [24..176] inside 200x200
-    return (strokes || []).map(pts => ({
-      role,
-      pts: pts.map(([x, y]) => [
-        bx + ((x - 24) / 152) * bw,
-        by + ((y - 24) / 152) * bh
-      ])
-    }));
-  }
-
-  function composeSyllableStrokes(syl) {
-    const code = syl.charCodeAt(0) - 0xAC00;
-    const choIdx = Math.floor(code / (21 * 28));
-    const jungIdx = Math.floor((code % (21 * 28)) / 28);
-    const jongIdx = code % 28;
-    const cho = CHO_LIST.find(c => c.idx === choIdx)?.ch || "ㄱ";
-    const jung = JUNG_LIST.find(v => v.idx === jungIdx)?.ch || "ㅏ";
-    const jong = JONG_LIST.find(f => f.idx === jongIdx)?.ch || "∅";
-
-    const sm = window.HANGUL_STROKES || {};
-    const hasJong = jongIdx > 0;
-    const isH = HORIZ_VOWELS.has(jung);
-    const isC = COMP_VOWELS.has(jung);
-
-    let choBox, jungBox;
-    if (isH) {
-      choBox = hasJong ? [50, 14, 100, 56] : [45, 22, 110, 74];
-      jungBox = hasJong ? [26, 70, 148, 44] : [24, 104, 152, 66];
-    } else if (isC) {
-      choBox = hasJong ? [24, 16, 72, 58] : [24, 24, 78, 72];
-      jungBox = hasJong ? [22, 18, 156, 94] : [22, 24, 156, 134];
-    } else {
-      choBox = hasJong ? [22, 18, 82, 88] : [22, 26, 86, 142];
-      jungBox = hasJong ? [108, 14, 72, 96] : [112, 22, 72, 152];
-    }
-
-    const all = [
-      ...mapStrokesToBox(sm[cho]?.strokes, choBox, "cho"),
-      ...mapStrokesToBox(sm[jung]?.strokes, jungBox, "jung")
-    ];
-
-    if (hasJong) {
-      const dp = DOUBLE_PARTS[jong];
-      if (dp) {
-        all.push(...mapStrokesToBox(sm[dp[0]]?.strokes, [24, 118, 72, 68], "jong"));
-        all.push(...mapStrokesToBox(sm[dp[1]]?.strokes, [104, 118, 72, 68], "jong"));
-      } else {
-        all.push(...mapStrokesToBox(sm[jong]?.strokes, [48, 118, 104, 68], "jong"));
-      }
-    }
-    return { cho, jung, jong, strokes: all };
-  }
-
   function renderSyllableTracer(body, mod) {
-    const allReal = [...REAL_SINGLE_BATCHIM, ...REAL_DOUBLE_BATCHIM];
-    if (!allReal.some(x => x.syl === state.hgTraceSylChar)) state.hgTraceSylChar = "강";
-    const cur = allReal.find(x => x.syl === state.hgTraceSylChar) || REAL_SINGLE_BATCHIM[0];
-    const comp = composeSyllableStrokes(cur.syl);
-    const dp = DOUBLE_PARTS[comp.jong];
+    const ts = state.hgTraceSyl;
+    const cho = CHO_LIST[ts.cho] || CHO_LIST[0];
+    const jung = JUNG_LIST[ts.jung] || JUNG_LIST[0];
+    const jong = JONG_LIST.find(x => x.idx === ts.jong) || JONG_SINGLE[0];
+    const syl = String.fromCharCode(0xAC00 + (cho.idx * 21 + jung.idx) * 28 + jong.idx);
+
+    const dp = DOUBLE_PARTS[jong.ch];
     const orderRule = dp
-      ? `① ${comp.cho} → ② ${comp.jung} → ③ ${dp[0]} → ④ ${dp[1]}  (${comp.strokes.length}획)`
-      : `① ${comp.cho} → ② ${comp.jung} → ③ ${comp.jong}  (${comp.strokes.length}획)`;
+      ? `① ${cho.ch} → ② ${jung.ch} → ③ ${dp[0]} → ④ ${dp[1]}  (= ${syl})`
+      : jong.idx
+        ? `① ${cho.ch} → ② ${jung.ch} → ③ ${jong.ch}  (= ${syl})`
+        : `① ${cho.ch} → ② ${jung.ch}  (= ${syl})`;
 
     body.innerHTML = `
       <div class="trace-wrap">
         <div class="trace-stage" style="margin-bottom:16px;">
-          <div class="trace-rule">${esc(orderRule)} · ${esc(cur.ex)}</div>
-          <div style="display:flex;gap:12px;font-size:11.5px;font-weight:700;color:var(--text-muted);flex-wrap:wrap;justify-content:center;">
-            <span style="color:#7c5cbf;">● ${t().hgCons}</span>
-            <span style="color:#2563eb;">● ${t().hgVow}</span>
-            <span style="color:#248a62;">● ${t().hgFin.split("·")[0]}</span>
-          </div>
+          <div class="trace-rule">${esc(orderRule)}</div>
           <div class="trace-canvas-box">
             <canvas id="sylGuideCanvas" width="260" height="260"></canvas>
             <canvas id="sylDrawCanvas" width="260" height="260"></canvas>
           </div>
           <div class="trace-actions">
             <button class="play-main-btn" id="sylAnimBtn">${t().hgAnimBtn}</button>
-            <button class="mini-btn" id="sylSpeakBtn">🔊 ${esc(cur.syl)}</button>
+            <button class="mini-btn" id="sylSpeakBtn">🔊 ${esc(syl)}</button>
             <button class="mini-btn ${state.hgShowGuide ? "active" : ""}" id="sylGuideBtn">${t().hgGuideBtn}</button>
             <button class="mini-btn" id="sylClearBtn">${t().hgClearBtn}</button>
           </div>
         </div>
 
+        <div class="builder-row-lbl">${t().hgCons} (19)</div>
+        <div class="builder-keys">
+          ${CHO_LIST.map((c, i) => `<button class="b-key ${ts.cho === i ? "active" : ""}" data-scho="${i}">${c.ch}</button>`).join("")}
+        </div>
+        <div class="builder-row-lbl">${t().hgVow} (21)</div>
+        <div class="builder-keys">
+          ${JUNG_LIST.map((v, i) => `<button class="b-key ${ts.jung === i ? "active" : ""}" data-sjung="${i}">${v.ch}</button>`).join("")}
+        </div>
         <div class="builder-row-lbl">${t().hgFin} (16)</div>
         <div class="builder-keys">
-          ${REAL_SINGLE_BATCHIM.map(item => `<button class="b-key ${cur.syl === item.syl ? "active" : ""}" data-rsyl="${item.syl}">${item.syl}</button>`).join("")}
+          ${JONG_SINGLE.map(f => `<button class="b-key ${ts.jong === f.idx ? "active" : ""}" data-sjong="${f.idx}">${f.ch}</button>`).join("")}
         </div>
-        <div class="builder-row-lbl">${t().hgFinDouble} (15)</div>
+        <div class="builder-row-lbl">${t().hgFinDouble} (11)</div>
         <div class="builder-keys">
-          ${REAL_DOUBLE_BATCHIM.map(item => `<button class="b-key ${cur.syl === item.syl ? "active" : ""}" data-rsyl="${item.syl}">${item.syl}</button>`).join("")}
+          ${JONG_DOUBLE.map(f => `<button class="b-key ${ts.jong === f.idx ? "active" : ""}" data-sjong="${f.idx}">${f.ch}</button>`).join("")}
         </div>
       </div>
     `;
@@ -1168,26 +1095,10 @@
     const dcv = document.getElementById("sylDrawCanvas");
     const gctx = gcv.getContext("2d");
     const dctx = dcv.getContext("2d");
-    const scale = 260 / 200;
-    const ROLE_COLOR = { cho: "#7c5cbf", jung: "#2563eb", jong: "#248a62" };
-    const ROLE_SOFT = { cho: "rgba(124,92,191,0.30)", jung: "rgba(37,99,235,0.28)", jong: "rgba(36,138,98,0.30)" };
 
-    function drawArrow(ctx, x1, y1, x2, y2, color) {
-      const ang = Math.atan2(y2 - y1, x2 - x1);
-      const len = 7.5;
-      ctx.save();
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.moveTo(x2, y2);
-      ctx.lineTo(x2 - len * Math.cos(ang - 0.5), y2 - len * Math.sin(ang - 0.5));
-      ctx.lineTo(x2 - len * Math.cos(ang + 0.5), y2 - len * Math.sin(ang + 0.5));
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function renderSylGuide(hiIdx) {
+    function renderSylGuide(step) {
       gctx.clearRect(0, 0, 260, 260);
+      // 2x2 writing grid
       gctx.strokeStyle = "rgba(124, 92, 191, 0.16)";
       gctx.lineWidth = 1;
       gctx.setLineDash([4, 4]);
@@ -1197,47 +1108,32 @@
       gctx.stroke();
       gctx.setLineDash([]);
 
-      if (!state.hgShowGuide && hiIdx === undefined) return;
+      // Highlight zone during step animation
+      if (step === 1) {
+        gctx.fillStyle = "rgba(255, 112, 93, 0.16)";
+        gctx.fillRect(26, 20, 112, 128);
+      } else if (step === 2) {
+        gctx.fillStyle = "rgba(255, 112, 93, 0.16)";
+        gctx.fillRect(130, 20, 104, 136);
+      } else if (step === 3) {
+        gctx.fillStyle = "rgba(255, 112, 93, 0.18)";
+        gctx.fillRect(36, 152, dp ? 96 : 188, 86);
+      } else if (step === 4 && dp) {
+        gctx.fillStyle = "rgba(255, 112, 93, 0.18)";
+        gctx.fillRect(132, 152, 96, 86);
+      }
 
-      const total = comp.strokes.length;
-      const badgeR = total > 8 ? 7.5 : 8.5;
-      comp.strokes.forEach((st, idx) => {
-        const isHi = idx === hiIdx;
-        const pts = st.pts;
-        const mainCol = isHi ? "#ff705d" : ROLE_COLOR[st.role];
-        gctx.save();
-        gctx.strokeStyle = isHi ? "#ff705d" : ROLE_SOFT[st.role];
-        gctx.lineWidth = isHi ? 10 : 8.5;
-        gctx.lineCap = "round";
-        gctx.lineJoin = "round";
-        gctx.beginPath();
-        pts.forEach(([x, y], pi) => {
-          if (pi === 0) gctx.moveTo(x * scale, y * scale);
-          else gctx.lineTo(x * scale, y * scale);
-        });
-        gctx.stroke();
-
-        if (pts.length >= 2) {
-          const pA = pts[pts.length - 2];
-          const pB = pts[pts.length - 1];
-          drawArrow(gctx, pA[0] * scale, pA[1] * scale, pB[0] * scale, pB[1] * scale, mainCol);
-        }
-
-        const [sx, sy] = pts[0];
-        gctx.fillStyle = mainCol;
-        gctx.beginPath();
-        gctx.arc(sx * scale, sy * scale, badgeR, 0, Math.PI * 2);
-        gctx.fill();
-        gctx.fillStyle = "#ffffff";
-        gctx.font = `bold ${total > 8 ? 9 : 10}px sans-serif`;
-        gctx.textAlign = "center";
-        gctx.textBaseline = "middle";
-        gctx.fillText(String(idx + 1), sx * scale, sy * scale + 0.5);
-        gctx.restore();
-      });
+      if (!state.hgShowGuide && !step) return;
+      gctx.save();
+      gctx.fillStyle = "rgba(124, 92, 191, 0.22)";
+      gctx.font = "700 182px 'Noto Sans KR', sans-serif";
+      gctx.textAlign = "center";
+      gctx.textBaseline = "middle";
+      gctx.fillText(syl, 130, 138);
+      gctx.restore();
     }
 
-    renderSylGuide();
+    renderSylGuide(0);
 
     let drawing = false;
     function getPos(e) {
@@ -1251,7 +1147,7 @@
       drawing = true;
       const [x, y] = getPos(e);
       dctx.strokeStyle = document.documentElement.getAttribute("data-theme") === "dark" ? "#f5f3fa" : "#181622";
-      dctx.lineWidth = 8.5;
+      dctx.lineWidth = 10;
       dctx.lineCap = "round";
       dctx.lineJoin = "round";
       dctx.beginPath();
@@ -1277,14 +1173,22 @@
     document.getElementById("sylAnimBtn").onclick = () => {
       timers.forEach(clearTimeout);
       timers = [];
-      comp.strokes.forEach((_, i) => { timers.push(setTimeout(() => renderSylGuide(i), i * 520)); });
-      timers.push(setTimeout(() => renderSylGuide(), comp.strokes.length * 520 + 250));
+      const steps = dp ? [1, 2, 3, 4] : (jong.idx ? [1, 2, 3] : [1, 2]);
+      steps.forEach((st, i) => { timers.push(setTimeout(() => renderSylGuide(st), i * 600)); });
+      timers.push(setTimeout(() => renderSylGuide(0), steps.length * 600 + 250));
     };
-    document.getElementById("sylSpeakBtn").onclick = () => speakText(cur.syl);
+    document.getElementById("sylSpeakBtn").onclick = () => speakText(syl);
     document.getElementById("sylGuideBtn").onclick = () => { state.hgShowGuide = !state.hgShowGuide; renderSyllableTracer(body, mod); };
     document.getElementById("sylClearBtn").onclick = () => dctx.clearRect(0, 0, 260, 260);
-    body.querySelectorAll("[data-rsyl]").forEach(btn => {
-      btn.onclick = () => { state.hgTraceSylChar = btn.dataset.rsyl; renderSyllableTracer(body, mod); };
+
+    body.querySelectorAll("[data-scho]").forEach(btn => {
+      btn.onclick = () => { state.hgTraceSyl.cho = Number(btn.dataset.scho); renderSyllableTracer(body, mod); };
+    });
+    body.querySelectorAll("[data-sjung]").forEach(btn => {
+      btn.onclick = () => { state.hgTraceSyl.jung = Number(btn.dataset.sjung); renderSyllableTracer(body, mod); };
+    });
+    body.querySelectorAll("[data-sjong]").forEach(btn => {
+      btn.onclick = () => { state.hgTraceSyl.jong = Number(btn.dataset.sjong); renderSyllableTracer(body, mod); };
     });
   }
 
