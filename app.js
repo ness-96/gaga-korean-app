@@ -506,16 +506,21 @@
   }
 
   // ==================== STAGE 0: HANGUL LESSON + SYLLABLE BUILDER + QUIZ ====================
+  // All 19 Korean initial consonants & 21 vowels (Unicode Hangul Jamo indices)
   const CHO_LIST = [
-    { ch: "ㄱ", idx: 0 }, { ch: "ㄴ", idx: 2 }, { ch: "ㄷ", idx: 3 }, { ch: "ㄹ", idx: 5 },
-    { ch: "ㅁ", idx: 6 }, { ch: "ㅂ", idx: 7 }, { ch: "ㅅ", idx: 9 }, { ch: "ㅇ", idx: 11 },
-    { ch: "ㅈ", idx: 12 }, { ch: "ㅊ", idx: 14 }, { ch: "ㅋ", idx: 15 }, { ch: "ㅌ", idx: 16 },
-    { ch: "ㅍ", idx: 17 }, { ch: "ㅎ", idx: 18 }
+    { ch: "ㄱ", idx: 0 }, { ch: "ㄲ", idx: 1 }, { ch: "ㄴ", idx: 2 }, { ch: "ㄷ", idx: 3 },
+    { ch: "ㄸ", idx: 4 }, { ch: "ㄹ", idx: 5 }, { ch: "ㅁ", idx: 6 }, { ch: "ㅂ", idx: 7 },
+    { ch: "ㅃ", idx: 8 }, { ch: "ㅅ", idx: 9 }, { ch: "ㅆ", idx: 10 }, { ch: "ㅇ", idx: 11 },
+    { ch: "ㅈ", idx: 12 }, { ch: "ㅉ", idx: 13 }, { ch: "ㅊ", idx: 14 }, { ch: "ㅋ", idx: 15 },
+    { ch: "ㅌ", idx: 16 }, { ch: "ㅍ", idx: 17 }, { ch: "ㅎ", idx: 18 }
   ];
   const JUNG_LIST = [
-    { ch: "ㅏ", idx: 0 }, { ch: "ㅑ", idx: 2 }, { ch: "ㅓ", idx: 4 }, { ch: "ㅕ", idx: 6 },
-    { ch: "ㅗ", idx: 8 }, { ch: "ㅛ", idx: 12 }, { ch: "ㅜ", idx: 13 }, { ch: "ㅠ", idx: 17 },
-    { ch: "ㅡ", idx: 18 }, { ch: "ㅣ", idx: 20 }
+    { ch: "ㅏ", idx: 0 }, { ch: "ㅐ", idx: 1 }, { ch: "ㅑ", idx: 2 }, { ch: "ㅒ", idx: 3 },
+    { ch: "ㅓ", idx: 4 }, { ch: "ㅔ", idx: 5 }, { ch: "ㅕ", idx: 6 }, { ch: "ㅖ", idx: 7 },
+    { ch: "ㅗ", idx: 8 }, { ch: "ㅘ", idx: 9 }, { ch: "ㅙ", idx: 10 }, { ch: "ㅚ", idx: 11 },
+    { ch: "ㅛ", idx: 12 }, { ch: "ㅜ", idx: 13 }, { ch: "ㅝ", idx: 14 }, { ch: "ㅞ", idx: 15 },
+    { ch: "ㅟ", idx: 16 }, { ch: "ㅠ", idx: 17 }, { ch: "ㅡ", idx: 18 }, { ch: "ㅢ", idx: 19 },
+    { ch: "ㅣ", idx: 20 }
   ];
   const JONG_LIST = [
     { ch: "∅", idx: 0 }, { ch: "ㄱ", idx: 1 }, { ch: "ㄴ", idx: 4 }, { ch: "ㄹ", idx: 8 },
