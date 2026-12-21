@@ -142,6 +142,7 @@
     hgTraceChar: null,
     hgShowGuide: true,
     hgBuilder: { cho: 0, jung: 0, jong: 0 },
+    hgTraceSyl: { cho: 0, jung: 0, jong: 21 }, // default: 강 (ㄱ + ㅏ + ㅇ)
     hgMissionIdx: 0,
     hgMissionStatus: null,
     pIdx: 0,
@@ -789,6 +790,10 @@
   }
 
   function renderHangulTracer(body, mod) {
+    if (mod.builderMode === "batchim") {
+      renderSyllableTracer(body, mod);
+      return;
+    }
     const strokesMap = window.HANGUL_STROKES || {};
     const allItems = mod.sections && mod.sections.length ? mod.sections.flatMap(s => s.items) : mod.items;
     let traceable = allItems.filter(it => strokesMap[it.char]);
@@ -951,6 +956,162 @@
         state.hgTraceChar = btn.dataset.tchar;
         renderHangulTracer(body, mod);
       };
+    });
+  }
+
+  const DOUBLE_PARTS = {
+    "ㄳ": ["ㄱ", "ㅅ"], "ㄵ": ["ㄴ", "ㅈ"], "ㄶ": ["ㄴ", "ㅎ"], "ㄺ": ["ㄹ", "ㄱ"],
+    "ㄻ": ["ㄹ", "ㅁ"], "ㄼ": ["ㄹ", "ㅂ"], "ㄽ": ["ㄹ", "ㅅ"], "ㄾ": ["ㄹ", "ㅌ"],
+    "ㄿ": ["ㄹ", "ㅍ"], "ㅀ": ["ㄹ", "ㅎ"], "ㅄ": ["ㅂ", "ㅅ"]
+  };
+
+  function renderSyllableTracer(body, mod) {
+    const ts = state.hgTraceSyl;
+    const cho = CHO_LIST[ts.cho] || CHO_LIST[0];
+    const jung = JUNG_LIST[ts.jung] || JUNG_LIST[0];
+    const jong = JONG_LIST.find(x => x.idx === ts.jong) || JONG_SINGLE[0];
+    const syl = String.fromCharCode(0xAC00 + (cho.idx * 21 + jung.idx) * 28 + jong.idx);
+
+    const dp = DOUBLE_PARTS[jong.ch];
+    const orderRule = dp
+      ? `① ${cho.ch} → ② ${jung.ch} → ③ ${dp[0]} → ④ ${dp[1]}  (= ${syl})`
+      : jong.idx
+        ? `① ${cho.ch} → ② ${jung.ch} → ③ ${jong.ch}  (= ${syl})`
+        : `① ${cho.ch} → ② ${jung.ch}  (= ${syl})`;
+
+    body.innerHTML = `
+      <div class="trace-wrap">
+        <div class="trace-stage" style="margin-bottom:16px;">
+          <div class="trace-rule">${esc(orderRule)}</div>
+          <div class="trace-canvas-box">
+            <canvas id="sylGuideCanvas" width="260" height="260"></canvas>
+            <canvas id="sylDrawCanvas" width="260" height="260"></canvas>
+          </div>
+          <div class="trace-actions">
+            <button class="play-main-btn" id="sylAnimBtn">${t().hgAnimBtn}</button>
+            <button class="mini-btn" id="sylSpeakBtn">🔊 ${esc(syl)}</button>
+            <button class="mini-btn ${state.hgShowGuide ? "active" : ""}" id="sylGuideBtn">${t().hgGuideBtn}</button>
+            <button class="mini-btn" id="sylClearBtn">${t().hgClearBtn}</button>
+          </div>
+        </div>
+
+        <div class="builder-row-lbl">${t().hgCons} (19)</div>
+        <div class="builder-keys">
+          ${CHO_LIST.map((c, i) => `<button class="b-key ${ts.cho === i ? "active" : ""}" data-scho="${i}">${c.ch}</button>`).join("")}
+        </div>
+        <div class="builder-row-lbl">${t().hgVow} (21)</div>
+        <div class="builder-keys">
+          ${JUNG_LIST.map((v, i) => `<button class="b-key ${ts.jung === i ? "active" : ""}" data-sjung="${i}">${v.ch}</button>`).join("")}
+        </div>
+        <div class="builder-row-lbl">${t().hgFin} (16)</div>
+        <div class="builder-keys">
+          ${JONG_SINGLE.map(f => `<button class="b-key ${ts.jong === f.idx ? "active" : ""}" data-sjong="${f.idx}">${f.ch}</button>`).join("")}
+        </div>
+        <div class="builder-row-lbl">${t().hgFinDouble} (11)</div>
+        <div class="builder-keys">
+          ${JONG_DOUBLE.map(f => `<button class="b-key ${ts.jong === f.idx ? "active" : ""}" data-sjong="${f.idx}">${f.ch}</button>`).join("")}
+        </div>
+      </div>
+    `;
+
+    const gcv = document.getElementById("sylGuideCanvas");
+    const dcv = document.getElementById("sylDrawCanvas");
+    const gctx = gcv.getContext("2d");
+    const dctx = dcv.getContext("2d");
+
+    function renderSylGuide(step) {
+      gctx.clearRect(0, 0, 260, 260);
+      // 2x2 writing grid
+      gctx.strokeStyle = "rgba(124, 92, 191, 0.16)";
+      gctx.lineWidth = 1;
+      gctx.setLineDash([4, 4]);
+      gctx.beginPath();
+      gctx.moveTo(130, 0); gctx.lineTo(130, 260);
+      gctx.moveTo(0, 130); gctx.lineTo(260, 130);
+      gctx.stroke();
+      gctx.setLineDash([]);
+
+      // Highlight zone during step animation
+      if (step === 1) {
+        gctx.fillStyle = "rgba(255, 112, 93, 0.16)";
+        gctx.fillRect(26, 20, 112, 128);
+      } else if (step === 2) {
+        gctx.fillStyle = "rgba(255, 112, 93, 0.16)";
+        gctx.fillRect(130, 20, 104, 136);
+      } else if (step === 3) {
+        gctx.fillStyle = "rgba(255, 112, 93, 0.18)";
+        gctx.fillRect(36, 152, dp ? 96 : 188, 86);
+      } else if (step === 4 && dp) {
+        gctx.fillStyle = "rgba(255, 112, 93, 0.18)";
+        gctx.fillRect(132, 152, 96, 86);
+      }
+
+      if (!state.hgShowGuide && !step) return;
+      gctx.save();
+      gctx.fillStyle = "rgba(124, 92, 191, 0.22)";
+      gctx.font = "700 182px 'Noto Sans KR', sans-serif";
+      gctx.textAlign = "center";
+      gctx.textBaseline = "middle";
+      gctx.fillText(syl, 130, 138);
+      gctx.restore();
+    }
+
+    renderSylGuide(0);
+
+    let drawing = false;
+    function getPos(e) {
+      const rect = dcv.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return [(cx - rect.left) * (260 / rect.width), (cy - rect.top) * (260 / rect.height)];
+    }
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const [x, y] = getPos(e);
+      dctx.strokeStyle = document.documentElement.getAttribute("data-theme") === "dark" ? "#f5f3fa" : "#181622";
+      dctx.lineWidth = 10;
+      dctx.lineCap = "round";
+      dctx.lineJoin = "round";
+      dctx.beginPath();
+      dctx.moveTo(x, y);
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const [x, y] = getPos(e);
+      dctx.lineTo(x, y);
+      dctx.stroke();
+    }
+    function endDraw() { drawing = false; }
+
+    dcv.addEventListener("mousedown", startDraw);
+    dcv.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    dcv.addEventListener("touchstart", startDraw, { passive: false });
+    dcv.addEventListener("touchmove", moveDraw, { passive: false });
+    dcv.addEventListener("touchend", endDraw);
+
+    let timers = [];
+    document.getElementById("sylAnimBtn").onclick = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      const steps = dp ? [1, 2, 3, 4] : (jong.idx ? [1, 2, 3] : [1, 2]);
+      steps.forEach((st, i) => { timers.push(setTimeout(() => renderSylGuide(st), i * 600)); });
+      timers.push(setTimeout(() => renderSylGuide(0), steps.length * 600 + 250));
+    };
+    document.getElementById("sylSpeakBtn").onclick = () => speakText(syl);
+    document.getElementById("sylGuideBtn").onclick = () => { state.hgShowGuide = !state.hgShowGuide; renderSyllableTracer(body, mod); };
+    document.getElementById("sylClearBtn").onclick = () => dctx.clearRect(0, 0, 260, 260);
+
+    body.querySelectorAll("[data-scho]").forEach(btn => {
+      btn.onclick = () => { state.hgTraceSyl.cho = Number(btn.dataset.scho); renderSyllableTracer(body, mod); };
+    });
+    body.querySelectorAll("[data-sjung]").forEach(btn => {
+      btn.onclick = () => { state.hgTraceSyl.jung = Number(btn.dataset.sjung); renderSyllableTracer(body, mod); };
+    });
+    body.querySelectorAll("[data-sjong]").forEach(btn => {
+      btn.onclick = () => { state.hgTraceSyl.jong = Number(btn.dataset.sjong); renderSyllableTracer(body, mod); };
     });
   }
 
