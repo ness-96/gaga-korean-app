@@ -590,10 +590,11 @@
           ${items.map(it => `
             <div class="hg-card">
               <div class="hg-top">
-                <div class="hg-glyph" data-hg-speak="${esc(it.read)}">${esc(it.char)}</div>
+                <div class="hg-glyph" style="${it.spoken ? "font-size:20px;" : ""}" data-hg-speak="${esc(it.read)}">${esc(it.char)}</div>
                 <div style="flex:1;">
+                  ${it.spoken ? `<div style="font-family:var(--font-ko);font-size:15px;font-weight:900;color:var(--primary);">→ ${esc(it.spoken)}</div>` : ""}
                   <div class="hg-phon">${esc(it.ipa)} · ${esc(it.rom)}</div>
-                  <div style="font-size:12px;color:var(--text-light);font-family:var(--font-ko);">${esc(it.read)}</div>
+                  ${!it.spoken ? `<div style="font-size:12px;color:var(--text-light);font-family:var(--font-ko);">${esc(it.read)}</div>` : ""}
                 </div>
                 <button class="mini-btn" data-hg-speak="${esc(it.read)}">🔊</button>
               </div>
@@ -623,9 +624,58 @@
     } else if (state.hgTab === "builder") {
       renderHangulBuilder(body, mod);
     } else {
-      // Hangul Sound Quiz
+      // Hangul Sound Quiz (or Phonology Pronunciation Quiz for 0-5)
       const list = mod.sections && mod.sections.length ? mod.sections.flatMap(s => s.items) : mod.items;
       const cur = list[state.pIdx % list.length];
+      if (mod.phonologyQuiz && cur.spoken) {
+        if (state.pState.qKey !== cur.char) {
+          const choices = shuffleArr([cur.spoken, ...(cur.distractors || [])]);
+          state.pState = { qKey: cur.char, opts: choices, picked: null };
+        }
+        const ps = state.pState;
+        body.innerHTML = `
+          <div class="practice-stage">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="pill">${(state.pIdx % list.length) + 1} / ${list.length}</span>
+              <span style="font-size:12.5px;color:var(--text-muted);">${esc(cur.ipa)}</span>
+            </div>
+            <div style="text-align:center;margin:12px 0 16px;">
+              <div style="font-family:var(--font-ko);font-size:34px;font-weight:900;margin-bottom:10px;">${esc(cur.char)}</div>
+              <button class="play-main-btn" id="hgQuizPlay">🔊 Listen</button>
+            </div>
+            <div class="grid-3">
+              ${ps.opts.map(o => {
+                let cls = "";
+                if (ps.picked) {
+                  if (o === cur.spoken) cls = "ok";
+                  else if (o === ps.picked) cls = "bad";
+                }
+                return `<button class="quiz-opt ${cls}" style="text-align:center;font-size:18px;font-weight:800;" data-hgopt="${esc(o)}" ${ps.picked ? "disabled" : ""}>${esc(o)}</button>`;
+              }).join("")}
+            </div>
+            ${ps.picked ? `
+              <div class="feedback-banner ${ps.picked === cur.spoken ? "ok" : "bad"}">
+                ${ps.picked === cur.spoken ? t().correctMsg : `${esc(cur.char)} → ${esc(cur.spoken)} ${esc(cur.ipa)}`}
+              </div>
+              <div style="font-size:13px;color:var(--text-muted);margin-top:8px;">💡 ${esc(L(cur.tip))}</div>
+              <div style="margin-top:12px;text-align:right;">
+                <button class="mini-btn active" id="hgQuizNext">${t().next}</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+        document.getElementById("hgQuizPlay").onclick = () => speakText(cur.read);
+        body.querySelectorAll("[data-hgopt]").forEach(btn => {
+          btn.onclick = () => {
+            ps.picked = btn.dataset.hgopt;
+            if (ps.picked === cur.spoken) { state.todayCount++; saveStore(); updateHeaderAndNav(); }
+            renderHangulLesson(root, hgId);
+          };
+        });
+        const nx = document.getElementById("hgQuizNext");
+        if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderHangulLesson(root, hgId); };
+        return;
+      }
       if (state.pState.qKey !== cur.char) {
         const others = shuffleArr(list.filter(x => x.char !== cur.char)).slice(0, 3);
         state.pState = { qKey: cur.char, opts: shuffleArr([cur, ...others]), picked: null };
