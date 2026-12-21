@@ -21,7 +21,8 @@
       dictHint: "Послушайте слово и введите его на хангыле.", dictPh: "Введите слово на корейском...",
       writeHint: "Напишите своё предложение с каждым словом (сохраняется автоматически).", writePh: "Ваше предложение на корейском...", refEx: "Пример", savedNote: "Сохранено",
       wrongSrs: "Неверно — добавлено в SRS для повторения!", correctMsg: "Верно! 🎉",
-      hgCardsTab: "🔤 Буквы", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Интерактивный конструктор слогов",
+      hgCardsTab: "🔤 Буквы", hgTraceTab: "✍️ Пропись", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Интерактивный конструктор слогов",
+      hgAnimBtn: "▶ Порядок штрихов", hgClearBtn: "Очистить", hgGuideBtn: "Подсказка",
       hgCons: "Согласная (초성)", hgVow: "Гласная (중성)", hgFin: "Патчим (받침)", hgAiBtn: "🎙 Тренировка гласных →",
       hgQuizPrompt: "Послушайте звук и выберите правильную букву/слог:",
       playAll: "▶ Слушать синхронно", stop: "■ Стоп", toggleTr: "Перевод", clickHint: "Нажмите на любое слово для перевода или на строку для прослушивания.",
@@ -42,7 +43,8 @@
       dictHint: "Послухайте слово та введіть його хангилем.", dictPh: "Введіть слово корейською...",
       writeHint: "Напишіть власне речення з кожним словом (зберігається автоматично).", writePh: "Ваше речення корейською...", refEx: "Приклад", savedNote: "Збережено",
       wrongSrs: "Невірно — додано до SRS для повторення!", correctMsg: "Вірно! 🎉",
-      hgCardsTab: "🔤 Літери", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Інтерактивний конструктор складів",
+      hgCardsTab: "🔤 Літери", hgTraceTab: "✍️ Пропис", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Інтерактивний конструктор складів",
+      hgAnimBtn: "▶ Порядок штрихів", hgClearBtn: "Очистити", hgGuideBtn: "Підказка",
       hgCons: "Приголосний (초성)", hgVow: "Голосний (중성)", hgFin: "Патчим (받침)", hgAiBtn: "🎙 Тренування голосних →",
       hgQuizPrompt: "Послухайте звук і оберіть правильну літеру/склад:",
       playAll: "▶ Слухати синхронно", stop: "■ Стоп", toggleTr: "Переклад", clickHint: "Натисніть на будь-яке слово для перекладу або на рядок для прослуховування.",
@@ -63,7 +65,8 @@
       dictHint: "Listen to the word and type it in Hangul.", dictPh: "Type the Korean word...",
       writeHint: "Write your own sentence with each word (auto-saved).", writePh: "Write your Korean sentence...", refEx: "Reference", savedNote: "Saved",
       wrongSrs: "Missed — added to your SRS review queue!", correctMsg: "Correct! 🎉",
-      hgCardsTab: "🔤 Letters", hgQuizTab: "🎧 Sound Quiz", hgBuilderTitle: "Interactive Syllable Builder",
+      hgCardsTab: "🔤 Letters", hgTraceTab: "✍️ Trace & Write", hgQuizTab: "🎧 Sound Quiz", hgBuilderTitle: "Interactive Syllable Builder",
+      hgAnimBtn: "▶ Animate Strokes", hgClearBtn: "Clear", hgGuideBtn: "Guide",
       hgCons: "Consonant (초성)", hgVow: "Vowel (중성)", hgFin: "Final / Batchim (받침)", hgAiBtn: "🎙 Open Vowel Practice →",
       hgQuizPrompt: "Listen and pick the matching Hangul character:",
       playAll: "▶ Play Sync Audio", stop: "■ Stop", toggleTr: "Translation", clickHint: "Tap any word for instant meaning, or tap a line to listen.",
@@ -84,7 +87,8 @@
       dictHint: "발음을 듣고 한글로 정확하게 받아 써 보세요.", dictPh: "한국어 단어를 입력하세요...",
       writeHint: "배운 단어를 사용해 직접 나만의 문장을 써 보세요. (자동 저장)", writePh: "한국어 문장을 작성해 보세요...", refEx: "참고 예문", savedNote: "저장됨",
       wrongSrs: "오답 — SRS 복습함에 자동 추가되었어요!", correctMsg: "정답이에요! 🎉",
-      hgCardsTab: "🔤 글자 익히기", hgQuizTab: "🎧 듣기 퀴즈", hgBuilderTitle: "인터랙티브 한글 글자 조합기",
+      hgCardsTab: "🔤 글자 익히기", hgTraceTab: "✍️ 따라 쓰기", hgQuizTab: "🎧 듣기 퀴즈", hgBuilderTitle: "인터랙티브 한글 글자 조합기",
+      hgAnimBtn: "▶ 획순 보기", hgClearBtn: "지우기", hgGuideBtn: "가이드",
       hgCons: "초성 (자음)", hgVow: "중성 (모음)", hgFin: "종성 (받침)", hgAiBtn: "🎙 모음 발음 연습 열기 →",
       hgQuizPrompt: "소리를 듣고 알맞은 한글 글자를 고르세요:",
       playAll: "▶ 싱크 재생", stop: "■ 정지", toggleTr: "번역 보기", clickHint: "본문 속 단어를 클릭하면 뜻이 뜨고, 문장을 누르면 해당 구간을 들을 수 있어요.",
@@ -130,7 +134,9 @@
     srs: saved.srs || {}, // { wordKey: { word, ru, uk, en, ko, ex, due, box } }
     writing: saved.writing || {},
     practiceMode: "match", // match | cloze | scramble | dict | write
-    hgTab: "cards", // cards | quiz
+    hgTab: "cards", // cards | trace | quiz
+    hgTraceChar: null,
+    hgShowGuide: true,
     hgBuilder: { cho: 0, jung: 0, jong: 0 },
     pIdx: 0,
     pState: {},
@@ -219,9 +225,23 @@
       updateSyncHighlights();
       const lineEl = document.querySelector(`[data-line-idx="${idx}"]`);
       if (lineEl) lineEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      speakText(item.lines[idx].ko, () => {
-        if (!syncStopFlag) { idx++; nextLine(); }
-      });
+
+      const advance = () => { if (!syncStopFlag) { idx++; nextLine(); } };
+      const audio = new Audio(`audio/${item.id}_${idx}.mp3`);
+      audio.playbackRate = state.rate;
+      currentAudio = audio;
+      let done = false;
+      const finish = (failed) => {
+        if (done || syncStopFlag) return;
+        done = true;
+        if (currentAudio === audio) currentAudio = null;
+        if (failed) speakText(item.lines[idx].ko, advance);
+        else advance();
+      };
+      audio.onended = () => finish(false);
+      audio.onerror = () => finish(true);
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => finish(true));
     }
     nextLine();
   }
@@ -520,6 +540,7 @@
       ` : ""}
       <div class="tabs">
         <button class="tab-btn ${state.hgTab === "cards" ? "active" : ""}" data-hgtab="cards">${t().hgCardsTab}</button>
+        <button class="tab-btn ${state.hgTab === "trace" ? "active" : ""}" data-hgtab="trace">${t().hgTraceTab}</button>
         <button class="tab-btn ${state.hgTab === "quiz" ? "active" : ""}" data-hgtab="quiz">${t().hgQuizTab}</button>
       </div>
       <div id="hgBody"></div>
@@ -625,6 +646,8 @@
       body.querySelectorAll("[data-hg-speak]").forEach(el => {
         el.onclick = () => speakText(el.dataset.hgSpeak);
       });
+    } else if (state.hgTab === "trace") {
+      renderHangulTracer(body, mod);
     } else {
       // Hangul Sound Quiz
       const list = mod.sections && mod.sections.length ? mod.sections.flatMap(s => s.items) : mod.items;
@@ -674,6 +697,172 @@
       const nx = document.getElementById("hgQuizNext");
       if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderHangulLesson(root, hgId); };
     }
+  }
+
+  function renderHangulTracer(body, mod) {
+    const strokesMap = window.HANGUL_STROKES || {};
+    const allItems = mod.sections && mod.sections.length ? mod.sections.flatMap(s => s.items) : mod.items;
+    let traceable = allItems.filter(it => strokesMap[it.char]);
+    if (!traceable.length) {
+      traceable = Object.keys(strokesMap).slice(0, 14).map(ch => ({ char: ch, read: ch }));
+    }
+    if (!state.hgTraceChar || !traceable.some(x => x.char === state.hgTraceChar)) {
+      state.hgTraceChar = traceable[0].char;
+    }
+    const curItem = traceable.find(x => x.char === state.hgTraceChar) || traceable[0];
+    const info = strokesMap[curItem.char];
+
+    body.innerHTML = `
+      <div class="trace-wrap">
+        <div class="trace-picker">
+          ${traceable.map(it => `<button class="b-key ${it.char === curItem.char ? "active" : ""}" data-tchar="${esc(it.char)}">${esc(it.char)}</button>`).join("")}
+        </div>
+        <div class="trace-stage">
+          <div class="trace-rule">${esc(L(info.rule))}</div>
+          <div class="trace-canvas-box">
+            <canvas id="guideCanvas" width="260" height="260"></canvas>
+            <canvas id="drawCanvas" width="260" height="260"></canvas>
+          </div>
+          <div class="trace-actions">
+            <button class="play-main-btn" id="traceAnimBtn">${t().hgAnimBtn}</button>
+            <button class="mini-btn" id="traceSpeakBtn">🔊 ${esc(curItem.char)}</button>
+            <button class="mini-btn ${state.hgShowGuide ? "active" : ""}" id="traceGuideBtn">${t().hgGuideBtn}</button>
+            <button class="mini-btn" id="traceClearBtn">${t().hgClearBtn}</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const guideCv = document.getElementById("guideCanvas");
+    const drawCv = document.getElementById("drawCanvas");
+    const gctx = guideCv.getContext("2d");
+    const dctx = drawCv.getContext("2d");
+    const scale = 260 / 200;
+
+    function drawArrow(ctx, x1, y1, x2, y2, color) {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const len = 9;
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - len * Math.cos(ang - 0.5), y2 - len * Math.sin(ang - 0.5));
+      ctx.lineTo(x2 - len * Math.cos(ang + 0.5), y2 - len * Math.sin(ang + 0.5));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderGuide(highlightStrokeIdx) {
+      gctx.clearRect(0, 0, 260, 260);
+      // Crosshair grid
+      gctx.strokeStyle = "rgba(124, 92, 191, 0.16)";
+      gctx.lineWidth = 1;
+      gctx.setLineDash([4, 4]);
+      gctx.beginPath();
+      gctx.moveTo(130, 0); gctx.lineTo(130, 260);
+      gctx.moveTo(0, 130); gctx.lineTo(260, 130);
+      gctx.stroke();
+      gctx.setLineDash([]);
+
+      if (!state.hgShowGuide && highlightStrokeIdx === undefined) return;
+
+      info.strokes.forEach((pts, idx) => {
+        const isHi = idx === highlightStrokeIdx;
+        gctx.save();
+        gctx.strokeStyle = isHi ? "#ff705d" : "rgba(124, 92, 191, 0.32)";
+        gctx.lineWidth = isHi ? 14 : 12;
+        gctx.lineCap = "round";
+        gctx.lineJoin = "round";
+        gctx.beginPath();
+        pts.forEach(([x, y], pi) => {
+          if (pi === 0) gctx.moveTo(x * scale, y * scale);
+          else gctx.lineTo(x * scale, y * scale);
+        });
+        gctx.stroke();
+
+        // Direction arrow at end
+        if (pts.length >= 2) {
+          const pA = pts[pts.length - 2];
+          const pB = pts[pts.length - 1];
+          drawArrow(gctx, pA[0] * scale, pA[1] * scale, pB[0] * scale, pB[1] * scale, isHi ? "#ff705d" : "#7c5cbf");
+        }
+
+        // Numbered badge at stroke start
+        const [sx, sy] = pts[0];
+        gctx.fillStyle = isHi ? "#ff705d" : "#7c5cbf";
+        gctx.beginPath();
+        gctx.arc(sx * scale, sy * scale, 10, 0, Math.PI * 2);
+        gctx.fill();
+        gctx.fillStyle = "#ffffff";
+        gctx.font = "bold 11px sans-serif";
+        gctx.textAlign = "center";
+        gctx.textBaseline = "middle";
+        gctx.fillText(String(idx + 1), sx * scale, sy * scale + 0.5);
+        gctx.restore();
+      });
+    }
+
+    renderGuide();
+
+    // Pointer (mouse + touch) drawing
+    let drawing = false;
+    function getPos(e) {
+      const rect = drawCv.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return [(cx - rect.left) * (260 / rect.width), (cy - rect.top) * (260 / rect.height)];
+    }
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const [x, y] = getPos(e);
+      dctx.strokeStyle = "#181622";
+      if (document.documentElement.getAttribute("data-theme") === "dark") dctx.strokeStyle = "#f5f3fa";
+      dctx.lineWidth = 10;
+      dctx.lineCap = "round";
+      dctx.lineJoin = "round";
+      dctx.beginPath();
+      dctx.moveTo(x, y);
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const [x, y] = getPos(e);
+      dctx.lineTo(x, y);
+      dctx.stroke();
+    }
+    function endDraw() { drawing = false; }
+
+    drawCv.addEventListener("mousedown", startDraw);
+    drawCv.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    drawCv.addEventListener("touchstart", startDraw, { passive: false });
+    drawCv.addEventListener("touchmove", moveDraw, { passive: false });
+    drawCv.addEventListener("touchend", endDraw);
+
+    // Animate stroke order step by step
+    let animTimers = [];
+    document.getElementById("traceAnimBtn").onclick = () => {
+      animTimers.forEach(clearTimeout);
+      animTimers = [];
+      info.strokes.forEach((_, idx) => {
+        animTimers.push(setTimeout(() => renderGuide(idx), idx * 650));
+      });
+      animTimers.push(setTimeout(() => renderGuide(), info.strokes.length * 650 + 300));
+    };
+    document.getElementById("traceSpeakBtn").onclick = () => speakText(curItem.read || curItem.char);
+    document.getElementById("traceGuideBtn").onclick = () => {
+      state.hgShowGuide = !state.hgShowGuide;
+      renderHangulTracer(body, mod);
+    };
+    document.getElementById("traceClearBtn").onclick = () => dctx.clearRect(0, 0, 260, 260);
+    body.querySelectorAll("[data-tchar]").forEach(btn => {
+      btn.onclick = () => {
+        state.hgTraceChar = btn.dataset.tchar;
+        renderHangulTracer(body, mod);
+      };
+    });
   }
 
   function renderLesson(root, lessonId) {
