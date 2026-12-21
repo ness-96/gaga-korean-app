@@ -564,7 +564,7 @@
       ` : ""}
       <div class="tabs">
         <button class="tab-btn ${state.hgTab === "cards" ? "active" : ""}" data-hgtab="cards">${t().hgCardsTab}</button>
-        <button class="tab-btn ${state.hgTab === "trace" ? "active" : ""}" data-hgtab="trace">${t().hgTraceTab}</button>
+        ${!mod.hideTrace ? `<button class="tab-btn ${state.hgTab === "trace" ? "active" : ""}" data-hgtab="trace">${t().hgTraceTab}</button>` : ""}
         ${mod.builderMode ? `<button class="tab-btn ${state.hgTab === "builder" ? "active" : ""}" data-hgtab="builder">${t().hgBuilderTab}</button>` : ""}
         <button class="tab-btn ${state.hgTab === "quiz" ? "active" : ""}" data-hgtab="quiz">${t().hgQuizTab}</button>
       </div>
