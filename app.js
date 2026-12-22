@@ -13,7 +13,7 @@
       navHome: "Главная", navCourses: "Курсы", navMedia: "Чтение·Подкаст", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, подкастов и 6-го уровня по стандарту NIKL.",
       dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение · Подкаст · Культура",
-      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", fcTab: "Карточки", practiceTab: "🎯 Практика (5)", readingTab: "📖 Чтение",
+      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", grammarTab: "📘 Грамматика", fcTab: "Карточки", practiceTab: "🎯 Практика (5)", readingTab: "📖 Чтение",
       pmMatch: "⚡ Пары", pmCloze: "🧩 Пропуск", pmScramble: "🔀 Порядок слов", pmDict: "✍️ Диктант", pmWrite: "📝 Свои фразы",
       check: "Проверить", next: "Далее →", reset: "Сбросить", hint: "Подсказка",
       matchHint: "Соедините корейские слова с переводом.", matchDone: "Отлично! Все пары найдены!",
@@ -36,7 +36,7 @@
       navHome: "Головна", navCourses: "Курси", navMedia: "Читання·Подкаст", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейська крок за кроком", heroDesc: "Від фонетики з AI до міфів, подкастів і 6-го рівня за стандартом NIKL.",
       dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання · Подкаст · Культура",
-      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", fcTab: "Картки", practiceTab: "🎯 Практика (5)", readingTab: "📖 Читання",
+      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", grammarTab: "📘 Граматика", fcTab: "Картки", practiceTab: "🎯 Практика (5)", readingTab: "📖 Читання",
       pmMatch: "⚡ Пари", pmCloze: "🧩 Пропуск", pmScramble: "🔀 Порядок слів", pmDict: "✍️ Диктант", pmWrite: "📝 Свої фрази",
       check: "Перевірити", next: "Далі →", reset: "Скинути", hint: "Підказка",
       matchHint: "З'єднайте корейські слова з перекладом.", matchDone: "Чудово! Усі пари знайдено!",
@@ -59,7 +59,7 @@
       navHome: "Home", navCourses: "Courses", navMedia: "Read·Pod", navCulture: "Culture", navReview: "Review",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Master Korean, Step by Step", heroDesc: "From AI pronunciation coaching to Korean myths, podcasts, and NIKL Levels 1–6.",
       dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reader · Podcast · Culture",
-      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", fcTab: "Flashcards", practiceTab: "🎯 Practice (5)", readingTab: "📖 Reading",
+      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", grammarTab: "📘 Grammar", fcTab: "Flashcards", practiceTab: "🎯 Practice (5)", readingTab: "📖 Reading",
       pmMatch: "⚡ Speed Match", pmCloze: "🧩 Fill Blank", pmScramble: "🔀 Sentence Order", pmDict: "✍️ Dictation", pmWrite: "📝 Writing",
       check: "Check", next: "Next →", reset: "Reset", hint: "Hint",
       matchHint: "Match each Korean word with its meaning.", matchDone: "Great job! All pairs matched!",
@@ -82,7 +82,7 @@
       navHome: "홈", navCourses: "커리큘럼", navMedia: "읽기·팟캐스트", navCulture: "문화", navReview: "SRS 복습",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "기초 발음부터 고급·문화까지", heroDesc: "국립국어원 1~6급 표준 자체 커리큘럼 + 신화·민담 읽기 + 팟캐스트 올인원.",
       dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "책읽기 · 팟캐스트 · 문화",
-      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", fcTab: "플래시카드", practiceTab: "🎯 연습 5종", readingTab: "📖 읽기 과제",
+      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", grammarTab: "📘 문법", fcTab: "플래시카드", practiceTab: "🎯 연습 5종", readingTab: "📖 읽기 과제",
       pmMatch: "⚡ 스피드 매칭", pmCloze: "🧩 예문 빈칸", pmScramble: "🔀 문장 배열", pmDict: "✍️ 받아쓰기", pmWrite: "📝 한 줄 쓰기",
       check: "정답 확인", next: "다음 →", reset: "다시", hint: "힌트",
       matchHint: "왼쪽 한국어 단어와 오른쪽 뜻을 빠르게 연결하세요.", matchDone: "완료! 모든 짝을 맞혔어요!",
@@ -1339,7 +1339,8 @@
     root.innerHTML = `
       <div class="section-title"><h2>${esc(L(lesson.title))}</h2></div>
       <div class="tabs">
-        <button class="tab-btn ${state.lessonTab === "words" ? "active" : ""}" data-ltab="words">${t().wordsTab}</button>
+        <button class="tab-btn ${state.lessonTab === "words" ? "active" : ""}" data-ltab="words">${t().wordsTab} (${lesson.words.length})</button>
+        <button class="tab-btn ${state.lessonTab === "grammar" ? "active" : ""}" data-ltab="grammar">${t().grammarTab} (${lesson.grammar.length})</button>
         <button class="tab-btn ${state.lessonTab === "fc" ? "active" : ""}" data-ltab="fc">${t().fcTab}</button>
         <button class="tab-btn ${state.lessonTab === "practice" ? "active" : ""}" data-ltab="practice">${t().practiceTab}</button>
         ${lesson.reading ? `<button class="tab-btn ${state.lessonTab === "reading" ? "active" : ""}" data-ltab="reading">${t().readingTab}</button>` : ""}
@@ -1358,15 +1359,14 @@
     const body = document.getElementById("lessonBody");
     if (state.lessonTab === "words") {
       body.innerHTML = `
-        <div class="grammar-box">
-          <div style="font-weight:800;margin-bottom:6px;">📘 ${t().grammar}</div>
-          ${lesson.grammar.map(g => `
-            <div class="grammar-item">
-              <div class="grammar-pat">${esc(g.pattern)}</div>
-              <div class="grammar-desc">${esc(L(g.desc))}</div>
-              <div class="grammar-ex">예: ${esc(g.ex)}</div>
-            </div>
-          `).join("")}
+        <div class="grammar-box clickable" id="jumpGrammarBox" style="cursor:pointer;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <span style="font-weight:800;">📘 ${t().grammar} (${lesson.grammar.length})</span>
+            <span class="pill">${t().open}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${lesson.grammar.map(g => `<span class="pill" style="font-family:var(--font-ko);">${esc(g.pattern)}</span>`).join("")}
+          </div>
         </div>
         <div class="grid-2">
           ${lesson.words.map(w => {
@@ -1399,6 +1399,8 @@
           }).join("")}
         </div>
       `;
+      const jumpG = document.getElementById("jumpGrammarBox");
+      if (jumpG) jumpG.onclick = () => { state.lessonTab = "grammar"; renderLesson(root, lessonId); };
       body.querySelectorAll("[data-speak-txt]").forEach(el => {
         el.onclick = () => playWordAudio(el.dataset.speakId, el.dataset.speakTxt);
       });
@@ -1407,6 +1409,38 @@
           const w = lesson.words.find(x => x.id === el.dataset.srsWord);
           if (w) { addToSRS({ word: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko, ex: w.ex }); renderLesson(root, lessonId); }
         };
+      });
+    } else if (state.lessonTab === "grammar") {
+      body.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          ${lesson.grammar.map((g, gi) => {
+            const tr1 = g.exTr && state.lang !== "ko" ? (g.exTr[state.lang] || g.exTr.ru || "") : "";
+            const tr2 = g.ex2Tr && state.lang !== "ko" ? (g.ex2Tr[state.lang] || g.ex2Tr.ru || "") : "";
+            return `
+              <div class="card">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                  <span class="pill">0${gi + 1}</span>
+                  <div style="font-family:var(--font-ko);font-size:18px;font-weight:800;color:var(--primary);">${esc(g.pattern)}</div>
+                </div>
+                <div style="font-size:14px;line-height:1.55;margin-bottom:8px;">${esc(L(g.desc))}</div>
+                ${g.form ? `<div style="font-size:12.5px;color:var(--text-muted);background:var(--surface-2);padding:8px 10px;border-radius:10px;margin-bottom:10px;">🧩 ${esc(L(g.form))}</div>` : ""}
+                <div class="word-ex-box" style="margin-bottom:${g.ex2 ? "8px" : "0"};">
+                  <div class="word-ex-ko" style="cursor:pointer;" data-gspeak="${esc(g.ex)}">🔊 ${esc(g.ex)}</div>
+                  ${tr1 ? `<div class="word-ex-tr">${esc(tr1)}</div>` : ""}
+                </div>
+                ${g.ex2 ? `
+                  <div class="word-ex-box">
+                    <div class="word-ex-ko" style="cursor:pointer;" data-gspeak="${esc(g.ex2)}">🔊 ${esc(g.ex2)}</div>
+                    ${tr2 ? `<div class="word-ex-tr">${esc(tr2)}</div>` : ""}
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+      body.querySelectorAll("[data-gspeak]").forEach(el => {
+        el.onclick = () => speakText(el.dataset.gspeak);
       });
     } else if (state.lessonTab === "fc") {
       const w = lesson.words[state.fcIdx % lesson.words.length];
