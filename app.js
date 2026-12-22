@@ -127,6 +127,8 @@
     rate: saved.rate || 1.0,
     nav: window.location.hash === "#foundation" ? "courses" : "home", // home | courses | media | culture | review
     subView: window.location.hash === "#foundation" ? { type: "stage", id: "foundation" } : null, // null | { type: 'stage', id } | { type: 'lesson', id } | { type: 'mediaItem', id } | { type: 'cultureItem', id }
+    activeStageId: "beginner",
+    subLevel: { beginner: 1, intermediate: 1, advanced: 1 },
     lessonTab: "words",
     mediaFilter: "all",
     showTrans: true,
@@ -171,6 +173,50 @@
   function t() { return UI[state.lang] || UI.ru; }
   function L(obj) { return obj ? (obj[state.lang] || obj.ru || obj.ko || "") : ""; }
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  const SUB_LEVEL_META = {
+    beginner: {
+      1: { label: { ru: "Начальный 1 (ур. 1)", uk: "Початковий 1 (рів. 1)", en: "Beginner 1 (Lv. 1)", ko: "초급 1 (1급)" }, range: "1~12과", get: () => window.GAGA_BEGINNER1 || [] },
+      2: { label: { ru: "Начальный 2 (ур. 2)", uk: "Початковий 2 (рів. 2)", en: "Beginner 2 (Lv. 2)", ko: "초급 2 (2급)" }, range: "1~12과", get: () => window.GAGA_BEGINNER2 || [] }
+    },
+    intermediate: {
+      1: { label: { ru: "Средний 1 (ур. 3)", uk: "Середній 1 (рів. 3)", en: "Intermediate 1 (Lv. 3)", ko: "중급 1 (3급)" }, range: "1~12과", get: () => window.GAGA_INTERMEDIATE1 || [] },
+      2: { label: { ru: "Средний 2 (ур. 4)", uk: "Середній 2 (рів. 4)", en: "Intermediate 2 (Lv. 4)", ko: "중급 2 (4급)" }, range: "1~12과", get: () => window.GAGA_INTERMEDIATE2 || [] }
+    },
+    advanced: {
+      1: { label: { ru: "Продвинутый 1 (ур. 5)", uk: "Просунутий 1 (рів. 5)", en: "Advanced 1 (Lv. 5)", ko: "고급 1 (5급)" }, range: "1~10과", get: () => window.GAGA_ADVANCED1 || [] },
+      2: { label: { ru: "Продвинутый 2 (ур. 6)", uk: "Просунутий 2 (рів. 6)", en: "Advanced 2 (Lv. 6)", ko: "고급 2 (6급)" }, range: "1~10과", get: () => window.GAGA_ADVANCED2 || [] }
+    }
+  };
+
+  function getCourseLessons(stageId, subNum) {
+    const meta = SUB_LEVEL_META[stageId];
+    return meta && meta[subNum] ? meta[subNum].get() : [];
+  }
+
+  function allCurriculumLessons() {
+    return [
+      ...(window.GAGA_BEGINNER1 || []),
+      ...(window.GAGA_BEGINNER2 || []),
+      ...(window.GAGA_INTERMEDIATE1 || []),
+      ...(window.GAGA_INTERMEDIATE2 || []),
+      ...(window.GAGA_ADVANCED1 || []),
+      ...(window.GAGA_ADVANCED2 || [])
+    ];
+  }
+
+  function findStageForLesson(lessonId) {
+    for (const stageId of ["beginner", "intermediate", "advanced"]) {
+      for (const sub of [1, 2]) {
+        if (getCourseLessons(stageId, sub).some(l => l.id === lessonId)) {
+          state.activeStageId = stageId;
+          state.subLevel[stageId] = sub;
+          return stageId;
+        }
+      }
+    }
+    return state.activeStageId || "beginner";
+  }
 
   function showToast(msg) {
     const el = document.getElementById("toast");
@@ -377,9 +423,7 @@
           <div class="card stage-card clickable" data-open-stage="${s.id}">
             <div class="stage-card-head">
               <span class="pill">${L(s.badge)}</span>
-              <span class="pill ${s.id === "foundation" || s.id === "beginner" ? "green" : "gray"}">
-                ${s.id === "foundation" || s.id === "beginner" ? "LIVE" : t().soon}
-              </span>
+              <span class="pill green">LIVE</span>
             </div>
             <h3>${L(s.title)}</h3>
             <p>${L(s.desc)}</p>
@@ -473,12 +517,25 @@
       return;
     }
 
-    if (stageId === "beginner") {
-      const lessons = window.GAGA_BEGINNER1;
+    if (SUB_LEVEL_META[stageId]) {
+      state.activeStageId = stageId;
+      const curSub = state.subLevel[stageId] || 1;
+      const meta = SUB_LEVEL_META[stageId];
+      const lessons = getCourseLessons(stageId, curSub);
+      const stageTabs = window.GAGA_CURRICULUM.stages;
       root.innerHTML = `
+        <div class="tabs" style="margin-bottom:10px;">
+          ${stageTabs.map(s => `
+            <button class="tab-btn ${s.id === stageId ? "active" : ""}" data-switch-stage="${s.id}">${esc(L(s.badge))}</button>
+          `).join("")}
+        </div>
         <div class="section-title">
           <h2>${L(stage.title)}</h2>
-          <span class="section-sub">초급 1 (1~12과)</span>
+          <span class="pill green">LIVE · ${lessons.length}</span>
+        </div>
+        <div class="tabs" style="margin-bottom:14px;">
+          <button class="tab-btn ${curSub === 1 ? "active" : ""}" data-sub-level="1">${esc(L(meta[1].label))} · ${meta[1].range}</button>
+          <button class="tab-btn ${curSub === 2 ? "active" : ""}" data-sub-level="2">${esc(L(meta[2].label))} · ${meta[2].range}</button>
         </div>
         ${lessons.map(l => `
           <div class="lesson-row ${l.status}" ${l.status === "live" ? `data-open-lesson="${l.id}"` : ""}>
@@ -490,6 +547,19 @@
           </div>
         `).join("")}
       `;
+      root.querySelectorAll("[data-switch-stage]").forEach(btn => {
+        btn.onclick = () => {
+          state.activeStageId = btn.dataset.switchStage;
+          state.subView = { type: "stage", id: btn.dataset.switchStage };
+          render();
+        };
+      });
+      root.querySelectorAll("[data-sub-level]").forEach(btn => {
+        btn.onclick = () => {
+          state.subLevel[stageId] = Number(btn.dataset.subLevel);
+          renderStageDetail(root, stageId);
+        };
+      });
       root.querySelectorAll("[data-open-lesson]").forEach(el => {
         el.onclick = () => {
           state.subView = { type: "lesson", id: el.dataset.openLesson };
@@ -499,18 +569,6 @@
       });
       return;
     }
-
-    // Intermediate / Advanced Roadmap Preview
-    root.innerHTML = `
-      <div class="section-title"><h2>${L(stage.title)}</h2><span class="pill gray">${t().soon}</span></div>
-      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">${L(stage.desc)}</p>
-      ${(stage.roadmap || []).map(item => `
-        <div class="lesson-row soon">
-          <div class="lesson-title">${esc(item)}</div>
-          <span class="pill gray">${t().soon}</span>
-        </div>
-      `).join("")}
-    `;
   }
 
   // ==================== STAGE 0: HANGUL LESSON + SYLLABLE BUILDER + QUIZ ====================
@@ -1193,7 +1251,7 @@
   }
 
   function renderLesson(root, lessonId) {
-    const lesson = window.GAGA_BEGINNER1.find(l => l.id === lessonId);
+    const lesson = allCurriculumLessons().find(l => l.id === lessonId);
     if (!lesson) return;
 
     root.innerHTML = `
@@ -1303,8 +1361,8 @@
       lines: rd.lines,
       glossary: {}
     };
-    // Build automatic dictionary lookup from all Beginner 1 words
-    (window.GAGA_BEGINNER1 || []).forEach(l => {
+    // Build automatic dictionary lookup from all curriculum words (Levels 1~6)
+    allCurriculumLessons().forEach(l => {
       (l.words || []).forEach(w => {
         mediaLike.glossary[w.word] = { base: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko };
       });
@@ -1879,7 +1937,7 @@
     }
 
     if (state.nav === "home") renderHome(root);
-    else if (state.nav === "courses") renderStageDetail(root, "beginner");
+    else if (state.nav === "courses") renderStageDetail(root, state.activeStageId || "beginner");
     else if (state.nav === "media") renderMediaList(root);
     else if (state.nav === "culture") renderCulture(root);
     else if (state.nav === "review") renderReview(root);
@@ -1889,7 +1947,7 @@
   document.getElementById("brandHomeBtn").onclick = () => { stopAudio(); state.nav = "home"; state.subView = null; render(); };
   document.getElementById("backBtn").onclick = () => {
     stopAudio();
-    if (state.subView && state.subView.type === "lesson") state.subView = { type: "stage", id: "beginner" };
+    if (state.subView && state.subView.type === "lesson") state.subView = { type: "stage", id: findStageForLesson(state.subView.id) };
     else if (state.subView && state.subView.type === "hangul") state.subView = { type: "stage", id: "foundation" };
     else state.subView = null;
     render();

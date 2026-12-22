@@ -31,7 +31,7 @@ window.GAGA_CURRICULUM = {
         ko: "국립국어원 1~2급 표준 어휘 710단어 · 24개 자체 단원(자기소개~일상·여행·취미)."
       },
       targetWords: 710,
-      liveLessons: 2,
+      liveLessons: 24,
       totalLessons: 24
     },
     {
@@ -45,7 +45,7 @@ window.GAGA_CURRICULUM = {
         ko: "국립국어원 3~4급 표준 어휘 820단어 · 직장·관계·사회·관용어 및 뉘앙스 비교."
       },
       targetWords: 820,
-      liveLessons: 0,
+      liveLessons: 24,
       totalLessons: 24,
       roadmap: [
         "3급 1과. 한국 생활 적응기", "3급 2과. 대인관계와 소통", "3급 3과. 성격과 습관", "3급 4과. 건강 관리와 스트레스",
@@ -64,7 +64,7 @@ window.GAGA_CURRICULUM = {
         ko: "국립국어원 5~6급 표준 어휘 780단어 · 시사·경제·철학·한자어 어근 및 논설 표현."
       },
       targetWords: 780,
-      liveLessons: 0,
+      liveLessons: 20,
       totalLessons: 20,
       roadmap: [
         "5급 1과. 사회 갈등과 합의", "5급 2과. 경제 지표와 산업", "5급 4과. 저출산·고령화 사회",
