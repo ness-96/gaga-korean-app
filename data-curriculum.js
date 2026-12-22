@@ -30,7 +30,7 @@ window.GAGA_CURRICULUM = {
         en: "710 NIKL-standard words across 24 original lessons: introductions, food, shopping, transit, and daily life.",
         ko: "국립국어원 1~2급 표준 어휘 710단어 · 24개 자체 단원(자기소개~일상·여행·취미)."
       },
-      targetWords: 710,
+      targetWords: 558,
       liveLessons: 24,
       totalLessons: 24
     },
@@ -44,7 +44,7 @@ window.GAGA_CURRICULUM = {
         en: "820 NIKL-standard words (Levels 3–4): career, relationships, media, environment, and synonym nuance.",
         ko: "국립국어원 3~4급 표준 어휘 820단어 · 직장·관계·사회·관용어 및 뉘앙스 비교."
       },
-      targetWords: 820,
+      targetWords: 531,
       liveLessons: 24,
       totalLessons: 24,
       roadmap: [
@@ -63,7 +63,7 @@ window.GAGA_CURRICULUM = {
         en: "780 NIKL-standard words (Levels 5–6): economy, law, philosophy, Hanja roots, idioms, and formal writing.",
         ko: "국립국어원 5~6급 표준 어휘 780단어 · 시사·경제·철학·한자어 어근 및 논설 표현."
       },
-      targetWords: 780,
+      targetWords: 440,
       liveLessons: 20,
       totalLessons: 20,
       roadmap: [
