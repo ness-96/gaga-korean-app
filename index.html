@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
   <div class="app-container" id="app">
@@ -26,6 +26,8 @@
         <div class="streak-pill" id="streakPill" title="Daily Streak">
           <span>🔥</span><span id="streakCount">1</span>
         </div>
+        <button class="icon-btn" id="searchBtn" title="Search Vocabulary & Grammar">🔍</button>
+        <button class="icon-btn" id="fontBtn" title="Korean Font Size">가+</button>
         <button class="icon-btn" id="speedBtn" title="Audio Speed">1.0x</button>
         <button class="icon-btn" id="themeBtn" title="Toggle Theme">🌙</button>
         <div class="lang-wrap">
@@ -72,6 +74,17 @@
   <!-- Floating Word Popover for Reader & Podcast -->
   <div class="word-popover hidden" id="wordPopover" role="dialog" aria-live="polite"></div>
 
+  <!-- Global Search Modal (All 1,529 Words & 272 Grammar Patterns) -->
+  <div class="search-modal hidden" id="searchModal" role="dialog" aria-modal="true">
+    <div class="search-dialog">
+      <div class="search-head">
+        <input type="search" id="globalSearchInput" class="search-input" autocomplete="off" placeholder="🔍 검색..." />
+        <button class="icon-btn" id="closeSearchBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast hidden" id="toast"></div>
 
@@ -100,6 +113,6 @@
   <script src="data-grammar-ext-a2.js?v=25"></script>
   <script src="data-reader-podcast.js?v=3"></script>
   <script src="data-culture.js?v=3"></script>
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=27"></script>
 </body>
 </html>

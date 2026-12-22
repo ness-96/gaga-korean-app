@@ -20,6 +20,11 @@
       gBuildHint: "Соберите корейское предложение, используя указанную грамматику:",
       gWriteHint: "Составьте своё предложение с каждой грамматикой урока (сохраняется автоматически):",
       gDoneTitle: "Практика грамматики завершена! 🎉", gScore: "Результат", gRetry: "Пройти ещё раз",
+      resumeTitle: "Продолжить обучение", resumeBtn: "Продолжить →",
+      ltTitle: "1-минутный тест уровня", ltSub: "Узнайте, с какого уровня лучше начать", ltBtn: "Пройти →",
+      hideMeaning: "🙈 Скрыть перевод", showMeaning: "👁 Показать перевод", autoPlayVocab: "▶ Слушать всё", stopAuto: "■ Стоп",
+      searchPh: "🔍 Поиск среди 1 529 слов и 272 грамматик...", searchEmpty: "Введите слово или грамматику (KR / RU / UK / EN)", searchNoHit: "Ничего не найдено",
+      compareTitle: "⚖️ Не путайте", readingHlHint: "Оранжевым выделены слова этого урока.",
       pmMatch: "⚡ Пары", pmCloze: "🧩 Пропуск", pmScramble: "🔀 Порядок слов", pmDict: "✍️ Диктант", pmWrite: "📝 Свои фразы",
       check: "Проверить", next: "Далее →", reset: "Сбросить", hint: "Подсказка",
       matchHint: "Соедините корейские слова с переводом.", matchDone: "Отлично! Все пары найдены!",
@@ -49,6 +54,11 @@
       gBuildHint: "Зберіть корейське речення, використовуючи вказану граматику:",
       gWriteHint: "Складіть власне речення з кожною граматикою уроку (зберігається автоматично):",
       gDoneTitle: "Практику граматики завершено! 🎉", gScore: "Результат", gRetry: "Пройти ще раз",
+      resumeTitle: "Продовжити навчання", resumeBtn: "Продовжити →",
+      ltTitle: "1-хвилинний тест рівня", ltSub: "Дізнайтеся, з якого рівня краще почати", ltBtn: "Пройти →",
+      hideMeaning: "🙈 Сховати переклад", showMeaning: "👁 Показати переклад", autoPlayVocab: "▶ Слухати все", stopAuto: "■ Стоп",
+      searchPh: "🔍 Пошук серед 1 529 слів і 272 граматик...", searchEmpty: "Введіть слово або граматику (KR / RU / UK / EN)", searchNoHit: "Нічого не знайдено",
+      compareTitle: "⚖️ Не плутайте", readingHlHint: "Помаранчевим виділено слова цього уроку.",
       pmMatch: "⚡ Пари", pmCloze: "🧩 Пропуск", pmScramble: "🔀 Порядок слів", pmDict: "✍️ Диктант", pmWrite: "📝 Свої фрази",
       check: "Перевірити", next: "Далі →", reset: "Скинути", hint: "Підказка",
       matchHint: "З'єднайте корейські слова з перекладом.", matchDone: "Чудово! Усі пари знайдено!",
@@ -78,6 +88,11 @@
       gBuildHint: "Assemble the Korean sentence using the target grammar pattern:",
       gWriteHint: "Write your own Korean sentence for each grammar pattern (auto-saved):",
       gDoneTitle: "Grammar Practice Complete! 🎉", gScore: "Score", gRetry: "Try Again",
+      resumeTitle: "Continue Learning", resumeBtn: "Resume →",
+      ltTitle: "1-Min Level Test", ltSub: "Find your ideal starting level in 8 quick questions", ltBtn: "Start →",
+      hideMeaning: "🙈 Hide Meanings", showMeaning: "👁 Show Meanings", autoPlayVocab: "▶ Auto-Play All", stopAuto: "■ Stop",
+      searchPh: "🔍 Search 1,529 words & 272 grammar patterns...", searchEmpty: "Type any word or grammar (KR / EN / RU / UK)", searchNoHit: "No matches found",
+      compareTitle: "⚖️ Compare & Don't Confuse", readingHlHint: "Highlighted words are from this lesson's vocabulary.",
       pmMatch: "⚡ Speed Match", pmCloze: "🧩 Fill Blank", pmScramble: "🔀 Sentence Order", pmDict: "✍️ Dictation", pmWrite: "📝 Writing",
       check: "Check", next: "Next →", reset: "Reset", hint: "Hint",
       matchHint: "Match each Korean word with its meaning.", matchDone: "Great job! All pairs matched!",
@@ -107,6 +122,11 @@
       gBuildHint: "제시된 문법을 활용해 한국어 문장을 올바른 순서로 조립해 보세요:",
       gWriteHint: "각 문법을 사용해 나만의 한국어 문장을 직접 써 보세요 (자동 저장):",
       gDoneTitle: "문법 연습 완료! 🎉", gScore: "정답률", gRetry: "다시 풀기",
+      resumeTitle: "이어서 학습하기", resumeBtn: "계속하기 →",
+      ltTitle: "1분 레벨 테스트", ltSub: "8문항으로 나에게 딱 맞는 시작 급수 찾기", ltBtn: "테스트 →",
+      hideMeaning: "🙈 뜻 가리기", showMeaning: "👁 뜻 보기", autoPlayVocab: "▶ 전체 연속 듣기", stopAuto: "■ 정지",
+      searchPh: "🔍 1,529단어 · 272문법 통합 검색...", searchEmpty: "한국어·러시아어·우크라이나어·영어로 검색해 보세요", searchNoHit: "검색 결과가 없습니다",
+      compareTitle: "⚖️ 헷갈리는 문법 비교", readingHlHint: "주황색 밑줄은 이번 단원에서 배운 핵심 단어입니다.",
       pmMatch: "⚡ 스피드 매칭", pmCloze: "🧩 예문 빈칸", pmScramble: "🔀 문장 배열", pmDict: "✍️ 받아쓰기", pmWrite: "📝 한 줄 쓰기",
       check: "정답 확인", next: "다음 →", reset: "다시", hint: "힌트",
       matchHint: "왼쪽 한국어 단어와 오른쪽 뜻을 빠르게 연결하세요.", matchDone: "완료! 모든 짝을 맞혔어요!",
@@ -167,6 +187,14 @@
     mastered: new Set(saved.mastered || []),
     srs: saved.srs || {}, // { wordKey: { word, ru, uk, en, ko, ex, due, box } }
     writing: saved.writing || {},
+    lastLesson: saved.lastLesson || null, // { id, level, titleKo, tab }
+    lessonProgress: saved.lessonProgress || {}, // { [lessonId]: { words, grammar, practice, reading } }
+    fontScale: saved.fontScale || 1,
+    hideMeaning: false,
+    autoVocabRunning: false,
+    autoVocabIdx: -1,
+    ltIdx: 0,
+    ltScore: 0,
     practiceMode: "match", // match | cloze | scramble | dict | write
     hgTab: "cards", // cards | trace | builder | quiz
     hgPartIdx: 0,
@@ -193,7 +221,10 @@
         todayCount: state.todayCount,
         mastered: Array.from(state.mastered),
         srs: state.srs,
-        writing: state.writing
+        writing: state.writing,
+        lastLesson: state.lastLesson,
+        lessonProgress: state.lessonProgress,
+        fontScale: state.fontScale
       }));
     } catch (_) {}
   }
@@ -291,6 +322,8 @@
 
   function stopAudio() {
     syncStopFlag = true;
+    state.autoVocabRunning = false;
+    state.autoVocabIdx = -1;
     if (currentAudio) { try { currentAudio.pause(); } catch (_) {} currentAudio = null; }
     if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
     state.playingMediaId = null;
@@ -430,7 +463,44 @@
 
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.style.setProperty("--font-scale", String(state.fontScale || 1));
     document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+    const fb = document.getElementById("fontBtn");
+    if (fb) fb.textContent = state.fontScale > 1.15 ? "가++" : state.fontScale > 1.02 ? "가+" : state.fontScale < 0.96 ? "가-" : "가";
+  }
+
+  function markLessonProgress(lessonId, tabKey) {
+    if (!lessonId || !tabKey) return;
+    if (!state.lessonProgress[lessonId]) state.lessonProgress[lessonId] = {};
+    state.lessonProgress[lessonId][tabKey] = true;
+    saveStore();
+  }
+
+  function getLessonProgressPct(lessonId) {
+    const p = state.lessonProgress[lessonId];
+    if (!p) return 0;
+    const keys = ["words", "grammar", "practice", "reading"];
+    return Math.round((keys.filter(k => p[k]).length / keys.length) * 100);
+  }
+
+  // Curated confusable Korean grammar comparison tips
+  const GRAMMAR_COMPARE_TIPS = [
+    { match: "은/는", tip: { ru: "은/는 задаёт тему или контраст; 이/가 выделяет новое подлежащее.", uk: "은/는 задає тему або контраст; 이/가 виділяє новий підмет.", en: "은/는 marks topic or contrast; 이/가 introduces new focus/subject.", ko: "은/는은 화제·대조를, 이/가는 새로운 주어나 정보 강조를 나타냅니다." } },
+    { match: "이/가 (주격)", tip: { ru: "이/가 отвечает на «кто/что именно?», а 은/는 сравнивает темы.", uk: "이/가 відповідає на «хто/що саме?», а 은/는 порівнює теми.", en: "이/가 answers 'who/what specifically?', while 은/는 contrasts topics.", ko: "'누가/무엇이'에 답할 때는 이/가를, 대조할 때는 은/는을 씁니다." } },
+    { match: "아서/어서", tip: { ru: "아서/어서 нельзя с повелением (-세요/-읍시다), а (으)니까 — можно!", uk: "아서/어서 не вживається з наказом (-세요/-읍시다), а (으)니까 — можна!", en: "Never use 아서/어서 with commands (-세요/-자); use (으)니까 instead!", ko: "아서/어서 뒤에는 명령(-세요)·청유(-자)가 올 수 없고, (으)니까를 써야 합니다." } },
+    { match: "(으)니까", tip: { ru: "В отличие от 아서/어서, с (으)니까 можно использовать просьбы и советы (-세요).", uk: "На відміну від 아서/어서, з (으)니까 можна вживати прохання й поради (-세요).", en: "Unlike 아서/어서, (으)니까 pairs naturally with requests & suggestions (-세요).", ko: "아서/어서와 달리 (으)니까는 명령·청유(-세요, -(으)ㄹ까요?)와 함께 씁니다." } },
+    { match: "안 V", tip: { ru: "안 V = не хочу / не делаю (воля), а 못 V = не могу (обстоятельства).", uk: "안 V = не хочу / не роблю (воля), а 못 V = не можу (обставини).", en: "안 V = choose not to (will), while 못 V = unable to (ability/circumstance).", ko: "안 V는 의지적 부정, 못 V는 능력·상황 때문에 불가능함을 뜻합니다." } },
+    { match: "못 V", tip: { ru: "못 V = нет возможности/умения; 안 V = личное решение не делать.", uk: "못 V = немає змоги/вміння; 안 V = особисте рішення не робити.", en: "못 V = cannot due to ability/situation; 안 V = simply don't / won't.", ko: "능력이나 상황 때문에 못 할 때는 못 V, 안 하기로 한 것은 안 V입니다." } },
+    { match: "(으)려고", tip: { ru: "(으)려고 — личное намерение в 1-м лице; -기 위해서 — более широкая цель/польза.", uk: "(으)려고 — особистий намір; -기 위해서 — ширша мета/користь.", en: "(으)려고 is personal intention; -기 위해서 is broader purpose and works with commands.", ko: "(으)려고는 개인 의도, -기 위해서는 공식적·넓은 목적(명령문 가능)에 씁니다." } },
+    { match: "기 위해서", tip: { ru: "-기 위해서 сочетается с существительными (N을/를 위해서) и повелением, а -(으)려고 — нет.", uk: "-기 위해서 поєднується з іменниками (N을/를 위해서) та наказом, а -(으)려고 — ні.", en: "-기 위해서 works with nouns (N을/를 위해) & imperatives, unlike -(으)려고.", ko: "명사 뒤(N을 위해)나 명령문과 함께 쓸 때는 -(으)려고 대신 -기 위해서를 씁니다." } },
+    { match: "바람에", tip: { ru: "-는 바람에 — причина неожиданно плохого результата; N 덕분에 — положительного!", uk: "-는 바람에 — причина несподівано поганого результату; N 덕분에 — позитивного!", en: "-는 바람에 = unexpected negative cause; N 덕분에 = positive cause ('thanks to').", ko: "-는 바람에/-ㄴ 탓에는 부정적 결과에, N 덕분에/-ㄴ 덕분에는 긍정적 결과에 씁니다." } },
+    { match: "덕분에", tip: { ru: "덕분에 используется только для хороших результатов; для плохих — 때문에/탓에.", uk: "덕분에 вживається лише для добрих результатів; для поганих — 때문에/탓에.", en: "덕분에 is strictly for positive outcomes; use 때문에/탓에 for negative ones.", ko: "덕분에'는 긍정적 결과에만, 부정적 결과에는 '탓에/때문에'를 씁니다." } },
+    { match: "(으)ㄹ게요", tip: { ru: "-(으)ㄹ게요 — обещание собеседнику (только «я»); -(으)ㄹ 거예요 — заранее решённый план.", uk: "-(으)ㄹ게요 — обіцянка співрозмовнику (лише «я»); -(으)ㄹ 거예요 — план.", en: "-(으)ㄹ게요 is a promise to the listener (1st person); -(으)ㄹ 거예요 is a general plan.", ko: "-(으)ㄹ게요는 듣는 사람과의 약속(1인칭 전용), -(으)ㄹ 거예요는 일반 계획·추측입니다." } }
+  ];
+
+  function findGrammarCompareTip(pattern) {
+    const found = GRAMMAR_COMPARE_TIPS.find(c => pattern.includes(c.match));
+    return found ? L(found.tip) : "";
   }
 
   function updateHeaderAndNav() {
@@ -472,6 +542,26 @@
           <div class="goal-track"><div class="goal-fill" style="width:${pct}%"></div></div>
         </div>
       </section>
+
+      <div class="home-quick-row">
+        ${state.lastLesson ? `
+          <div class="resume-card" id="resumeLessonBtn">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;">▶ ${t().resumeTitle}</div>
+              <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;margin-top:2px;">${esc(state.lastLesson.level)} · ${esc(state.lastLesson.titleKo)}</div>
+            </div>
+            <span class="pill green">${t().resumeBtn}</span>
+          </div>
+        ` : ""}
+        <div class="level-test-card" id="openLevelTestBtn">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;">🎯 LEVEL TEST</div>
+            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;margin-top:2px;">${t().ltTitle}</div>
+            <div style="font-size:12px;color:var(--text-muted);">${t().ltSub}</div>
+          </div>
+          <span class="pill">${t().ltBtn}</span>
+        </div>
+      </div>
 
       <div class="section-title">
         <h2>${t().stagesTitle}</h2>
@@ -516,6 +606,23 @@
       </div>
     `;
 
+    const resumeBtn = document.getElementById("resumeLessonBtn");
+    if (resumeBtn && state.lastLesson) {
+      resumeBtn.onclick = () => {
+        state.nav = "courses";
+        state.lessonTab = state.lastLesson.tab || "words";
+        state.subView = { type: "lesson", id: state.lastLesson.id };
+        render();
+      };
+    }
+    const ltBtn = document.getElementById("openLevelTestBtn");
+    if (ltBtn) {
+      ltBtn.onclick = () => {
+        state.ltIdx = 0; state.ltScore = 0;
+        state.subView = { type: "levelTest" };
+        render();
+      };
+    }
     root.querySelectorAll("[data-open-stage]").forEach(el => {
       el.onclick = () => {
         state.nav = "courses";
@@ -630,15 +737,18 @@
         <h2>${esc(L(meta.label))}</h2>
         <span class="pill green">LIVE · ${esc(meta.range)}</span>
       </div>
-      ${lessons.map(l => `
+      ${lessons.map(l => {
+        const pct = getLessonProgressPct(l.id);
+        const badgeTxt = pct >= 100 ? "✓ 100%" : pct > 0 ? `${pct}% · ${l.words.length} ${t().wordsDone}` : `${l.words.length} ${t().wordsDone}`;
+        return `
         <div class="lesson-row ${l.status}" ${l.status === "live" ? `data-open-lesson="${l.id}"` : ""}>
           <div>
             <div class="lesson-num">${esc(l.level)} · Lesson ${l.num}</div>
             <div class="lesson-title">${esc(L(l.title))}</div>
           </div>
-          <span class="pill ${l.status === "live" ? "green" : "gray"}">${l.status === "live" ? `${l.words.length} ${t().wordsDone}` : t().soon}</span>
+          <span class="pill ${pct >= 100 ? "green" : l.status === "live" ? "green" : "gray"}">${badgeTxt}</span>
         </div>
-      `).join("")}
+      `; }).join("")}
     `;
     root.querySelectorAll("[data-open-lesson]").forEach(el => {
       el.onclick = () => {
@@ -673,6 +783,23 @@
         `).join("")}
       </div>
     `;
+    const resumeBtn = document.getElementById("resumeLessonBtn");
+    if (resumeBtn && state.lastLesson) {
+      resumeBtn.onclick = () => {
+        state.nav = "courses";
+        state.lessonTab = state.lastLesson.tab || "words";
+        state.subView = { type: "lesson", id: state.lastLesson.id };
+        render();
+      };
+    }
+    const ltBtn = document.getElementById("openLevelTestBtn");
+    if (ltBtn) {
+      ltBtn.onclick = () => {
+        state.ltIdx = 0; state.ltScore = 0;
+        state.subView = { type: "levelTest" };
+        render();
+      };
+    }
     root.querySelectorAll("[data-open-stage]").forEach(el => {
       el.onclick = () => {
         state.subView = { type: "stage", id: el.dataset.openStage };
@@ -1363,6 +1490,8 @@
   function renderLesson(root, lessonId) {
     const lesson = allCurriculumLessons().find(l => l.id === lessonId);
     if (!lesson) return;
+    state.lastLesson = { id: lesson.id, level: lesson.level, titleKo: lesson.titleKo, tab: state.lessonTab };
+    markLessonProgress(lesson.id, state.lessonTab === "fc" ? "words" : state.lessonTab);
 
     root.innerHTML = `
       <div class="section-title"><h2>${esc(L(lesson.title))}</h2></div>
@@ -1397,14 +1526,18 @@
             ${lesson.grammar.map(g => `<span class="pill" style="font-family:var(--font-ko);">${esc(g.pattern)}</span>`).join("")}
           </div>
         </div>
+        <div class="vocab-toolbar">
+          <button class="mini-btn ${state.hideMeaning ? "active" : ""}" id="toggleBlurBtn">${state.hideMeaning ? t().showMeaning : t().hideMeaning}</button>
+          <button class="play-main-btn" id="autoPlayVocabBtn">${state.autoVocabRunning ? t().stopAuto : t().autoPlayVocab}</button>
+        </div>
         <div class="grid-2">
-          ${lesson.words.map(w => {
+          ${lesson.words.map((w, wi) => {
             const mastered = state.mastered.has(w.id);
             const inSrs = Boolean(state.srs[w.word]);
             const svg = CUSTOM_SVG[w.artKey] || `<span>${esc(w.word[0])}</span>`;
             const exTr = state.lang === "uk" ? w.exUk : state.lang === "en" ? w.exEn : state.lang === "ko" ? "" : w.exRu;
             return `
-              <div class="word-card ${mastered ? "mastered" : ""}">
+              <div class="word-card ${mastered ? "mastered" : ""} ${state.autoVocabIdx === wi ? "playing-card" : ""}" data-wcard="${wi}">
                 <div class="word-top">
                   <div class="word-head-left">
                     <div class="art-slot" title="Custom Illustration Slot">${svg}</div>
@@ -1418,10 +1551,10 @@
                     <button class="mini-btn ${inSrs ? "active" : ""}" data-srs-word="${w.id}">🧠</button>
                   </div>
                 </div>
-                <div class="word-meaning">${esc(L(w))}</div>
+                <div class="word-meaning ${state.hideMeaning ? "blurred" : ""}">${esc(L(w))}</div>
                 <div class="word-ex-box">
                   <div class="word-ex-ko" style="cursor:pointer;" data-speak-id="${w.id}_ex" data-speak-txt="${esc(w.ex)}">🔊 ${esc(w.ex)}</div>
-                  ${exTr ? `<div class="word-ex-tr">${esc(exTr)}</div>` : ""}
+                  ${exTr ? `<div class="word-ex-tr ${state.hideMeaning ? "blurred" : ""}">${esc(exTr)}</div>` : ""}
                 </div>
               </div>
             `;
@@ -1429,9 +1562,54 @@
         </div>
       `;
       const jumpG = document.getElementById("jumpGrammarBox");
-      if (jumpG) jumpG.onclick = () => { state.lessonTab = "grammar"; renderLesson(root, lessonId); };
+      if (jumpG) jumpG.onclick = () => { state.autoVocabRunning = false; stopAudio(); state.lessonTab = "grammar"; renderLesson(root, lessonId); };
+      document.getElementById("toggleBlurBtn").onclick = () => {
+        state.hideMeaning = !state.hideMeaning;
+        renderLesson(root, lessonId);
+      };
+      document.getElementById("autoPlayVocabBtn").onclick = () => {
+        if (state.autoVocabRunning) {
+          state.autoVocabRunning = false;
+          state.autoVocabIdx = -1;
+          stopAudio();
+          renderLesson(root, lessonId);
+          return;
+        }
+        state.autoVocabRunning = true;
+        let idx = 0;
+        function step() {
+          if (!state.autoVocabRunning || idx >= lesson.words.length) {
+            state.autoVocabRunning = false;
+            state.autoVocabIdx = -1;
+            const btn = document.getElementById("autoPlayVocabBtn");
+            if (btn) btn.textContent = t().autoPlayVocab;
+            document.querySelectorAll(".word-card.playing-card").forEach(el => el.classList.remove("playing-card"));
+            return;
+          }
+          state.autoVocabIdx = idx;
+          document.querySelectorAll(".word-card").forEach(el => {
+            const on = Number(el.dataset.wcard) === idx;
+            el.classList.toggle("playing-card", on);
+            if (on) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+          const w = lesson.words[idx];
+          speakText(`${w.word}. ${w.ex}`, () => {
+            if (!state.autoVocabRunning) return;
+            idx++;
+            setTimeout(step, 450);
+          });
+        }
+        document.getElementById("autoPlayVocabBtn").textContent = t().stopAuto;
+        step();
+      };
+      body.querySelectorAll("[data-wcard]").forEach(card => {
+        card.onclick = (e) => {
+          if (e.target.closest("button") || e.target.closest("[data-speak-txt]")) return;
+          if (state.hideMeaning) card.classList.toggle("revealed");
+        };
+      });
       body.querySelectorAll("[data-speak-txt]").forEach(el => {
-        el.onclick = () => playWordAudio(el.dataset.speakId, el.dataset.speakTxt);
+        el.onclick = () => { state.autoVocabRunning = false; playWordAudio(el.dataset.speakId, el.dataset.speakTxt); };
       });
       body.querySelectorAll("[data-srs-word]").forEach(el => {
         el.onclick = () => {
@@ -1535,6 +1713,12 @@
                 <div class="g-form-box">
                   <span class="g-form-lbl">🧩 ${t().gFormLbl}</span>
                   <div class="g-form-txt">${esc(L(g.form))}</div>
+                </div>
+              ` : ""}
+              ${findGrammarCompareTip(g.pattern) ? `
+                <div class="g-compare-box">
+                  <div class="g-compare-title">${t().compareTitle}</div>
+                  <div>${esc(findGrammarCompareTip(g.pattern))}</div>
                 </div>
               ` : ""}
               <div class="g-ex-list">
@@ -1663,6 +1847,16 @@
             state.todayCount++;
             saveStore();
             updateHeaderAndNav();
+          } else {
+            addToSRS({
+              word: cur.g.pattern,
+              ru: cur.g.desc.ru || "",
+              uk: cur.g.desc.uk || "",
+              en: cur.g.desc.en || "",
+              ko: cur.g.desc.ko || "",
+              ex: cur.g.ex || ""
+            });
+            showToast(t().wrongSrs);
           }
           speakText(cur.ex);
           renderGrammarPractice(container, lesson, grammars);
@@ -1807,12 +2001,22 @@
       });
     });
 
+    const lessonWordSet = new Set((lesson.words || []).map(w => w.word.replace(/다$/, "")).filter(s => s.length >= 2));
+    const isLessonTok = (raw) => {
+      const clean = raw.replace(/[.,!?'"“”‘’]/g, "");
+      if (lessonWordSet.has(clean)) return true;
+      for (const stem of lessonWordSet) {
+        if (clean.startsWith(stem)) return true;
+      }
+      return false;
+    };
+
     container.innerHTML = `
       <div class="section-title" style="margin-top:4px;">
         <h2>📖 ${esc(L(rd.title))}</h2>
         <span class="pill green">${esc(lesson.level)}</span>
       </div>
-      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">💡 ${t().clickHint}</p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">💡 ${t().clickHint} ${t().readingHlHint}</p>
 
       <div class="player-bar">
         <div class="player-controls">
@@ -1825,7 +2029,8 @@
         ${rd.lines.map((ln, idx) => {
           const tokens = ln.ko.split(/(\s+)/).map(part => {
             if (!part.trim()) return part;
-            return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
+            const hl = isLessonTok(part) ? " tok-lesson" : "";
+            return `<span class="tok${hl}" data-tok="${esc(part)}">${esc(part)}</span>`;
           }).join("");
           return `
             <div class="sync-line ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}">
@@ -2362,12 +2567,150 @@
     });
   }
 
+  // ==================== 1-MINUTE LEVEL PLACEMENT TEST ====================
+  const LEVEL_TEST_Q = [
+    { lv: 0, q: { ru: "Как читается слог «한»?", uk: "Як читається склад «한»?", en: "How is the syllable '한' read?", ko: "'한'의 발음으로 알맞은 것은?" }, opts: ["[han]", "[kan]", "[man]", "[san]"], ans: 0 },
+    { lv: 1, q: { ru: "Выберите правильное окончание: «저는 학생___».", uk: "Оберіть правильне закінчення: «저는 학생___».", en: "Pick the right ending: '저는 학생___'.", ko: "빈칸에 알맞은 것은? '저는 학생___.'" }, opts: ["이에요", "예요", "에서", "부터"], ans: 0 },
+    { lv: 2, q: { ru: "«Поскольку пошёл дождь, я остался дома»: 비가 ___ 집에 있었어요.", uk: "«Оскільки пішов дощ, я залишився вдома»: 비가 ___ 집에 있었어요.", en: "'Because it rained, I stayed home': 비가 ___ 집에 있었어요.", ko: "'비가 ___ 집에 있었어요.' 빈칸에 알맞은 것은?" }, opts: ["와서", "오지만", "오려고", "오면"], ans: 0 },
+    { lv: 3, q: { ru: "«Я живу в Корее уже 2 года»: 한국에 ___ 2년이 됐어요.", uk: "«Я живу в Кореї вже 2 роки»: 한국에 ___ 2년이 됐어요.", en: "'It has been 2 years since I came to Korea': 한국에 ___ 2년이 됐어요.", ko: "'한국에 ___ 2년이 됐어요.' 빈칸에 알맞은 것은?" }, opts: ["온 지", "오느라고", "오더니", "올 뻔"], ans: 0 },
+    { lv: 4, q: { ru: "«Из-за пробки я опоздал на встречу»: 차가 막히는 ___ 회의에 늦었어요.", uk: "«Через затор я спізнився на зустріч»: 차가 막히는 ___ 회의에 늦었어요.", en: "'Because of traffic I was late': 차가 막히는 ___ 회의에 늦었어요.", ko: "'차가 막히는 ___ 회의에 늦었어요.' 빈칸에 알맞은 것은?" }, opts: ["바람에", "덕분에", "대신에", "김에"], ans: 0 },
+    { lv: 5, q: { ru: "«Не только удобно, но и экономично»: 편리할 ___ 비용도 적게 들어요.", uk: "«Не лише зручно, а й економно»: 편리할 ___ 비용도 적게 들어요.", en: "'Not only convenient, but also low-cost': 편리할 ___ 비용도 적게 들어요.", ko: "'편리할 ___ 비용도 적게 들어요.' 빈칸에 알맞은 것은?" }, opts: ["뿐만 아니라", "지언정", "나위 없이", "마당에"], ans: 0 },
+    { lv: 6, q: { ru: "«Без сокращения выбросов кризис не остановить»: 탄소를 줄이지 ___ 위기를 막을 수 없다.", uk: "«Без скорочення викидів кризу не зупинити»: 탄소를 줄이지 ___ 위기를 막을 수 없다.", en: "'Without cutting carbon, we cannot stop the crisis': 탄소를 줄이지 ___ 위기를 막을 수 없다.", ko: "'탄소를 줄이지 ___ 위기를 막을 수 없다.' 빈칸에 알맞은 것은?" }, opts: ["않고서는", "마련이다", "다시피", "기 마련"], ans: 0 },
+    { lv: 6, q: { ru: "Что означает идиома «역지사지»?", uk: "Що означає ідіома «역지사지»?", en: "What does the idiom '역지사지' mean?", ko: "한자성어 '역지사지'의 뜻은?" }, opts: ["상대방의 처지에서 생각해 봄", "한 번에 두 가지 이익을 얻음", "미리 준비하면 걱정이 없음", "시작이 절반이다"], ans: 0 }
+  ];
+
+  function renderLevelTest(root) {
+    const total = LEVEL_TEST_Q.length;
+    if (state.ltIdx >= total) {
+      const sc = state.ltScore;
+      const rec = sc <= 1 ? { stage: "foundation", sub: null, lbl: { ru: "Этап 0 · Хангыль и произношение", uk: "Етап 0 · Хангиль і вимова", en: "Stage 0 · Hangul & Pronunciation", ko: "기초 · 한글 & 발음" } }
+        : sc <= 3 ? { stage: "beginner", sub: 1, lbl: SUB_LEVEL_META.beginner[1].label }
+        : sc <= 4 ? { stage: "beginner", sub: 2, lbl: SUB_LEVEL_META.beginner[2].label }
+        : sc <= 5 ? { stage: "intermediate", sub: 1, lbl: SUB_LEVEL_META.intermediate[1].label }
+        : sc <= 6 ? { stage: "intermediate", sub: 2, lbl: SUB_LEVEL_META.intermediate[2].label }
+        : sc === 7 ? { stage: "advanced", sub: 1, lbl: SUB_LEVEL_META.advanced[1].label }
+        : { stage: "advanced", sub: 2, lbl: SUB_LEVEL_META.advanced[2].label };
+      root.innerHTML = `
+        <div class="card g-done-box" style="padding:32px 20px;">
+          <div class="g-done-emoji">🎯</div>
+          <h2 style="font-family:var(--font-ko);">${t().ltTitle}</h2>
+          <div class="g-done-score">${t().gScore}: <strong>${sc} / ${total}</strong></div>
+          <div class="pill green" style="font-size:15px;padding:8px 16px;">${esc(L(rec.lbl))}</div>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center;">
+            <button class="play-main-btn" id="ltStartRecBtn">${t().open}</button>
+            <button class="mini-btn" id="ltRetryBtn">${t().gRetry}</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("ltStartRecBtn").onclick = () => {
+        state.nav = "courses";
+        if (rec.sub) state.subView = { type: "substage", id: rec.stage, sub: rec.sub };
+        else state.subView = { type: "stage", id: rec.stage };
+        render();
+      };
+      document.getElementById("ltRetryBtn").onclick = () => { state.ltIdx = 0; state.ltScore = 0; renderLevelTest(root); };
+      return;
+    }
+
+    const cur = LEVEL_TEST_Q[state.ltIdx];
+    const pct = Math.round((state.ltIdx / total) * 100);
+    root.innerHTML = `
+      <div class="section-title">
+        <h2>🎯 ${t().ltTitle}</h2>
+        <span class="pill">${state.ltIdx + 1} / ${total}</span>
+      </div>
+      <div class="goal-track" style="margin-bottom:16px;"><div class="goal-fill" style="width:${pct}%"></div></div>
+      <div class="card">
+        <div style="font-size:16px;font-weight:800;margin-bottom:12px;font-family:var(--font-ko);">${esc(L(cur.q))}</div>
+        <div class="g-opt-grid">
+          ${cur.opts.map((o, oi) => `<button class="quiz-opt g-opt-btn" data-ltopt="${oi}">${esc(o)}</button>`).join("")}
+        </div>
+      </div>
+    `;
+    root.querySelectorAll("[data-ltopt]").forEach(btn => {
+      btn.onclick = () => {
+        if (Number(btn.dataset.ltopt) === cur.ans) state.ltScore++;
+        state.ltIdx++;
+        renderLevelTest(root);
+      };
+    });
+  }
+
+  // ==================== GLOBAL SEARCH MODAL ====================
+  function openSearchModal() {
+    const modal = document.getElementById("searchModal");
+    const input = document.getElementById("globalSearchInput");
+    input.placeholder = t().searchPh;
+    modal.classList.remove("hidden");
+    input.focus();
+    renderSearchResults(input.value);
+  }
+
+  function closeSearchModal() {
+    document.getElementById("searchModal").classList.add("hidden");
+  }
+
+  function renderSearchResults(rawQuery) {
+    const box = document.getElementById("globalSearchResults");
+    const q = (rawQuery || "").trim().toLowerCase();
+    if (!q) {
+      box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13.5px;">${t().searchEmpty}</div>`;
+      return;
+    }
+    const hits = [];
+    for (const lesson of allCurriculumLessons()) {
+      for (const g of (lesson.grammar || [])) {
+        const hay = `${g.pattern} ${g.desc?.ru || ""} ${g.desc?.uk || ""} ${g.desc?.en || ""} ${g.desc?.ko || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({ type: "grammar", title: g.pattern, sub: L(g.desc), lessonId: lesson.id, badge: `${lesson.level} · 📘`, speak: g.ex });
+        }
+      }
+      for (const w of (lesson.words || [])) {
+        const hay = `${w.word} ${w.ru || ""} ${w.uk || ""} ${w.en || ""} ${w.ko || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({ type: "words", title: w.word, sub: L(w), lessonId: lesson.id, badge: lesson.level, speak: w.word });
+        }
+      }
+      if (hits.length >= 40) break;
+    }
+    if (!hits.length) {
+      box.innerHTML = `<div style="text-align:center;padding:24px;color:var(--text-muted);font-size:13.5px;">${t().searchNoHit}</div>`;
+      return;
+    }
+    box.innerHTML = hits.slice(0, 30).map((h, i) => `
+      <div class="search-result-row" data-sidx="${i}">
+        <div>
+          <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">${esc(h.title)}</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">${esc(h.sub)}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <span class="pill">${esc(h.badge)}</span>
+          <button class="mini-btn" data-sspeak="${esc(h.speak)}">🔊</button>
+        </div>
+      </div>
+    `).join("");
+    box.querySelectorAll("[data-sspeak]").forEach(btn => {
+      btn.onclick = (e) => { e.stopPropagation(); speakText(btn.dataset.sspeak); };
+    });
+    box.querySelectorAll("[data-sidx]").forEach(row => {
+      row.onclick = () => {
+        const h = hits[Number(row.dataset.sidx)];
+        closeSearchModal();
+        state.nav = "courses";
+        state.lessonTab = h.type;
+        state.subView = { type: "lesson", id: h.lessonId };
+        render();
+      };
+    });
+  }
+
   function render() {
     hidePopover();
     updateHeaderAndNav();
     const root = document.getElementById("mainView");
 
     if (state.subView) {
+      if (state.subView.type === "levelTest") { renderLevelTest(root); return; }
       if (state.subView.type === "stage") { renderStageDetail(root, state.subView.id); return; }
       if (state.subView.type === "substage") { renderSubStageDetail(root, state.subView.id, state.subView.sub); return; }
       if (state.subView.type === "hangul") { renderHangulLesson(root, state.subView.id); return; }
@@ -2403,6 +2746,18 @@
     btn.onclick = () => { stopAudio(); state.nav = btn.dataset.nav; state.subView = null; state.fcFlipped = false; render(); };
   });
   document.getElementById("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveStore(); };
+  document.getElementById("fontBtn").onclick = () => {
+    const scales = [1, 1.12, 1.24, 0.92];
+    const curIdx = scales.findIndex(s => Math.abs(s - (state.fontScale || 1)) < 0.02);
+    state.fontScale = scales[(curIdx + 1) % scales.length];
+    applyTheme();
+    saveStore();
+  };
+  document.getElementById("searchBtn").onclick = openSearchModal;
+  document.getElementById("closeSearchBtn").onclick = closeSearchModal;
+  document.getElementById("searchModal").onclick = (e) => { if (e.target.id === "searchModal") closeSearchModal(); };
+  document.getElementById("globalSearchInput").oninput = (e) => renderSearchResults(e.target.value);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSearchModal(); });
   document.getElementById("speedBtn").onclick = () => {
     const rates = [0.75, 1.0, 1.25];
     state.rate = rates[(rates.indexOf(state.rate) + 1) % rates.length];
