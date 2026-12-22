@@ -176,17 +176,48 @@
 
   const SUB_LEVEL_META = {
     beginner: {
-      1: { label: { ru: "Начальный 1 (ур. 1)", uk: "Початковий 1 (рів. 1)", en: "Beginner 1 (Lv. 1)", ko: "초급 1 (1급)" }, range: "1~12과", get: () => window.GAGA_BEGINNER1 || [] },
-      2: { label: { ru: "Начальный 2 (ур. 2)", uk: "Початковий 2 (рів. 2)", en: "Beginner 2 (Lv. 2)", ko: "초급 2 (2급)" }, range: "1~12과", get: () => window.GAGA_BEGINNER2 || [] }
+      1: {
+        label: { ru: "Начальный 1 (ур. 1)", uk: "Початковий 1 (рів. 1)", en: "Beginner 1 (Lv. 1)", ko: "초급 1 (1급)" },
+        desc: { ru: "Знакомство, семья, время, кафе, покупки, транспорт и хобби.", uk: "Знайомство, сім'я, час, кафе, покупки, транспорт і хобі.", en: "Introductions, family, time, cafes, shopping, transit & hobbies.", ko: "자기소개 · 가족 · 시간 · 식당 · 쇼핑 · 교통 · 취미" },
+        range: "1~12과", get: () => window.GAGA_BEGINNER1 || []
+      },
+      2: {
+        label: { ru: "Начальный 2 (ур. 2)", uk: "Початковий 2 (рів. 2)", en: "Beginner 2 (Lv. 2)", ko: "초급 2 (2급)" },
+        desc: { ru: "Встречи, банк, больница, бронирование, путешествия и планы.", uk: "Зустрічі, банк, лікарня, бронювання, подорожі та плани.", en: "Appointments, banking, clinics, bookings, travel & plans.", ko: "약속 · 은행 · 병원 · 예약 · 여행 · 계획 · 한국 문화" },
+        range: "1~12과", get: () => window.GAGA_BEGINNER2 || []
+      }
     },
     intermediate: {
-      1: { label: { ru: "Средний 1 (ур. 3)", uk: "Середній 1 (рів. 3)", en: "Intermediate 1 (Lv. 3)", ko: "중급 1 (3급)" }, range: "1~12과", get: () => window.GAGA_INTERMEDIATE1 || [] },
-      2: { label: { ru: "Средний 2 (ур. 4)", uk: "Середній 2 (рів. 4)", en: "Intermediate 2 (Lv. 4)", ko: "중급 2 (4급)" }, range: "1~12과", get: () => window.GAGA_INTERMEDIATE2 || [] }
+      1: {
+        label: { ru: "Средний 1 (ур. 3)", uk: "Середній 1 (рів. 3)", en: "Intermediate 1 (Lv. 3)", ko: "중급 1 (3급)" },
+        desc: { ru: "Адаптация в Корее, отношения, характер, здоровье, жильё и этикет.", uk: "Адаптація в Кореї, стосунки, характер, здоров'я, житло та етикет.", en: "Life in Korea, relationships, personality, health, housing & etiquette.", ko: "한국 생활 · 대인관계 · 성격 · 건강 · 소비 · 주거 · 예절" },
+        range: "1~12과", get: () => window.GAGA_INTERMEDIATE1 || []
+      },
+      2: {
+        label: { ru: "Средний 2 (ур. 4)", uk: "Середній 2 (рів. 4)", en: "Intermediate 2 (Lv. 4)", ko: "중급 2 (4급)" },
+        desc: { ru: "Карьера, переговоры, соцсети, экология, ИИ, идиомы и нюансы.", uk: "Кар'єра, переговори, соцмережі, екологія, ШІ, ідіоми та нюанси.", en: "Career, meetings, media, environment, AI, idioms & nuance.", ko: "취업 · 회의·협상 · 미디어 · 환경 · AI · 관용 표현 · 뉘앙스" },
+        range: "1~12과", get: () => window.GAGA_INTERMEDIATE2 || []
+      }
     },
     advanced: {
-      1: { label: { ru: "Продвинутый 1 (ур. 5)", uk: "Просунутий 1 (рів. 5)", en: "Advanced 1 (Lv. 5)", ko: "고급 1 (5급)" }, range: "1~10과", get: () => window.GAGA_ADVANCED1 || [] },
-      2: { label: { ru: "Продвинутый 2 (ур. 6)", uk: "Просунутий 2 (рів. 6)", en: "Advanced 2 (Lv. 6)", ko: "고급 2 (6급)" }, range: "1~10과", get: () => window.GAGA_ADVANCED2 || [] }
+      1: {
+        label: { ru: "Продвинутый 1 (ур. 5)", uk: "Просунутий 1 (рів. 5)", en: "Advanced 1 (Lv. 5)", ko: "고급 1 (5급)" },
+        desc: { ru: "Общество, экономика, политика, демография, СМИ, биоэтика и литература.", uk: "Суспільство, економіка, політика, демографія, ЗМІ, біоетика та література.", en: "Society, economy, politics, demographics, media, bioethics & literature.", ko: "사회 갈등 · 경제 · 정치 · 저출산·고령화 · 언론 · 문학·비평" },
+        range: "1~10과", get: () => window.GAGA_ADVANCED1 || []
+      },
+      2: {
+        label: { ru: "Продвинутый 2 (ур. 6)", uk: "Просунутий 2 (рів. 6)", en: "Advanced 2 (Lv. 6)", ko: "고급 2 (6급)" },
+        desc: { ru: "Дипломатия, мировая торговля, философия, право, климат, ханча и наука.", uk: "Дипломатія, світова торгівля, філософія, право, клімат, ханча та наука.", en: "Diplomacy, global trade, philosophy, law, climate, idioms & academia.", ko: "국제 관계 · 글로벌 무역 · 철학 · 법치 · 기후 · 한자성어 · 학술" },
+        range: "1~10과", get: () => window.GAGA_ADVANCED2 || []
+      }
     }
+  };
+
+  const PICK_LEVEL_TEXT = {
+    ru: "Выберите уровень для начала обучения",
+    uk: "Оберіть рівень для початку навчання",
+    en: "Choose a level to start studying",
+    ko: "학습할 급수를 선택하세요"
   };
 
   function getCourseLessons(stageId, subNum) {
@@ -211,11 +242,11 @@
         if (getCourseLessons(stageId, sub).some(l => l.id === lessonId)) {
           state.activeStageId = stageId;
           state.subLevel[stageId] = sub;
-          return stageId;
+          return { stageId, sub };
         }
       }
     }
-    return state.activeStageId || "beginner";
+    return { stageId: state.activeStageId || "beginner", sub: 1 };
   }
 
   function showToast(msg) {
@@ -519,56 +550,107 @@
 
     if (SUB_LEVEL_META[stageId]) {
       state.activeStageId = stageId;
-      const curSub = state.subLevel[stageId] || 1;
       const meta = SUB_LEVEL_META[stageId];
-      const lessons = getCourseLessons(stageId, curSub);
-      const stageTabs = window.GAGA_CURRICULUM.stages;
       root.innerHTML = `
-        <div class="tabs" style="margin-bottom:10px;">
-          ${stageTabs.map(s => `
-            <button class="tab-btn ${s.id === stageId ? "active" : ""}" data-switch-stage="${s.id}">${esc(L(s.badge))}</button>
-          `).join("")}
-        </div>
         <div class="section-title">
           <h2>${L(stage.title)}</h2>
-          <span class="pill green">LIVE · ${lessons.length}</span>
+          <span class="pill green">LIVE</span>
         </div>
-        <div class="tabs" style="margin-bottom:14px;">
-          <button class="tab-btn ${curSub === 1 ? "active" : ""}" data-sub-level="1">${esc(L(meta[1].label))} · ${meta[1].range}</button>
-          <button class="tab-btn ${curSub === 2 ? "active" : ""}" data-sub-level="2">${esc(L(meta[2].label))} · ${meta[2].range}</button>
+        <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:16px;">${esc(L(PICK_LEVEL_TEXT))}</p>
+        <div class="grid-2">
+          ${[1, 2].map(subNum => {
+            const m = meta[subNum];
+            const list = m.get();
+            const wordCnt = list.reduce((a, l) => a + (l.words ? l.words.length : 0), 0);
+            return `
+              <div class="card stage-card clickable" data-open-substage="${subNum}">
+                <div class="stage-card-head">
+                  <span class="pill">${esc(m.range)}</span>
+                  <span class="pill green">LIVE</span>
+                </div>
+                <h3 style="font-size:18px;margin-top:6px;">${esc(L(m.label))}</h3>
+                <p>${esc(L(m.desc))}</p>
+                <div class="stage-meta">
+                  <span>${list.length} · ${wordCnt} ${t().wordsDone}</span>
+                  <span>${t().open}</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
         </div>
-        ${lessons.map(l => `
-          <div class="lesson-row ${l.status}" ${l.status === "live" ? `data-open-lesson="${l.id}"` : ""}>
-            <div>
-              <div class="lesson-num">${esc(l.level)} · Lesson ${l.num}</div>
-              <div class="lesson-title">${esc(L(l.title))}</div>
-            </div>
-            <span class="pill ${l.status === "live" ? "green" : "gray"}">${l.status === "live" ? `${l.words.length} ${t().wordsDone}` : t().soon}</span>
-          </div>
-        `).join("")}
       `;
-      root.querySelectorAll("[data-switch-stage]").forEach(btn => {
-        btn.onclick = () => {
-          state.activeStageId = btn.dataset.switchStage;
-          state.subView = { type: "stage", id: btn.dataset.switchStage };
-          render();
-        };
-      });
-      root.querySelectorAll("[data-sub-level]").forEach(btn => {
-        btn.onclick = () => {
-          state.subLevel[stageId] = Number(btn.dataset.subLevel);
-          renderStageDetail(root, stageId);
-        };
-      });
-      root.querySelectorAll("[data-open-lesson]").forEach(el => {
+      root.querySelectorAll("[data-open-substage]").forEach(el => {
         el.onclick = () => {
-          state.subView = { type: "lesson", id: el.dataset.openLesson };
-          state.lessonTab = "words";
+          const subNum = Number(el.dataset.openSubstage);
+          state.subLevel[stageId] = subNum;
+          state.subView = { type: "substage", id: stageId, sub: subNum };
           render();
         };
       });
       return;
     }
+  }
+
+  function renderSubStageDetail(root, stageId, subNum) {
+    const meta = SUB_LEVEL_META[stageId] && SUB_LEVEL_META[stageId][subNum];
+    if (!meta) return;
+    state.activeStageId = stageId;
+    state.subLevel[stageId] = subNum;
+    const lessons = meta.get();
+    root.innerHTML = `
+      <div class="section-title">
+        <h2>${esc(L(meta.label))}</h2>
+        <span class="pill green">LIVE · ${esc(meta.range)}</span>
+      </div>
+      ${lessons.map(l => `
+        <div class="lesson-row ${l.status}" ${l.status === "live" ? `data-open-lesson="${l.id}"` : ""}>
+          <div>
+            <div class="lesson-num">${esc(l.level)} · Lesson ${l.num}</div>
+            <div class="lesson-title">${esc(L(l.title))}</div>
+          </div>
+          <span class="pill ${l.status === "live" ? "green" : "gray"}">${l.status === "live" ? `${l.words.length} ${t().wordsDone}` : t().soon}</span>
+        </div>
+      `).join("")}
+    `;
+    root.querySelectorAll("[data-open-lesson]").forEach(el => {
+      el.onclick = () => {
+        state.subView = { type: "lesson", id: el.dataset.openLesson };
+        state.lessonTab = "words";
+        render();
+      };
+    });
+  }
+
+  function renderCoursesOverview(root) {
+    const stages = window.GAGA_CURRICULUM.stages;
+    root.innerHTML = `
+      <div class="section-title">
+        <h2>${t().stagesTitle}</h2>
+        <span class="section-sub">NIKL 1~6급</span>
+      </div>
+      <div class="grid-2">
+        ${stages.map(s => `
+          <div class="card stage-card clickable" data-open-stage="${s.id}">
+            <div class="stage-card-head">
+              <span class="pill">${L(s.badge)}</span>
+              <span class="pill green">LIVE</span>
+            </div>
+            <h3>${L(s.title)}</h3>
+            <p>${L(s.desc)}</p>
+            <div class="stage-meta">
+              <span>${s.targetWords} ${t().wordsDone}</span>
+              <span>${t().open}</span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    root.querySelectorAll("[data-open-stage]").forEach(el => {
+      el.onclick = () => {
+        state.subView = { type: "stage", id: el.dataset.openStage };
+        render();
+      };
+    });
   }
 
   // ==================== STAGE 0: HANGUL LESSON + SYLLABLE BUILDER + QUIZ ====================
@@ -1930,6 +2012,7 @@
 
     if (state.subView) {
       if (state.subView.type === "stage") { renderStageDetail(root, state.subView.id); return; }
+      if (state.subView.type === "substage") { renderSubStageDetail(root, state.subView.id, state.subView.sub); return; }
       if (state.subView.type === "hangul") { renderHangulLesson(root, state.subView.id); return; }
       if (state.subView.type === "lesson") { renderLesson(root, state.subView.id); return; }
       if (state.subView.type === "mediaItem") { renderMediaPlayer(root, state.subView.id); return; }
@@ -1937,7 +2020,7 @@
     }
 
     if (state.nav === "home") renderHome(root);
-    else if (state.nav === "courses") renderStageDetail(root, state.activeStageId || "beginner");
+    else if (state.nav === "courses") renderCoursesOverview(root);
     else if (state.nav === "media") renderMediaList(root);
     else if (state.nav === "culture") renderCulture(root);
     else if (state.nav === "review") renderReview(root);
@@ -1947,9 +2030,16 @@
   document.getElementById("brandHomeBtn").onclick = () => { stopAudio(); state.nav = "home"; state.subView = null; render(); };
   document.getElementById("backBtn").onclick = () => {
     stopAudio();
-    if (state.subView && state.subView.type === "lesson") state.subView = { type: "stage", id: findStageForLesson(state.subView.id) };
-    else if (state.subView && state.subView.type === "hangul") state.subView = { type: "stage", id: "foundation" };
-    else state.subView = null;
+    if (state.subView && state.subView.type === "lesson") {
+      const found = findStageForLesson(state.subView.id);
+      state.subView = { type: "substage", id: found.stageId, sub: found.sub };
+    } else if (state.subView && state.subView.type === "substage") {
+      state.subView = { type: "stage", id: state.subView.id };
+    } else if (state.subView && state.subView.type === "hangul") {
+      state.subView = { type: "stage", id: "foundation" };
+    } else {
+      state.subView = null;
+    }
     render();
   };
   document.querySelectorAll(".nav-item").forEach(btn => {
