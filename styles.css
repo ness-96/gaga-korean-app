@@ -627,3 +627,264 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 }
 
 
+
+
+/* ==================== GRAMMAR STUDIO & PRACTICE ==================== */
+.g-hero {
+  background: linear-gradient(135deg, #6d4bb3 0%, #8663cc 58%, #ff7a68 145%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 26px rgba(109, 75, 179, 0.24);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.g-hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+.g-hero-title {
+  font-family: var(--font-ko);
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.g-hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.g-hero-chip {
+  font-family: var(--font-ko);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(4px);
+}
+.g-hero-cta {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #5b3da3;
+  font-weight: 800;
+  font-size: 13.5px;
+  box-shadow: 0 6px 16px rgba(24, 22, 34, 0.18);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.g-hero-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(24, 22, 34, 0.24); }
+
+.g-subtabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.g-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.g-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--primary);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.g-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-lg); }
+.g-card.g-accent-violet { border-left-color: #7c5cbf; }
+.g-card.g-accent-coral  { border-left-color: #ff705d; }
+.g-card.g-accent-emerald { border-left-color: #248a62; }
+.g-card.g-accent-amber  { border-left-color: #d98a1c; }
+
+.g-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.g-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.g-num-badge {
+  width: 30px; height: 30px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.g-accent-coral .g-num-badge { background: var(--danger-soft); color: #e25745; }
+.g-accent-emerald .g-num-badge { background: var(--success-soft); color: var(--success); }
+.g-accent-amber .g-num-badge { background: var(--warn-soft); color: var(--warn); }
+
+.g-pattern-title {
+  font-family: var(--font-ko);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+}
+.g-desc {
+  font-size: 14.5px;
+  color: var(--text);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.g-form-box {
+  background: var(--primary-soft);
+  border: 1px dashed rgba(124, 92, 191, 0.35);
+  border-radius: 12px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+.g-form-lbl {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+.g-form-txt {
+  font-family: var(--font-ko);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.g-ex-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.g-ex-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.g-ex-item:hover { border-color: var(--primary); background: var(--primary-soft); }
+.g-ex-play {
+  width: 28px; height: 28px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.g-ex-ko {
+  font-family: var(--font-ko);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.g-ex-tr {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Grammar Practice Stage */
+.g-progress-wrap { margin-bottom: 12px; }
+.g-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.g-hint-line {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.g-prompt-card {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.g-prompt-ko {
+  font-family: var(--font-ko);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+.g-prompt-tr {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.g-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+@media (max-width: 560px) {
+  .g-opt-grid { grid-template-columns: 1fr; }
+}
+.g-opt-btn {
+  margin-top: 0 !important;
+  text-align: center !important;
+  padding: 13px 12px !important;
+  font-size: 15px !important;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.g-opt-btn:hover:not(:disabled) { transform: translateY(-1px); }
+.g-feedback-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+}
+.g-feedback-box.ok { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.g-feedback-box.bad { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+.g-done-box {
+  text-align: center;
+  padding: 26px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.g-done-emoji { font-size: 42px; }
+.g-done-score { font-size: 15px; color: var(--text-muted); margin-bottom: 4px; }
+.g-write-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
