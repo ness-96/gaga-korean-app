@@ -2455,7 +2455,14 @@
   }
 
   const BOOK_COVERS = {
-    story_dangun_myth: "images/books/story_dangun_myth.jpg"
+    story_tiger_persimmon: "images/books/story_tiger_persimmon.jpg",
+    story_dangun_myth: "images/books/story_dangun_myth.jpg",
+    rd_heungbu: "images/books/rd_heungbu.jpg",
+    rd_rabbit: "images/books/rd_rabbit.jpg",
+    rd_woodcutter: "images/books/rd_woodcutter.jpg",
+    rd_simcheong: "images/books/rd_simcheong.jpg",
+    rd_sejong: "images/books/rd_sejong.jpg",
+    rd_jeong: "images/books/rd_jeong.jpg"
   };
 
   function renderMediaList(root) {
