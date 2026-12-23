@@ -1705,20 +1705,22 @@
 
     const subBody = document.getElementById("grammarSuiteBody");
     if (!isPractice) {
-      renderGrammarNotes(subBody, grammars);
+      renderGrammarNotes(subBody, grammars, lesson.id);
     } else {
       renderGrammarPractice(subBody, lesson, grammars);
     }
   }
 
-  function renderGrammarNotes(container, grammars) {
+  function renderGrammarNotes(container, grammars, lessonId) {
     const accents = ["violet", "coral", "emerald", "amber"];
+    const art = window.GAGA_GRAMMAR_ART;
     container.innerHTML = `
       <div class="g-card-list">
         ${grammars.map((g, gi) => {
           const ac = accents[gi % accents.length];
           const tr1 = g.exTr && state.lang !== "ko" ? (g.exTr[state.lang] || g.exTr.ru || "") : "";
           const tr2 = g.ex2Tr && state.lang !== "ko" ? (g.ex2Tr[state.lang] || g.ex2Tr.ru || "") : "";
+          const artSvg = art ? art.getSvg(lessonId || "", g.pattern) : "";
           return `
             <article class="g-card g-accent-${ac}">
               <div class="g-card-head">
@@ -1728,19 +1730,24 @@
                 </div>
                 <button class="mini-btn" data-gspeak="${esc(g.ex)}" title="Listen"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
               </div>
-              <p class="g-desc">${esc(L(g.desc))}</p>
-              ${g.form ? `
-                <div class="g-form-box">
-                  <span class="g-form-lbl"> ${t().gFormLbl}</span>
-                  <div class="g-form-txt">${esc(L(g.form))}</div>
+              <div class="g-card-split">
+                ${artSvg ? `<div class="g-art-frame" data-gspeak="${esc(g.ex)}">${artSvg}</div>` : ""}
+                <div class="g-card-main">
+                  <p class="g-desc">${esc(L(g.desc))}</p>
+                  ${g.form ? `
+                    <div class="g-form-box">
+                      <span class="g-form-lbl"> ${t().gFormLbl}</span>
+                      <div class="g-form-txt">${esc(L(g.form))}</div>
+                    </div>
+                  ` : ""}
+                  ${findGrammarCompareTip(g.pattern) ? `
+                    <div class="g-compare-box">
+                      <div class="g-compare-title">${t().compareTitle}</div>
+                      <div>${esc(findGrammarCompareTip(g.pattern))}</div>
+                    </div>
+                  ` : ""}
                 </div>
-              ` : ""}
-              ${findGrammarCompareTip(g.pattern) ? `
-                <div class="g-compare-box">
-                  <div class="g-compare-title">${t().compareTitle}</div>
-                  <div>${esc(findGrammarCompareTip(g.pattern))}</div>
-                </div>
-              ` : ""}
+              </div>
               <div class="g-ex-list">
                 <div class="g-ex-item" data-gspeak="${esc(g.ex)}">
                   <span class="g-ex-play"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
@@ -1904,10 +1911,15 @@
         getSpeak: (it, ans) => it.sent.replace(/_{2,}/g, ans),
         renderPrompt: (it, answered, ans) => {
           const htmlSent = esc(it.sent).replace(/_{2,}/g, `<span class="cloze-blank">${answered ? esc(ans) : "____"}</span>`);
+          const gRef = grammars[state.gIdx % grammars.length];
+          const artSvg = window.GAGA_GRAMMAR_ART && gRef ? window.GAGA_GRAMMAR_ART.getSvg(lesson.id, gRef.pattern) : "";
           return `
-            <div class="g-prompt-card">
-              <div class="g-prompt-ko" id="gPromptSpeak" style="cursor:pointer;">${VOL_ICO} ${htmlSent}</div>
-              ${it.hint ? `<div class="g-prompt-tr">${esc(L(it.hint))}</div>` : ""}
+            <div class="g-prompt-card g-prompt-with-art">
+              ${artSvg ? `<div class="g-art-frame g-art-drill">${artSvg}</div>` : ""}
+              <div>
+                <div class="g-prompt-ko" id="gPromptSpeak" style="cursor:pointer;">${VOL_ICO} ${htmlSent}</div>
+                ${it.hint ? `<div class="g-prompt-tr">${esc(L(it.hint))}</div>` : ""}
+              </div>
             </div>
           `;
         }
@@ -1948,7 +1960,10 @@
         getSpeak: (it, ans) => `${it.a} ${ans}`,
         renderPrompt: (it, answered, ans) => {
           const aTr = it.aTr && state.lang !== "ko" ? (it.aTr[state.lang] || it.aTr.ru || "") : "";
+          const gRef = grammars[state.gIdx % grammars.length];
+          const artSvg = window.GAGA_GRAMMAR_ART && gRef ? window.GAGA_GRAMMAR_ART.getSvg(lesson.id, gRef.pattern) : "";
           return `
+            ${artSvg ? `<div class="g-art-frame g-art-dial">${artSvg}</div>` : ""}
             <div class="g-dial-wrap">
               <div class="g-bubble g-bubble-a" id="gPromptSpeak" style="cursor:pointer;">
                 <span class="g-bubble-tag">A</span>

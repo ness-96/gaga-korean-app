@@ -1576,3 +1576,52 @@ body {
   color: var(--text-muted);
   margin-top: 2px;
 }
+
+
+/* Grammar Scene Illustrations (Flat-Vector SVG Frames) */
+.g-card-split {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 12px;
+}
+.g-card-main { min-width: 0; }
+.g-art-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  box-shadow: 0 4px 12px rgba(21, 19, 36, 0.05);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.g-art-frame:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.g-art-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+[data-theme="dark"] .g-art-frame {
+  opacity: 0.92;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.g-prompt-with-art {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.g-art-dial {
+  max-width: 240px;
+  margin: 0 auto 12px;
+}
+@media (max-width: 620px) {
+  .g-card-split, .g-prompt-with-art {
+    grid-template-columns: 1fr;
+  }
+  .g-art-frame {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+}
