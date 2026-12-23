@@ -30,6 +30,10 @@
       hideMeaning: "Скрыть перевод", showMeaning: "Показать перевод", autoPlayVocab: "▶ Слушать всё", stopAuto: "■ Стоп",
       searchPh: "Поиск среди 1 529 слов и 272 грамматик...", searchEmpty: "Введите слово или грамматику (KR / RU / UK / EN)", searchNoHit: "Ничего не найдено",
       compareTitle: "Не путайте", readingHlHint: "Оранжевым выделены слова этого урока.",
+      wTitle: "Корейский — от первой буквы до свободной речи",
+      wSub: "Авторский курс NIKL 1–6 · Тренировка произношения · Визуальная грамматика · Подкасты и мифы",
+      wPill1: "Хангыль и произношение", wPill2: "1 529 слов · 272 грамматики", wPill3: "Чтение · Подкасты · Культура",
+      wStart: "Начать обучение →", wTest: "Определить мой уровень (1 мин)", wResume: "Продолжить с прошлого урока",
       pmMatch: "Пары", pmCloze: "Пропуск", pmScramble: "Порядок слов", pmDict: "Диктант", pmWrite: "Свои фразы",
       check: "Проверить", next: "Далее →", reset: "Сбросить", hint: "Подсказка",
       matchHint: "Соедините корейские слова с переводом.", matchDone: "Отлично! Все пары найдены!",
@@ -69,6 +73,10 @@
       hideMeaning: "Сховати переклад", showMeaning: "Показати переклад", autoPlayVocab: "▶ Слухати все", stopAuto: "■ Стоп",
       searchPh: "Пошук серед 1 529 слів і 272 граматик...", searchEmpty: "Введіть слово або граматику (KR / RU / UK / EN)", searchNoHit: "Нічого не знайдено",
       compareTitle: "Не плутайте", readingHlHint: "Помаранчевим виділено слова цього уроку.",
+      wTitle: "Корейська — від першої літери до вільної розмови",
+      wSub: "Авторський курс NIKL 1–6 · Тренування вимови · Візуальна граматика · Подкасти та міфи",
+      wPill1: "Хангиль і вимова", wPill2: "1 529 слів · 272 граматики", wPill3: "Читання · Подкасти · Культура",
+      wStart: "Почати навчання →", wTest: "Визначити мій рівень (1 хв)", wResume: "Продовжити з минулого уроку",
       pmMatch: "Пари", pmCloze: "Пропуск", pmScramble: "Порядок слів", pmDict: "Диктант", pmWrite: "Свої фрази",
       check: "Перевірити", next: "Далі →", reset: "Скинути", hint: "Підказка",
       matchHint: "З'єднайте корейські слова з перекладом.", matchDone: "Чудово! Усі пари знайдено!",
@@ -108,6 +116,10 @@
       hideMeaning: "Hide Meanings", showMeaning: "Show Meanings", autoPlayVocab: "▶ Auto-Play All", stopAuto: "■ Stop",
       searchPh: "Search 1,529 words & 272 grammar patterns...", searchEmpty: "Type any word or grammar (KR / EN / RU / UK)", searchNoHit: "No matches found",
       compareTitle: "Compare & Don't Confuse", readingHlHint: "Highlighted words are from this lesson's vocabulary.",
+      wTitle: "Korean — from your first letter to fluent conversation",
+      wSub: "Original NIKL Levels 1–6 · Live Vowel Practice · Visual Grammar · Myths & Podcasts",
+      wPill1: "Hangul & Pronunciation", wPill2: "1,529 Words · 272 Grammar", wPill3: "Reader · Podcasts · Culture",
+      wStart: "Get Started →", wTest: "Find My Level (1-Min Test)", wResume: "Continue where you left off",
       pmMatch: "Speed Match", pmCloze: "Fill Blank", pmScramble: "Sentence Order", pmDict: "Dictation", pmWrite: "Writing",
       check: "Check", next: "Next →", reset: "Reset", hint: "Hint",
       matchHint: "Match each Korean word with its meaning.", matchDone: "Great job! All pairs matched!",
@@ -147,6 +159,10 @@
       hideMeaning: "뜻 가리기", showMeaning: "뜻 보기", autoPlayVocab: "▶ 전체 연속 듣기", stopAuto: "■ 정지",
       searchPh: "1,529단어 · 272문법 통합 검색...", searchEmpty: "한국어·러시아어·우크라이나어·영어로 검색해 보세요", searchNoHit: "검색 결과가 없습니다",
       compareTitle: "헷갈리는 문법 비교", readingHlHint: "주황색 밑줄은 이번 단원에서 배운 핵심 단어입니다.",
+      wTitle: "한국어, 첫 글자부터 자연스러운 대화까지",
+      wSub: "국립국어원 1~6급 자체 커리큘럼 · 모음 발음 연습 · 그림 문법 · 신화 읽기 & 팟캐스트",
+      wPill1: "한글 · 발음 연습", wPill2: "1,529단어 · 272문법", wPill3: "읽기 · 팟캐스트 · 문화",
+      wStart: "지금 바로 시작하기 →", wTest: "내 수준 찾기 (1분 레벨 테스트)", wResume: "이전 학습 이어서 하기",
       pmMatch: "스피드 매칭", pmCloze: "예문 빈칸", pmScramble: "문장 배열", pmDict: "받아쓰기", pmWrite: "한 줄 쓰기",
       check: "정답 확인", next: "다음 →", reset: "다시", hint: "힌트",
       matchHint: "왼쪽 한국어 단어와 오른쪽 뜻을 빠르게 연결하세요.", matchDone: "완료! 모든 짝을 맞혔어요!",
@@ -186,6 +202,7 @@
   const todayStr = new Date().toISOString().slice(0, 10);
 
   const state = {
+    showWelcome: window.location.hash !== "#foundation" && window.location.hash !== "#home",
     lang: saved.lang || "ru",
     theme: saved.theme || "light",
     rate: saved.rate || 1.0,
@@ -2781,10 +2798,153 @@
     });
   }
 
+  // ==================== PLAN A: FULL-SCREEN WELCOME START SCREEN ====================
+  function renderWelcome(root) {
+    const SUN_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
+    const MOON_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>`;
+    const MIC_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>`;
+    const BOOK_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg>`;
+    const HEAD_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>`;
+
+    root.innerHTML = `
+      <section class="welcome-screen">
+        <div class="welcome-top">
+          <div class="brand">
+            <span class="brand-badge">GAGA</span>
+            <span class="brand-name">Korean</span>
+          </div>
+          <div class="welcome-controls">
+            <div class="welcome-lang-bar" role="group" aria-label="Language">
+              ${["ru", "uk", "en", "ko"].map(code => `
+                <button class="w-lang-btn ${state.lang === code ? "active" : ""}" data-wlang="${code}">
+                  ${FLAGS[code] || ""}<span>${code.toUpperCase()}</span>
+                </button>
+              `).join("")}
+            </div>
+            <button class="icon-btn" id="welcomeThemeBtn" aria-label="Theme">${state.theme === "dark" ? SUN_ICO : MOON_ICO}</button>
+          </div>
+        </div>
+
+        <div class="welcome-center">
+          <div class="welcome-art-wrap">
+            <svg class="welcome-art-svg" viewBox="0 0 320 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gaga Korean Hangul Visual">
+              <defs>
+                <linearGradient id="wgMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6c47ff"/>
+                  <stop offset="100%" stop-color="#9b6dff"/>
+                </linearGradient>
+                <linearGradient id="wgMint" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981"/>
+                  <stop offset="100%" stop-color="#34d399"/>
+                </linearGradient>
+                <linearGradient id="wgCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff5e62"/>
+                  <stop offset="100%" stop-color="#ff9966"/>
+                </linearGradient>
+              </defs>
+              <!-- Soft ambient rings -->
+              <circle cx="160" cy="94" r="78" fill="none" stroke="rgba(108,71,255,0.12)" stroke-width="2" stroke-dasharray="6 6"/>
+              <circle cx="160" cy="94" r="56" fill="rgba(108,71,255,0.06)"/>
+              <!-- Left floating tile: 나 -->
+              <g class="w-float-slow" transform="rotate(-9 68 106)">
+                <rect x="34" y="68" width="68" height="74" rx="18" fill="url(#wgMint)" opacity="0.95"/>
+                <text x="68" y="114" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff" font-family="Noto Sans KR,sans-serif">나</text>
+              </g>
+              <!-- Right floating tile: 다 -->
+              <g class="w-float-rev" transform="rotate(9 252 104)">
+                <rect x="218" y="66" width="68" height="74" rx="18" fill="url(#wgCoral)" opacity="0.95"/>
+                <text x="252" y="112" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff" font-family="Noto Sans KR,sans-serif">다</text>
+              </g>
+              <!-- Center hero tile: 가 -->
+              <g class="w-float-main">
+                <rect x="112" y="34" width="96" height="106" rx="26" fill="url(#wgMain)"/>
+                <rect x="120" y="42" width="80" height="90" rx="20" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <text x="160" y="98" text-anchor="middle" font-size="48" font-weight="900" fill="#ffffff" font-family="Noto Sans KR,sans-serif">가</text>
+                <rect x="132" y="112" width="56" height="16" rx="8" fill="rgba(255,255,255,0.22)"/>
+                <text x="160" y="123.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff" font-family="Montserrat,sans-serif">[ka]</text>
+              </g>
+              <!-- Minimal geometric sound-wave pill at bottom -->
+              <rect x="116" y="152" width="88" height="22" rx="11" fill="rgba(108,71,255,0.12)"/>
+              <rect x="134" y="160" width="4" height="6" rx="2" fill="#6c47ff"/>
+              <rect x="142" y="156" width="4" height="14" rx="2" fill="#6c47ff"/>
+              <rect x="150" y="158" width="4" height="10" rx="2" fill="#9b6dff"/>
+              <rect x="158" y="155" width="4" height="16" rx="2" fill="#ff5e62"/>
+              <rect x="166" y="158" width="4" height="10" rx="2" fill="#10b981"/>
+              <rect x="174" y="156" width="4" height="14" rx="2" fill="#6c47ff"/>
+              <rect x="182" y="160" width="4" height="6" rx="2" fill="#6c47ff"/>
+            </svg>
+          </div>
+
+          <div class="welcome-eyebrow">GAGA KOREAN · NIKL 1–6</div>
+          <h1 class="welcome-title">${esc(t().wTitle)}</h1>
+          <p class="welcome-sub">${esc(t().wSub)}</p>
+
+          <div class="welcome-pills">
+            <span class="w-pill">${MIC_ICO} ${esc(t().wPill1)}</span>
+            <span class="w-pill">${BOOK_ICO} ${esc(t().wPill2)}</span>
+            <span class="w-pill">${HEAD_ICO} ${esc(t().wPill3)}</span>
+          </div>
+
+          <div class="welcome-actions">
+            <button class="play-main-btn welcome-cta-primary" id="welcomeStartBtn">${esc(t().wStart)}</button>
+            <button class="welcome-cta-secondary" id="welcomeTestBtn">${esc(t().wTest)}</button>
+            ${state.lastLesson ? `
+              <button class="welcome-resume-link" id="welcomeResumeBtn">
+                ${esc(t().wResume)} · <strong>${esc(state.lastLesson.level)} ${esc(state.lastLesson.titleKo)}</strong> →
+              </button>
+            ` : ""}
+          </div>
+        </div>
+      </section>
+    `;
+
+    root.querySelectorAll("[data-wlang]").forEach(btn => {
+      btn.onclick = () => {
+        state.lang = btn.dataset.wlang;
+        saveStore();
+        render();
+      };
+    });
+    document.getElementById("welcomeThemeBtn").onclick = () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveStore();
+      render();
+    };
+    document.getElementById("welcomeStartBtn").onclick = () => {
+      state.showWelcome = false;
+      state.nav = "home";
+      state.subView = null;
+      render();
+    };
+    document.getElementById("welcomeTestBtn").onclick = () => {
+      state.showWelcome = false;
+      state.ltIdx = 0; state.ltScore = 0;
+      state.subView = { type: "levelTest" };
+      render();
+    };
+    const rBtn = document.getElementById("welcomeResumeBtn");
+    if (rBtn && state.lastLesson) {
+      rBtn.onclick = () => {
+        state.showWelcome = false;
+        state.nav = "courses";
+        state.lessonTab = state.lastLesson.tab || "words";
+        state.subView = { type: "lesson", id: state.lastLesson.id };
+        render();
+      };
+    }
+  }
+
   function render() {
     hidePopover();
-    updateHeaderAndNav();
+    const appEl = document.getElementById("app");
+    appEl.classList.toggle("welcome-mode", Boolean(state.showWelcome));
     const root = document.getElementById("mainView");
+    if (state.showWelcome) {
+      renderWelcome(root);
+      return;
+    }
+    updateHeaderAndNav();
 
     if (state.subView) {
       if (state.subView.type === "levelTest") { renderLevelTest(root); return; }
@@ -2804,7 +2964,17 @@
   }
 
   // ==================== EVENTS ====================
-  document.getElementById("brandHomeBtn").onclick = () => { stopAudio(); state.nav = "home"; state.subView = null; render(); };
+  document.getElementById("brandHomeBtn").onclick = () => {
+    stopAudio();
+    if (state.nav === "home" && !state.subView) {
+      state.showWelcome = true;
+    } else {
+      state.showWelcome = false;
+      state.nav = "home";
+      state.subView = null;
+    }
+    render();
+  };
   document.getElementById("backBtn").onclick = () => {
     stopAudio();
     if (state.subView && state.subView.type === "lesson") {
