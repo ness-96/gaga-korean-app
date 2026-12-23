@@ -2519,13 +2519,16 @@
         }).join("")}
       </div>
 
-      ${item.quiz ? `
-        <div class="quiz-box">
-          <div style="font-weight:800;margin-bottom:6px;"> ${t().quizTitle}</div>
-          <div style="font-size:14px;font-weight:700;margin-bottom:6px;">${esc(L(item.quiz.question))}</div>
-          ${item.quiz.options.map((opt, oi) => `<button class="quiz-opt" data-qopt="${oi}">${esc(opt)}</button>`).join("")}
-        </div>
-      ` : ""}
+      ${(() => {
+        const qList = Array.isArray(item.quiz) ? item.quiz : (item.quiz ? [{ q: item.quiz.question, opts: item.quiz.options, ans: item.quiz.answer }] : []);
+        return qList.map((qItem, qi) => `
+          <div class="quiz-box">
+            <div style="font-weight:800;margin-bottom:6px;">${t().quizTitle} ${qList.length > 1 ? `#${qi + 1}` : ""}</div>
+            <div style="font-size:14px;font-weight:700;margin-bottom:6px;">${esc(L(qItem.q))}</div>
+            ${qItem.opts.map((opt, oi) => `<button class="quiz-opt" data-mq="${qi}" data-mo="${oi}">${esc(opt)}</button>`).join("")}
+          </div>
+        `).join("");
+      })()}
     `;
 
     document.getElementById("syncPlayBtn").onclick = () => {
@@ -2545,12 +2548,14 @@
         showWordPopover(tokEl, tokEl.dataset.tok, item, e.clientX, e.clientY);
       };
     });
-    root.querySelectorAll("[data-qopt]").forEach(btn => {
+    const qList = Array.isArray(item.quiz) ? item.quiz : (item.quiz ? [{ q: item.quiz.question, opts: item.quiz.options, ans: item.quiz.answer }] : []);
+    root.querySelectorAll("[data-mq]").forEach(btn => {
       btn.onclick = () => {
-        const idx = Number(btn.dataset.qopt);
-        const ok = idx === item.quiz.answer;
+        const qi = Number(btn.dataset.mq);
+        const oi = Number(btn.dataset.mo);
+        const ok = qList[qi] && oi === qList[qi].ans;
         btn.classList.add(ok ? "ok" : "bad");
-        if (ok) showToast("정답이에요! ");
+        if (ok) showToast(t().correctMsg);
       };
     });
   }
