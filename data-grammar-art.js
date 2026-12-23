@@ -16,7 +16,17 @@
     "b1_l5_2.jpg",
     "b1_l5_3.jpg",
     "b1_l6_0.jpg",
-    "b1_l8_1.jpg"
+    "b1_l6_1.jpg",
+    "b1_l6_2.jpg",
+    "b1_l6_3.jpg",
+    "b1_l7_0.jpg",
+    "b1_l7_2.jpg",
+    "b1_l8_0.jpg",
+    "b1_l8_1.jpg",
+    "b1_l8_3.jpg",
+    "b1_l9_0.jpg",
+    "b1_l9_1.jpg",
+    "b1_l10_0.jpg"
   ]);
 
   window.GAGA_GRAMMAR_ART = {
