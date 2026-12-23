@@ -2304,3 +2304,96 @@ body {
 .book-tr-drawer .book-flow-tr {
   margin-bottom: 0;
 }
+
+/* Mobile-only compact header so all controls (including Theme & Language) fit cleanly without overflow */
+@media (max-width: 600px) {
+  .app-header {
+    height: 54px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .header-left, .header-right {
+    gap: 4px;
+    min-width: 0;
+  }
+  .header-right {
+    flex-shrink: 0;
+  }
+  .brand {
+    gap: 5px;
+  }
+  .brand-badge {
+    padding: 3px 8px;
+    font-size: 10.5px;
+  }
+  .brand-name {
+    font-size: 14px;
+  }
+  .icon-btn, .back-btn {
+    height: 31px;
+    min-width: 31px;
+    padding: 0 6px;
+    border-radius: 9px;
+    font-size: 11px;
+  }
+  .icon-btn .ui-ico {
+    width: 14px;
+    height: 14px;
+  }
+  .streak-pill {
+    padding: 3px 7px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .streak-pill .ui-ico {
+    width: 13px;
+    height: 13px;
+  }
+  .lang-btn {
+    gap: 4px;
+    padding: 0 7px;
+  }
+  .lang-btn .flag-svg {
+    width: 17px;
+    height: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-name {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .app-header {
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .header-left, .header-right {
+    gap: 3px;
+  }
+  .brand-badge {
+    padding: 3px 7px;
+    font-size: 10px;
+  }
+  .icon-btn, .back-btn {
+    height: 29px;
+    min-width: 28px;
+    padding: 0 5px;
+    border-radius: 8px;
+    font-size: 10.5px;
+  }
+  .streak-pill {
+    padding: 2px 6px;
+    font-size: 10.5px;
+  }
+  .lang-btn {
+    gap: 3px;
+    padding: 0 6px;
+  }
+  .lang-btn .flag-svg {
+    width: 15px;
+    height: 10px;
+  }
+}
