@@ -3,32 +3,32 @@ window.GAGA_CURRICULUM = {
   stages: [
     {
       id: "foundation",
-      badge: { ru: "Этап 0 · База", uk: "Етап 0 · База", en: "Stage 0 · Foundation", ko: "기초 · 발음" },
-      title: { ru: "Хангыль и тренировка произношения", uk: "Хангиль і тренування вимови", en: "Hangul & Pronunciation Practice", ko: "기초 한글 & 모음 발음 연습" },
+      badge: { ru: "Этап 0 · База", uk: "Етап 0 · База", en: "Stage 0 · Foundation", ko: "0단계 · 기초" },
+      title: { ru: "Базовый", uk: "Базовий", en: "Foundation", ko: "기초" },
       desc: {
-        ru: "Хангыль с нуля, тренировка 8 гласных с микрофоном, согласные (ㄱ/ㄲ/ㅋ), патчим и правила чтения.",
-        uk: "Хангиль із нуля, тренування 8 голосних із мікрофоном, приголосні (ㄱ/ㄲ/ㅋ), патчим і правила читання.",
-        en: "Hangul from scratch, interactive vowel practice with mic, 3-way consonants, batchim, and sound rules.",
-        ko: "한글 원리·글자 조합기, 마이크 모음 발음 연습, 자음 3중 대립, 받침 및 필수 음운 변동."
+        ru: "«Я только начинаю учить корейский!» Подойдёт тем, кто хочет с нуля научиться читать и писать на хангыле и поставить чистое произношение.",
+        uk: "«Я лише починаю вчити корейську!» Підійде тим, хто хоче з нуля навчитися читати й писати хангилем та поставити чисту вимову.",
+        en: "\"Korean is completely new to me!\" Ideal if you want to learn Hangul reading, writing, and core pronunciation from scratch.",
+        ko: "“한국어가 처음이에요!” 한글 자음·모음 읽기와 쓰기, 기본 발음부터 차근차근 시작하고 싶은 분께 추천해요."
       },
       targetWords: 120,
       modules: [
-        { id: "f1", titleKo: "0-1. 단모음 8개 (AI 포먼트 코치)", sub: { ru: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · Анализ микрофоном", uk: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · Аналіз мікрофоном", en: "8 Vowels · Live Formant Coach", ko: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · 실시간 발음 분석" }, status: "live", url: "vowels/index.html" },
-        { id: "f2", titleKo: "0-2. 이중모음 11개", sub: { ru: "ㅑ ㅕ ㅛ ㅠ ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ", uk: "ㅑ ㅕ ㅛ ㅠ ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ", en: "11 Compound Vowels", ko: "입 모양 변화로 익히는 이중모음" }, status: "soon" },
-        { id: "f3", titleKo: "0-3. 자음 3중 대립 (평음·경음·격음)", sub: { ru: "ㄱ/ㄲ/ㅋ · ㄷ/ㄸ/ㅌ · ㅂ/ㅃ/ㅍ · ㅈ/ㅉ/ㅊ", uk: "ㄱ/ㄲ/ㅋ · ㄷ/ㄸ/ㅌ · ㅂ/ㅃ/ㅍ · ㅈ/ㅉ/ㅊ", en: "Plain / Tense / Aspirated Consonants", ko: "슬라브어권 취약 자음 집중 훈련" }, status: "soon" },
-        { id: "f4", titleKo: "0-4. 받침 7대표음", sub: { ru: "ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ + чтение слогов", uk: "ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ + читання складів", en: "7 Final Consonant Sounds", ko: "받침 미파음 발음과 글자 조합" }, status: "soon" },
-        { id: "f5", titleKo: "0-5. 필수 음운 변동", sub: { ru: "Связывание, назализация, озвончение", uk: "Зв'язування, назалізація, асиміляція", en: "Liaison, Nasalization & Tensification", ko: "연음·비음화·경음화·격음화 핵심" }, status: "soon" }
+        { id: "f1", titleKo: "0-1. 단모음 8개 (모음 발음 연습)", sub: { ru: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · Анализ микрофоном", uk: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · Аналіз мікрофоном", en: "8 Vowels · Live Vowel Practice", ko: "ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ · 실시간 발음 연습" }, status: "live", url: "vowels/index.html" },
+        { id: "f2", titleKo: "0-2. 기본 자음 14개", sub: { ru: "ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ", uk: "ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ", en: "14 Basic Consonants", ko: "기본 자음과 글자 조합" }, status: "live" },
+        { id: "f3", titleKo: "0-3. 쌍자음 & 이중모음", sub: { ru: "ㄲ ㄸ ㅃ ㅆ ㅉ · ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ", uk: "ㄲ ㄸ ㅃ ㅆ ㅉ · ㅘ ㅙ ㅚ ㅝ ㅞ ㅟ ㅢ", en: "Tense Consonants & Diphthongs", ko: "쌍자음 5개와 이중모음 9개" }, status: "live" },
+        { id: "f4", titleKo: "0-4. 받침 (16) & 겹받침 (11)", sub: { ru: "ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ + двойной патчим", uk: "ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ + подвійний патчим", en: "Single & Double Final Consonants", ko: "받침 대표음과 겹받침 읽기" }, status: "live" },
+        { id: "f5", titleKo: "0-5. 기초 음운 변동", sub: { ru: "Связывание, назализация, усиление, придыхание", uk: "Зв'язування, назалізація, підсилення, придих", en: "Liaison, Nasalization, Tensification & Aspiration", ko: "연음·비음화·경음화·격음화 핵심" }, status: "live" }
       ]
     },
     {
       id: "beginner",
-      badge: { ru: "Этап 1 · 1–2 уровень", uk: "Етап 1 · 1–2 рівень", en: "Stage 1 · Levels 1–2", ko: "초급 · 1~2급" },
-      title: { ru: "Начальный уровень (Повседневная жизнь)", uk: "Початковий рівень (Повсякденне життя)", en: "Beginner (Daily Survival & Basics)", ko: "초급 1~2 (일상 생존 · 기본 소통)" },
+      badge: { ru: "Этап 1 · Начальный", uk: "Етап 1 · Початковий", en: "Stage 1 · Beginner", ko: "1단계 · 초급" },
+      title: { ru: "Начальный", uk: "Початковий", en: "Beginner", ko: "초급" },
       desc: {
-        ru: "710 базовых слов по стандарту НИКЯ (NIKL 1–2): знакомство, еда, покупки, транспорт, здоровье и планы.",
-        uk: "710 базових слів за стандартом NIKL 1–2: знайомство, їжа, покупки, транспорт, здоров'я та плани.",
-        en: "710 NIKL-standard words across 24 original lessons: introductions, food, shopping, transit, and daily life.",
-        ko: "국립국어원 1~2급 표준 어휘 710단어 · 24개 자체 단원(자기소개~일상·여행·취미)."
+        ru: "«Я уже умею читать хангыль!» Подойдёт тем, кто хочет уверенно общаться в повседневной жизни: знакомство, кафе, покупки и транспорт.",
+        uk: "«Я вже вмію читати хангиль!» Підійде тим, хто хоче впевнено спілкуватися в повсякденному житті: знайомство, кафе, покупки й транспорт.",
+        en: "\"I can read Hangul!\" Ideal if you want to handle everyday conversations like introductions, ordering food, shopping, and getting around.",
+        ko: "“한글을 읽을 줄 알아요!” 자기소개, 식당 주문, 쇼핑, 길 찾기 등 일상에서 바로 쓰는 기본 회화를 익히고 싶은 분께 추천해요."
       },
       targetWords: 558,
       liveLessons: 24,
@@ -36,41 +36,31 @@ window.GAGA_CURRICULUM = {
     },
     {
       id: "intermediate",
-      badge: { ru: "Этап 2 · 3–4 уровень", uk: "Етап 2 · 3–4 рівень", en: "Stage 2 · Levels 3–4", ko: "중급 · 3~4급" },
-      title: { ru: "Средний уровень (Общество и нюансы)", uk: "Середній рівень (Суспільство та нюанси)", en: "Intermediate (Social Life & Nuance)", ko: "중급 1~2 (사회생활 · 유의어 뉘앙스)" },
+      badge: { ru: "Этап 2 · Средний", uk: "Етап 2 · Середній", en: "Stage 2 · Intermediate", ko: "2단계 · 중급" },
+      title: { ru: "Средний", uk: "Середній", en: "Intermediate", ko: "중급" },
       desc: {
-        ru: "820 слов (NIKL 3–4): работа, отношения, психология, экология, СМИ и сравнение похожих слов.",
-        uk: "820 слів (NIKL 3–4): робота, стосунки, психологія, екологія, медіа та порівняння схожих слів.",
-        en: "820 NIKL-standard words (Levels 3–4): career, relationships, media, environment, and synonym nuance.",
-        ko: "국립국어원 3~4급 표준 어휘 820단어 · 직장·관계·사회·관용어 및 뉘앙스 비교."
+        ru: "«Я уже немного говорю по-корейски!» Подойдёт тем, кто хочет свободно обсуждать работу, отношения, эмоции и понимать тонкие нюансы.",
+        uk: "«Я вже трохи розмовляю корейською!» Підійде тим, хто хоче вільно обговорювати роботу, стосунки, емоції та розуміти тонкі нюанси.",
+        en: "\"I can already talk a little in Korean!\" Ideal if you want to discuss work, relationships, feelings, and subtle grammar nuances naturally.",
+        ko: "“한국어로 이야기를 조금 할 줄 알아요!” 직장·인간관계·감정 표현과 비슷한 문법의 미묘한 차이를 자연스럽게 말하고 싶은 분께 추천해요."
       },
       targetWords: 531,
       liveLessons: 24,
-      totalLessons: 24,
-      roadmap: [
-        "3급 1과. 한국 생활 적응기", "3급 2과. 대인관계와 소통", "3급 3과. 성격과 습관", "3급 4과. 건강 관리와 스트레스",
-        "3급 5과. 소비 습관과 경제", "3급 6과. 주거 환경과 이웃", "4급 1과. 취업과 커리어", "4급 2과. 업무와 회의·협상",
-        "4급 5과. 환경 문제와 기후", "4급 6과. 과학과 AI·기술"
-      ]
+      totalLessons: 24
     },
     {
       id: "advanced",
-      badge: { ru: "Этап 3 · 5–6 уровень", uk: "Етап 3 · 5–6 рівень", en: "Stage 3 · Levels 5–6", ko: "고급 · 5~6급" },
-      title: { ru: "Продвинутый уровень (Новости и академия)", uk: "Просунутий рівень (Новини та академія)", en: "Advanced (Current Affairs & Academic)", ko: "고급 1~2 (시사 · 학술 · 사자성어)" },
+      badge: { ru: "Этап 3 · Продвинутый", uk: "Етап 3 · Просунутий", en: "Stage 3 · Advanced", ko: "3단계 · 고급" },
+      title: { ru: "Продвинутый", uk: "Просунутий", en: "Advanced", ko: "고급" },
       desc: {
-        ru: "780 слов (NIKL 5–6): экономика, право, философия, медиаграмотность, идиомы ханча и эссе.",
-        uk: "780 слів (NIKL 5–6): економіка, право, філософія, медіаграмотність, ідіоми ханча та есе.",
-        en: "780 NIKL-standard words (Levels 5–6): economy, law, philosophy, Hanja roots, idioms, and formal writing.",
-        ko: "국립국어원 5~6급 표준 어휘 780단어 · 시사·경제·철학·한자어 어근 및 논설 표현."
+        ru: "«Я свободно общаюсь на повседневные темы!» Подойдёт тем, кто хочет понимать новости, экономику, идиомы и говорить на академическом уровне.",
+        uk: "«Я вільно спілкуюся на повсякденні теми!» Підійде тим, хто хоче розуміти новини, економіку, ідіоми та говорити на академічному рівні.",
+        en: "\"I'm comfortable with daily Korean!\" Ideal if you want to master news, society, economy, idioms, and formal discussions like a native.",
+        ko: "“한국어로 일상 대화는 편하게 할 수 있어요!” 뉴스·시사·경제·한자성어와 논리적인 발표까지 깊이 있게 익히고 싶은 분께 추천해요."
       },
       targetWords: 440,
       liveLessons: 20,
-      totalLessons: 20,
-      roadmap: [
-        "5급 1과. 사회 갈등과 합의", "5급 2과. 경제 지표와 산업", "5급 4과. 저출산·고령화 사회",
-        "5급 6과. 언론과 정보 리터러시", "6급 1과. 국제 관계와 외교", "6급 3과. 철학과 가치관",
-        "6급 7과. 첨단 기술과 노동의 미래", "6급 9과. 한자성어·고급 관용 표현"
-      ]
+      totalLessons: 20
     }
   ]
 };
