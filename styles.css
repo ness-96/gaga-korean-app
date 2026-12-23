@@ -2258,3 +2258,49 @@ body {
 [data-theme="dark"] .book-fn-chip strong {
   color: #f5efe6;
 }
+
+
+/* Clean Single Hanji Book Sheet with On-Demand Translation Drawer (v44) */
+.book-single-sheet {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto 14px;
+  padding: 20px 24px 38px;
+  border-radius: 18px;
+  background: #fdfaf2;
+  color: #242019;
+  border: 1px solid #e4dccb;
+  box-shadow:
+    0 4px 0 #e6decb,
+    0 8px 0 #d9cfba,
+    0 16px 34px rgba(42, 32, 16, 0.12);
+  animation: bookFlipIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[data-theme="dark"] .book-single-sheet {
+  background: #1e1b17;
+  color: #efe8dc;
+  border-color: #352f27;
+  box-shadow:
+    0 4px 0 #26221c,
+    0 8px 0 #1c1914,
+    0 16px 36px rgba(0, 0, 0, 0.55);
+}
+.book-single-sheet .book-page-art {
+  max-height: 210px;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 16px;
+}
+.book-tr-drawer {
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: rgba(140, 118, 86, 0.08);
+  border: 1px dashed rgba(140, 118, 86, 0.32);
+}
+[data-theme="dark"] .book-tr-drawer {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.book-tr-drawer .book-flow-tr {
+  margin-bottom: 0;
+}

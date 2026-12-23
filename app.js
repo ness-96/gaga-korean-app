@@ -216,7 +216,7 @@
     gIdx: 0,
     gState: {},
     mediaFilter: "all",
-    showTrans: true,
+    showTrans: false,
     playingMediaId: null,
     activeLineIdx: -1,
     mediaPage: 0,
@@ -2465,6 +2465,14 @@
     rd_jeong: "images/books/rd_jeong.jpg"
   };
 
+  // Optional per-page art for pages 2 & 3 (e.g. `story_tiger_persimmon_p2`: "images/books/story_tiger_persimmon_p2.jpg")
+  const BOOK_PAGE_ART = {};
+
+  function getBookPageArt(bookId, pageIdx) {
+    if (pageIdx === 0) return BOOK_COVERS[bookId] || "";
+    return BOOK_PAGE_ART[`${bookId}_p${pageIdx + 1}`] || "";
+  }
+
   function renderMediaList(root) {
     const items = window.GAGA_MEDIA.filter(m => state.mediaFilter === "all" || m.type === state.mediaFilter);
     const coverPalettes = ["book-indigo", "book-celadon", "book-coral", "book-plum", "book-amber", "book-forest", "book-sky", "book-crimson"];
@@ -2480,7 +2488,7 @@
         ${items.map(m => {
           if (m.type === "reader") {
             const pal = coverPalettes[bookColorIdx++ % coverPalettes.length];
-            const pgCnt = Math.max(1, Math.ceil((m.lines || []).length / 3));
+            const pgCnt = Array.isArray(m.pages) ? m.pages.length : Math.max(1, Math.ceil((m.lines || []).length / 6));
             const cov = BOOK_COVERS[m.id] || "";
             return `
               <div class="book-cover-card ${pal}" data-open-media="${m.id}">
@@ -2556,52 +2564,44 @@
 
     let bodyHtml = "";
     if (isBook && hasPages) {
-      // Collect glossary words appearing on this book page for the right-page footnote
       const pageText = activeLines.map(ln => ln.ko).join(" ");
       const pageNotes = Object.entries(item.glossary || {})
         .filter(([k]) => pageText.includes(k))
-        .slice(0, 5);
-      const bookArt = BOOK_COVERS[item.id] || "";
+        .slice(0, 6);
+      const bookArt = getBookPageArt(item.id, curPage);
+      const pageHeading = pageObj.heading ? L(pageObj.heading) : item.titleKo;
       bodyHtml = `
-        <div class="book-spread" key="${curPage}">
-          <div class="book-page book-page-left">
-            <div class="book-running-head">
-              <span>${esc(item.titleKo)}</span>
-              <span>p. ${curPage + 1} / ${totalPages}</span>
-            </div>
-            ${curPage === 0 && bookArt ? `<div class="book-page-art"><img src="${bookArt}" alt="${esc(item.titleKo)}" /></div>` : ""}
-            <div class="book-flow-ko" id="syncLines">
-              ${activeLines.map((ln, idx) => {
-                const tokens = ln.ko.split(/(\s+)/).map(part => {
-                  if (!part.trim()) return part;
-                  return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
-                }).join("");
-                return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
-              }).join("")}
-            </div>
-            <div class="book-page-num">— ${curPage * 2 + 1} —</div>
+        <article class="book-single-sheet" key="${curPage}">
+          <div class="book-running-head">
+            <span>${esc(pageHeading)}</span>
+            <span>p. ${curPage + 1} / ${totalPages}</span>
           </div>
-          <div class="book-page book-page-right">
-            <div class="book-running-head">
-              <span>${state.lang === "ko" ? t().keywords : t().toggleTr}</span>
-              <span>${esc(item.level)}</span>
-            </div>
-            ${state.lang !== "ko" ? `
-              <div class="book-flow-tr ${state.showTrans ? "" : "masked"}">
-                ${activeLines.map(ln => esc(L(ln))).join(" ")}
-              </div>
-            ` : ""}
-            ${pageNotes.length ? `
-              <div class="book-footnotes">
-                <div class="book-footnotes-title">${t().keywords}</div>
-                <div class="book-fn-chips">
-                  ${pageNotes.map(([, g]) => `<span class="book-fn-chip"><strong>${esc(g.base)}</strong> ${esc(L(g))}</span>`).join("")}
-                </div>
-              </div>
-            ` : ""}
-            <div class="book-page-num">— ${curPage * 2 + 2} —</div>
+          ${bookArt ? `<div class="book-page-art"><img src="${bookArt}" alt="${esc(item.titleKo)}" /></div>` : ""}
+          <div class="book-flow-ko" id="syncLines">
+            ${activeLines.map((ln, idx) => {
+              const tokens = ln.ko.split(/(\s+)/).map(part => {
+                if (!part.trim()) return part;
+                return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
+              }).join("");
+              return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
+            }).join("")}
           </div>
-        </div>
+          ${state.lang !== "ko" && state.showTrans ? `
+            <div class="book-tr-drawer">
+              <div class="book-footnotes-title">${t().toggleTr}</div>
+              <div class="book-flow-tr">${activeLines.map(ln => esc(L(ln))).join(" ")}</div>
+            </div>
+          ` : ""}
+          ${pageNotes.length ? `
+            <div class="book-footnotes">
+              <div class="book-footnotes-title">${t().keywords}</div>
+              <div class="book-fn-chips">
+                ${pageNotes.map(([, g]) => `<span class="book-fn-chip"><strong>${esc(g.base)}</strong> ${esc(L(g))}</span>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+          <div class="book-page-num">— ${curPage + 1} / ${totalPages} —</div>
+        </article>
         ${pagerHtml}
       `;
     } else if (hasPages) {
