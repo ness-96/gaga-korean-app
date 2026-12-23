@@ -468,6 +468,11 @@
     const exact = {};
     const stems = [];
     const seenStem = new Set();
+    const addStem = (st, entry) => {
+      if (!st || st.length < 1 || seenStem.has(st)) return;
+      seenStem.add(st);
+      stems.push({ st, entry });
+    };
     const addEntry = (key, entry) => {
       if (!key || !entry) return;
       if (!exact[key]) exact[key] = entry;
@@ -475,29 +480,71 @@
       if (!exact[base]) exact[base] = entry;
       if (base.endsWith("다") && base.length >= 2) {
         const st = base.slice(0, -1);
-        if (st.length >= 1 && !seenStem.has(st)) {
-          seenStem.add(st);
-          stems.push({ st, entry });
+        addStem(st, entry);
+        if (st.endsWith("하") && st.length >= 2) {
+          addStem(st.slice(0, -1) + "해", entry);
+          addStem(st.slice(0, -1) + "했", entry);
         }
-        // Handle ㅂ-irregular verbs/adjectives (e.g. 무섭다 -> 무서워/무서운, 춥다 -> 추운, 고맙다 -> 고마워)
         const lastCode = st.charCodeAt(st.length - 1);
-        if (lastCode >= 0xAC00 && lastCode <= 0xD7A3 && (lastCode - 0xAC00) % 28 === 17) {
-          const noB = st.slice(0, -1) + String.fromCharCode(lastCode - 17);
-          if (noB.length >= 2 && !seenStem.has(noB)) {
-            seenStem.add(noB);
-            stems.push({ st: noB, entry });
+        if (lastCode >= 0xAC00 && lastCode <= 0xD7A3) {
+          const idx = lastCode - 0xAC00;
+          const jong = idx % 28;
+          const jung = ((idx - jong) / 28) % 21;
+          const cho = Math.floor(idx / 588);
+          // ㅂ-irregular
+          if (jong === 17) {
+            const noB = st.slice(0, -1) + String.fromCharCode(lastCode - 17);
+            if (noB.length >= 2) addStem(noB, entry);
           }
-        }
-        // Handle ㄹ-drop (e.g. 살다 -> 사는, 열다 -> 여는)
-        if (lastCode >= 0xAC00 && lastCode <= 0xD7A3 && (lastCode - 0xAC00) % 28 === 8 && st.length >= 2) {
-          const noL = st.slice(0, -1) + String.fromCharCode(lastCode - 8);
-          if (!seenStem.has(noL)) {
-            seenStem.add(noL);
-            stems.push({ st: noL, entry });
+          // ㄹ-drop
+          if (jong === 8 && st.length >= 2) {
+            addStem(st.slice(0, -1) + String.fromCharCode(lastCode - 8), entry);
+          }
+          // ㄷ-irregular
+          if (jong === 7) {
+            addStem(st.slice(0, -1) + String.fromCharCode(lastCode + 1), entry);
+          }
+          // 르-irregular
+          if (st.endsWith("르") && st.length >= 2) {
+            const prev = st.charCodeAt(st.length - 2);
+            if (prev >= 0xAC00 && prev <= 0xD7A3 && (prev - 0xAC00) % 28 === 0) {
+              addStem(st.slice(0, -2) + String.fromCharCode(prev + 8) + "라", entry);
+              addStem(st.slice(0, -2) + String.fromCharCode(prev + 8) + "러", entry);
+              addStem(st.slice(0, -2) + String.fromCharCode(prev + 8) + "랐", entry);
+              addStem(st.slice(0, -2) + String.fromCharCode(prev + 8) + "렀", entry);
+            }
+          }
+          // ㅡ-drop
+          if (jung === 18 && jong === 0) {
+            addStem(st.slice(0, -1) + String.fromCharCode(0xAC00 + cho * 588 + 0 * 28), entry);
+            addStem(st.slice(0, -1) + String.fromCharCode(0xAC00 + cho * 588 + 4 * 28), entry);
+            addStem(st.slice(0, -1) + String.fromCharCode(0xAC00 + cho * 588 + 0 * 28 + 20), entry);
+            addStem(st.slice(0, -1) + String.fromCharCode(0xAC00 + cho * 588 + 4 * 28 + 20), entry);
+          }
+          // Vowel contractions & adnominal ㄴ/ㄹ
+          if (jong === 0) {
+            if (jung === 8) {
+              addStem(st.slice(0, -1) + String.fromCharCode(0xAC00 + cho * 588 + 9 * 28), entry);
+              addStem(st.slice(0, -1) + String.fromCharCode(0xAC00 + cho * 588 + 9 * 28 + 20), entry);
+            } else if (jung === 13) {
+              addStem(st.slice(0, -1) + String.fromCharCode(0xAC00 + cho * 588 + 14 * 28), entry);
+              addStem(st.slice(0, -1) + String.fromCharCode(0xAC00 + cho * 588 + 14 * 28 + 20), entry);
+            } else if (jung === 20) {
+              addStem(st.slice(0, -1) + String.fromCharCode(0xAC00 + cho * 588 + 6 * 28), entry);
+              addStem(st.slice(0, -1) + String.fromCharCode(0xAC00 + cho * 588 + 6 * 28 + 20), entry);
+            } else if (jung === 0 || jung === 4 || jung === 1 || jung === 5) {
+              addStem(st.slice(0, -1) + String.fromCharCode(lastCode + 20), entry);
+            }
+            if (st.length >= 2) {
+              addStem(st.slice(0, -1) + String.fromCharCode(lastCode + 4), entry);
+              addStem(st.slice(0, -1) + String.fromCharCode(lastCode + 8), entry);
+            }
           }
         }
       }
     };
+    // Index dedicated 100%-coverage reader & podcast dictionary first
+    Object.entries(window.GAGA_READER_DICT || {}).forEach(([k, g]) => addEntry(k, g));
     // Index all media glossaries
     (window.GAGA_MEDIA || []).forEach(m => {
       Object.entries(m.glossary || {}).forEach(([k, g]) => addEntry(k, g));
@@ -508,7 +555,6 @@
         addEntry(w.word, { base: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko });
       });
     });
-    // Longest stem first for accurate matching
     stems.sort((a, b) => b.st.length - a.st.length);
     _globalDictCache = { exact, stems };
     return _globalDictCache;
@@ -522,20 +568,34 @@
     if (local[rawTok]) return local[rawTok];
 
     const dict = getGlobalDict();
-    // 1. Exact global match
+    // 1. Exact global match (includes 100% of book & podcast tokens)
     if (dict.exact[clean]) return dict.exact[clean];
 
-    // 2. Strip Korean particles (longest first)
-    const particles = ["에서는", "에게는", "한테서", "으로도", "이라는", "이라도", "처럼", "부터", "까지", "에서", "에게", "한테", "으로", "하고", "보다", "마다", "이나", "랑", "은", "는", "이", "가", "을", "를", "에", "로", "의", "와", "과", "도", "만"];
+    // 2. Strip Korean particles (longest first, including plural 들 + particle)
+    const particles = ["에서는", "에서도", "에게는", "에게도", "한테서", "으로는", "으로도", "이라는", "이라도", "이라고", "입니다", "이에요", "였어요", "이었다", "처럼", "부터", "까지", "에서", "에게", "한테", "으로", "하고", "보다", "마다", "이나", "밖에", "만의", "만은", "라도", "예요", "이죠", "인데", "라서", "이랑", "랑", "은", "는", "이", "가", "을", "를", "에", "로", "의", "와", "과", "도", "만", "께", "들"];
     for (const p of particles) {
       if (clean.length > p.length && clean.endsWith(p)) {
         const root = clean.slice(0, -p.length);
         if (local[root]) return local[root];
         if (dict.exact[root]) return dict.exact[root];
+        if (root.endsWith("들") && root.length >= 2) {
+          const r2 = root.slice(0, -1);
+          if (local[r2]) return local[r2];
+          if (dict.exact[r2]) return dict.exact[r2];
+        }
       }
     }
 
-    // 3. Local glossary prefix match (for conjugated story verbs/adjectives)
+    // 3. Noun + 하다/되다/적 match
+    const haIdx = clean.search(/(하|해|했|되|돼|됐|적)/);
+    if (haIdx >= 2) {
+      const nounPart = clean.slice(0, haIdx);
+      if (local[nounPart]) return local[nounPart];
+      if (dict.exact[nounPart]) return dict.exact[nounPart];
+      if (dict.exact[nounPart + "하다"]) return dict.exact[nounPart + "하다"];
+    }
+
+    // 4. Local glossary prefix match
     let bestLocal = null;
     Object.entries(local).forEach(([k, g]) => {
       const st = (g.base || k).replace(/다$/, "");
@@ -545,10 +605,10 @@
     });
     if (bestLocal) return bestLocal.g;
 
-    // 4. Global verb/adjective stem match (2+ chars, or 1-char common verbs with standard endings)
+    // 5. Global verb/adjective stem match
     for (const { st, entry } of dict.stems) {
       if (st.length >= 2 && clean.startsWith(st)) return entry;
-      if (st.length === 1 && clean.startsWith(st) && clean.length >= 2 && /[았었아어고면는은을ㄹ]/.test(clean[1])) {
+      if (st.length === 1 && clean.startsWith(st) && clean.length >= 2 && /[았었아어고면는은을ㄹ자서니지려]/.test(clean[1])) {
         return entry;
       }
     }
@@ -560,7 +620,8 @@
     const g = lookupWordMeaning(rawTok, item);
     const pop = document.getElementById("wordPopover");
     const base = g ? g.base : clean;
-    const meaning = g ? L(g) : (state.lang === "ko" ? "사전에 등록되지 않은 표현" : "Tap Play to listen");
+    const fallbackMsg = { ru: "Слово не найдено в словаре", uk: "Слово не знайдено у словнику", en: "Expression not in dictionary", ko: "사전에 등록되지 않은 표현" };
+    const meaning = g ? L(g) : (fallbackMsg[state.lang] || fallbackMsg.en);
     const inSrs = Boolean(state.srs[base]);
 
     pop.innerHTML = `
@@ -573,7 +634,7 @@
       </div>
       <div class="pop-body">
         <div><strong>${esc(meaning)}</strong></div>
-        ${g && g.ko && state.lang !== "ko" ? `<div>🇰🇷 ${esc(g.ko)}</div>` : ""}
+        ${g && g.ko && state.lang !== "ko" ? `<div style="margin-top:3px;font-size:12px;opacity:0.85;"><span style="display:inline-block;padding:0 5px;border-radius:4px;background:rgba(124,92,191,0.16);font-weight:700;font-size:10px;margin-right:4px;">KO</span>${esc(g.ko)}</div>` : ""}
       </div>
     `;
     pop.classList.remove("hidden");
@@ -2560,21 +2621,28 @@
 
   // Per-page watercolor illustrations for all 8 books (Pages 1, 2 & 3)
   const BOOK_PAGE_ART = {
+    story_tiger_persimmon_p1: "images/books/story_tiger_persimmon_p1.jpg",
     story_tiger_persimmon_p2: "images/books/story_tiger_persimmon_p2.jpg",
     story_tiger_persimmon_p3: "images/books/story_tiger_persimmon_p3.jpg",
+    story_dangun_myth_p1: "images/books/story_dangun_myth_p1.jpg",
     story_dangun_myth_p2: "images/books/story_dangun_myth_p2.jpg",
     story_dangun_myth_p3: "images/books/story_dangun_myth_p3.jpg",
+    rd_heungbu_p1: "images/books/rd_heungbu_p1.jpg",
     rd_heungbu_p2: "images/books/rd_heungbu_p2.jpg",
     rd_heungbu_p3: "images/books/rd_heungbu_p3.jpg",
+    rd_rabbit_p1: "images/books/rd_rabbit_p1.jpg",
     rd_rabbit_p2: "images/books/rd_rabbit_p2.jpg",
     rd_rabbit_p3: "images/books/rd_rabbit_p3.jpg",
+    rd_woodcutter_p1: "images/books/rd_woodcutter_p1.jpg",
     rd_woodcutter_p2: "images/books/rd_woodcutter_p2.jpg",
     rd_woodcutter_p3: "images/books/rd_woodcutter_p3.jpg",
     rd_simcheong_p1: "images/books/rd_simcheong_p1.jpg",
     rd_simcheong_p2: "images/books/rd_simcheong_p2.jpg",
     rd_simcheong_p3: "images/books/rd_simcheong_p3.jpg",
+    rd_sejong_p1: "images/books/rd_sejong_p1.jpg",
     rd_sejong_p2: "images/books/rd_sejong_p2.jpg",
     rd_sejong_p3: "images/books/rd_sejong_p3.jpg",
+    rd_jeong_p1: "images/books/rd_jeong_p1.jpg",
     rd_jeong_p2: "images/books/rd_jeong_p2.jpg",
     rd_jeong_p3: "images/books/rd_jeong_p3.jpg"
   };
