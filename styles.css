@@ -1810,3 +1810,6 @@ body {
   color: var(--primary);
   background: var(--primary-soft);
 }
+
+.g-card-nosplit { margin-bottom: 12px; }
+.g-art-img { display: block; width: 100%; height: auto; object-fit: cover; }
