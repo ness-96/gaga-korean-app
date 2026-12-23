@@ -50,7 +50,13 @@
       saveSrs: "+ В повтор", savedSrs: "В повторе", quizTitle: "Проверка понимания",
       srsEmpty: "Нет слов для повторения! Сохраняйте слова из уроков или чтения.", srsTitle: "Умное повторение (SRS)",
       again: "Снова", good: "Хорошо", easy: "Легко", flipHint: "Нажмите на карточку, чтобы перевернуть",
-      allMedia: "Все", readerOnly: "Книги и мифы", podOnly: "Подкасты", cultureTitle: "Культура Кореи", keywords: "Ключевые слова"
+      allMedia: "Все", readerOnly: "Книги и мифы", podOnly: "Подкасты", cultureTitle: "Культура Кореи", keywords: "Ключевые слова",
+      wkTitle: "Клиника слабых мест по родному языку", wkSub: "21 модуль для русскоязычных (Начальный · Средний · Продвинутый) · скоро VI, NE",
+      wkBadge: "L1 КЛИНИКА", wkAllTiers: "Все уровни", wkBeg: "Начальный", wkInt: "Средний", wkAdv: "Продвинутый",
+      wkAllTracks: "Все темы", wkTrPhon: "Фонетика", wkTrGram: "Грамматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
+      wkDone: "Пройдено", wkStep1: "1. Типичная ошибка (× → ○)", wkStep2: "2. Почему возникает ошибка? (L1 анализ)",
+      wkStep3: "3. Сравнительная таблица (нажмите для прослушивания)", wkStep4: "4. Диагностический тест",
+      wkNextUnit: "Следующий модуль →", wkOpenVowel: "Открыть тренажёр гласных →", wkUnitDone: "Модуль пройден!"
     },
     uk: {
       navHome: "Головна", navCourses: "Курси", navMedia: "Читання·Подкаст", navCulture: "Культура", navReview: "Повтор",
@@ -93,7 +99,13 @@
       saveSrs: "+ У повтор", savedSrs: "У повторі", quizTitle: "Перевірка розуміння",
       srsEmpty: "Немає слів для повторення! Зберігайте слова з уроків або читання.", srsTitle: "Розумне повторення (SRS)",
       again: "Знову", good: "Добре", easy: "Легко", flipHint: "Натисніть на картку, щоб перевернути",
-      allMedia: "Усі", readerOnly: "Книги та міфи", podOnly: "Подкасти", cultureTitle: "Культура Кореї", keywords: "Ключові слова"
+      allMedia: "Усі", readerOnly: "Книги та міфи", podOnly: "Подкасти", cultureTitle: "Культура Кореї", keywords: "Ключові слова",
+      wkTitle: "Клініка слабких місць за рідною мовою", wkSub: "21 модуль для російськомовних (Початковий · Середній · Просунутий) · скоро VI, NE",
+      wkBadge: "L1 КЛІНІКА", wkAllTiers: "Усі рівні", wkBeg: "Початковий", wkInt: "Середній", wkAdv: "Просунутий",
+      wkAllTracks: "Усі теми", wkTrPhon: "Фонетика", wkTrGram: "Граматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
+      wkDone: "Пройдено", wkStep1: "1. Типова помилка (× → ○)", wkStep2: "2. Чому виникає помилка? (L1 аналіз)",
+      wkStep3: "3. Порівняльна таблиця (натисніть, щоб послухати)", wkStep4: "4. Діагностичний тест",
+      wkNextUnit: "Наступний модуль →", wkOpenVowel: "Відкрити тренажер голосних →", wkUnitDone: "Модуль пройдено!"
     },
     en: {
       navHome: "Home", navCourses: "Courses", navMedia: "Read·Pod", navCulture: "Culture", navReview: "Review",
@@ -136,7 +148,13 @@
       saveSrs: "+ Save to SRS", savedSrs: "Saved", quizTitle: "Comprehension Check",
       srsEmpty: "No words due for review! Save words from lessons or stories.", srsTitle: "Smart Review (SRS)",
       again: "Again", good: "Good", easy: "Easy", flipHint: "Tap card to flip",
-      allMedia: "All", readerOnly: "Myths & Tales", podOnly: "Podcasts", cultureTitle: "Korean Culture", keywords: "Key Expressions"
+      allMedia: "All", readerOnly: "Myths & Tales", podOnly: "Podcasts", cultureTitle: "Korean Culture", keywords: "Key Expressions",
+      wkTitle: "L1 Weakness Clinic", wkSub: "21 research-backed units for Russian speakers (Beginner · Intermediate · Advanced) · VI & NE coming soon",
+      wkBadge: "L1 CLINIC", wkAllTiers: "All Levels", wkBeg: "Beginner", wkInt: "Intermediate", wkAdv: "Advanced",
+      wkAllTracks: "All Areas", wkTrPhon: "Phonology", wkTrGram: "Grammar", wkTrVocab: "Vocab & Calques", wkTrPrag: "Pragmatics",
+      wkDone: "Completed", wkStep1: "1. Common Error Diagnosis (× → ○)", wkStep2: "2. Why Does This Happen? (L1 Contrast)",
+      wkStep3: "3. Contrast Pattern Drill (tap to listen)", wkStep4: "4. Mastery Quiz",
+      wkNextUnit: "Next Clinic Unit →", wkOpenVowel: "Open Vowel Practice Lab →", wkUnitDone: "Clinic Unit Completed!"
     },
     ko: {
       navHome: "홈", navCourses: "커리큘럼", navMedia: "읽기·팟캐스트", navCulture: "문화", navReview: "SRS 복습",
@@ -179,7 +197,13 @@
       saveSrs: "+ 복습함 저장", savedSrs: "저장됨", quizTitle: "내용 이해 퀴즈",
       srsEmpty: "복습할 단어가 없습니다! 단어장이나 책읽기에서 단어를 저장해 보세요.", srsTitle: "망각곡선 복습 (SRS)",
       again: "다시", good: "보통", easy: "쉬움", flipHint: "카드를 눌러 뜻 확인하기",
-      allMedia: "전체", readerOnly: "신화·민담", podOnly: "팟캐스트", cultureTitle: "한국 문화 허브", keywords: "핵심 표현"
+      allMedia: "전체", readerOnly: "신화·민담", podOnly: "팟캐스트", cultureTitle: "한국 문화 허브", keywords: "핵심 표현",
+      wkTitle: "언어권별 약점 공략 클리닉", wkSub: "논문·말뭉치 기반 러시아어권 21단원 (초급·중급·고급) · 추후 베트남어·네팔어 확장",
+      wkBadge: "L1 약점 공략", wkAllTiers: "전체 급수", wkBeg: "초급", wkInt: "중급", wkAdv: "고급",
+      wkAllTracks: "전체 영역", wkTrPhon: "발음·음운", wkTrGram: "문법·통사", wkTrVocab: "어휘·직역", wkTrPrag: "화용·대화",
+      wkDone: "완료", wkStep1: "1. 흔한 오답 진단 (× → ○)", wkStep2: "2. 왜 틀릴까? (모국어 대조 분석)",
+      wkStep3: "3. 집중 패턴 비교표 (눌러서 듣기)", wkStep4: "4. 약점 정복 퀴즈",
+      wkNextUnit: "다음 클리닉 단원 →", wkOpenVowel: "모음 발음 연습실 열기 →", wkUnitDone: "클리닉 단원 완료!"
     }
   };
 
@@ -245,7 +269,12 @@
     pIdx: 0,
     pState: {},
     fcIdx: 0,
-    fcFlipped: false
+    fcFlipped: false,
+    weaknessL1: "ru",
+    weaknessTier: "all",
+    weaknessTrack: "all",
+    weaknessDone: saved.weaknessDone || {},
+    wkQuizState: {}
   };
 
   function saveStore() {
@@ -262,7 +291,8 @@
         writing: state.writing,
         lastLesson: state.lastLesson,
         lessonProgress: state.lessonProgress,
-        fontScale: state.fontScale
+        fontScale: state.fontScale,
+        weaknessDone: state.weaknessDone
       }));
     } catch (_) {}
   }
@@ -755,6 +785,21 @@
         </div>
       </div>
 
+      <div class="wk-home-banner clickable" id="openWeaknessHomeBtn">
+        <div class="wk-banner-left">
+          <div class="wk-banner-badges">
+            <span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.28);">${t().wkBadge}</span>
+            <span class="pill green">RU 21 · LIVE</span>
+          </div>
+          <h3>${t().wkTitle}</h3>
+          <p>${t().wkSub}</p>
+        </div>
+        <div class="wk-banner-right">
+          <span class="wk-prog-pill">${Object.keys(state.weaknessDone || {}).length} / 21</span>
+          <span class="wk-arrow">${t().open}</span>
+        </div>
+      </div>
+
       <div class="section-title">
         <h2>${t().stagesTitle}</h2>
         <span class="section-sub">NIKL 1~6급</span>
@@ -812,6 +857,13 @@
       ltBtn.onclick = () => {
         state.ltIdx = 0; state.ltScore = 0;
         state.subView = { type: "levelTest" };
+        render();
+      };
+    }
+    const wkHomeBtn = document.getElementById("openWeaknessHomeBtn");
+    if (wkHomeBtn) {
+      wkHomeBtn.onclick = () => {
+        state.subView = { type: "weakness" };
         render();
       };
     }
@@ -954,6 +1006,21 @@
   function renderCoursesOverview(root) {
     const stages = window.GAGA_CURRICULUM.stages;
     root.innerHTML = `
+      <div class="wk-home-banner clickable" id="openWeaknessCoursesBtn" style="margin-bottom:18px;">
+        <div class="wk-banner-left">
+          <div class="wk-banner-badges">
+            <span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.28);">${t().wkBadge}</span>
+            <span class="pill green">RU 21 · LIVE</span>
+          </div>
+          <h3>${t().wkTitle}</h3>
+          <p>${t().wkSub}</p>
+        </div>
+        <div class="wk-banner-right">
+          <span class="wk-prog-pill">${Object.keys(state.weaknessDone || {}).length} / 21</span>
+          <span class="wk-arrow">${t().open}</span>
+        </div>
+      </div>
+
       <div class="section-title">
         <h2>${t().stagesTitle}</h2>
         <span class="section-sub">NIKL 1~6급</span>
@@ -992,12 +1059,386 @@
         render();
       };
     }
+    const wkCoursesBtn = document.getElementById("openWeaknessCoursesBtn");
+    if (wkCoursesBtn) {
+      wkCoursesBtn.onclick = () => {
+        state.subView = { type: "weakness" };
+        render();
+      };
+    }
     root.querySelectorAll("[data-open-stage]").forEach(el => {
       el.onclick = () => {
         state.subView = { type: "stage", id: el.dataset.openStage };
         render();
       };
     });
+  }
+
+  // ==================== L1 WEAKNESS CLINIC (MULTI-L1 · BEGINNER/INTERMEDIATE/ADVANCED) ====================
+  function getWeaknessRegistry() {
+    const ruUnits = (window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units) || [];
+    return [
+      {
+        id: "ru",
+        status: "live",
+        code: "RU",
+        name: { ru: "Русскоязычные", uk: "Російськомовні", en: "Russian Speakers", ko: "러시아어권" },
+        sub: {
+          ru: "21 модуль на основе корпусных и фонетических исследований (NIKL · KCI)",
+          uk: "21 модуль на основі корпусних і фонетичних досліджень (NIKL · KCI)",
+          en: "21 modules grounded in KFL & NIKL learner-corpus error studies",
+          ko: "국내 KCI·RISS 논문 16편 및 국립국어원 말뭉치 오류 연구 기반 21개 집중 클리닉"
+        },
+        units: ruUnits
+      },
+      {
+        id: "vi",
+        status: "soon",
+        code: "VI",
+        name: { ru: "Вьетнамский (скоро)", uk: "В'єтнамська (скоро)", en: "Vietnamese (Soon)", ko: "베트남어권 (준비 중)" },
+        sub: {
+          ru: "Скоро: интерференция тонов, выпадение патчимов ㄱ·ㄷ·ㅂ·ㄹ, придыхательные согласные, чтение многосложных слов.",
+          uk: "Скоро: інтерференція тонів, випадіння патчимів ㄱ·ㄷ·ㅂ·ㄹ, придихові приголосні, читання багатоскладових слів.",
+          en: "Coming soon: tonal pitch interference, final batchim drop (ㄱ·ㄷ·ㅂ·ㄹ), aspirated stops, and polysyllabic rhythm.",
+          ko: "확장 예정: 성조 간섭(억양 왜곡), 받침(ㄱ·ㄷ·ㅂ·ㄹ) 탈락, 격음 구분, 단음절어 끊어 읽기 습관 집중 교정."
+        },
+        preview: [
+          { tier: "beginner", ko: "성조 간섭 제거 & 받침(ㄱ·ㄷ·ㅂ·ㄹ) 끝소리 살리기" },
+          { tier: "intermediate", ko: "시제·어미 활용 & 한자어 거짓 친구(False Friends) 구별" },
+          { tier: "advanced", ko: "복문 연결어미 & 한국어 격식체·높임법 실전" }
+        ]
+      },
+      {
+        id: "ne",
+        status: "soon",
+        code: "NE",
+        name: { ru: "Непальский (скоро)", uk: "Непальська (скоро)", en: "Nepali (Soon)", ko: "네팔어권 (준비 중)" },
+        sub: {
+          ru: "Скоро: ретрофлексные согласные, контраст 4-рядных смычных с корейскими, частицы и вежливые формы.",
+          uk: "Скоро: ретрофлексні приголосні, контраст з корейськими змичними, частки та форми ввічливості.",
+          en: "Coming soon: retroflex/aspirated consonant transfer, SOV advantage vs Korean particles, batchim assimilation & honorifics.",
+          ko: "확장 예정: 권설음·유기음 전이 교정, SOV 어순 강점 활용 vs 한국어 조사·받침 음운변동·높임법 집중 교정."
+        },
+        preview: [
+          { tier: "beginner", ko: "권설음·유성유기음 간섭 제거 & 한국어 3중 대립" },
+          { tier: "intermediate", ko: "주격·부사격 조사 정밀 구분 & 음운 변동 규칙" },
+          { tier: "advanced", ko: "주체·객체 높임법 & 직장·생활 화용 표현" }
+        ]
+      }
+    ];
+  }
+
+  function trackLabel(tr) {
+    if (tr === "phonology") return t().wkTrPhon;
+    if (tr === "grammar") return t().wkTrGram;
+    if (tr === "vocab") return t().wkTrVocab;
+    if (tr === "pragmatics") return t().wkTrPrag;
+    return tr;
+  }
+
+  function tierLabel(tier) {
+    if (tier === "beginner") return t().wkBeg;
+    if (tier === "intermediate") return t().wkInt;
+    if (tier === "advanced") return t().wkAdv;
+    return t().wkAllTiers;
+  }
+
+  function renderWeaknessClinic(root) {
+    const reg = getWeaknessRegistry();
+    const activeL1 = reg.find(r => r.id === state.weaknessL1) || reg[0];
+    const units = activeL1.units || [];
+    const doneCount = units.filter(u => state.weaknessDone && state.weaknessDone[u.id]).length;
+
+    const tiers = [
+      { id: "all", lbl: `${t().wkAllTiers} (${units.length})` },
+      { id: "beginner", lbl: `${t().wkBeg} (${units.filter(u => u.tier === "beginner").length})` },
+      { id: "intermediate", lbl: `${t().wkInt} (${units.filter(u => u.tier === "intermediate").length})` },
+      { id: "advanced", lbl: `${t().wkAdv} (${units.filter(u => u.tier === "advanced").length})` }
+    ];
+    const tracks = [
+      { id: "all", lbl: t().wkAllTracks },
+      { id: "phonology", lbl: t().wkTrPhon },
+      { id: "grammar", lbl: t().wkTrGram },
+      { id: "vocab", lbl: t().wkTrVocab },
+      { id: "pragmatics", lbl: t().wkTrPrag }
+    ];
+
+    const filtered = units.filter(u =>
+      (state.weaknessTier === "all" || u.tier === state.weaknessTier) &&
+      (state.weaknessTrack === "all" || u.track === state.weaknessTrack)
+    );
+
+    const tierGroups = state.weaknessTier === "all"
+      ? ["beginner", "intermediate", "advanced"]
+      : [state.weaknessTier];
+
+    root.innerHTML = `
+      <div class="wk-hero">
+        <div class="wk-hero-top">
+          <span class="pill" style="background:rgba(255,255,255,0.2);color:#fff;">${t().wkBadge}</span>
+          ${activeL1.status === "live" ? `<span class="pill green">${t().wkDone}: ${doneCount} / ${units.length}</span>` : `<span class="pill warn">${t().soon}</span>`}
+        </div>
+        <h2>${t().wkTitle}</h2>
+        <p>${L(activeL1.sub)}</p>
+        <div class="wk-l1-row">
+          ${reg.map(r => `
+            <button class="wk-l1-chip ${r.id === activeL1.id ? "active" : ""}" data-wk-l1="${r.id}">
+              <span class="wk-l1-code">${r.code}</span>
+              <span>${L(r.name)}</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+
+      ${activeL1.status !== "live" ? `
+        <div class="card" style="padding:20px;">
+          <div class="section-title" style="margin-top:0;">
+            <h2>${L(activeL1.name)}</h2>
+            <span class="pill warn">${t().soon}</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">${L(activeL1.sub)}</p>
+          <div class="wk-roadmap-list">
+            ${(activeL1.preview || []).map(p => `
+              <div class="wk-roadmap-item">
+                <span class="pill">${tierLabel(p.tier)}</span>
+                <span>${esc(p.ko)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      ` : `
+        <div class="tabs" style="margin-bottom:10px;">
+          ${tiers.map(tr => `<button class="tab-btn ${state.weaknessTier === tr.id ? "active" : ""}" data-wk-tier="${tr.id}">${tr.lbl}</button>`).join("")}
+        </div>
+        <div class="wk-track-chips">
+          ${tracks.map(tk => `<button class="wk-track-chip ${state.weaknessTrack === tk.id ? "active" : ""}" data-wk-track="${tk.id}">${tk.lbl}</button>`).join("")}
+        </div>
+
+        ${tierGroups.map(tg => {
+          const list = filtered.filter(u => u.tier === tg);
+          if (!list.length) return "";
+          const tgDone = list.filter(u => state.weaknessDone && state.weaknessDone[u.id]).length;
+          return `
+            <div class="section-title" style="margin-top:18px;">
+              <h2>${tierLabel(tg)}</h2>
+              <span class="section-sub">${tgDone} / ${list.length}</span>
+            </div>
+            <div class="grid-2">
+              ${list.map(u => {
+                const isDone = Boolean(state.weaknessDone && state.weaknessDone[u.id]);
+                return `
+                  <div class="card clickable wk-unit-card ${isDone ? "wk-done-card" : ""}" data-open-wk="${u.id}">
+                    <div class="wk-unit-head">
+                      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                        <span class="wk-code-badge">${esc(u.code)}</span>
+                        <span class="pill">${trackLabel(u.track)}</span>
+                      </div>
+                      ${isDone ? `<span class="pill green">${t().wkDone}</span>` : ""}
+                    </div>
+                    <h3 class="wk-unit-title">${esc(L(u.title))}</h3>
+                    <p class="wk-unit-sum">${esc(L(u.summary))}</p>
+                    <div class="wk-mini-diff">
+                      <span class="wk-diff-bad">× ${esc(u.diagnosis.wrongKo)}</span>
+                      <span class="wk-diff-arrow">→</span>
+                      <span class="wk-diff-good">○ ${esc(u.diagnosis.rightKo)}</span>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }).join("")}
+      `}
+    `;
+
+    root.querySelectorAll("[data-wk-l1]").forEach(btn => {
+      btn.onclick = () => { state.weaknessL1 = btn.dataset.wkL1; render(); };
+    });
+    root.querySelectorAll("[data-wk-tier]").forEach(btn => {
+      btn.onclick = () => { state.weaknessTier = btn.dataset.wkTier; render(); };
+    });
+    root.querySelectorAll("[data-wk-track]").forEach(btn => {
+      btn.onclick = () => { state.weaknessTrack = btn.dataset.wkTrack; render(); };
+    });
+    root.querySelectorAll("[data-open-wk]").forEach(card => {
+      card.onclick = () => {
+        state.wkQuizState = {};
+        state.subView = { type: "weaknessUnit", l1: activeL1.id, unitId: card.dataset.openWk };
+        render();
+      };
+    });
+  }
+
+  function renderWeaknessUnit(root, l1Id, unitId) {
+    const reg = getWeaknessRegistry();
+    const l1 = reg.find(r => r.id === l1Id) || reg[0];
+    const units = l1.units || [];
+    const idx = units.findIndex(u => u.id === unitId);
+    const u = units[idx];
+    if (!u) { state.subView = { type: "weakness" }; render(); return; }
+    const nextUnit = units[idx + 1] || null;
+    const isDone = Boolean(state.weaknessDone && state.weaknessDone[u.id]);
+    const qState = state.wkQuizState || {};
+    const answeredCount = (u.quiz || []).filter((_, qi) => qState[qi] !== undefined).length;
+    const allAnswered = (u.quiz || []).length > 0 && answeredCount === u.quiz.length;
+
+    root.innerHTML = `
+      <div class="wk-unit-banner">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+          <span class="wk-code-badge">${esc(u.code)}</span>
+          <span class="pill">${tierLabel(u.tier)}</span>
+          <span class="pill">${trackLabel(u.track)}</span>
+          ${isDone ? `<span class="pill green">${t().wkDone}</span>` : ""}
+        </div>
+        <h2 style="font-family:var(--font-ko);font-size:19px;font-weight:800;margin-bottom:4px;">${esc(L(u.title))}</h2>
+        <p style="font-size:13px;color:var(--text-muted);">${esc(L(u.summary))}</p>
+        ${u.researchRef ? `<div class="wk-ref-note">${esc(L(u.researchRef))}</div>` : ""}
+      </div>
+
+      <!-- Step 1: Error Diagnosis -->
+      <div class="card wk-section-card">
+        <div class="wk-step-title">${t().wkStep1}</div>
+        <div class="wk-l1-origin">L1: ${esc(u.diagnosis.l1Origin)}</div>
+        <div class="wk-diag-grid">
+          <div class="wk-diag-box bad">
+            <div class="wk-diag-tag">× WRONG</div>
+            <div class="wk-diag-ko">${esc(u.diagnosis.wrongKo)}</div>
+            <div class="wk-diag-note">${esc(L(u.diagnosis.wrongNote))}</div>
+          </div>
+          <div class="wk-diag-box good">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div class="wk-diag-tag">○ NATURAL</div>
+              <button class="mini-btn" id="wkDiagSpeakBtn" aria-label="Listen">▶</button>
+            </div>
+            <div class="wk-diag-ko">${esc(u.diagnosis.rightKo)}</div>
+            <div class="wk-diag-note">${esc(L(u.diagnosis.rightNote))}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Why (L1 Contrast) -->
+      <div class="card wk-section-card">
+        <div class="wk-step-title">${t().wkStep2}</div>
+        <p class="wk-why-text">${esc(L(u.why))}</p>
+        ${u.linkVowelLab ? `
+          <div style="margin-top:12px;">
+            <button class="btn primary" id="wkOpenVowelBtn">${t().wkOpenVowel}</button>
+          </div>
+        ` : ""}
+      </div>
+
+      <!-- Step 3: Contrast Pairs -->
+      <div class="card wk-section-card">
+        <div class="wk-step-title">${t().wkStep3}</div>
+        <div class="wk-pairs-list">
+          ${(u.pairs || []).map((p, pi) => `
+            <div class="wk-pair-row clickable" data-wk-speak="${pi}">
+              <div class="wk-pair-main">
+                <div class="wk-pair-top">
+                  <span class="wk-pair-tag">${esc(p.tag)}</span>
+                  <span class="wk-pair-left">${esc(p.left)}</span>
+                  <span class="wk-pair-arr">→</span>
+                  <span class="wk-pair-right">${esc(p.right)}</span>
+                </div>
+                <div class="wk-pair-tr">${esc(L(p.tr))}</div>
+              </div>
+              <span class="mini-btn">▶</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <!-- Step 4: Diagnostic Quiz -->
+      <div class="card wk-section-card">
+        <div class="wk-step-title">${t().wkStep4} (${answeredCount} / ${(u.quiz || []).length})</div>
+        <div class="wk-quiz-list">
+          ${(u.quiz || []).map((q, qi) => {
+            const picked = qState[qi];
+            const isAnswered = picked !== undefined;
+            return `
+              <div class="wk-quiz-item">
+                <div class="wk-quiz-q">
+                  <span>Q${qi + 1}. ${esc(L(q.prompt))}</span>
+                  ${q.speak ? `<button class="mini-btn" data-wk-qspeak="${qi}">▶</button>` : ""}
+                </div>
+                <div class="wk-quiz-opts">
+                  ${(q.opts || []).map((opt, oi) => {
+                    let cls = "";
+                    if (isAnswered) {
+                      if (oi === q.ans) cls = "ok";
+                      else if (oi === picked) cls = "no";
+                    }
+                    return `<button class="wk-opt-btn ${cls}" data-wk-qi="${qi}" data-wk-oi="${oi}" ${isAnswered ? "disabled" : ""}>${esc(opt)}</button>`;
+                  }).join("")}
+                </div>
+                ${isAnswered ? `
+                  <div class="wk-quiz-exp ${picked === q.ans ? "ok" : "no"}">
+                    <strong>${picked === q.ans ? t().correctMsg : t().wrongSrs}</strong>
+                    <div>${esc(L(q.exp))}</div>
+                  </div>
+                ` : ""}
+              </div>
+            `;
+          }).join("")}
+        </div>
+        ${allAnswered ? `
+          <div class="wk-complete-bar">
+            <span class="pill green">${t().wkUnitDone}</span>
+            ${nextUnit ? `<button class="btn primary" id="wkNextUnitBtn">${t().wkNextUnit}</button>` : ""}
+          </div>
+        ` : ""}
+      </div>
+    `;
+
+    const diagSpeak = document.getElementById("wkDiagSpeakBtn");
+    if (diagSpeak) diagSpeak.onclick = () => speakText(u.diagnosis.speak || u.diagnosis.rightKo);
+
+    const vowelBtn = document.getElementById("wkOpenVowelBtn");
+    if (vowelBtn) vowelBtn.onclick = () => { window.location.href = "vowels/index.html"; };
+
+    root.querySelectorAll("[data-wk-speak]").forEach(row => {
+      row.onclick = () => {
+        const p = u.pairs[Number(row.dataset.wkSpeak)];
+        if (p) speakText(p.speak || p.right);
+      };
+    });
+
+    root.querySelectorAll("[data-wk-qspeak]").forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const q = u.quiz[Number(btn.dataset.wkQspeak)];
+        if (q && q.speak) speakText(q.speak);
+      };
+    });
+
+    root.querySelectorAll("[data-wk-qi]").forEach(btn => {
+      btn.onclick = () => {
+        const qi = Number(btn.dataset.wkQi);
+        const oi = Number(btn.dataset.wkOi);
+        const q = u.quiz[qi];
+        if (!q || state.wkQuizState[qi] !== undefined) return;
+        state.wkQuizState[qi] = oi;
+        if (oi !== q.ans && q.srs) {
+          addToSRS({ word: q.srs.word, ru: q.srs.ru, uk: q.srs.uk, en: q.srs.en, ko: q.srs.ko, ex: "" });
+        }
+        const nowDone = u.quiz.every((_, i) => state.wkQuizState[i] !== undefined);
+        if (nowDone) {
+          state.weaknessDone[u.id] = true;
+          saveStore();
+        }
+        render();
+      };
+    });
+
+    const nextBtn = document.getElementById("wkNextUnitBtn");
+    if (nextBtn && nextUnit) {
+      nextBtn.onclick = () => {
+        state.wkQuizState = {};
+        state.subView = { type: "weaknessUnit", l1: l1.id, unitId: nextUnit.id };
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
   }
 
   // ==================== STAGE 0: HANGUL LESSON + SYLLABLE BUILDER + QUIZ ====================
@@ -3281,6 +3722,8 @@
 
     if (state.subView) {
       if (state.subView.type === "levelTest") { renderLevelTest(root); return; }
+      if (state.subView.type === "weakness") { renderWeaknessClinic(root); return; }
+      if (state.subView.type === "weaknessUnit") { renderWeaknessUnit(root, state.subView.l1, state.subView.unitId); return; }
       if (state.subView.type === "stage") { renderStageDetail(root, state.subView.id); return; }
       if (state.subView.type === "substage") { renderSubStageDetail(root, state.subView.id, state.subView.sub); return; }
       if (state.subView.type === "hangul") { renderHangulLesson(root, state.subView.id); return; }
@@ -3317,6 +3760,8 @@
       state.subView = { type: "stage", id: state.subView.id };
     } else if (state.subView && state.subView.type === "hangul") {
       state.subView = { type: "stage", id: "foundation" };
+    } else if (state.subView && state.subView.type === "weaknessUnit") {
+      state.subView = { type: "weakness" };
     } else {
       state.subView = null;
     }
