@@ -2465,12 +2465,32 @@
     rd_jeong: "images/books/rd_jeong.jpg"
   };
 
-  // Optional per-page art for pages 2 & 3 (e.g. `story_tiger_persimmon_p2`: "images/books/story_tiger_persimmon_p2.jpg")
-  const BOOK_PAGE_ART = {};
+  // Per-page watercolor illustrations for all 8 books (Pages 1, 2 & 3)
+  const BOOK_PAGE_ART = {
+    story_tiger_persimmon_p2: "images/books/story_tiger_persimmon_p2.jpg",
+    story_tiger_persimmon_p3: "images/books/story_tiger_persimmon_p3.jpg",
+    story_dangun_myth_p2: "images/books/story_dangun_myth_p2.jpg",
+    story_dangun_myth_p3: "images/books/story_dangun_myth_p3.jpg",
+    rd_heungbu_p2: "images/books/rd_heungbu_p2.jpg",
+    rd_heungbu_p3: "images/books/rd_heungbu_p3.jpg",
+    rd_rabbit_p2: "images/books/rd_rabbit_p2.jpg",
+    rd_rabbit_p3: "images/books/rd_rabbit_p3.jpg",
+    rd_woodcutter_p2: "images/books/rd_woodcutter_p2.jpg",
+    rd_woodcutter_p3: "images/books/rd_woodcutter_p3.jpg",
+    rd_simcheong_p1: "images/books/rd_simcheong_p1.jpg",
+    rd_simcheong_p2: "images/books/rd_simcheong_p2.jpg",
+    rd_simcheong_p3: "images/books/rd_simcheong_p3.jpg",
+    rd_sejong_p2: "images/books/rd_sejong_p2.jpg",
+    rd_sejong_p3: "images/books/rd_sejong_p3.jpg",
+    rd_jeong_p2: "images/books/rd_jeong_p2.jpg",
+    rd_jeong_p3: "images/books/rd_jeong_p3.jpg"
+  };
 
   function getBookPageArt(bookId, pageIdx) {
+    const specific = BOOK_PAGE_ART[`${bookId}_p${pageIdx + 1}`];
+    if (specific) return specific;
     if (pageIdx === 0) return BOOK_COVERS[bookId] || "";
-    return BOOK_PAGE_ART[`${bookId}_p${pageIdx + 1}`] || "";
+    return "";
   }
 
   function renderMediaList(root) {
