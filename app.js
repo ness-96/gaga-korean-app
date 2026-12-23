@@ -2454,47 +2454,52 @@
     });
   }
 
+  const BOOK_COVERS = {
+    story_dangun_myth: "images/books/story_dangun_myth.jpg"
+  };
+
   function renderMediaList(root) {
     const items = window.GAGA_MEDIA.filter(m => state.mediaFilter === "all" || m.type === state.mediaFilter);
     const coverPalettes = ["book-indigo", "book-celadon", "book-coral", "book-plum", "book-amber", "book-forest", "book-sky", "book-crimson"];
     let bookColorIdx = 0;
+    const allBooks = items.length > 0 && items.every(m => m.type === "reader");
     root.innerHTML = `
       <div class="tabs">
         <button class="tab-btn ${state.mediaFilter === "all" ? "active" : ""}" data-mf="all">${t().allMedia}</button>
         <button class="tab-btn ${state.mediaFilter === "reader" ? "active" : ""}" data-mf="reader">${t().readerOnly}</button>
         <button class="tab-btn ${state.mediaFilter === "podcast" ? "active" : ""}" data-mf="podcast">${t().podOnly}</button>
       </div>
-      <div class="grid-2">
+      <div class="${allBooks ? "book-shelf-grid" : "book-shelf-grid"}">
         ${items.map(m => {
           if (m.type === "reader") {
             const pal = coverPalettes[bookColorIdx++ % coverPalettes.length];
             const pgCnt = Math.max(1, Math.ceil((m.lines || []).length / 3));
+            const cov = BOOK_COVERS[m.id] || "";
             return `
               <div class="book-cover-card ${pal}" data-open-media="${m.id}">
                 <div class="book-spine"></div>
                 <div class="book-cover-body">
-                  <div class="stage-card-head">
-                    <span class="book-ribbon">${esc(L(m.category))}</span>
-                    <span class="book-lvl">${esc(m.level)} · ${pgCnt}p</span>
-                  </div>
-                  <h3 class="book-cover-title">${esc(m.titleKo)}</h3>
-                  <p class="book-cover-sub">${esc(L(m.title))}</p>
-                  <div class="book-cover-foot">
-                    <span>${esc(m.duration)}</span>
-                    <span>${t().open}</span>
+                  ${cov ? `<div class="book-cover-art"><img src="${cov}" alt="${esc(m.titleKo)}" loading="lazy" /></div>` : `<div class="book-cover-art book-art-placeholder"><span>${esc(m.titleKo.slice(0, 2))}</span></div>`}
+                  <div class="book-cover-inner">
+                    <div class="stage-card-head" style="margin-bottom:4px;">
+                      <span class="book-ribbon">${esc(m.level)}</span>
+                      <span class="book-lvl">${pgCnt}p · ${esc(m.duration)}</span>
+                    </div>
+                    <h3 class="book-cover-title">${esc(m.titleKo)}</h3>
+                    <p class="book-cover-sub">${esc(L(m.title))}</p>
                   </div>
                 </div>
               </div>
             `;
           }
           return `
-            <div class="card clickable" data-open-media="${m.id}">
+            <div class="card clickable" data-open-media="${m.id}" style="padding:14px;">
               <div class="stage-card-head">
                 <span class="pill warn">${esc(L(m.category))}</span>
                 <span class="pill green">${esc(m.level)} · ${esc(m.duration)}</span>
               </div>
-              <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(m.titleKo)}</h3>
-              <p style="font-size:13px;color:var(--text-muted);">${esc(L(m.title))}</p>
+              <h3 style="font-family:var(--font-ko);font-size:15px;margin:6px 0 4px;">${esc(m.titleKo)}</h3>
+              <p style="font-size:12px;color:var(--text-muted);">${esc(L(m.title))}</p>
             </div>
           `;
         }).join("")}
@@ -2549,6 +2554,7 @@
       const pageNotes = Object.entries(item.glossary || {})
         .filter(([k]) => pageText.includes(k))
         .slice(0, 5);
+      const bookArt = BOOK_COVERS[item.id] || "";
       bodyHtml = `
         <div class="book-spread" key="${curPage}">
           <div class="book-page book-page-left">
@@ -2556,6 +2562,7 @@
               <span>${esc(item.titleKo)}</span>
               <span>p. ${curPage + 1} / ${totalPages}</span>
             </div>
+            ${curPage === 0 && bookArt ? `<div class="book-page-art"><img src="${bookArt}" alt="${esc(item.titleKo)}" /></div>` : ""}
             <div class="book-flow-ko" id="syncLines">
               ${activeLines.map((ln, idx) => {
                 const tokens = ln.ko.split(/(\s+)/).map(part => {
