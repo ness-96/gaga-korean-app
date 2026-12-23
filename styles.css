@@ -1813,3 +1813,94 @@ body {
 
 .g-card-nosplit { margin-bottom: 12px; }
 .g-art-img { display: block; width: 100%; height: auto; object-fit: cover; }
+
+
+/* ==================== LONG-FORM PAGINATED PODCAST ARTICLE ==================== */
+.podcast-article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px 22px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.podcast-article-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border);
+}
+.podcast-article-title {
+  font-family: var(--font-ko);
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+.podcast-flow-ko {
+  font-family: var(--font-ko);
+  font-size: calc(16.5px * var(--font-scale));
+  line-height: 2.0;
+  font-weight: 500;
+  color: var(--text);
+  word-break: keep-all;
+}
+.p-sent {
+  border-radius: 6px;
+  padding: 2px 3px;
+  transition: background 0.18s ease;
+  cursor: pointer;
+}
+.p-sent:hover {
+  background: var(--surface-soft);
+}
+.p-sent.active-line {
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 2px rgba(108, 71, 255, 0.22);
+}
+.podcast-flow-tr {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-size: 14px;
+  line-height: 1.78;
+  color: var(--text-muted);
+}
+.podcast-flow-tr.masked {
+  filter: blur(6px);
+  user-select: none;
+}
+.podcast-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.podcast-pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pager-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pager-dot {
+  width: 34px; height: 34px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+.pager-dot.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(108, 71, 255, 0.28);
+}

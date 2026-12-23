@@ -219,6 +219,7 @@
     showTrans: true,
     playingMediaId: null,
     activeLineIdx: -1,
+    mediaPage: 0,
     streak: saved.streak || 1,
     todayCount: saved.lastDate === todayStr ? (saved.todayCount || 0) : 0,
     mastered: new Set(saved.mastered || []),
@@ -430,7 +431,7 @@
   }
 
   function updateSyncHighlights() {
-    document.querySelectorAll(".sync-line").forEach(el => {
+    document.querySelectorAll(".sync-line, .p-sent").forEach(el => {
       const i = Number(el.dataset.lineIdx);
       el.classList.toggle("active-line", i === state.activeLineIdx);
     });
@@ -2478,7 +2479,7 @@
       btn.onclick = () => { state.mediaFilter = btn.dataset.mf; renderMediaList(root); };
     });
     root.querySelectorAll("[data-open-media]").forEach(el => {
-      el.onclick = () => { state.subView = { type: "mediaItem", id: el.dataset.openMedia }; render(); };
+      el.onclick = () => { state.mediaPage = 0; state.subView = { type: "mediaItem", id: el.dataset.openMedia }; render(); };
     });
   }
 
@@ -2486,22 +2487,48 @@
     const item = window.GAGA_MEDIA.find(m => m.id === mediaId);
     if (!item) return;
 
-    root.innerHTML = `
-      <div class="section-title">
-        <h2>${esc(item.titleKo)}</h2>
-        <span class="pill">${esc(item.level)}</span>
-      </div>
-      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;"> ${t().clickHint}</p>
+    const hasPages = Array.isArray(item.pages) && item.pages.length > 0;
+    const totalPages = hasPages ? item.pages.length : 1;
+    const curPage = hasPages ? Math.max(0, Math.min(state.mediaPage || 0, totalPages - 1)) : 0;
+    const pageObj = hasPages ? item.pages[curPage] : null;
+    const activeLines = hasPages ? pageObj.lines : item.lines;
+    const pagePlayItem = { id: hasPages ? `${item.id}_p${curPage}` : item.id, lines: activeLines };
 
-      <div class="player-bar">
-        <div class="player-controls">
-          <button class="play-main-btn" id="syncPlayBtn">${state.playingMediaId === item.id ? t().stop : t().playAll}</button>
+    const pagerHtml = hasPages ? `
+      <div class="podcast-pager">
+        <button class="mini-btn" data-mpage="${curPage - 1}" ${curPage === 0 ? "disabled" : ""}>← Prev</button>
+        <div class="pager-dots">
+          ${item.pages.map((_, pi) => `<button class="pager-dot ${pi === curPage ? "active" : ""}" data-mpage="${pi}">${pi + 1}</button>`).join("")}
         </div>
-        <button class="mini-btn ${state.showTrans ? "active" : ""}" id="toggleTrBtn">${t().toggleTr}</button>
+        <button class="mini-btn" data-mpage="${curPage + 1}" ${curPage >= totalPages - 1 ? "disabled" : ""}>Next →</button>
       </div>
+    ` : "";
 
+    const bodyHtml = hasPages ? `
+      <article class="podcast-article">
+        <div class="podcast-article-head">
+          <span class="pill">${curPage + 1} / ${totalPages}</span>
+          <h3 class="podcast-article-title">${esc(L(pageObj.heading))}</h3>
+        </div>
+        <div class="podcast-flow-ko" id="syncLines">
+          ${activeLines.map((ln, idx) => {
+            const tokens = ln.ko.split(/(\s+)/).map(part => {
+              if (!part.trim()) return part;
+              return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
+            }).join("");
+            return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
+          }).join("")}
+        </div>
+        ${state.lang !== "ko" ? `
+          <div class="podcast-flow-tr ${state.showTrans ? "" : "masked"}">
+            ${activeLines.map(ln => esc(L(ln))).join(" ")}
+          </div>
+        ` : ""}
+      </article>
+      ${pagerHtml}
+    ` : `
       <div id="syncLines">
-        ${item.lines.map((ln, idx) => {
+        ${activeLines.map((ln, idx) => {
           const tokens = ln.ko.split(/(\s+)/).map(part => {
             if (!part.trim()) return part;
             return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
@@ -2518,8 +2545,25 @@
           `;
         }).join("")}
       </div>
+    `;
 
-      ${(() => {
+    root.innerHTML = `
+      <div class="section-title">
+        <h2>${esc(item.titleKo)}</h2>
+        <span class="pill">${esc(item.level)} · ${esc(item.duration)}</span>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;"> ${t().clickHint}</p>
+
+      <div class="player-bar">
+        <div class="player-controls">
+          <button class="play-main-btn" id="syncPlayBtn">${state.playingMediaId === pagePlayItem.id ? t().stop : t().playAll}</button>
+        </div>
+        <button class="mini-btn ${state.showTrans ? "active" : ""}" id="toggleTrBtn">${t().toggleTr}</button>
+      </div>
+
+      ${bodyHtml}
+
+      ${(!hasPages || curPage === totalPages - 1) ? (() => {
         const qList = Array.isArray(item.quiz) ? item.quiz : (item.quiz ? [{ q: item.quiz.question, opts: item.quiz.options, ans: item.quiz.answer }] : []);
         return qList.map((qItem, qi) => `
           <div class="quiz-box">
@@ -2528,19 +2572,33 @@
             ${qItem.opts.map((opt, oi) => `<button class="quiz-opt" data-mq="${qi}" data-mo="${oi}">${esc(opt)}</button>`).join("")}
           </div>
         `).join("");
-      })()}
+      })() : ""}
     `;
 
     document.getElementById("syncPlayBtn").onclick = () => {
-      if (state.playingMediaId === item.id) { stopAudio(); updateSyncHighlights(); }
-      else playSyncFrom(item, 0);
+      if (state.playingMediaId === pagePlayItem.id) { stopAudio(); updateSyncHighlights(); }
+      else playSyncFrom(pagePlayItem, 0);
     };
     document.getElementById("toggleTrBtn").onclick = () => {
       state.showTrans = !state.showTrans;
       renderMediaPlayer(root, mediaId);
     };
+    root.querySelectorAll("[data-mpage]").forEach(btn => {
+      btn.onclick = () => {
+        const nextP = Number(btn.dataset.mpage);
+        if (nextP < 0 || nextP >= totalPages) return;
+        stopAudio();
+        state.mediaPage = nextP;
+        renderMediaPlayer(root, mediaId);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    });
     root.querySelectorAll("[data-jump-line]").forEach(btn => {
-      btn.onclick = (e) => { e.stopPropagation(); playSyncFrom(item, Number(btn.dataset.jumpLine)); };
+      btn.onclick = (e) => {
+        if (e.target.closest(".tok") && btn.classList.contains("p-sent")) return;
+        e.stopPropagation();
+        playSyncFrom(pagePlayItem, Number(btn.dataset.jumpLine));
+      };
     });
     root.querySelectorAll(".tok").forEach(tokEl => {
       tokEl.onclick = (e) => {
