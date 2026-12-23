@@ -2530,7 +2530,7 @@
     if (Array.isArray(item.pages) && item.pages.length > 0) {
       pages = item.pages;
     } else if (isBook && Array.isArray(item.lines) && item.lines.length > 0) {
-      const perPage = item.lines.length <= 4 ? item.lines.length : 3;
+      const perPage = item.lines.length <= 8 ? item.lines.length : 6;
       pages = [];
       for (let i = 0; i < item.lines.length; i += perPage) {
         pages.push({ lines: item.lines.slice(i, i + perPage) });
@@ -2594,12 +2594,9 @@
             ${pageNotes.length ? `
               <div class="book-footnotes">
                 <div class="book-footnotes-title">${t().keywords}</div>
-                ${pageNotes.map(([, g]) => `
-                  <div class="book-fn-row">
-                    <strong>${esc(g.base)}</strong>
-                    <span>${esc(L(g))}</span>
-                  </div>
-                `).join("")}
+                <div class="book-fn-chips">
+                  ${pageNotes.map(([, g]) => `<span class="book-fn-chip"><strong>${esc(g.base)}</strong> ${esc(L(g))}</span>`).join("")}
+                </div>
               </div>
             ` : ""}
             <div class="book-page-num">— ${curPage * 2 + 2} —</div>
@@ -2640,7 +2637,7 @@
       </div>
       <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;"> ${t().clickHint}</p>
 
-      <div class="player-bar">
+      <div class="player-bar ${isBook ? "player-bar-book" : ""}">
         <div class="player-controls">
           <button class="play-main-btn" id="syncPlayBtn">${state.playingMediaId === pagePlayItem.id ? t().stop : t().playAll}</button>
         </div>
