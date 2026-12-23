@@ -462,12 +462,105 @@
     document.querySelectorAll(".tok.active-tok").forEach(el => el.classList.remove("active-tok"));
   }
 
+  let _globalDictCache = null;
+  function getGlobalDict() {
+    if (_globalDictCache) return _globalDictCache;
+    const exact = {};
+    const stems = [];
+    const seenStem = new Set();
+    const addEntry = (key, entry) => {
+      if (!key || !entry) return;
+      if (!exact[key]) exact[key] = entry;
+      const base = entry.base || key;
+      if (!exact[base]) exact[base] = entry;
+      if (base.endsWith("다") && base.length >= 2) {
+        const st = base.slice(0, -1);
+        if (st.length >= 1 && !seenStem.has(st)) {
+          seenStem.add(st);
+          stems.push({ st, entry });
+        }
+        // Handle ㅂ-irregular verbs/adjectives (e.g. 무섭다 -> 무서워/무서운, 춥다 -> 추운, 고맙다 -> 고마워)
+        const lastCode = st.charCodeAt(st.length - 1);
+        if (lastCode >= 0xAC00 && lastCode <= 0xD7A3 && (lastCode - 0xAC00) % 28 === 17) {
+          const noB = st.slice(0, -1) + String.fromCharCode(lastCode - 17);
+          if (noB.length >= 2 && !seenStem.has(noB)) {
+            seenStem.add(noB);
+            stems.push({ st: noB, entry });
+          }
+        }
+        // Handle ㄹ-drop (e.g. 살다 -> 사는, 열다 -> 여는)
+        if (lastCode >= 0xAC00 && lastCode <= 0xD7A3 && (lastCode - 0xAC00) % 28 === 8 && st.length >= 2) {
+          const noL = st.slice(0, -1) + String.fromCharCode(lastCode - 8);
+          if (!seenStem.has(noL)) {
+            seenStem.add(noL);
+            stems.push({ st: noL, entry });
+          }
+        }
+      }
+    };
+    // Index all media glossaries
+    (window.GAGA_MEDIA || []).forEach(m => {
+      Object.entries(m.glossary || {}).forEach(([k, g]) => addEntry(k, g));
+    });
+    // Index all 1,529 curriculum words (Levels 1-6)
+    allCurriculumLessons().forEach(l => {
+      (l.words || []).forEach(w => {
+        addEntry(w.word, { base: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko });
+      });
+    });
+    // Longest stem first for accurate matching
+    stems.sort((a, b) => b.st.length - a.st.length);
+    _globalDictCache = { exact, stems };
+    return _globalDictCache;
+  }
+
+  function lookupWordMeaning(rawTok, item) {
+    const clean = rawTok.replace(/[.,!?'"“”‘’()·…—]/g, "").trim();
+    if (!clean) return null;
+    const local = item && item.glossary ? item.glossary : {};
+    if (local[clean]) return local[clean];
+    if (local[rawTok]) return local[rawTok];
+
+    const dict = getGlobalDict();
+    // 1. Exact global match
+    if (dict.exact[clean]) return dict.exact[clean];
+
+    // 2. Strip Korean particles (longest first)
+    const particles = ["에서는", "에게는", "한테서", "으로도", "이라는", "이라도", "처럼", "부터", "까지", "에서", "에게", "한테", "으로", "하고", "보다", "마다", "이나", "랑", "은", "는", "이", "가", "을", "를", "에", "로", "의", "와", "과", "도", "만"];
+    for (const p of particles) {
+      if (clean.length > p.length && clean.endsWith(p)) {
+        const root = clean.slice(0, -p.length);
+        if (local[root]) return local[root];
+        if (dict.exact[root]) return dict.exact[root];
+      }
+    }
+
+    // 3. Local glossary prefix match (for conjugated story verbs/adjectives)
+    let bestLocal = null;
+    Object.entries(local).forEach(([k, g]) => {
+      const st = (g.base || k).replace(/다$/, "");
+      if (st.length >= 2 && clean.startsWith(st)) {
+        if (!bestLocal || st.length > bestLocal.len) bestLocal = { len: st.length, g };
+      }
+    });
+    if (bestLocal) return bestLocal.g;
+
+    // 4. Global verb/adjective stem match (2+ chars, or 1-char common verbs with standard endings)
+    for (const { st, entry } of dict.stems) {
+      if (st.length >= 2 && clean.startsWith(st)) return entry;
+      if (st.length === 1 && clean.startsWith(st) && clean.length >= 2 && /[았었아어고면는은을ㄹ]/.test(clean[1])) {
+        return entry;
+      }
+    }
+    return null;
+  }
+
   function showWordPopover(el, rawTok, item, x, y) {
-    const clean = rawTok.replace(/[.,!?'"“”‘’]/g, "");
-    const g = (item.glossary && (item.glossary[clean] || item.glossary[rawTok])) || null;
+    const clean = rawTok.replace(/[.,!?'"“”‘’()·…—]/g, "").trim();
+    const g = lookupWordMeaning(rawTok, item);
     const pop = document.getElementById("wordPopover");
     const base = g ? g.base : clean;
-    const meaning = g ? L(g) : (state.lang === "ko" ? "사전 준비 중" : "Tap Play to listen");
+    const meaning = g ? L(g) : (state.lang === "ko" ? "사전에 등록되지 않은 표현" : "Tap Play to listen");
     const inSrs = Boolean(state.srs[base]);
 
     pop.innerHTML = `
