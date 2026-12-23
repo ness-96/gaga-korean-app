@@ -1904,3 +1904,209 @@ body {
   border-color: var(--primary);
   box-shadow: 0 4px 12px rgba(108, 71, 255, 0.28);
 }
+
+
+/* ==================== BOOKSHELF COVERS & OPEN BOOK READER ==================== */
+.book-cover-card {
+  position: relative;
+  display: flex;
+  border-radius: 6px 18px 18px 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow:
+    3px 3px 0 rgba(21, 19, 36, 0.05),
+    6px 6px 0 rgba(21, 19, 36, 0.03),
+    var(--shadow);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.book-cover-card:hover {
+  transform: translateY(-3px) rotate(-0.4deg);
+  box-shadow:
+    4px 5px 0 rgba(21, 19, 36, 0.06),
+    var(--shadow-lg);
+}
+.book-spine {
+  width: 16px;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.22), rgba(255,255,255,0.16) 45%, rgba(0,0,0,0.12));
+}
+.book-indigo .book-spine  { background-color: #4f46e5; }
+.book-celadon .book-spine { background-color: #0d9488; }
+.book-coral .book-spine   { background-color: #e11d48; }
+.book-plum .book-spine    { background-color: #7c3aed; }
+.book-amber .book-spine   { background-color: #d97706; }
+.book-forest .book-spine  { background-color: #15803d; }
+.book-sky .book-spine     { background-color: #0284c7; }
+.book-crimson .book-spine { background-color: #be123c; }
+
+.book-cover-body {
+  flex: 1;
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #fffdf8 0%, #f8f3e8 100%);
+}
+[data-theme="dark"] .book-cover-body {
+  background: linear-gradient(135deg, #211e1a 0%, #191714 100%);
+}
+.book-ribbon {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(108, 71, 255, 0.12);
+  color: var(--primary);
+}
+.book-lvl {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-light);
+}
+.book-cover-title {
+  font-family: var(--font-ko);
+  font-size: 16.5px;
+  font-weight: 900;
+  line-height: 1.35;
+  margin: 10px 0 5px;
+  color: var(--text);
+}
+.book-cover-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  flex: 1;
+}
+.book-cover-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--primary);
+  padding-top: 8px;
+  border-top: 1px dashed rgba(140, 120, 90, 0.28);
+}
+
+/* Open Book Spread (Hanji Paper Aesthetic) */
+.book-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e4dccb;
+  box-shadow:
+    0 4px 0 #e6decb,
+    0 8px 0 #d9cfba,
+    0 18px 38px rgba(42, 32, 16, 0.14);
+  margin-bottom: 14px;
+  animation: bookFlipIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[data-theme="dark"] .book-spread {
+  border-color: #352f27;
+  box-shadow:
+    0 4px 0 #26221c,
+    0 8px 0 #1c1914,
+    0 18px 40px rgba(0, 0, 0, 0.55);
+}
+@keyframes bookFlipIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.book-page {
+  position: relative;
+  padding: 22px 24px 38px;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  background: #fdfaf2;
+  color: #242019;
+}
+[data-theme="dark"] .book-page {
+  background: #1e1b17;
+  color: #efe8dc;
+}
+.book-page-left {
+  border-right: 1px solid rgba(140, 118, 86, 0.24);
+  box-shadow: inset -14px 0 20px -14px rgba(80, 60, 30, 0.18);
+}
+.book-page-right {
+  box-shadow: inset 14px 0 20px -14px rgba(80, 60, 30, 0.14);
+}
+.book-running-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #8c7d66;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(140, 118, 86, 0.22);
+}
+.book-flow-ko {
+  font-family: var(--font-ko);
+  font-size: calc(16.5px * var(--font-scale));
+  line-height: 2.05;
+  font-weight: 500;
+  word-break: keep-all;
+  text-indent: 0.6em;
+}
+.book-flow-tr {
+  font-size: 14px;
+  line-height: 1.82;
+  color: #5b5245;
+  margin-bottom: 16px;
+}
+[data-theme="dark"] .book-flow-tr { color: #c7bdb0; }
+.book-flow-tr.masked { filter: blur(6px); user-select: none; }
+
+.book-footnotes {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(140, 118, 86, 0.3);
+}
+.book-footnotes-title {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.book-fn-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  padding: 3px 0;
+  color: #5b5245;
+}
+[data-theme="dark"] .book-fn-row { color: #c7bdb0; }
+.book-fn-row strong {
+  font-family: var(--font-ko);
+  color: #242019;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .book-fn-row strong { color: #f5efe6; }
+
+.book-page-num {
+  position: absolute;
+  left: 0; right: 0; bottom: 12px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: #9e8f78;
+}
+
+@media (max-width: 759px) {
+  .book-spread { grid-template-columns: 1fr; }
+  .book-page { min-height: auto; padding: 18px 18px 34px; }
+  .book-page-left {
+    border-right: none;
+    border-bottom: 1px dashed rgba(140, 118, 86, 0.28);
+    box-shadow: none;
+  }
+  .book-page-right { box-shadow: none; }
+}

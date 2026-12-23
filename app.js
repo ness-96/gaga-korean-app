@@ -2456,6 +2456,8 @@
 
   function renderMediaList(root) {
     const items = window.GAGA_MEDIA.filter(m => state.mediaFilter === "all" || m.type === state.mediaFilter);
+    const coverPalettes = ["book-indigo", "book-celadon", "book-coral", "book-plum", "book-amber", "book-forest", "book-sky", "book-crimson"];
+    let bookColorIdx = 0;
     root.innerHTML = `
       <div class="tabs">
         <button class="tab-btn ${state.mediaFilter === "all" ? "active" : ""}" data-mf="all">${t().allMedia}</button>
@@ -2463,16 +2465,39 @@
         <button class="tab-btn ${state.mediaFilter === "podcast" ? "active" : ""}" data-mf="podcast">${t().podOnly}</button>
       </div>
       <div class="grid-2">
-        ${items.map(m => `
-          <div class="card clickable" data-open-media="${m.id}">
-            <div class="stage-card-head">
-              <span class="pill ${m.type === "podcast" ? "warn" : ""}">${esc(L(m.category))}</span>
-              <span class="pill green">${esc(m.level)} · ${esc(m.duration)}</span>
+        ${items.map(m => {
+          if (m.type === "reader") {
+            const pal = coverPalettes[bookColorIdx++ % coverPalettes.length];
+            const pgCnt = Math.max(1, Math.ceil((m.lines || []).length / 3));
+            return `
+              <div class="book-cover-card ${pal}" data-open-media="${m.id}">
+                <div class="book-spine"></div>
+                <div class="book-cover-body">
+                  <div class="stage-card-head">
+                    <span class="book-ribbon">${esc(L(m.category))}</span>
+                    <span class="book-lvl">${esc(m.level)} · ${pgCnt}p</span>
+                  </div>
+                  <h3 class="book-cover-title">${esc(m.titleKo)}</h3>
+                  <p class="book-cover-sub">${esc(L(m.title))}</p>
+                  <div class="book-cover-foot">
+                    <span>${esc(m.duration)}</span>
+                    <span>${t().open}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="card clickable" data-open-media="${m.id}">
+              <div class="stage-card-head">
+                <span class="pill warn">${esc(L(m.category))}</span>
+                <span class="pill green">${esc(m.level)} · ${esc(m.duration)}</span>
+              </div>
+              <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(m.titleKo)}</h3>
+              <p style="font-size:13px;color:var(--text-muted);">${esc(L(m.title))}</p>
             </div>
-            <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(m.titleKo)}</h3>
-            <p style="font-size:13px;color:var(--text-muted);">${esc(L(m.title))}</p>
-          </div>
-        `).join("")}
+          `;
+        }).join("")}
       </div>
     `;
     root.querySelectorAll("[data-mf]").forEach(btn => {
@@ -2487,10 +2512,23 @@
     const item = window.GAGA_MEDIA.find(m => m.id === mediaId);
     if (!item) return;
 
-    const hasPages = Array.isArray(item.pages) && item.pages.length > 0;
-    const totalPages = hasPages ? item.pages.length : 1;
+    const isBook = item.type === "reader";
+    // Build pages: podcasts use item.pages; books auto-chunk into 3-4 sentences per cozy book page
+    let pages = null;
+    if (Array.isArray(item.pages) && item.pages.length > 0) {
+      pages = item.pages;
+    } else if (isBook && Array.isArray(item.lines) && item.lines.length > 0) {
+      const perPage = item.lines.length <= 4 ? item.lines.length : 3;
+      pages = [];
+      for (let i = 0; i < item.lines.length; i += perPage) {
+        pages.push({ lines: item.lines.slice(i, i + perPage) });
+      }
+    }
+
+    const hasPages = Boolean(pages && pages.length > 0);
+    const totalPages = hasPages ? pages.length : 1;
     const curPage = hasPages ? Math.max(0, Math.min(state.mediaPage || 0, totalPages - 1)) : 0;
-    const pageObj = hasPages ? item.pages[curPage] : null;
+    const pageObj = hasPages ? pages[curPage] : null;
     const activeLines = hasPages ? pageObj.lines : item.lines;
     const pagePlayItem = { id: hasPages ? `${item.id}_p${curPage}` : item.id, lines: activeLines };
 
@@ -2498,54 +2536,88 @@
       <div class="podcast-pager">
         <button class="mini-btn" data-mpage="${curPage - 1}" ${curPage === 0 ? "disabled" : ""}>← Prev</button>
         <div class="pager-dots">
-          ${item.pages.map((_, pi) => `<button class="pager-dot ${pi === curPage ? "active" : ""}" data-mpage="${pi}">${pi + 1}</button>`).join("")}
+          ${pages.map((_, pi) => `<button class="pager-dot ${pi === curPage ? "active" : ""}" data-mpage="${pi}">${pi + 1}</button>`).join("")}
         </div>
         <button class="mini-btn" data-mpage="${curPage + 1}" ${curPage >= totalPages - 1 ? "disabled" : ""}>Next →</button>
       </div>
     ` : "";
 
-    const bodyHtml = hasPages ? `
-      <article class="podcast-article">
-        <div class="podcast-article-head">
-          <span class="pill">${curPage + 1} / ${totalPages}</span>
-          <h3 class="podcast-article-title">${esc(L(pageObj.heading))}</h3>
-        </div>
-        <div class="podcast-flow-ko" id="syncLines">
-          ${activeLines.map((ln, idx) => {
-            const tokens = ln.ko.split(/(\s+)/).map(part => {
-              if (!part.trim()) return part;
-              return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
-            }).join("");
-            return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
-          }).join("")}
-        </div>
-        ${state.lang !== "ko" ? `
-          <div class="podcast-flow-tr ${state.showTrans ? "" : "masked"}">
-            ${activeLines.map(ln => esc(L(ln))).join(" ")}
-          </div>
-        ` : ""}
-      </article>
-      ${pagerHtml}
-    ` : `
-      <div id="syncLines">
-        ${activeLines.map((ln, idx) => {
-          const tokens = ln.ko.split(/(\s+)/).map(part => {
-            if (!part.trim()) return part;
-            return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
-          }).join("");
-          return `
-            <div class="sync-line ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}">
-              <div class="sync-line-head">
-                <span>${ln.speaker ? ` ${esc(ln.speaker)}` : `#${idx + 1}`}</span>
-                <button class="mini-btn" data-jump-line="${idx}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
-              </div>
-              <div class="sync-ko">${tokens}</div>
-              ${state.lang !== "ko" ? `<div class="sync-tr ${state.showTrans ? "" : "masked"}">${esc(L(ln))}</div>` : ""}
+    let bodyHtml = "";
+    if (isBook && hasPages) {
+      // Collect glossary words appearing on this book page for the right-page footnote
+      const pageText = activeLines.map(ln => ln.ko).join(" ");
+      const pageNotes = Object.entries(item.glossary || {})
+        .filter(([k]) => pageText.includes(k))
+        .slice(0, 5);
+      bodyHtml = `
+        <div class="book-spread" key="${curPage}">
+          <div class="book-page book-page-left">
+            <div class="book-running-head">
+              <span>${esc(item.titleKo)}</span>
+              <span>p. ${curPage + 1} / ${totalPages}</span>
             </div>
-          `;
-        }).join("")}
-      </div>
-    `;
+            <div class="book-flow-ko" id="syncLines">
+              ${activeLines.map((ln, idx) => {
+                const tokens = ln.ko.split(/(\s+)/).map(part => {
+                  if (!part.trim()) return part;
+                  return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
+                }).join("");
+                return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
+              }).join("")}
+            </div>
+            <div class="book-page-num">— ${curPage * 2 + 1} —</div>
+          </div>
+          <div class="book-page book-page-right">
+            <div class="book-running-head">
+              <span>${state.lang === "ko" ? t().keywords : t().toggleTr}</span>
+              <span>${esc(item.level)}</span>
+            </div>
+            ${state.lang !== "ko" ? `
+              <div class="book-flow-tr ${state.showTrans ? "" : "masked"}">
+                ${activeLines.map(ln => esc(L(ln))).join(" ")}
+              </div>
+            ` : ""}
+            ${pageNotes.length ? `
+              <div class="book-footnotes">
+                <div class="book-footnotes-title">${t().keywords}</div>
+                ${pageNotes.map(([, g]) => `
+                  <div class="book-fn-row">
+                    <strong>${esc(g.base)}</strong>
+                    <span>${esc(L(g))}</span>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+            <div class="book-page-num">— ${curPage * 2 + 2} —</div>
+          </div>
+        </div>
+        ${pagerHtml}
+      `;
+    } else if (hasPages) {
+      bodyHtml = `
+        <article class="podcast-article">
+          <div class="podcast-article-head">
+            <span class="pill">${curPage + 1} / ${totalPages}</span>
+            <h3 class="podcast-article-title">${esc(L(pageObj.heading))}</h3>
+          </div>
+          <div class="podcast-flow-ko" id="syncLines">
+            ${activeLines.map((ln, idx) => {
+              const tokens = ln.ko.split(/(\s+)/).map(part => {
+                if (!part.trim()) return part;
+                return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
+              }).join("");
+              return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
+            }).join("")}
+          </div>
+          ${state.lang !== "ko" ? `
+            <div class="podcast-flow-tr ${state.showTrans ? "" : "masked"}">
+              ${activeLines.map(ln => esc(L(ln))).join(" ")}
+            </div>
+          ` : ""}
+        </article>
+        ${pagerHtml}
+      `;
+    }
 
     root.innerHTML = `
       <div class="section-title">
