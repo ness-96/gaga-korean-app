@@ -15,7 +15,12 @@
       dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение · Подкаст · Культура",
       open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", grammarTab: "Грамматика", fcTab: "Карточки", practiceTab: "Практика (5)", readingTab: "Чтение",
       gStudyTab: "Конспект", gPracticeTab: "Тренажёр", gStartBtn: "Начать практику →", gFormLbl: "Форма и присоединение",
-      gModeQuiz: "Выбор паттерна", gModeBuild: "Сборка фразы", gModeWrite: "Свои примеры",
+      gModeCloze: "1. Пропуск", gModeConj: "2. Спряжение", gModeError: "3. Найди ошибку", gModeDial: "4. Мини-диалог", gModeProduce: "5. Сборка·Письмо",
+      gClozeHint: "Выберите правильную форму грамматики для пропуска:",
+      gConjHint: "Соедините основу с грамматикой по правилам патчима и гармонии гласных:",
+      gErrorHint: "В этом предложении есть грамматическая ошибка. Выберите верный вариант:",
+      gDialHint: "Послушайте реплику A и выберите естественный ответ B:",
+      gBadLbl: "Неестественная фраза", gFixLbl: "Выберите исправление",
       gQuizHint: "Прочитайте или послушайте пример и выберите подходящую грамматику:",
       gBuildHint: "Соберите корейское предложение, используя указанную грамматику:",
       gWriteHint: "Составьте своё предложение с каждой грамматикой урока (сохраняется автоматически):",
@@ -49,7 +54,12 @@
       dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання · Подкаст · Культура",
       open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", grammarTab: "Граматика", fcTab: "Картки", practiceTab: "Практика (5)", readingTab: "Читання",
       gStudyTab: "Конспект", gPracticeTab: "Тренажер", gStartBtn: "Почати практику →", gFormLbl: "Форма та приєднання",
-      gModeQuiz: "Вибір патерну", gModeBuild: "Збірка фрази", gModeWrite: "Власні приклади",
+      gModeCloze: "1. Пропуск", gModeConj: "2. Відмінювання", gModeError: "3. Знайди помилку", gModeDial: "4. Міні-діалог", gModeProduce: "5. Збірка·Письмо",
+      gClozeHint: "Оберіть правильну форму граматики для пропуску:",
+      gConjHint: "Поєднайте основу з граматикою за правилами патчиму та гармонії голосних:",
+      gErrorHint: "У цьому реченні є граматична помилка. Оберіть правильний варіант:",
+      gDialHint: "Послухайте репліку A і оберіть природну відповідь B:",
+      gBadLbl: "Неприродна фраза", gFixLbl: "Оберіть виправлення",
       gQuizHint: "Прочитайте або послухайте приклад і оберіть відповідну граматику:",
       gBuildHint: "Зберіть корейське речення, використовуючи вказану граматику:",
       gWriteHint: "Складіть власне речення з кожною граматикою уроку (зберігається автоматично):",
@@ -83,7 +93,12 @@
       dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reader · Podcast · Culture",
       open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", grammarTab: "Grammar", fcTab: "Flashcards", practiceTab: "Practice (5)", readingTab: "Reading",
       gStudyTab: "Grammar Notes", gPracticeTab: "Grammar Practice", gStartBtn: "Start Practice →", gFormLbl: "Form & Conjugation",
-      gModeQuiz: "Pattern Quiz", gModeBuild: "Sentence Builder", gModeWrite: "Write Your Own",
+      gModeCloze: "1. Cloze Fill", gModeConj: "2. Conjugation", gModeError: "3. Fix Error", gModeDial: "4. Mini-Dialogue", gModeProduce: "5. Build & Write",
+      gClozeHint: "Choose the right conjugated grammar form for the blank:",
+      gConjHint: "Combine the stem and grammar pattern (watch batchim & vowel harmony):",
+      gErrorHint: "Spot the grammar mistake in this sentence and pick the correct version:",
+      gDialHint: "Listen to Speaker A and choose the most natural reply for Speaker B:",
+      gBadLbl: "Awkward Sentence", gFixLbl: "Pick the Correction",
       gQuizHint: "Read or listen to the sentence and choose the matching grammar pattern:",
       gBuildHint: "Assemble the Korean sentence using the target grammar pattern:",
       gWriteHint: "Write your own Korean sentence for each grammar pattern (auto-saved):",
@@ -117,7 +132,12 @@
       dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "책읽기 · 팟캐스트 · 문화",
       open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", grammarTab: "문법", fcTab: "플래시카드", practiceTab: "연습 5종", readingTab: "읽기 과제",
       gStudyTab: "문법 노트", gPracticeTab: "문법 연습", gStartBtn: "문법 연습 시작 →", gFormLbl: "접속 · 활용 규칙",
-      gModeQuiz: "패턴 맞히기", gModeBuild: "문법 문장 조립", gModeWrite: "나만의 문장 쓰기",
+      gModeCloze: "1. 문맥 빈칸", gModeConj: "2. 활용 변형", gModeError: "3. 오류 고치기", gModeDial: "4. 2턴 대화", gModeProduce: "5. 조립·쓰기",
+      gClozeHint: "문맥에 맞게 빈칸에 들어갈 정확한 문법 활용형을 고르세요:",
+      gConjHint: "어간과 문법을 받침·모음조화·불규칙 규칙에 맞게 결합해 보세요:",
+      gErrorHint: "외국인 학습자가 자주 틀리는 어색한 문장입니다. 바르게 고친 문장을 고르세요:",
+      gDialHint: "A의 말을 듣고, 단원 문법을 사용한 가장 자연스러운 B의 대답을 고르세요:",
+      gBadLbl: "어색한 문장", gFixLbl: "바르게 고친 문장 선택",
       gQuizHint: "예문을 읽거나 듣고, 어떤 문법이 쓰였는지 골라 보세요:",
       gBuildHint: "제시된 문법을 활용해 한국어 문장을 올바른 순서로 조립해 보세요:",
       gWriteHint: "각 문법을 사용해 나만의 한국어 문장을 직접 써 보세요 (자동 저장):",
@@ -175,7 +195,7 @@
     subLevel: { beginner: 1, intermediate: 1, advanced: 1 },
     lessonTab: "words",
     grammarView: "study", // study | practice
-    grammarMode: "quiz", // quiz | build | write
+    grammarMode: "cloze", // cloze | conj | error | dial | produce
     gIdx: 0,
     gState: {},
     mediaFilter: "all",
@@ -1750,11 +1770,16 @@
   }
 
   function renderGrammarPractice(container, lesson, grammars) {
+    const drills = lesson.grammarDrills || {};
     const modes = [
-      { id: "quiz", lbl: t().gModeQuiz },
-      { id: "build", lbl: t().gModeBuild },
-      { id: "write", lbl: t().gModeWrite }
+      { id: "cloze", lbl: t().gModeCloze },
+      { id: "conj", lbl: t().gModeConj },
+      { id: "error", lbl: t().gModeError },
+      { id: "dial", lbl: t().gModeDial },
+      { id: "produce", lbl: t().gModeProduce }
     ];
+    if (!modes.some(m => m.id === state.grammarMode)) state.grammarMode = "cloze";
+
     container.innerHTML = `
       <div class="practice-pills">
         ${modes.map(m => `<button class="practice-pill ${state.grammarMode === m.id ? "active" : ""}" data-gmode="${m.id}">${m.lbl}</button>`).join("")}
@@ -1770,106 +1795,178 @@
     });
 
     const stage = document.getElementById("gPracticeStage");
-    if (state.grammarMode === "quiz") {
-      // Mode 1: Pattern Match Quiz (examples -> pick the matching grammar pattern)
-      const items = grammars.flatMap((g, gi) => {
-        const list = [{ g, gi, ex: g.ex, exTr: g.exTr }];
-        if (g.ex2) list.push({ g, gi, ex: g.ex2, exTr: g.ex2Tr });
-        return list;
-      });
-      if (!state.gState.order) {
-        state.gState.order = items.map((_, i) => i).sort(() => Math.random() - 0.5).slice(0, Math.min(6, items.length));
-        state.gState.score = 0;
-      }
-      const order = state.gState.order;
-      const done = state.gIdx >= order.length;
-      if (done) {
-        const pct = Math.round((state.gState.score / order.length) * 100);
-        stage.innerHTML = `
-          <div class="g-done-box">
-            <div class="g-done-emoji"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></div>
-            <h3>${t().gDoneTitle}</h3>
-            <div class="g-done-score">${t().gScore}: <strong>${state.gState.score} / ${order.length}</strong> (${pct}%)</div>
-            <button class="play-main-btn" id="gQuizRetry">${t().gRetry}</button>
-          </div>
-        `;
-        document.getElementById("gQuizRetry").onclick = () => {
-          state.gIdx = 0; state.gState = {};
-          renderGrammarPractice(container, lesson, grammars);
-        };
+    const VOL_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
+    const TROPHY_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>`;
+
+    const renderDone = (score, total) => {
+      const pct = Math.round((score / Math.max(1, total)) * 100);
+      stage.innerHTML = `
+        <div class="g-done-box">
+          <div class="g-done-emoji">${TROPHY_ICO}</div>
+          <h3>${t().gDoneTitle}</h3>
+          <div class="g-done-score">${t().gScore}: <strong>${score} / ${total}</strong> (${pct}%)</div>
+          <button class="play-main-btn" id="gDrillRetry">${t().gRetry}</button>
+        </div>
+      `;
+      document.getElementById("gDrillRetry").onclick = () => {
+        state.gIdx = 0; state.gState = {};
+        renderGrammarPractice(container, lesson, grammars);
+      };
+    };
+
+    const runChoiceDrill = (list, config) => {
+      if (!list || !list.length) {
+        stage.innerHTML = `<p class="g-hint-line">Drills loading...</p>`;
         return;
       }
-      const cur = items[order[state.gIdx]];
-      const pct = Math.round((state.gIdx / order.length) * 100);
+      if (state.gState.score === undefined) state.gState.score = 0;
+      if (state.gIdx >= list.length) { renderDone(state.gState.score, list.length); return; }
+
+      const item = list[state.gIdx];
+      if (!state.gState.shuffled || state.gState.forIdx !== state.gIdx) {
+        state.gState.forIdx = state.gIdx;
+        state.gState.shuffled = [...item.opts].sort(() => Math.random() - 0.5);
+        delete state.gState.picked;
+      }
+      const opts = state.gState.shuffled;
+      const ans = config.getAns(item);
       const answered = state.gState.picked !== undefined;
-      const tr = cur.exTr && state.lang !== "ko" ? (cur.exTr[state.lang] || cur.exTr.ru || "") : "";
+      const isOk = state.gState.picked === ans;
+      const pct = Math.round((state.gIdx / list.length) * 100);
+
       stage.innerHTML = `
         <div class="g-progress-wrap">
           <div class="g-progress-meta">
-            <span>${state.gIdx + 1} / ${order.length}</span>
-            <span>⭐ ${state.gState.score}</span>
+            <span>${state.gIdx + 1} / ${list.length}</span>
+            <span>${t().gScore}: ${state.gState.score}</span>
           </div>
           <div class="goal-track"><div class="goal-fill" style="width:${pct}%"></div></div>
         </div>
-        <p class="g-hint-line">${t().gQuizHint}</p>
-        <div class="g-prompt-card">
-          <div class="g-prompt-ko" id="gQuizSpeak" style="cursor:pointer;"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(cur.ex)}</div>
-          ${tr ? `<div class="g-prompt-tr">${esc(tr)}</div>` : ""}
-        </div>
-        <div class="g-opt-grid">
-          ${grammars.map((opt, oi) => {
+        <p class="g-hint-line">${config.hint}</p>
+        ${config.renderPrompt(item, answered, ans)}
+        <div class="g-opt-grid ${config.singleCol ? "g-opt-single" : ""}">
+          ${opts.map((opt, oi) => {
             let cls = "quiz-opt g-opt-btn";
             if (answered) {
-              if (oi === cur.gi) cls += " ok";
-              else if (oi === state.gState.picked) cls += " bad";
+              if (opt === ans) cls += " ok";
+              else if (opt === state.gState.picked) cls += " bad";
             }
-            return `<button class="${cls}" data-gopt="${oi}" ${answered ? "disabled" : ""}>${esc(opt.pattern)}</button>`;
+            return `<button class="${cls}" data-gdopt="${oi}" ${answered ? "disabled" : ""}>${esc(opt)}</button>`;
           }).join("")}
         </div>
         ${answered ? `
-          <div class="g-feedback-box ${state.gState.picked === cur.gi ? "ok" : "bad"}">
-            <div style="font-weight:800;margin-bottom:4px;">${state.gState.picked === cur.gi ? t().correctMsg : ` ${esc(cur.g.pattern)}`}</div>
-            <div style="font-size:13px;">${esc(L(cur.g.desc))}</div>
-            ${cur.g.form ? `<div style="font-size:12px;margin-top:4px;opacity:0.9;"> ${esc(L(cur.g.form))}</div>` : ""}
+          <div class="g-feedback-box ${isOk ? "ok" : "bad"}">
+            <div style="font-weight:800;margin-bottom:4px;">${isOk ? t().correctMsg : esc(ans)}</div>
+            <div style="font-size:13px;">${esc(config.getWhy(item))}</div>
           </div>
           <div style="display:flex;justify-content:flex-end;margin-top:12px;">
-            <button class="play-main-btn" id="gQuizNext">${t().next}</button>
+            <button class="play-main-btn" id="gDrillNext">${t().next}</button>
           </div>
         ` : ""}
       `;
-      document.getElementById("gQuizSpeak").onclick = () => speakText(cur.ex);
-      stage.querySelectorAll("[data-gopt]").forEach(btn => {
+
+      const spk = document.getElementById("gPromptSpeak");
+      if (spk) spk.onclick = () => speakText(config.getSpeak(item, ans));
+
+      stage.querySelectorAll("[data-gdopt]").forEach(btn => {
         btn.onclick = () => {
-          const oi = Number(btn.dataset.gopt);
-          state.gState.picked = oi;
-          if (oi === cur.gi) {
+          const picked = opts[Number(btn.dataset.gdopt)];
+          state.gState.picked = picked;
+          if (picked === ans) {
             state.gState.score++;
             state.todayCount++;
             saveStore();
             updateHeaderAndNav();
           } else {
-            addToSRS({
-              word: cur.g.pattern,
-              ru: cur.g.desc.ru || "",
-              uk: cur.g.desc.uk || "",
-              en: cur.g.desc.en || "",
-              ko: cur.g.desc.ko || "",
-              ex: cur.g.ex || ""
-            });
-            showToast(t().wrongSrs);
+            const gRef = grammars[state.gIdx % grammars.length];
+            if (gRef) {
+              addToSRS({ word: gRef.pattern, ru: gRef.desc?.ru || "", uk: gRef.desc?.uk || "", en: gRef.desc?.en || "", ko: gRef.desc?.ko || "", ex: gRef.ex || "" });
+              showToast(t().wrongSrs);
+            }
           }
-          speakText(cur.ex);
+          speakText(config.getSpeak(item, ans));
           renderGrammarPractice(container, lesson, grammars);
         };
       });
-      const nextBtn = document.getElementById("gQuizNext");
-      if (nextBtn) nextBtn.onclick = () => {
+      const nb = document.getElementById("gDrillNext");
+      if (nb) nb.onclick = () => {
         state.gIdx++;
         delete state.gState.picked;
         renderGrammarPractice(container, lesson, grammars);
       };
-    } else if (state.grammarMode === "build") {
-      // Mode 2: Grammar Sentence Builder (scrambled chunks)
+    };
+
+    if (state.grammarMode === "cloze") {
+      runChoiceDrill(drills.cloze, {
+        hint: t().gClozeHint,
+        getAns: it => it.blank,
+        getWhy: it => L(it.why),
+        getSpeak: (it, ans) => it.sent.replace(/_{2,}/g, ans),
+        renderPrompt: (it, answered, ans) => {
+          const htmlSent = esc(it.sent).replace(/_{2,}/g, `<span class="cloze-blank">${answered ? esc(ans) : "____"}</span>`);
+          return `
+            <div class="g-prompt-card">
+              <div class="g-prompt-ko" id="gPromptSpeak" style="cursor:pointer;">${VOL_ICO} ${htmlSent}</div>
+              ${it.hint ? `<div class="g-prompt-tr">${esc(L(it.hint))}</div>` : ""}
+            </div>
+          `;
+        }
+      });
+    } else if (state.grammarMode === "conj") {
+      runChoiceDrill(drills.conj, {
+        hint: t().gConjHint,
+        getAns: it => it.ans,
+        getWhy: it => L(it.rule),
+        getSpeak: (it, ans) => ans,
+        renderPrompt: (it, answered, ans) => `
+          <div class="g-conj-card" id="gPromptSpeak" style="cursor:pointer;">
+            <div class="g-conj-formula">${esc(it.stem)}</div>
+            <div class="g-conj-arrow">→ <span class="g-conj-res">${answered ? esc(ans) : "?"}</span></div>
+          </div>
+        `
+      });
+    } else if (state.grammarMode === "error") {
+      runChoiceDrill(drills.error, {
+        hint: t().gErrorHint,
+        singleCol: true,
+        getAns: it => it.fix,
+        getWhy: it => L(it.why),
+        getSpeak: (it, ans) => ans,
+        renderPrompt: (it) => `
+          <div class="g-error-card">
+            <span class="pill" style="background:var(--danger-soft);color:var(--danger);margin-bottom:6px;">${t().gBadLbl}</span>
+            <div class="g-error-bad">${esc(it.bad)}</div>
+          </div>
+        `
+      });
+    } else if (state.grammarMode === "dial") {
+      runChoiceDrill(drills.dial, {
+        hint: t().gDialHint,
+        singleCol: true,
+        getAns: it => it.ans,
+        getWhy: it => L(it.why),
+        getSpeak: (it, ans) => `${it.a} ${ans}`,
+        renderPrompt: (it, answered, ans) => {
+          const aTr = it.aTr && state.lang !== "ko" ? (it.aTr[state.lang] || it.aTr.ru || "") : "";
+          return `
+            <div class="g-dial-wrap">
+              <div class="g-bubble g-bubble-a" id="gPromptSpeak" style="cursor:pointer;">
+                <span class="g-bubble-tag">A</span>
+                <div>
+                  <div class="g-bubble-ko">${VOL_ICO} ${esc(it.a)}</div>
+                  ${aTr ? `<div class="g-bubble-tr">${esc(aTr)}</div>` : ""}
+                </div>
+              </div>
+              <div class="g-bubble g-bubble-b">
+                <span class="g-bubble-tag">B</span>
+                <div class="g-bubble-ko">${answered ? esc(ans) : "____________"}</div>
+              </div>
+            </div>
+          `;
+        }
+      });
+    } else {
+      // Mode 5: Sentence Builder + Auto-Saved Writing (Production)
       const g = grammars[state.gIdx % grammars.length];
       const target = g.ex.trim();
       const tokens = target.split(/\s+/);
@@ -1883,6 +1980,8 @@
       }
       const st = state.gState;
       const tr = g.exTr && state.lang !== "ko" ? (g.exTr[state.lang] || g.exTr.ru || "") : "";
+      const wKey = `gwrite_${lesson.id}_${state.gIdx % grammars.length}`;
+      const wVal = state.writing[wKey] || "";
       stage.innerHTML = `
         <div class="g-progress-wrap">
           <div class="g-progress-meta">
@@ -1906,40 +2005,34 @@
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center;">
           <button class="play-main-btn" id="gBuildCheck">${t().check}</button>
           <button class="mini-btn" id="gBuildReset">${t().reset}</button>
-          <button class="mini-btn" id="gBuildSpeak"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${t().hint}</button>
+          <button class="mini-btn" id="gBuildSpeak">${VOL_ICO} ${t().hint}</button>
           <button class="mini-btn active" id="gBuildNext" style="margin-left:auto;">${t().next}</button>
         </div>
         ${st.checked !== null ? `
           <div class="g-feedback-box ${st.checked ? "ok" : "bad"}" style="margin-top:12px;">
-            <strong>${st.checked ? t().correctMsg : ` ${esc(target)}`}</strong>
+            <strong>${st.checked ? t().correctMsg : esc(target)}</strong>
           </div>
         ` : ""}
+        <div class="g-write-card" style="margin-top:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <span style="font-family:var(--font-ko);font-weight:800;font-size:14.5px;color:var(--primary);">${esc(g.pattern)} · ${t().writePh}</span>
+            <span class="pill ${wVal.trim() ? "green" : "gray"}" id="gwStatSingle">${wVal.trim() ? t().savedNote : "Draft"}</span>
+          </div>
+          <textarea class="write-area" id="gwSingleTa" rows="2" placeholder="${t().writePh}">${esc(wVal)}</textarea>
+        </div>
       `;
       stage.querySelectorAll("[data-gadd]").forEach(btn => {
-        btn.onclick = () => {
-          st.picked.push(Number(btn.dataset.gadd));
-          st.checked = null;
-          renderGrammarPractice(container, lesson, grammars);
-        };
+        btn.onclick = () => { st.picked.push(Number(btn.dataset.gadd)); st.checked = null; renderGrammarPractice(container, lesson, grammars); };
       });
       stage.querySelectorAll("[data-grm]").forEach(btn => {
-        btn.onclick = () => {
-          st.picked.splice(Number(btn.dataset.grm), 1);
-          st.checked = null;
-          renderGrammarPractice(container, lesson, grammars);
-        };
+        btn.onclick = () => { st.picked.splice(Number(btn.dataset.grm), 1); st.checked = null; renderGrammarPractice(container, lesson, grammars); };
       });
       document.getElementById("gBuildReset").onclick = () => { st.picked = []; st.checked = null; renderGrammarPractice(container, lesson, grammars); };
       document.getElementById("gBuildSpeak").onclick = () => speakText(target);
       document.getElementById("gBuildCheck").onclick = () => {
         const built = st.picked.map(i => st.pool[i].tok).join(" ");
         st.checked = built === target;
-        if (st.checked) {
-          speakText(target);
-          state.todayCount++;
-          saveStore();
-          updateHeaderAndNav();
-        }
+        if (st.checked) { speakText(target); state.todayCount++; saveStore(); updateHeaderAndNav(); }
         renderGrammarPractice(container, lesson, grammars);
       };
       document.getElementById("gBuildNext").onclick = () => {
@@ -1947,42 +2040,16 @@
         state.gState = {};
         renderGrammarPractice(container, lesson, grammars);
       };
-    } else {
-      // Mode 3: Write Your Own Grammar Sentences (auto-saved)
-      stage.innerHTML = `
-        <p class="g-hint-line" style="margin-bottom:12px;">${t().gWriteHint}</p>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          ${grammars.map((g, gi) => {
-            const key = `gwrite_${lesson.id}_${gi}`;
-            const val = state.writing[key] || "";
-            return `
-              <div class="g-write-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-                  <span style="font-family:var(--font-ko);font-weight:800;font-size:15.5px;color:var(--primary);">0${gi + 1}. ${esc(g.pattern)}</span>
-                  <span class="pill ${val.trim() ? "green" : "gray"}" id="gwStat_${gi}">${val.trim() ? `${t().savedNote}` : "Draft"}</span>
-                </div>
-                <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:6px;">${esc(L(g.desc))}</div>
-                <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;cursor:pointer;" data-gspeak="${esc(g.ex)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${t().refEx}: <strong>${esc(g.ex)}</strong></div>
-                <textarea class="write-area" data-gwkey="${key}" data-gwidx="${gi}" rows="2" placeholder="${t().writePh}">${esc(val)}</textarea>
-              </div>
-            `;
-          }).join("")}
-        </div>
-      `;
-      stage.querySelectorAll("[data-gspeak]").forEach(el => {
-        el.onclick = () => speakText(el.dataset.gspeak);
-      });
-      stage.querySelectorAll("[data-gwkey]").forEach(ta => {
-        ta.oninput = () => {
-          state.writing[ta.dataset.gwkey] = ta.value;
-          saveStore();
-          const stEl = document.getElementById(`gwStat_${ta.dataset.gwidx}`);
-          if (stEl) {
-            stEl.textContent = ta.value.trim() ? `${t().savedNote}` : "Draft";
-            stEl.className = `pill ${ta.value.trim() ? "green" : "gray"}`;
-          }
-        };
-      });
+      const ta = document.getElementById("gwSingleTa");
+      if (ta) ta.oninput = () => {
+        state.writing[wKey] = ta.value;
+        saveStore();
+        const stEl = document.getElementById("gwStatSingle");
+        if (stEl) {
+          stEl.textContent = ta.value.trim() ? t().savedNote : "Draft";
+          stEl.className = `pill ${ta.value.trim() ? "green" : "gray"}`;
+        }
+      };
     }
   }
 
