@@ -13,137 +13,137 @@
       navHome: "Главная", navCourses: "Курсы", navMedia: "Чтение·Подкаст", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, подкастов и 6-го уровня по стандарту NIKL.",
       dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение · Подкаст · Культура",
-      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", grammarTab: "📘 Грамматика", fcTab: "Карточки", practiceTab: "🎯 Практика (5)", readingTab: "📖 Чтение",
-      gStudyTab: "📖 Конспект", gPracticeTab: "🎯 Тренажёр", gStartBtn: "Начать практику →", gFormLbl: "Форма и присоединение",
-      gModeQuiz: "🧩 Выбор паттерна", gModeBuild: "🔀 Сборка фразы", gModeWrite: "✍️ Свои примеры",
+      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", grammarTab: "Грамматика", fcTab: "Карточки", practiceTab: "Практика (5)", readingTab: "Чтение",
+      gStudyTab: "Конспект", gPracticeTab: "Тренажёр", gStartBtn: "Начать практику →", gFormLbl: "Форма и присоединение",
+      gModeQuiz: "Выбор паттерна", gModeBuild: "Сборка фразы", gModeWrite: "Свои примеры",
       gQuizHint: "Прочитайте или послушайте пример и выберите подходящую грамматику:",
       gBuildHint: "Соберите корейское предложение, используя указанную грамматику:",
       gWriteHint: "Составьте своё предложение с каждой грамматикой урока (сохраняется автоматически):",
-      gDoneTitle: "Практика грамматики завершена! 🎉", gScore: "Результат", gRetry: "Пройти ещё раз",
+      gDoneTitle: "Практика грамматики завершена! ", gScore: "Результат", gRetry: "Пройти ещё раз",
       resumeTitle: "Продолжить обучение", resumeBtn: "Продолжить →",
       ltTitle: "1-минутный тест уровня", ltSub: "Узнайте, с какого уровня лучше начать", ltBtn: "Пройти →",
-      hideMeaning: "🙈 Скрыть перевод", showMeaning: "👁 Показать перевод", autoPlayVocab: "▶ Слушать всё", stopAuto: "■ Стоп",
-      searchPh: "🔍 Поиск среди 1 529 слов и 272 грамматик...", searchEmpty: "Введите слово или грамматику (KR / RU / UK / EN)", searchNoHit: "Ничего не найдено",
-      compareTitle: "⚖️ Не путайте", readingHlHint: "Оранжевым выделены слова этого урока.",
-      pmMatch: "⚡ Пары", pmCloze: "🧩 Пропуск", pmScramble: "🔀 Порядок слов", pmDict: "✍️ Диктант", pmWrite: "📝 Свои фразы",
+      hideMeaning: "Скрыть перевод", showMeaning: "Показать перевод", autoPlayVocab: "▶ Слушать всё", stopAuto: "■ Стоп",
+      searchPh: "Поиск среди 1 529 слов и 272 грамматик...", searchEmpty: "Введите слово или грамматику (KR / RU / UK / EN)", searchNoHit: "Ничего не найдено",
+      compareTitle: "Не путайте", readingHlHint: "Оранжевым выделены слова этого урока.",
+      pmMatch: "Пары", pmCloze: "Пропуск", pmScramble: "Порядок слов", pmDict: "Диктант", pmWrite: "Свои фразы",
       check: "Проверить", next: "Далее →", reset: "Сбросить", hint: "Подсказка",
       matchHint: "Соедините корейские слова с переводом.", matchDone: "Отлично! Все пары найдены!",
       clozeHint: "Выберите слово, подходящее по смыслу в примере.", scrambleHint: "Соберите корейское предложение в правильном порядке.",
       dictHint: "Послушайте слово и введите его на хангыле.", dictPh: "Введите слово на корейском...",
       writeHint: "Напишите своё предложение с каждым словом (сохраняется автоматически).", writePh: "Ваше предложение на корейском...", refEx: "Пример", savedNote: "Сохранено",
-      wrongSrs: "Неверно — добавлено в SRS для повторения!", correctMsg: "Верно! 🎉",
-      hgCardsTab: "🔤 Буквы", hgTraceTab: "✍️ Пропись", hgBuilderTab: "🧩 Сборка слогов", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Интерактивный конструктор слогов",
-      hgMissionTitle: "🎯 Миссия: услышьте и соберите слог", hgMissionPlay: "🔊 Слушать цель", hgMissionHint: "Соберите услышанный слог кнопками выше и нажмите «Проверить».",
+      wrongSrs: "Неверно — добавлено в SRS для повторения!", correctMsg: "Верно! ",
+      hgCardsTab: "Буквы", hgTraceTab: "Пропись", hgBuilderTab: "Сборка слогов", hgQuizTab: "Тест на слух", hgBuilderTitle: "Интерактивный конструктор слогов",
+      hgMissionTitle: "Миссия: услышьте и соберите слог", hgMissionPlay: "Слушать цель", hgMissionHint: "Соберите услышанный слог кнопками выше и нажмите «Проверить».",
       hgAnimBtn: "▶ Порядок штрихов", hgClearBtn: "Очистить", hgGuideBtn: "Подсказка",
-      hgCons: "Согласная (초성)", hgVow: "Гласная (중성)", hgFin: "Одиночный патчим (단일 받침)", hgFinDouble: "Двойной патчим (겹받침)", hgAiBtn: "🎙 Тренировка гласных →",
+      hgCons: "Согласная (초성)", hgVow: "Гласная (중성)", hgFin: "Одиночный патчим (단일 받침)", hgFinDouble: "Двойной патчим (겹받침)", hgAiBtn: "Тренировка гласных →",
       hgQuizPrompt: "Послушайте звук и выберите правильную букву/слог:",
       playAll: "▶ Слушать синхронно", stop: "■ Стоп", toggleTr: "Перевод", clickHint: "Нажмите на любое слово для перевода или на строку для прослушивания.",
-      saveSrs: "+ В повтор", savedSrs: "✓ В повторе", quizTitle: "Проверка понимания",
+      saveSrs: "+ В повтор", savedSrs: "В повторе", quizTitle: "Проверка понимания",
       srsEmpty: "Нет слов для повторения! Сохраняйте слова из уроков или чтения.", srsTitle: "Умное повторение (SRS)",
       again: "Снова", good: "Хорошо", easy: "Легко", flipHint: "Нажмите на карточку, чтобы перевернуть",
-      allMedia: "Все", readerOnly: "📖 Книги и мифы", podOnly: "🎙 Подкасты", cultureTitle: "Культура Кореи", keywords: "Ключевые слова"
+      allMedia: "Все", readerOnly: "Книги и мифы", podOnly: "Подкасты", cultureTitle: "Культура Кореи", keywords: "Ключевые слова"
     },
     uk: {
       navHome: "Головна", navCourses: "Курси", navMedia: "Читання·Подкаст", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейська крок за кроком", heroDesc: "Від фонетики з AI до міфів, подкастів і 6-го рівня за стандартом NIKL.",
       dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання · Подкаст · Культура",
-      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", grammarTab: "📘 Граматика", fcTab: "Картки", practiceTab: "🎯 Практика (5)", readingTab: "📖 Читання",
-      gStudyTab: "📖 Конспект", gPracticeTab: "🎯 Тренажер", gStartBtn: "Почати практику →", gFormLbl: "Форма та приєднання",
-      gModeQuiz: "🧩 Вибір патерну", gModeBuild: "🔀 Збірка фрази", gModeWrite: "✍️ Власні приклади",
+      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", grammarTab: "Граматика", fcTab: "Картки", practiceTab: "Практика (5)", readingTab: "Читання",
+      gStudyTab: "Конспект", gPracticeTab: "Тренажер", gStartBtn: "Почати практику →", gFormLbl: "Форма та приєднання",
+      gModeQuiz: "Вибір патерну", gModeBuild: "Збірка фрази", gModeWrite: "Власні приклади",
       gQuizHint: "Прочитайте або послухайте приклад і оберіть відповідну граматику:",
       gBuildHint: "Зберіть корейське речення, використовуючи вказану граматику:",
       gWriteHint: "Складіть власне речення з кожною граматикою уроку (зберігається автоматично):",
-      gDoneTitle: "Практику граматики завершено! 🎉", gScore: "Результат", gRetry: "Пройти ще раз",
+      gDoneTitle: "Практику граматики завершено! ", gScore: "Результат", gRetry: "Пройти ще раз",
       resumeTitle: "Продовжити навчання", resumeBtn: "Продовжити →",
       ltTitle: "1-хвилинний тест рівня", ltSub: "Дізнайтеся, з якого рівня краще почати", ltBtn: "Пройти →",
-      hideMeaning: "🙈 Сховати переклад", showMeaning: "👁 Показати переклад", autoPlayVocab: "▶ Слухати все", stopAuto: "■ Стоп",
-      searchPh: "🔍 Пошук серед 1 529 слів і 272 граматик...", searchEmpty: "Введіть слово або граматику (KR / RU / UK / EN)", searchNoHit: "Нічого не знайдено",
-      compareTitle: "⚖️ Не плутайте", readingHlHint: "Помаранчевим виділено слова цього уроку.",
-      pmMatch: "⚡ Пари", pmCloze: "🧩 Пропуск", pmScramble: "🔀 Порядок слів", pmDict: "✍️ Диктант", pmWrite: "📝 Свої фрази",
+      hideMeaning: "Сховати переклад", showMeaning: "Показати переклад", autoPlayVocab: "▶ Слухати все", stopAuto: "■ Стоп",
+      searchPh: "Пошук серед 1 529 слів і 272 граматик...", searchEmpty: "Введіть слово або граматику (KR / RU / UK / EN)", searchNoHit: "Нічого не знайдено",
+      compareTitle: "Не плутайте", readingHlHint: "Помаранчевим виділено слова цього уроку.",
+      pmMatch: "Пари", pmCloze: "Пропуск", pmScramble: "Порядок слів", pmDict: "Диктант", pmWrite: "Свої фрази",
       check: "Перевірити", next: "Далі →", reset: "Скинути", hint: "Підказка",
       matchHint: "З'єднайте корейські слова з перекладом.", matchDone: "Чудово! Усі пари знайдено!",
       clozeHint: "Оберіть слово, яке підходить за змістом у прикладі.", scrambleHint: "Зберіть корейське речення у правильному порядку.",
       dictHint: "Послухайте слово та введіть його хангилем.", dictPh: "Введіть слово корейською...",
       writeHint: "Напишіть власне речення з кожним словом (зберігається автоматично).", writePh: "Ваше речення корейською...", refEx: "Приклад", savedNote: "Збережено",
-      wrongSrs: "Невірно — додано до SRS для повторення!", correctMsg: "Вірно! 🎉",
-      hgCardsTab: "🔤 Літери", hgTraceTab: "✍️ Пропис", hgBuilderTab: "🧩 Складання", hgQuizTab: "🎧 Тест на слух", hgBuilderTitle: "Інтерактивний конструктор складів",
-      hgMissionTitle: "🎯 Місія: почуйте та складіть склад", hgMissionPlay: "🔊 Слухати ціль", hgMissionHint: "Складіть почутий склад кнопками вище та натисніть «Перевірити».",
+      wrongSrs: "Невірно — додано до SRS для повторення!", correctMsg: "Вірно! ",
+      hgCardsTab: "Літери", hgTraceTab: "Пропис", hgBuilderTab: "Складання", hgQuizTab: "Тест на слух", hgBuilderTitle: "Інтерактивний конструктор складів",
+      hgMissionTitle: "Місія: почуйте та складіть склад", hgMissionPlay: "Слухати ціль", hgMissionHint: "Складіть почутий склад кнопками вище та натисніть «Перевірити».",
       hgAnimBtn: "▶ Порядок штрихів", hgClearBtn: "Очистити", hgGuideBtn: "Підказка",
-      hgCons: "Приголосний (초성)", hgVow: "Голосний (중성)", hgFin: "Одиночний патчим (단일 받침)", hgFinDouble: "Подвійний патчим (겹받침)", hgAiBtn: "🎙 Тренування голосних →",
+      hgCons: "Приголосний (초성)", hgVow: "Голосний (중성)", hgFin: "Одиночний патчим (단일 받침)", hgFinDouble: "Подвійний патчим (겹받침)", hgAiBtn: "Тренування голосних →",
       hgQuizPrompt: "Послухайте звук і оберіть правильну літеру/склад:",
       playAll: "▶ Слухати синхронно", stop: "■ Стоп", toggleTr: "Переклад", clickHint: "Натисніть на будь-яке слово для перекладу або на рядок для прослуховування.",
-      saveSrs: "+ У повтор", savedSrs: "✓ У повторі", quizTitle: "Перевірка розуміння",
+      saveSrs: "+ У повтор", savedSrs: "У повторі", quizTitle: "Перевірка розуміння",
       srsEmpty: "Немає слів для повторення! Зберігайте слова з уроків або читання.", srsTitle: "Розумне повторення (SRS)",
       again: "Знову", good: "Добре", easy: "Легко", flipHint: "Натисніть на картку, щоб перевернути",
-      allMedia: "Усі", readerOnly: "📖 Книги та міфи", podOnly: "🎙 Подкасти", cultureTitle: "Культура Кореї", keywords: "Ключові слова"
+      allMedia: "Усі", readerOnly: "Книги та міфи", podOnly: "Подкасти", cultureTitle: "Культура Кореї", keywords: "Ключові слова"
     },
     en: {
       navHome: "Home", navCourses: "Courses", navMedia: "Read·Pod", navCulture: "Culture", navReview: "Review",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Master Korean, Step by Step", heroDesc: "From AI pronunciation coaching to Korean myths, podcasts, and NIKL Levels 1–6.",
       dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reader · Podcast · Culture",
-      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", grammarTab: "📘 Grammar", fcTab: "Flashcards", practiceTab: "🎯 Practice (5)", readingTab: "📖 Reading",
-      gStudyTab: "📖 Grammar Notes", gPracticeTab: "🎯 Grammar Practice", gStartBtn: "Start Practice →", gFormLbl: "Form & Conjugation",
-      gModeQuiz: "🧩 Pattern Quiz", gModeBuild: "🔀 Sentence Builder", gModeWrite: "✍️ Write Your Own",
+      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", grammarTab: "Grammar", fcTab: "Flashcards", practiceTab: "Practice (5)", readingTab: "Reading",
+      gStudyTab: "Grammar Notes", gPracticeTab: "Grammar Practice", gStartBtn: "Start Practice →", gFormLbl: "Form & Conjugation",
+      gModeQuiz: "Pattern Quiz", gModeBuild: "Sentence Builder", gModeWrite: "Write Your Own",
       gQuizHint: "Read or listen to the sentence and choose the matching grammar pattern:",
       gBuildHint: "Assemble the Korean sentence using the target grammar pattern:",
       gWriteHint: "Write your own Korean sentence for each grammar pattern (auto-saved):",
-      gDoneTitle: "Grammar Practice Complete! 🎉", gScore: "Score", gRetry: "Try Again",
+      gDoneTitle: "Grammar Practice Complete! ", gScore: "Score", gRetry: "Try Again",
       resumeTitle: "Continue Learning", resumeBtn: "Resume →",
       ltTitle: "1-Min Level Test", ltSub: "Find your ideal starting level in 8 quick questions", ltBtn: "Start →",
-      hideMeaning: "🙈 Hide Meanings", showMeaning: "👁 Show Meanings", autoPlayVocab: "▶ Auto-Play All", stopAuto: "■ Stop",
-      searchPh: "🔍 Search 1,529 words & 272 grammar patterns...", searchEmpty: "Type any word or grammar (KR / EN / RU / UK)", searchNoHit: "No matches found",
-      compareTitle: "⚖️ Compare & Don't Confuse", readingHlHint: "Highlighted words are from this lesson's vocabulary.",
-      pmMatch: "⚡ Speed Match", pmCloze: "🧩 Fill Blank", pmScramble: "🔀 Sentence Order", pmDict: "✍️ Dictation", pmWrite: "📝 Writing",
+      hideMeaning: "Hide Meanings", showMeaning: "Show Meanings", autoPlayVocab: "▶ Auto-Play All", stopAuto: "■ Stop",
+      searchPh: "Search 1,529 words & 272 grammar patterns...", searchEmpty: "Type any word or grammar (KR / EN / RU / UK)", searchNoHit: "No matches found",
+      compareTitle: "Compare & Don't Confuse", readingHlHint: "Highlighted words are from this lesson's vocabulary.",
+      pmMatch: "Speed Match", pmCloze: "Fill Blank", pmScramble: "Sentence Order", pmDict: "Dictation", pmWrite: "Writing",
       check: "Check", next: "Next →", reset: "Reset", hint: "Hint",
       matchHint: "Match each Korean word with its meaning.", matchDone: "Great job! All pairs matched!",
       clozeHint: "Choose the word that fits the example sentence.", scrambleHint: "Tap the Korean chunks in the right order.",
       dictHint: "Listen to the word and type it in Hangul.", dictPh: "Type the Korean word...",
       writeHint: "Write your own sentence with each word (auto-saved).", writePh: "Write your Korean sentence...", refEx: "Reference", savedNote: "Saved",
-      wrongSrs: "Missed — added to your SRS review queue!", correctMsg: "Correct! 🎉",
-      hgCardsTab: "🔤 Letters", hgTraceTab: "✍️ Trace & Write", hgBuilderTab: "🧩 Build Syllables", hgQuizTab: "🎧 Sound Quiz", hgBuilderTitle: "Interactive Syllable Builder",
-      hgMissionTitle: "🎯 Mission: Listen & Assemble", hgMissionPlay: "🔊 Play Target", hgMissionHint: "Build the syllable you hear using the keys above, then click Check.",
+      wrongSrs: "Missed — added to your SRS review queue!", correctMsg: "Correct! ",
+      hgCardsTab: "Letters", hgTraceTab: "Trace & Write", hgBuilderTab: "Build Syllables", hgQuizTab: "Sound Quiz", hgBuilderTitle: "Interactive Syllable Builder",
+      hgMissionTitle: "Mission: Listen & Assemble", hgMissionPlay: "Play Target", hgMissionHint: "Build the syllable you hear using the keys above, then click Check.",
       hgAnimBtn: "▶ Animate Strokes", hgClearBtn: "Clear", hgGuideBtn: "Guide",
-      hgCons: "Consonant (초성)", hgVow: "Vowel (중성)", hgFin: "Single Batchim (단일 받침)", hgFinDouble: "Double Batchim (겹받침)", hgAiBtn: "🎙 Open Vowel Practice →",
+      hgCons: "Consonant (초성)", hgVow: "Vowel (중성)", hgFin: "Single Batchim (단일 받침)", hgFinDouble: "Double Batchim (겹받침)", hgAiBtn: "Open Vowel Practice →",
       hgQuizPrompt: "Listen and pick the matching Hangul character:",
       playAll: "▶ Play Sync Audio", stop: "■ Stop", toggleTr: "Translation", clickHint: "Tap any word for instant meaning, or tap a line to listen.",
-      saveSrs: "+ Save to SRS", savedSrs: "✓ Saved", quizTitle: "Comprehension Check",
+      saveSrs: "+ Save to SRS", savedSrs: "Saved", quizTitle: "Comprehension Check",
       srsEmpty: "No words due for review! Save words from lessons or stories.", srsTitle: "Smart Review (SRS)",
       again: "Again", good: "Good", easy: "Easy", flipHint: "Tap card to flip",
-      allMedia: "All", readerOnly: "📖 Myths & Tales", podOnly: "🎙 Podcasts", cultureTitle: "Korean Culture", keywords: "Key Expressions"
+      allMedia: "All", readerOnly: "Myths & Tales", podOnly: "Podcasts", cultureTitle: "Korean Culture", keywords: "Key Expressions"
     },
     ko: {
       navHome: "홈", navCourses: "커리큘럼", navMedia: "읽기·팟캐스트", navCulture: "문화", navReview: "SRS 복습",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "기초 발음부터 고급·문화까지", heroDesc: "국립국어원 1~6급 표준 자체 커리큘럼 + 신화·민담 읽기 + 팟캐스트 올인원.",
       dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "책읽기 · 팟캐스트 · 문화",
-      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", grammarTab: "📘 문법", fcTab: "플래시카드", practiceTab: "🎯 연습 5종", readingTab: "📖 읽기 과제",
-      gStudyTab: "📖 문법 노트", gPracticeTab: "🎯 문법 연습", gStartBtn: "문법 연습 시작 →", gFormLbl: "접속 · 활용 규칙",
-      gModeQuiz: "🧩 패턴 맞히기", gModeBuild: "🔀 문법 문장 조립", gModeWrite: "✍️ 나만의 문장 쓰기",
+      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", grammarTab: "문법", fcTab: "플래시카드", practiceTab: "연습 5종", readingTab: "읽기 과제",
+      gStudyTab: "문법 노트", gPracticeTab: "문법 연습", gStartBtn: "문법 연습 시작 →", gFormLbl: "접속 · 활용 규칙",
+      gModeQuiz: "패턴 맞히기", gModeBuild: "문법 문장 조립", gModeWrite: "나만의 문장 쓰기",
       gQuizHint: "예문을 읽거나 듣고, 어떤 문법이 쓰였는지 골라 보세요:",
       gBuildHint: "제시된 문법을 활용해 한국어 문장을 올바른 순서로 조립해 보세요:",
       gWriteHint: "각 문법을 사용해 나만의 한국어 문장을 직접 써 보세요 (자동 저장):",
-      gDoneTitle: "문법 연습 완료! 🎉", gScore: "정답률", gRetry: "다시 풀기",
+      gDoneTitle: "문법 연습 완료! ", gScore: "정답률", gRetry: "다시 풀기",
       resumeTitle: "이어서 학습하기", resumeBtn: "계속하기 →",
       ltTitle: "1분 레벨 테스트", ltSub: "8문항으로 나에게 딱 맞는 시작 급수 찾기", ltBtn: "테스트 →",
-      hideMeaning: "🙈 뜻 가리기", showMeaning: "👁 뜻 보기", autoPlayVocab: "▶ 전체 연속 듣기", stopAuto: "■ 정지",
-      searchPh: "🔍 1,529단어 · 272문법 통합 검색...", searchEmpty: "한국어·러시아어·우크라이나어·영어로 검색해 보세요", searchNoHit: "검색 결과가 없습니다",
-      compareTitle: "⚖️ 헷갈리는 문법 비교", readingHlHint: "주황색 밑줄은 이번 단원에서 배운 핵심 단어입니다.",
-      pmMatch: "⚡ 스피드 매칭", pmCloze: "🧩 예문 빈칸", pmScramble: "🔀 문장 배열", pmDict: "✍️ 받아쓰기", pmWrite: "📝 한 줄 쓰기",
+      hideMeaning: "뜻 가리기", showMeaning: "뜻 보기", autoPlayVocab: "▶ 전체 연속 듣기", stopAuto: "■ 정지",
+      searchPh: "1,529단어 · 272문법 통합 검색...", searchEmpty: "한국어·러시아어·우크라이나어·영어로 검색해 보세요", searchNoHit: "검색 결과가 없습니다",
+      compareTitle: "헷갈리는 문법 비교", readingHlHint: "주황색 밑줄은 이번 단원에서 배운 핵심 단어입니다.",
+      pmMatch: "스피드 매칭", pmCloze: "예문 빈칸", pmScramble: "문장 배열", pmDict: "받아쓰기", pmWrite: "한 줄 쓰기",
       check: "정답 확인", next: "다음 →", reset: "다시", hint: "힌트",
       matchHint: "왼쪽 한국어 단어와 오른쪽 뜻을 빠르게 연결하세요.", matchDone: "완료! 모든 짝을 맞혔어요!",
       clozeHint: "예문 빈칸에 문맥상 가장 알맞은 단어를 고르세요.", scrambleHint: "섞인 어절을 순서대로 눌러 한국어 문장을 완성하세요.",
       dictHint: "발음을 듣고 한글로 정확하게 받아 써 보세요.", dictPh: "한국어 단어를 입력하세요...",
       writeHint: "배운 단어를 사용해 직접 나만의 문장을 써 보세요. (자동 저장)", writePh: "한국어 문장을 작성해 보세요...", refEx: "참고 예문", savedNote: "저장됨",
-      wrongSrs: "오답 — SRS 복습함에 자동 추가되었어요!", correctMsg: "정답이에요! 🎉",
-      hgCardsTab: "🔤 글자 익히기", hgTraceTab: "✍️ 따라 쓰기", hgBuilderTab: "🧩 글자 조합", hgQuizTab: "🎧 듣기 퀴즈", hgBuilderTitle: "단계별 한글 글자 조합기",
-      hgMissionTitle: "🎯 미션: 소리 듣고 글자 조립하기", hgMissionPlay: "🔊 목표 소리 듣기", hgMissionHint: "소리를 듣고 위 자판으로 글자를 만든 뒤 '정답 확인'을 누르세요.",
+      wrongSrs: "오답 — SRS 복습함에 자동 추가되었어요!", correctMsg: "정답이에요! ",
+      hgCardsTab: "글자 익히기", hgTraceTab: "따라 쓰기", hgBuilderTab: "글자 조합", hgQuizTab: "듣기 퀴즈", hgBuilderTitle: "단계별 한글 글자 조합기",
+      hgMissionTitle: "미션: 소리 듣고 글자 조립하기", hgMissionPlay: "목표 소리 듣기", hgMissionHint: "소리를 듣고 위 자판으로 글자를 만든 뒤 '정답 확인'을 누르세요.",
       hgAnimBtn: "▶ 획순 보기", hgClearBtn: "지우기", hgGuideBtn: "가이드",
-      hgCons: "초성 (자음)", hgVow: "중성 (모음)", hgFin: "종성 · 단일 받침", hgFinDouble: "종성 · 겹받침", hgAiBtn: "🎙 모음 발음 연습 열기 →",
+      hgCons: "초성 (자음)", hgVow: "중성 (모음)", hgFin: "종성 · 단일 받침", hgFinDouble: "종성 · 겹받침", hgAiBtn: "모음 발음 연습 열기 →",
       hgQuizPrompt: "소리를 듣고 알맞은 한글 글자를 고르세요:",
       playAll: "▶ 싱크 재생", stop: "■ 정지", toggleTr: "번역 보기", clickHint: "본문 속 단어를 클릭하면 뜻이 뜨고, 문장을 누르면 해당 구간을 들을 수 있어요.",
-      saveSrs: "+ 복습함 저장", savedSrs: "✓ 저장됨", quizTitle: "내용 이해 퀴즈",
+      saveSrs: "+ 복습함 저장", savedSrs: "저장됨", quizTitle: "내용 이해 퀴즈",
       srsEmpty: "복습할 단어가 없습니다! 단어장이나 책읽기에서 단어를 저장해 보세요.", srsTitle: "망각곡선 복습 (SRS)",
       again: "다시", good: "보통", easy: "쉬움", flipHint: "카드를 눌러 뜻 확인하기",
-      allMedia: "전체", readerOnly: "📖 신화·민담", podOnly: "🎙 팟캐스트", cultureTitle: "한국 문화 허브", keywords: "핵심 표현"
+      allMedia: "전체", readerOnly: "신화·민담", podOnly: "팟캐스트", cultureTitle: "한국 문화 허브", keywords: "핵심 표현"
     }
   };
 
@@ -429,14 +429,14 @@
     const g = (item.glossary && (item.glossary[clean] || item.glossary[rawTok])) || null;
     const pop = document.getElementById("wordPopover");
     const base = g ? g.base : clean;
-    const meaning = g ? L(g) : (state.lang === "ko" ? "사전 준비 중" : "Tap 🔊 to listen");
+    const meaning = g ? L(g) : (state.lang === "ko" ? "사전 준비 중" : "Tap Play to listen");
     const inSrs = Boolean(state.srs[base]);
 
     pop.innerHTML = `
       <div class="pop-head">
         <span class="pop-word">${esc(base)}</span>
         <div style="display:flex;gap:5px;">
-          <button class="mini-btn" id="popSpeakBtn">🔊</button>
+          <button class="mini-btn" id="popSpeakBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
           <button class="mini-btn ${inSrs ? "active" : ""}" id="popSrsBtn">${inSrs ? t().savedSrs : t().saveSrs}</button>
         </div>
       </div>
@@ -464,7 +464,7 @@
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     document.documentElement.style.setProperty("--font-scale", String(state.fontScale || 1));
-    document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+    document.getElementById("themeBtn").innerHTML = state.theme === "dark" ? `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>` : `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>`;
     const fb = document.getElementById("fontBtn");
     if (fb) fb.textContent = state.fontScale > 1.15 ? "가++" : state.fontScale > 1.02 ? "가+" : state.fontScale < 0.96 ? "가-" : "가";
   }
@@ -555,7 +555,7 @@
         ` : ""}
         <div class="level-test-card" id="openLevelTestBtn">
           <div>
-            <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;">🎯 LEVEL TEST</div>
+            <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;"> LEVEL TEST</div>
             <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;margin-top:2px;">${t().ltTitle}</div>
             <div style="font-size:12px;color:var(--text-muted);">${t().ltSub}</div>
           </div>
@@ -589,17 +589,17 @@
       </div>
       <div class="grid-3">
         <div class="card clickable" data-jump-nav="media" data-filter="reader">
-          <span class="pill">📖 Reader</span>
+          <span class="pill"> Reader</span>
           <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().readerOnly}</h3>
           <p style="font-size:12.5px;color:var(--text-muted);">호랑이와 곶감 · 단군신화</p>
         </div>
         <div class="card clickable" data-jump-nav="media" data-filter="podcast">
-          <span class="pill warn">🎙 Podcast</span>
+          <span class="pill warn"> Podcast</span>
           <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().podOnly}</h3>
           <p style="font-size:12.5px;color:var(--text-muted);">EP.01 한국 편의점 간식</p>
         </div>
         <div class="card clickable" data-jump-nav="culture">
-          <span class="pill green">🏮 Culture</span>
+          <span class="pill green"> Culture</span>
           <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().cultureTitle}</h3>
           <p style="font-size:12.5px;color:var(--text-muted);">나이 문화 · 식당 호출벨</p>
         </div>
@@ -739,7 +739,7 @@
       </div>
       ${lessons.map(l => {
         const pct = getLessonProgressPct(l.id);
-        const badgeTxt = pct >= 100 ? "✓ 100%" : pct > 0 ? `${pct}% · ${l.words.length} ${t().wordsDone}` : `${l.words.length} ${t().wordsDone}`;
+        const badgeTxt = pct >= 100 ? "100%" : pct > 0 ? `${pct}% · ${l.words.length} ${t().wordsDone}` : `${l.words.length} ${t().wordsDone}`;
         return `
         <div class="lesson-row ${l.status}" ${l.status === "live" ? `data-open-lesson="${l.id}"` : ""}>
           <div>
@@ -854,7 +854,7 @@
       ${mod.intro ? `<div class="grammar-box" style="font-size:13.5px;">${esc(L(mod.intro))}</div>` : ""}
       ${mod.aiCoachUrl ? `
         <div class="ai-banner">
-          <div style="font-size:13.5px;font-weight:700;">🎙 마이크로 따라 말하며 확인하는 모음 발음 연습</div>
+          <div style="font-size:13.5px;font-weight:700;"> 마이크로 따라 말하며 확인하는 모음 발음 연습</div>
           <button class="play-main-btn" id="hgAiCoachBtn">${t().hgAiBtn}</button>
         </div>
       ` : ""}
@@ -892,10 +892,10 @@
                   <div class="hg-phon">${esc(it.ipa)} · ${esc(it.rom)}</div>
                   ${!it.spoken ? `<div style="font-size:12px;color:var(--text-light);font-family:var(--font-ko);">${esc(it.read)}</div>` : ""}
                 </div>
-                <button class="mini-btn" data-hg-speak="${esc(it.read)}">🔊</button>
+                <button class="mini-btn" data-hg-speak="${esc(it.read)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
               </div>
               <div class="hg-tip">${esc(L(it.tip))}</div>
-              <div class="hg-ex" data-hg-speak="${esc(it.ex.split('(')[0].split('[')[0].trim())}">🔊 ${esc(it.ex)}</div>
+              <div class="hg-ex" data-hg-speak="${esc(it.ex.split('(')[0].split('[')[0].trim())}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(it.ex)}</div>
             </div>
           `).join("")}
         </div>
@@ -917,7 +917,7 @@
                 <h2>${esc(L(sec.heading))}</h2>
                 <span class="pill">${sec.items.length}</span>
               </div>
-              ${sec.ruleDesc ? `<div class="grammar-box" style="font-size:13.5px;margin-bottom:14px;">📌 ${esc(L(sec.ruleDesc))}</div>` : ""}
+              ${sec.ruleDesc ? `<div class="grammar-box" style="font-size:13.5px;margin-bottom:14px;"> ${esc(L(sec.ruleDesc))}</div>` : ""}
               ${renderHgCards(sec.items)}
             `;
           })()
@@ -963,7 +963,7 @@
             </div>
             <div style="text-align:center;margin:12px 0 16px;">
               <div style="font-family:var(--font-ko);font-size:34px;font-weight:900;margin-bottom:10px;">${esc(cur.char)}</div>
-              <button class="play-main-btn" id="hgQuizPlay">🔊 Listen</button>
+              <button class="play-main-btn" id="hgQuizPlay"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Listen</button>
             </div>
             <div class="grid-3">
               ${ps.opts.map(o => {
@@ -979,7 +979,7 @@
               <div class="feedback-banner ${ps.picked === cur.spoken ? "ok" : "bad"}">
                 ${ps.picked === cur.spoken ? t().correctMsg : `${esc(cur.char)} → ${esc(cur.spoken)} ${esc(cur.ipa)}`}
               </div>
-              <div style="font-size:13px;color:var(--text-muted);margin-top:8px;">💡 ${esc(L(cur.tip))}</div>
+              <div style="font-size:13px;color:var(--text-muted);margin-top:8px;"> ${esc(L(cur.tip))}</div>
               <div style="margin-top:12px;text-align:right;">
                 <button class="mini-btn active" id="hgQuizNext">${t().next}</button>
               </div>
@@ -1010,7 +1010,7 @@
             <span style="font-size:12.5px;color:var(--text-muted);">${t().hgQuizPrompt}</span>
           </div>
           <div style="text-align:center;margin:14px 0;">
-            <button class="play-main-btn" id="hgQuizPlay">🔊 Listen</button>
+            <button class="play-main-btn" id="hgQuizPlay"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Listen</button>
           </div>
           <div class="grid-2">
             ${ps.opts.map(o => {
@@ -1063,7 +1063,7 @@
     body.innerHTML = `
       <div class="builder-box">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
-          <span style="font-weight:800;">🧩 ${t().hgBuilderTitle}</span>
+          <span style="font-weight:800;"> ${t().hgBuilderTitle}</span>
           <span class="pill">${choSet.length} × ${jungSet.length}${showJong ? " × 27" : ""}</span>
         </div>
         <div class="builder-preview">
@@ -1072,7 +1072,7 @@
             <div style="font-family:var(--font-ko);font-weight:800;font-size:14.5px;margin-bottom:6px;">
               ${cho.ch} + ${jung.ch}${jong.idx ? ` + ${jong.ch}` : ""} = ${syl}
             </div>
-            <button class="play-main-btn" id="speakBuiltBtn">🔊 Listen (${syl})</button>
+            <button class="play-main-btn" id="speakBuiltBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Listen (${syl})</button>
           </div>
         </div>
         <div class="builder-row-lbl">${t().hgCons} (${choSet.length})</div>
@@ -1191,7 +1191,7 @@
           </div>
           <div class="trace-actions">
             <button class="play-main-btn" id="traceAnimBtn">${t().hgAnimBtn}</button>
-            <button class="mini-btn" id="traceSpeakBtn">🔊 ${esc(curItem.char)}</button>
+            <button class="mini-btn" id="traceSpeakBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(curItem.char)}</button>
             <button class="mini-btn ${state.hgShowGuide ? "active" : ""}" id="traceGuideBtn">${t().hgGuideBtn}</button>
             <button class="mini-btn" id="traceClearBtn">${t().hgClearBtn}</button>
           </div>
@@ -1361,7 +1361,7 @@
           </div>
           <div class="trace-actions">
             <button class="play-main-btn" id="sylAnimBtn">${t().hgAnimBtn}</button>
-            <button class="mini-btn" id="sylSpeakBtn">🔊 ${esc(syl)}</button>
+            <button class="mini-btn" id="sylSpeakBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(syl)}</button>
             <button class="mini-btn ${state.hgShowGuide ? "active" : ""}" id="sylGuideBtn">${t().hgGuideBtn}</button>
             <button class="mini-btn" id="sylClearBtn">${t().hgClearBtn}</button>
           </div>
@@ -1519,7 +1519,7 @@
       body.innerHTML = `
         <div class="grammar-box clickable" id="jumpGrammarBox" style="cursor:pointer;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-            <span style="font-weight:800;">📘 ${t().grammar} (${lesson.grammar.length})</span>
+            <span style="font-weight:800;"> ${t().grammar} (${lesson.grammar.length})</span>
             <span class="pill">${t().open}</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
@@ -1547,13 +1547,13 @@
                     </div>
                   </div>
                   <div class="word-actions">
-                    <button class="mini-btn" data-speak-id="${w.id}" data-speak-txt="${esc(w.word)}">🔊</button>
-                    <button class="mini-btn ${inSrs ? "active" : ""}" data-srs-word="${w.id}">🧠</button>
+                    <button class="mini-btn" data-speak-id="${w.id}" data-speak-txt="${esc(w.word)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+                    <button class="mini-btn ${inSrs ? "active" : ""}" data-srs-word="${w.id}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3l2.4 5.2L20 9l-4 3.8 1 5.7-5-2.8-5 2.8 1-5.7L4 9l5.6-.8z"/></svg></button>
                   </div>
                 </div>
                 <div class="word-meaning ${state.hideMeaning ? "blurred" : ""}">${esc(L(w))}</div>
                 <div class="word-ex-box">
-                  <div class="word-ex-ko" style="cursor:pointer;" data-speak-id="${w.id}_ex" data-speak-txt="${esc(w.ex)}">🔊 ${esc(w.ex)}</div>
+                  <div class="word-ex-ko" style="cursor:pointer;" data-speak-id="${w.id}_ex" data-speak-txt="${esc(w.ex)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(w.ex)}</div>
                   ${exTr ? `<div class="word-ex-tr ${state.hideMeaning ? "blurred" : ""}">${esc(exTr)}</div>` : ""}
                 </div>
               </div>
@@ -1632,7 +1632,7 @@
           }
         </div>
         <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;">
-          <button class="mini-btn" id="fcListen">🔊 Listen</button>
+          <button class="mini-btn" id="fcListen"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Listen</button>
           <button class="mini-btn active" id="fcNext">Next →</button>
         </div>
       `;
@@ -1706,12 +1706,12 @@
                   <span class="g-num-badge">0${gi + 1}</span>
                   <h3 class="g-pattern-title">${esc(g.pattern)}</h3>
                 </div>
-                <button class="mini-btn" data-gspeak="${esc(g.ex)}" title="Listen">🔊</button>
+                <button class="mini-btn" data-gspeak="${esc(g.ex)}" title="Listen"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
               </div>
               <p class="g-desc">${esc(L(g.desc))}</p>
               ${g.form ? `
                 <div class="g-form-box">
-                  <span class="g-form-lbl">🧩 ${t().gFormLbl}</span>
+                  <span class="g-form-lbl"> ${t().gFormLbl}</span>
                   <div class="g-form-txt">${esc(L(g.form))}</div>
                 </div>
               ` : ""}
@@ -1723,7 +1723,7 @@
               ` : ""}
               <div class="g-ex-list">
                 <div class="g-ex-item" data-gspeak="${esc(g.ex)}">
-                  <span class="g-ex-play">🔊</span>
+                  <span class="g-ex-play"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
                   <div>
                     <div class="g-ex-ko">${esc(g.ex)}</div>
                     ${tr1 ? `<div class="g-ex-tr">${esc(tr1)}</div>` : ""}
@@ -1731,7 +1731,7 @@
                 </div>
                 ${g.ex2 ? `
                   <div class="g-ex-item" data-gspeak="${esc(g.ex2)}">
-                    <span class="g-ex-play">🔊</span>
+                    <span class="g-ex-play"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
                     <div>
                       <div class="g-ex-ko">${esc(g.ex2)}</div>
                       ${tr2 ? `<div class="g-ex-tr">${esc(tr2)}</div>` : ""}
@@ -1787,7 +1787,7 @@
         const pct = Math.round((state.gState.score / order.length) * 100);
         stage.innerHTML = `
           <div class="g-done-box">
-            <div class="g-done-emoji">🏆</div>
+            <div class="g-done-emoji"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></div>
             <h3>${t().gDoneTitle}</h3>
             <div class="g-done-score">${t().gScore}: <strong>${state.gState.score} / ${order.length}</strong> (${pct}%)</div>
             <button class="play-main-btn" id="gQuizRetry">${t().gRetry}</button>
@@ -1813,7 +1813,7 @@
         </div>
         <p class="g-hint-line">${t().gQuizHint}</p>
         <div class="g-prompt-card">
-          <div class="g-prompt-ko" id="gQuizSpeak" style="cursor:pointer;">🔊 ${esc(cur.ex)}</div>
+          <div class="g-prompt-ko" id="gQuizSpeak" style="cursor:pointer;"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(cur.ex)}</div>
           ${tr ? `<div class="g-prompt-tr">${esc(tr)}</div>` : ""}
         </div>
         <div class="g-opt-grid">
@@ -1828,9 +1828,9 @@
         </div>
         ${answered ? `
           <div class="g-feedback-box ${state.gState.picked === cur.gi ? "ok" : "bad"}">
-            <div style="font-weight:800;margin-bottom:4px;">${state.gState.picked === cur.gi ? t().correctMsg : `💡 ${esc(cur.g.pattern)}`}</div>
+            <div style="font-weight:800;margin-bottom:4px;">${state.gState.picked === cur.gi ? t().correctMsg : ` ${esc(cur.g.pattern)}`}</div>
             <div style="font-size:13px;">${esc(L(cur.g.desc))}</div>
-            ${cur.g.form ? `<div style="font-size:12px;margin-top:4px;opacity:0.9;">🧩 ${esc(L(cur.g.form))}</div>` : ""}
+            ${cur.g.form ? `<div style="font-size:12px;margin-top:4px;opacity:0.9;"> ${esc(L(cur.g.form))}</div>` : ""}
           </div>
           <div style="display:flex;justify-content:flex-end;margin-top:12px;">
             <button class="play-main-btn" id="gQuizNext">${t().next}</button>
@@ -1906,12 +1906,12 @@
         <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center;">
           <button class="play-main-btn" id="gBuildCheck">${t().check}</button>
           <button class="mini-btn" id="gBuildReset">${t().reset}</button>
-          <button class="mini-btn" id="gBuildSpeak">🔊 ${t().hint}</button>
+          <button class="mini-btn" id="gBuildSpeak"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${t().hint}</button>
           <button class="mini-btn active" id="gBuildNext" style="margin-left:auto;">${t().next}</button>
         </div>
         ${st.checked !== null ? `
           <div class="g-feedback-box ${st.checked ? "ok" : "bad"}" style="margin-top:12px;">
-            <strong>${st.checked ? t().correctMsg : `💡 ${esc(target)}`}</strong>
+            <strong>${st.checked ? t().correctMsg : ` ${esc(target)}`}</strong>
           </div>
         ` : ""}
       `;
@@ -1959,10 +1959,10 @@
               <div class="g-write-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
                   <span style="font-family:var(--font-ko);font-weight:800;font-size:15.5px;color:var(--primary);">0${gi + 1}. ${esc(g.pattern)}</span>
-                  <span class="pill ${val.trim() ? "green" : "gray"}" id="gwStat_${gi}">${val.trim() ? `✓ ${t().savedNote}` : "Draft"}</span>
+                  <span class="pill ${val.trim() ? "green" : "gray"}" id="gwStat_${gi}">${val.trim() ? `${t().savedNote}` : "Draft"}</span>
                 </div>
                 <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:6px;">${esc(L(g.desc))}</div>
-                <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;cursor:pointer;" data-gspeak="${esc(g.ex)}">🔊 ${t().refEx}: <strong>${esc(g.ex)}</strong></div>
+                <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;cursor:pointer;" data-gspeak="${esc(g.ex)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${t().refEx}: <strong>${esc(g.ex)}</strong></div>
                 <textarea class="write-area" data-gwkey="${key}" data-gwidx="${gi}" rows="2" placeholder="${t().writePh}">${esc(val)}</textarea>
               </div>
             `;
@@ -1978,7 +1978,7 @@
           saveStore();
           const stEl = document.getElementById(`gwStat_${ta.dataset.gwidx}`);
           if (stEl) {
-            stEl.textContent = ta.value.trim() ? `✓ ${t().savedNote}` : "Draft";
+            stEl.textContent = ta.value.trim() ? `${t().savedNote}` : "Draft";
             stEl.className = `pill ${ta.value.trim() ? "green" : "gray"}`;
           }
         };
@@ -2012,13 +2012,9 @@
     };
 
     container.innerHTML = `
-      <div class="section-title" style="margin-top:4px;">
-        <h2>📖 ${esc(L(rd.title))}</h2>
-        <span class="pill green">${esc(lesson.level)}</span>
+      <div class="section-title" style="margin-top:4px;"> <h2> ${esc(L(rd.title))}</h2> <span class="pill green">${esc(lesson.level)}</span>
       </div>
-      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">💡 ${t().clickHint} ${t().readingHlHint}</p>
-
-      <div class="player-bar">
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;"> ${t().clickHint} ${t().readingHlHint}</p> <div class="player-bar">
         <div class="player-controls">
           <button class="play-main-btn" id="syncPlayBtn">${state.playingMediaId === mediaLike.id ? t().stop : t().playAll}</button>
         </div>
@@ -2036,7 +2032,7 @@
             <div class="sync-line ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}">
               <div class="sync-line-head">
                 <span>#${idx + 1}</span>
-                <button class="mini-btn" data-jump-line="${idx}">🔊</button>
+                <button class="mini-btn" data-jump-line="${idx}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
               </div>
               <div class="sync-ko">${tokens}</div>
               ${state.lang !== "ko" ? `<div class="sync-tr ${state.showTrans ? "" : "masked"}">${esc(L(ln))}</div>` : ""}
@@ -2047,7 +2043,7 @@
 
       ${(rd.questions || []).map((qItem, qi) => `
         <div class="quiz-box">
-          <div style="font-weight:800;margin-bottom:6px;">✅ ${t().quizTitle} ${rd.questions.length > 1 ? `#${qi + 1}` : ""}</div>
+          <div style="font-weight:800;margin-bottom:6px;"> ${t().quizTitle} ${rd.questions.length > 1 ? `#${qi + 1}` : ""}</div>
           <div style="font-size:14px;font-weight:700;margin-bottom:6px;">${esc(L(qItem.q))}</div>
           ${qItem.opts.map((opt, oi) => `<button class="quiz-opt" data-rq="${qi}" data-ro="${oi}">${esc(opt)}</button>`).join("")}
         </div>
@@ -2205,7 +2201,7 @@
         <span style="font-size:12.5px;color:var(--text-muted);">${t().clozeHint}</span>
       </div>
       <div class="cloze-sent">${blanked}</div>
-      ${exTr ? `<div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">💬 ${esc(exTr)}</div>` : ""}
+      ${exTr ? `<div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;"> ${esc(exTr)}</div>` : ""}
       ${ps.opts.map(o => {
         let cls = "";
         if (ps.picked) {
@@ -2217,8 +2213,7 @@
       ${ps.picked ? `
         <div class="feedback-banner ${ps.picked === w.id ? "ok" : "bad"}">${ps.picked === w.id ? t().correctMsg : t().wrongSrs}</div>
         <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
-          <button class="mini-btn" id="clozeSpeak">🔊</button>
-          <button class="mini-btn active" id="clozeNext">${t().next}</button>
+          <button class="mini-btn" id="clozeSpeak"></button> <button class="mini-btn active" id="clozeNext">${t().next}</button>
         </div>
       ` : ""}
     `;
@@ -2251,7 +2246,7 @@
         <span class="pill">${(state.pIdx % list.length) + 1} / ${list.length}</span>
         <span style="font-size:12.5px;color:var(--text-muted);">${t().scrambleHint}</span>
       </div>
-      <div style="font-size:14.5px;font-weight:700;margin-bottom:6px;">💬 ${esc(exTr)}</div>
+      <div style="font-size:14.5px;font-weight:700;margin-bottom:6px;"> ${esc(exTr)}</div>
       <div class="scramble-answer ${ps.status || ""}">
         ${ps.picked.length
           ? ps.picked.map((p, idx) => `<button class="tile-btn picked" data-unpick="${idx}">${esc(p.txt)}</button>`).join("")
@@ -2302,7 +2297,7 @@
         <span style="font-size:12.5px;color:var(--text-muted);">${t().dictHint}</span>
       </div>
       <div style="text-align:center;margin:14px 0;">
-        <button class="play-main-btn" id="dictPlayBtn">🔊 Listen</button>
+        <button class="play-main-btn" id="dictPlayBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Listen</button>
         <div style="margin-top:8px;font-size:14px;color:var(--text-muted);font-weight:700;">${esc(L(w))}</div>
         ${ps.showHint ? `<div style="margin-top:4px;font-family:var(--font-ko);color:var(--primary);font-weight:800;">${esc(w.word[0])} ${"○".repeat(Math.max(0, w.word.length - 1))}</div>` : ""}
       </div>
@@ -2342,7 +2337,7 @@
           <div class="write-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
               <div><strong style="font-family:var(--font-ko);font-size:16px;color:var(--primary);">${esc(w.word)}</strong> <span style="font-size:12.5px;color:var(--text-muted);">— ${esc(L(w))}</span></div>
-              <button class="mini-btn" data-wex="${esc(w.ex)}">🔊 ${t().refEx}</button>
+              <button class="mini-btn" data-wex="${esc(w.ex)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${t().refEx}</button>
             </div>
             <input class="write-input" data-wid="${w.id}" type="text" value="${esc(savedTxt)}" placeholder="${t().writePh}" />
             <div style="font-size:11.5px;color:var(--text-light);margin-top:5px;">${t().refEx}: ${esc(w.ex)}</div>
@@ -2395,7 +2390,7 @@
         <h2>${esc(item.titleKo)}</h2>
         <span class="pill">${esc(item.level)}</span>
       </div>
-      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">💡 ${t().clickHint}</p>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;"> ${t().clickHint}</p>
 
       <div class="player-bar">
         <div class="player-controls">
@@ -2413,8 +2408,8 @@
           return `
             <div class="sync-line ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}">
               <div class="sync-line-head">
-                <span>${ln.speaker ? `🎙 ${esc(ln.speaker)}` : `#${idx + 1}`}</span>
-                <button class="mini-btn" data-jump-line="${idx}">🔊</button>
+                <span>${ln.speaker ? ` ${esc(ln.speaker)}` : `#${idx + 1}`}</span>
+                <button class="mini-btn" data-jump-line="${idx}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
               </div>
               <div class="sync-ko">${tokens}</div>
               ${state.lang !== "ko" ? `<div class="sync-tr ${state.showTrans ? "" : "masked"}">${esc(L(ln))}</div>` : ""}
@@ -2425,7 +2420,7 @@
 
       ${item.quiz ? `
         <div class="quiz-box">
-          <div style="font-weight:800;margin-bottom:6px;">✅ ${t().quizTitle}</div>
+          <div style="font-weight:800;margin-bottom:6px;"> ${t().quizTitle}</div>
           <div style="font-size:14px;font-weight:700;margin-bottom:6px;">${esc(L(item.quiz.question))}</div>
           ${item.quiz.options.map((opt, oi) => `<button class="quiz-opt" data-qopt="${oi}">${esc(opt)}</button>`).join("")}
         </div>
@@ -2454,7 +2449,7 @@
         const idx = Number(btn.dataset.qopt);
         const ok = idx === item.quiz.answer;
         btn.classList.add(ok ? "ok" : "bad");
-        if (ok) showToast("정답이에요! 🎉");
+        if (ok) showToast("정답이에요! ");
       };
     });
   }
@@ -2479,7 +2474,7 @@
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;">
                 <strong style="font-family:var(--font-ko);font-size:16px;">${esc(k.word)}</strong>
-                <button class="mini-btn" data-cul-speak="${esc(k.word)}">🔊</button>
+                <button class="mini-btn" data-cul-speak="${esc(k.word)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
               </div>
               <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">${esc(L(k.meaning))}</div>
             </div>
@@ -2487,7 +2482,7 @@
         </div>
 
         <div class="quiz-box">
-          <div style="font-weight:800;margin-bottom:6px;">🏮 OX Quiz</div>
+          <div style="font-weight:800;margin-bottom:6px;"> OX Quiz</div>
           <div style="font-size:14px;font-weight:700;">${esc(L(c.quiz.q))}</div>
           ${c.quiz.options.map((o, i) => `<button class="quiz-opt" data-cq="${i}">${esc(o)}</button>`).join("")}
         </div>
@@ -2524,7 +2519,7 @@
     if (!due.length) {
       root.innerHTML = `
         <div class="card" style="text-align:center;padding:36px 20px;">
-          <div style="font-size:32px;margin-bottom:10px;">🧠</div>
+          <div class="g-done-emoji" style="margin-bottom:10px;"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3l2.4 5.2L20 9l-4 3.8 1 5.7-5-2.8-5 2.8 1-5.7L4 9l5.6-.8z"/></svg></div>
           <h2 style="font-family:var(--font-ko);margin-bottom:6px;">${t().srsTitle}</h2>
           <p style="font-size:13.5px;color:var(--text-muted);">${t().srsEmpty}</p>
         </div>
@@ -2592,7 +2587,7 @@
         : { stage: "advanced", sub: 2, lbl: SUB_LEVEL_META.advanced[2].label };
       root.innerHTML = `
         <div class="card g-done-box" style="padding:32px 20px;">
-          <div class="g-done-emoji">🎯</div>
+          <div class="g-done-emoji"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
           <h2 style="font-family:var(--font-ko);">${t().ltTitle}</h2>
           <div class="g-done-score">${t().gScore}: <strong>${sc} / ${total}</strong></div>
           <div class="pill green" style="font-size:15px;padding:8px 16px;">${esc(L(rec.lbl))}</div>
@@ -2616,7 +2611,7 @@
     const pct = Math.round((state.ltIdx / total) * 100);
     root.innerHTML = `
       <div class="section-title">
-        <h2>🎯 ${t().ltTitle}</h2>
+        <h2> ${t().ltTitle}</h2>
         <span class="pill">${state.ltIdx + 1} / ${total}</span>
       </div>
       <div class="goal-track" style="margin-bottom:16px;"><div class="goal-fill" style="width:${pct}%"></div></div>
@@ -2662,7 +2657,7 @@
       for (const g of (lesson.grammar || [])) {
         const hay = `${g.pattern} ${g.desc?.ru || ""} ${g.desc?.uk || ""} ${g.desc?.en || ""} ${g.desc?.ko || ""}`.toLowerCase();
         if (hay.includes(q)) {
-          hits.push({ type: "grammar", title: g.pattern, sub: L(g.desc), lessonId: lesson.id, badge: `${lesson.level} · 📘`, speak: g.ex });
+          hits.push({ type: "grammar", title: g.pattern, sub: L(g.desc), lessonId: lesson.id, badge: `${lesson.level} · `, speak: g.ex });
         }
       }
       for (const w of (lesson.words || [])) {
@@ -2685,7 +2680,7 @@
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
           <span class="pill">${esc(h.badge)}</span>
-          <button class="mini-btn" data-sspeak="${esc(h.speak)}">🔊</button>
+          <button class="mini-btn" data-sspeak="${esc(h.speak)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
         </div>
       </div>
     `).join("");

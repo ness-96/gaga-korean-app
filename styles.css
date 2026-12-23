@@ -1451,3 +1451,25 @@ body {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-soft);
 }
+
+
+/* Unified Commercial-Safe Inline SVG Icon System (Zero Emojis) */
+.ui-ico {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.16em;
+  flex-shrink: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav-item .ui-ico {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+.g-done-emoji .ui-ico {
+  width: 44px;
+  height: 44px;
+  color: var(--primary);
+}

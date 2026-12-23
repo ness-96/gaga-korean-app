@@ -251,8 +251,8 @@
     ru: {
       back: "← Все курсы",
       title: "Тренировка корейских гласных",
-      tabs: { guide: "Гласные и гид", coach: "🎤 Тренировка произношения", quiz: "🎧 Тест на слух" },
-      mapGuideTitle: "🗺️ Что показывает эта схема?",
+      tabs: { guide: "Гласные и гид", coach: " Тренировка произношения", quiz: " Тест на слух" },
+      mapGuideTitle: " Что показывает эта схема?",
       mapGuideDesc: "Это карта того, <strong>насколько широко открыт рот (вверх–вниз)</strong> и <strong>где находится язык — впереди или сзади (влево–вправо)</strong>, когда корейцы произносят гласные. Если зелёная точка (ваш голос) попадает в цветную зону — вы звучите как носитель!",
       gateTitle: "Сначала выберите тип вашего голоса",
       gateDesc: "У мужчин и женщин разная длина голосовых связок, поэтому диапазоны частот (F1·F2) и голос носителя настраиваются отдельно для точного анализа.",
@@ -263,8 +263,8 @@
       listenVowel: "Слушать гласную",
       examplesTitle: "Примеры слов с этой гласной",
       voiceLabel: "Эталон:",
-      listenFirst: "🔊 Слушать носителя",
-      micStart: "🎤 Включить микрофон",
+      listenFirst: " Слушать носителя",
+      micStart: " Включить микрофон",
       micStop: "⏹ Пауза",
       micLevel: "Уровень голоса",
       micReady: "Выберите гласную, нажмите «Включить микрофон» и тяните звук ровно 1–2 секунды.",
@@ -287,26 +287,26 @@
       adjust: "Коррекция",
       waiting: "—",
       techToggle: "Технические данные Praat F1 / F2 (Hz)",
-      perfect: "🎉 Отлично! Вы точно попали в зону произношения носителя!",
-      openMore: "👄 Откройте рот чуть шире (опустите челюсть ниже).",
-      openLess: "👄 Прикройте рот чуть-чуть (поднимите челюсть выше).",
-      tongueBack: "👅 Отведите язык немного назад.",
-      tongueFront: "👅 Продвиньте язык немного вперёд.",
-      roundMore: "💋 Округлите губы сильнее трубочкой!",
-      roundLess: "💋 Не округляйте губы — держите их расслабленно и плоско!",
+      perfect: " Отлично! Вы точно попали в зону произношения носителя!",
+      openMore: " Откройте рот чуть шире (опустите челюсть ниже).",
+      openLess: " Прикройте рот чуть-чуть (поднимите челюсть выше).",
+      tongueBack: " Отведите язык немного назад.",
+      tongueFront: " Продвиньте язык немного вперёд.",
+      roundMore: " Округлите губы сильнее трубочкой!",
+      roundLess: " Не округляйте губы — держите их расслабленно и плоско!",
       quizTitle: "Что вы услышали?",
-      quizPlay: "🔊 Слушать снова",
+      quizPlay: " Слушать снова",
       quizNext: "Следующий →",
       quizRestart: "Пройти заново",
       quizDone: "Тест завершён!",
-      correct: "✓ Верно!",
-      wrong: "✕ Почти! Правильный ответ:"
+      correct: "Верно!",
+      wrong: "× Почти! Правильный ответ:"
     },
     uk: {
       back: "← Усі курси",
       title: "Тренування корейських голосних",
-      tabs: { guide: "Голосні та гід", coach: "🎤 Тренування вимови", quiz: "🎧 Тест на слух" },
-      mapGuideTitle: "🗺️ Що показує ця схема?",
+      tabs: { guide: "Голосні та гід", coach: " Тренування вимови", quiz: " Тест на слух" },
+      mapGuideTitle: " Що показує ця схема?",
       mapGuideDesc: "Це карта того, <strong>наскільки широко відкритий рот (угору–вниз)</strong> і <strong>де знаходиться язик — попереду чи позаду (вліво–вправо)</strong>, коли корейці вимовляють голосні. Якщо зелена точка (ваш голос) потрапляє у кольорову зону — ви звучите як носій!",
       gateTitle: "Спочатку оберіть тип вашого голосу",
       gateDesc: "У чоловіків і жінок різна довжина голосових зв'язок, тому діапазони частот (F1·F2) та голос носія налаштовуються окремо для точного аналізу.",
@@ -317,8 +317,8 @@
       listenVowel: "Слухати голосну",
       examplesTitle: "Приклади слів із цією голосною",
       voiceLabel: "Еталон:",
-      listenFirst: "🔊 Слухати носія",
-      micStart: "🎤 Увімкнути мікрофон",
+      listenFirst: " Слухати носія",
+      micStart: " Увімкнути мікрофон",
       micStop: "⏹ Пауза",
       micLevel: "Рівень голосу",
       micReady: "Оберіть голосну, натисніть «Увімкнути мікрофон» і тягніть звук рівно 1–2 секунди.",
@@ -341,26 +341,26 @@
       adjust: "Корекція",
       waiting: "—",
       techToggle: "Технічні дані Praat F1 / F2 (Hz)",
-      perfect: "🎉 Чудово! Ви точно потрапили в зону вимови носія!",
-      openMore: "👄 Відкрийте рот трохи ширше (опустіть щелепу нижче).",
-      openLess: "👄 Прикрийте рот трохи (підніміть щелепу вище).",
-      tongueBack: "👅 Відведіть язик трохи назад.",
-      tongueFront: "👅 Посуньте язик трохи вперед.",
-      roundMore: "💋 Округліть губи сильніше трубочкою!",
-      roundLess: "💋 Не округлюйте губи — тримайте їх розслаблено й пласко!",
+      perfect: " Чудово! Ви точно потрапили в зону вимови носія!",
+      openMore: " Відкрийте рот трохи ширше (опустіть щелепу нижче).",
+      openLess: " Прикрийте рот трохи (підніміть щелепу вище).",
+      tongueBack: " Відведіть язик трохи назад.",
+      tongueFront: " Посуньте язик трохи вперед.",
+      roundMore: " Округліть губи сильніше трубочкою!",
+      roundLess: " Не округлюйте губи — тримайте їх розслаблено й пласко!",
       quizTitle: "Що ви почули?",
-      quizPlay: "🔊 Слухати знову",
+      quizPlay: " Слухати знову",
       quizNext: "Далі →",
       quizRestart: "Пройти знову",
       quizDone: "Тест завершено!",
-      correct: "✓ Правильно!",
-      wrong: "✕ Майже! Правильна відповідь:"
+      correct: "Правильно!",
+      wrong: "× Майже! Правильна відповідь:"
     },
     en: {
       back: "← All Courses",
       title: "Korean Vowel Practice",
-      tabs: { guide: "Vowels & Guide", coach: "🎤 Vowel Practice (Mic)", quiz: "🎧 Confusing Vowels Quiz" },
-      mapGuideTitle: "🗺️ What is this chart?",
+      tabs: { guide: "Vowels & Guide", coach: " Vowel Practice (Mic)", quiz: " Confusing Vowels Quiz" },
+      mapGuideTitle: " What is this chart?",
       mapGuideDesc: "This picture maps <strong>how wide your mouth opens (up & down)</strong> and <strong>whether your tongue is forward or back (left & right)</strong> when native Koreans speak. When the green dot (your voice) lands inside the shaded zone, your vowel sounds natural!",
       gateTitle: "First, choose your voice type",
       gateDesc: "Female and male voices have different vocal tract lengths, so native F1·F2 reference zones and example audio adapt to your selection for high accuracy.",
@@ -371,8 +371,8 @@
       listenVowel: "Listen to Vowel",
       examplesTitle: "Example Words",
       voiceLabel: "Reference:",
-      listenFirst: "🔊 Listen to Native",
-      micStart: "🎤 Start Microphone",
+      listenFirst: " Listen to Native",
+      micStart: " Start Microphone",
       micStop: "⏹ Pause",
       micLevel: "Voice Level",
       micReady: "Pick a vowel, click Start Microphone, and hold the vowel sound steadily for 1–2 seconds.",
@@ -395,26 +395,26 @@
       adjust: "Adjust",
       waiting: "—",
       techToggle: "Technical Praat F1 / F2 (Hz)",
-      perfect: "🎉 Perfect! Right inside the native speaker zone!",
-      openMore: "👄 Open your mouth a bit wider (drop your jaw).",
-      openLess: "👄 Close your mouth slightly (raise your jaw).",
-      tongueBack: "👅 Pull your tongue slightly further back.",
-      tongueFront: "👅 Move your tongue slightly further forward.",
-      roundMore: "💋 Round your lips more tightly!",
-      roundLess: "💋 Don't round your lips—keep them relaxed and flat!",
+      perfect: " Perfect! Right inside the native speaker zone!",
+      openMore: " Open your mouth a bit wider (drop your jaw).",
+      openLess: " Close your mouth slightly (raise your jaw).",
+      tongueBack: " Pull your tongue slightly further back.",
+      tongueFront: " Move your tongue slightly further forward.",
+      roundMore: " Round your lips more tightly!",
+      roundLess: " Don't round your lips—keep them relaxed and flat!",
       quizTitle: "Which word did you hear?",
-      quizPlay: "🔊 Replay Audio",
+      quizPlay: " Replay Audio",
       quizNext: "Next →",
       quizRestart: "Try Again",
       quizDone: "Quiz Complete!",
-      correct: "✓ Correct!",
-      wrong: "✕ Not quite! The answer was:"
+      correct: "Correct!",
+      wrong: "× Not quite! The answer was:"
     },
     ko: {
       back: "← 전체 코스 선택",
       title: "모음 발음 연습",
-      tabs: { guide: "모음 가이드 & 듣기", coach: "🎤 모음 발음 연습 (마이크)", quiz: "🎧 헷갈리는 모음 퀴즈" },
-      mapGuideTitle: "🗺️ 이 그림(모음 분포도)은 무엇인가요?",
+      tabs: { guide: "모음 가이드 & 듣기", coach: " 모음 발음 연습 (마이크)", quiz: " 헷갈리는 모음 퀴즈" },
+      mapGuideTitle: " 이 그림(모음 분포도)은 무엇인가요?",
       mapGuideDesc: "한국 사람들이 말할 때 <strong>입이 벌어지는 정도(위·아래)</strong>와 <strong>혀의 앞·뒤 위치(왼쪽·오른쪽)</strong>를 그림으로 나타낸 결과입니다. 내가 말할 때 움직이는 <strong>초록 점(●)</strong>이 <strong>색칠된 영역</strong> 안에 들어가면 한국인 발음에 가까워요!",
       gateTitle: "먼저 내 목소리(성별)를 선택해 주세요",
       gateDesc: "여성과 남성은 성대 길이가 달라 모음 주파수(F1·F2) 기준 범위와 원어민 안내 음성이 다르게 적용됩니다. 정확한 발음 측정을 위해 먼저 선택해 주세요.",
@@ -425,8 +425,8 @@
       listenVowel: "모음 발음 듣기",
       examplesTitle: "이 모음이 들어간 대표 단어",
       voiceLabel: "기준 화자:",
-      listenFirst: "🔊 원어민 발음 듣기",
-      micStart: "🎤 마이크 켜기",
+      listenFirst: " 원어민 발음 듣기",
+      micStart: " 마이크 켜기",
       micStop: "⏹ 마이크 일시정지",
       micLevel: "마이크 입력",
       micReady: "모음을 고르고 '마이크 켜기'를 누른 뒤, 선택한 모음을 1~2초간 일정하게 길게 발음하세요.",
@@ -449,20 +449,20 @@
       adjust: "교정 안내",
       waiting: "대기",
       techToggle: "상세 Praat F1 / F2 수치 (Hz)",
-      perfect: "🎉 완벽해요! 원어민 발음 관찰 범위에 정확히 들어왔어요!",
-      openMore: "👄 입을 조금 더 크게 벌려 보세요 (턱을 아래로).",
-      openLess: "👄 입을 조금 더 닫아 보세요 (턱을 살짝 위로).",
-      tongueBack: "👅 혀를 조금 더 뒤쪽으로 당겨 보세요.",
-      tongueFront: "👅 혀를 조금 더 앞쪽으로 밀어 보세요.",
-      roundMore: "💋 입술을 더 동그랗게 앞으로 모아 보세요!",
-      roundLess: "💋 입술을 둥글게 말지 말고 편하게 펴 보세요!",
+      perfect: " 완벽해요! 원어민 발음 관찰 범위에 정확히 들어왔어요!",
+      openMore: " 입을 조금 더 크게 벌려 보세요 (턱을 아래로).",
+      openLess: " 입을 조금 더 닫아 보세요 (턱을 살짝 위로).",
+      tongueBack: " 혀를 조금 더 뒤쪽으로 당겨 보세요.",
+      tongueFront: " 혀를 조금 더 앞쪽으로 밀어 보세요.",
+      roundMore: " 입술을 더 동그랗게 앞으로 모아 보세요!",
+      roundLess: " 입술을 둥글게 말지 말고 편하게 펴 보세요!",
       quizTitle: "들려주는 단어를 고르세요",
-      quizPlay: "🔊 다시 듣기",
+      quizPlay: " 다시 듣기",
       quizNext: "다음 문제 →",
       quizRestart: "다시 풀기",
       quizDone: "퀴즈 완료!",
-      correct: "✓ 정답이에요!",
-      wrong: "✕ 아쉬워요! 정답:"
+      correct: "정답이에요!",
+      wrong: "× 아쉬워요! 정답:"
     }
   };
 
@@ -1165,13 +1165,13 @@
         <p>${ui.gateDesc}</p>
         <div class="gender-cards">
           <button class="gender-choice-card" data-pick="female">
-            <span class="gender-choice-icon">👩</span>
-            <span class="gender-choice-title">♀ ${ui.female}</span>
+            <span class="gender-choice-icon"></span>
+            <span class="gender-choice-title">${ui.female}</span>
             <span class="gender-choice-sub">${ui.femaleSub}</span>
           </button>
           <button class="gender-choice-card" data-pick="male">
-            <span class="gender-choice-icon">👨</span>
-            <span class="gender-choice-title">♂ ${ui.male}</span>
+            <span class="gender-choice-icon"></span>
+            <span class="gender-choice-title">${ui.male}</span>
             <span class="gender-choice-sub">${ui.maleSub}</span>
           </button>
         </div>
@@ -1203,15 +1203,15 @@
                 <div style="font-size:14px;font-weight:700;color:var(--text-muted);margin-top:4px">${v.ipa} · ${v.rom}</div>
               </div>
             </div>
-            ${AUDIO_ENABLED ? `<button class="btn btn-primary" id="playMainVowelBtn">🔊 ${ui.listenVowel}</button>` : ""}
+            ${AUDIO_ENABLED ? `<button class="btn btn-primary" id="playMainVowelBtn"> ${ui.listenVowel}</button>` : ""}
           </div>
           <div class="pill-row">
-            <span class="pill">👄 ${v.mouth[l] || v.mouth.ru}</span>
-            <span class="pill">💋 ${v.lips[l] || v.lips.ru}</span>
-            <span class="pill">👅 ${v.tongue[l] || v.tongue.ru}</span>
+            <span class="pill"> ${v.mouth[l] || v.mouth.ru}</span>
+            <span class="pill"> ${v.lips[l] || v.lips.ru}</span>
+            <span class="pill"> ${v.tongue[l] || v.tongue.ru}</span>
           </div>
           <div class="tip-box">${v.tip[l] || v.tip.ru}</div>
-          <div class="trap-box">💡 ${v.trap[l] || v.trap.ru}</div>
+          <div class="trap-box"> ${v.trap[l] || v.trap.ru}</div>
         </div>
         <div class="card">
           <h3 style="font-size:15px;font-weight:800;margin-bottom:14px;color:var(--text-muted)">${ui.examplesTitle}</h3>
@@ -1222,7 +1222,7 @@
                   <div class="example-word">${ex.ko}</div>
                   <div class="example-meaning">${ex[l] || ex.ru}</div>
                 </div>
-                ${WORD_AUDIO_ENABLED ? `<button class="btn" data-audio="${ex.audio}">🔊</button>` : ""}
+                ${WORD_AUDIO_ENABLED ? `<button class="btn" data-audio="${ex.audio}"></button>` : ""}
               </div>
             `).join("")}
           </div>
@@ -1248,7 +1248,7 @@
         <div class="card">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
             <div style="font-family:var(--font-ko);font-size:20px;font-weight:900">
-              ${v.v} (${v.syl}) · <span style="color:var(--primary-hover)">${state.gender === "male" ? "♂ " + ui.male : "♀ " + ui.female}</span>
+              ${v.v} (${v.syl}) · <span style="color:var(--primary-hover)">${state.gender === "male" ? "" + ui.male : "" + ui.female}</span>
             </div>
             <div style="display:flex;gap:12px;font-size:11.5px;font-weight:700;color:var(--text-muted);flex-wrap:wrap">
               <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${zoneColor};margin-right:4px"></span>${ui.legendTarget}</span>
@@ -1358,7 +1358,7 @@
     const ui = t();
     document.documentElement.setAttribute("data-theme", state.theme);
     document.documentElement.setAttribute("lang", state.lang);
-    document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+    document.getElementById("themeBtn").textContent = state.theme === "dark" ? "Light" : "Dark";
     document.getElementById("backLink").textContent = ui.back;
     document.getElementById("pageTitle").textContent = ui.title;
     document.getElementById("tabGuide").textContent = ui.tabs.guide;
@@ -1372,8 +1372,8 @@
     const topM = document.getElementById("topGenderM");
     if (topGenderWrap && topF && topM) {
       topGenderWrap.style.display = state.gender ? "inline-flex" : "none";
-      topF.textContent = `♀ ${ui.female}`;
-      topM.textContent = `♂ ${ui.male}`;
+      topF.textContent = `${ui.female}`;
+      topM.textContent = `${ui.male}`;
       topF.classList.toggle("active", state.gender === "female");
       topM.classList.toggle("active", state.gender === "male");
     }

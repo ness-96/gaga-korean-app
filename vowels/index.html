@@ -639,7 +639,8 @@
       .guide-grid, .coach-grid { grid-template-columns: 1fr; }
       .map-svg { min-height: 380px; }
     }
-  </style>
+  .ui-ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-0.16em;flex-shrink:0;}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -652,10 +653,10 @@
         </div>
         <div class="topbar-actions">
           <div class="top-gender" id="topGenderWrap" style="display:none">
-            <button class="top-gender-btn" data-g="female" id="topGenderF">♀ 여성</button>
-            <button class="top-gender-btn" data-g="male" id="topGenderM">♂ 남성</button>
+            <button class="top-gender-btn" data-g="female" id="topGenderF">여성</button>
+            <button class="top-gender-btn" data-g="male" id="topGenderM">남성</button>
           </div>
-          <button class="icon-btn" id="themeBtn" title="Dark Mode">🌙</button>
+          <button class="icon-btn" id="themeBtn" title="Dark Mode"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
           <div class="lang-dropdown">
             <button class="icon-btn" id="langBtn"></button>
             <div class="lang-menu" id="langMenu"></div>
@@ -664,14 +665,14 @@
       </div>
       <nav class="tabs">
         <button class="tab-btn active" data-tab="guide" id="tabGuide">모음 가이드 & 듣기</button>
-        <button class="tab-btn" data-tab="coach" id="tabCoach">🎤 실시간 AI 발음 코치</button>
-        <button class="tab-btn" data-tab="quiz" id="tabQuiz">🎧 헷갈리는 모음 퀴즈</button>
+        <button class="tab-btn" data-tab="coach" id="tabCoach"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg> 실시간 AI 발음 코치</button>
+        <button class="tab-btn" data-tab="quiz" id="tabQuiz"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg> 헷갈리는 모음 퀴즈</button>
       </nav>
     </div>
   </header>
 
   <main class="container" id="app"></main>
 
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>
