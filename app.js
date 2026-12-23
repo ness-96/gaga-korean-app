@@ -2846,14 +2846,18 @@
               <circle cx="160" cy="94" r="78" fill="none" stroke="rgba(108,71,255,0.12)" stroke-width="2" stroke-dasharray="6 6"/>
               <circle cx="160" cy="94" r="56" fill="rgba(108,71,255,0.06)"/>
               <!-- Left floating tile: 나 -->
-              <g class="w-float-slow" transform="rotate(-9 68 106)">
-                <rect x="34" y="68" width="68" height="74" rx="18" fill="url(#wgMint)" opacity="0.95"/>
-                <text x="68" y="114" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff" font-family="Noto Sans KR,sans-serif">나</text>
+              <g class="w-float-slow">
+                <g transform="rotate(-9 68 106)">
+                  <rect x="34" y="68" width="68" height="74" rx="18" fill="url(#wgMint)" opacity="0.95"/>
+                  <text x="68" y="114" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff" font-family="Noto Sans KR,sans-serif">나</text>
+                </g>
               </g>
               <!-- Right floating tile: 다 -->
-              <g class="w-float-rev" transform="rotate(9 252 104)">
-                <rect x="218" y="66" width="68" height="74" rx="18" fill="url(#wgCoral)" opacity="0.95"/>
-                <text x="252" y="112" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff" font-family="Noto Sans KR,sans-serif">다</text>
+              <g class="w-float-rev">
+                <g transform="rotate(9 252 104)">
+                  <rect x="218" y="66" width="68" height="74" rx="18" fill="url(#wgCoral)" opacity="0.95"/>
+                  <text x="252" y="112" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff" font-family="Noto Sans KR,sans-serif">다</text>
+                </g>
               </g>
               <!-- Center hero tile: 가 -->
               <g class="w-float-main">
