@@ -51,7 +51,7 @@
       srsEmpty: "Нет слов для повторения! Сохраняйте слова из уроков или чтения.", srsTitle: "Умное повторение (SRS)",
       again: "Снова", good: "Хорошо", easy: "Легко", flipHint: "Нажмите на карточку, чтобы перевернуть",
       allMedia: "Все", readerOnly: "Книги и мифы", podOnly: "Подкасты", cultureTitle: "Культура Кореи", keywords: "Ключевые слова",
-      wkTitle: "Изучение слабых мест по языку", wkSub: "30 уроков для русскоязычных (Начальный · Средний · Продвинутый)",
+      wkTitle: "Изучение слабых мест по языку", wkSub: "31 урок для русскоязычных (Начальный · Средний · Продвинутый)",
       wkBadge: "ПО ЯЗЫКУ", wkAllTiers: "Все уровни", wkBeg: "Начальный", wkInt: "Средний", wkAdv: "Продвинутый",
       wkAllTracks: "Все темы", wkTrPhon: "Фонетика", wkTrGram: "Грамматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
       wkDone: "Пройдено", wkStep1: "1. Попробуйте сначала сами!", wkStep2: "2. Почему это путают?",
@@ -100,7 +100,7 @@
       srsEmpty: "Немає слів для повторення! Зберігайте слова з уроків або читання.", srsTitle: "Розумне повторення (SRS)",
       again: "Знову", good: "Добре", easy: "Легко", flipHint: "Натисніть на картку, щоб перевернути",
       allMedia: "Усі", readerOnly: "Книги та міфи", podOnly: "Подкасти", cultureTitle: "Культура Кореї", keywords: "Ключові слова",
-      wkTitle: "Вивчення слабких місць за мовою", wkSub: "30 уроків для російськомовних (Початковий · Середній · Просунутий)",
+      wkTitle: "Вивчення слабких місць за мовою", wkSub: "31 урок для російськомовних (Початковий · Середній · Просунутий)",
       wkBadge: "ЗА МОВОЮ", wkAllTiers: "Усі рівні", wkBeg: "Початковий", wkInt: "Середній", wkAdv: "Просунутий",
       wkAllTracks: "Усі теми", wkTrPhon: "Фонетика", wkTrGram: "Граматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
       wkDone: "Пройдено", wkStep1: "1. Спробуйте спочатку самі!", wkStep2: "2. Чому це плутають?",
@@ -149,7 +149,7 @@
       srsEmpty: "No words due for review! Save words from lessons or stories.", srsTitle: "Smart Review (SRS)",
       again: "Again", good: "Good", easy: "Easy", flipHint: "Tap card to flip",
       allMedia: "All", readerOnly: "Myths & Tales", podOnly: "Podcasts", cultureTitle: "Korean Culture", keywords: "Key Expressions",
-      wkTitle: "Language-Specific Weakness Study", wkSub: "30 targeted units for Russian speakers (Beginner · Intermediate · Advanced)",
+      wkTitle: "Language-Specific Weakness Study", wkSub: "31 targeted units for Russian speakers (Beginner · Intermediate · Advanced)",
       wkBadge: "BY LANGUAGE", wkAllTiers: "All Levels", wkBeg: "Beginner", wkInt: "Intermediate", wkAdv: "Advanced",
       wkAllTracks: "All Areas", wkTrPhon: "Phonology", wkTrGram: "Grammar", wkTrVocab: "Vocab & Calques", wkTrPrag: "Pragmatics",
       wkDone: "Completed", wkStep1: "1. Try It Yourself First!", wkStep2: "2. Why Is This Confusing?",
@@ -198,7 +198,7 @@
       srsEmpty: "복습할 단어가 없습니다! 단어장이나 책읽기에서 단어를 저장해 보세요.", srsTitle: "망각곡선 복습 (SRS)",
       again: "다시", good: "보통", easy: "쉬움", flipHint: "카드를 눌러 뜻 확인하기",
       allMedia: "전체", readerOnly: "신화·민담", podOnly: "팟캐스트", cultureTitle: "한국 문화 허브", keywords: "핵심 표현",
-      wkTitle: "언어별 약점 공부", wkSub: "러시아어권 학습자 맞춤 30단원 (초급 · 중급 · 고급)",
+      wkTitle: "언어별 약점 공부", wkSub: "러시아어권 학습자 맞춤 31단원 (초급 · 중급 · 고급)",
       wkBadge: "언어별 약점 공부", wkAllTiers: "전체 급수", wkBeg: "초급", wkInt: "중급", wkAdv: "고급",
       wkAllTracks: "전체 영역", wkTrPhon: "발음·음운", wkTrGram: "문법·통사", wkTrVocab: "어휘·직역", wkTrPrag: "화용·대화",
       wkDone: "완료", wkStep1: "1. 먼저 직접 느껴보기!", wkStep2: "2. 왜 헷갈릴까요?",
@@ -1113,10 +1113,10 @@
         code: "RU",
         name: { ru: "Русскоязычные", uk: "Російськомовні", en: "Russian Speakers", ko: "러시아어권" },
         sub: {
-          ru: "30 уроков по частым ошибкам русскоязычных учащихся: фонетика, грамматика, лексика и общение.",
-          uk: "30 уроків за частими помилками російськомовних учнів: фонетика, граматика, лексика та спілкування.",
-          en: "30 targeted units addressing the most frequent pronunciation, grammar, vocabulary, and conversation errors for Russian speakers.",
-          ko: "러시아어권 학습자가 자주 틀리는 발음·문법·어휘·대화 약점을 초급·중급·고급 각 10단원으로 집중 공부합니다."
+          ru: "31 урок по частым ошибкам русскоязычных учащихся: фонетика, грамматика, лексика и общение.",
+          uk: "31 урок за частими помилками російськомовних учнів: фонетика, граматика, лексика та спілкування.",
+          en: "31 targeted units addressing the most frequent pronunciation, grammar, vocabulary, and conversation errors for Russian speakers.",
+          ko: "러시아어권 학습자가 자주 틀리는 발음·문법·어휘·대화 약점을 초급·중급·고급으로 나누어 집중 공부합니다."
         },
         units: ruUnits
       }
