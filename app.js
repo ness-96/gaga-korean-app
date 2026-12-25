@@ -280,7 +280,8 @@
     wkQIdx: 0,
     wkDiagPlace: "bilabial", // velar | alveolar | bilabial | palatal
     wkDiagType: "lax", // lax | tense | asp
-    wkDiagPhase: 0 // 0=shut/block, 1=release
+    wkDiagPhase: 0, // 0=shut/block, 1=release
+    hgVowelDiag: "ㅏ" // ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ
   };
 
   function saveStore() {
@@ -1440,6 +1441,185 @@
     `;
   }
 
+  // Interactive Side Cross-Section + Front Mouth View widget for 8 Pure Vowels (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)
+  function renderVowelDiagHtml() {
+    const v = state.hgVowelDiag || "ㅏ";
+    const isDark = state.theme === "dark";
+    const lineCol = isDark ? "#e2deee" : "#3a3a3e";
+    const mutedCol = isDark ? "#9f99b3" : "#7c778a";
+    const bgCol = isDark ? "#1a1824" : "#ffffff";
+    const tongueFill = isDark ? "rgba(239, 138, 148, 0.16)" : "rgba(239, 138, 148, 0.13)";
+    const lipFillCol = isDark ? "rgba(235, 138, 152, 0.58)" : "rgba(238, 142, 156, 0.52)";
+    const cavFillCol = isDark ? "#0d0a12" : "#3a222b";
+
+    const vMap = {
+      "ㅏ": { read: "아", jawDy: 12, px: 176, py: 254, round: false, mw: 41, openH: 40,
+        tip: { ru: "Откройте рот широко, язык лежит низко", uk: "Відкрийте рот широко, язик лежить низько", en: "Open your mouth wide and keep your tongue low", ko: "입을 크게 벌리고 혀를 아래로 편하게 두세요" },
+        fCap: { ru: "Рот широко открыт", uk: "Рот широко відкритий", en: "Mouth wide open", ko: "입을 크게 벌림" } },
+      "ㅓ": { read: "어", jawDy: 6, px: 206, py: 234, round: false, mw: 37, openH: 28,
+        tip: { ru: "Не округляйте губы — просто расслабленно приоткройте рот", uk: "Не округлюйте губи — просто розслаблено прочиніть рот", en: "Keep your lips relaxed and unrounded (not like 'o')", ko: "입술을 둥글게 말지 말고 편하게 벌리세요" },
+        fCap: { ru: "Губы расслаблены (не кругом)", uk: "Губи розслаблені (не колом)", en: "Relaxed & unrounded", ko: "입술 힘 빼고 벌림 (둥글지 않게)" } },
+      "ㅗ": { read: "오", jawDy: -1, px: 210, py: 220, round: true, rx: 16, ry: 14,
+        tip: { ru: "Вытяните губы вперёд маленьким кружком", uk: "Витягніть губи вперед маленьким кружечком", en: "Round your lips forward into a small circle", ko: "입술을 작고 동그랗게 앞으로 모아 주세요" },
+        fCap: { ru: "Губы собраны кружком", uk: "Губи зібрані кружечком", en: "Lips rounded in a circle", ko: "입술을 동그랗게 모음" } },
+      "ㅜ": { read: "우", jawDy: -7, px: 212, py: 206, round: true, rx: 11, ry: 9,
+        tip: { ru: "Сложите губы ещё уже, чем для ㅗ, трубочкой", uk: "Складіть губи ще вужче, ніж для ㅗ, трубочкою", en: "Pucker your lips even tighter than ㅗ", ko: "입술을 ㅗ보다 더 작고 뾰족하게 모으세요" },
+        fCap: { ru: "Губы узкой трубочкой", uk: "Губи вузькою трубочкою", en: "Tightly puckered lips", ko: "입술을 아주 작게 모음" } },
+      "ㅡ": { read: "으", jawDy: -9, px: 208, py: 208, round: false, mw: 48, openH: 9,
+        tip: { ru: "Растяните губы плоско в стороны, не вытягивая вперёд", uk: "Розтягніть губи пласко в боки, не витягуючи вперед", en: "Pull your lips flat sideways without rounding", ko: "입술을 둥글게 말지 말고 옆으로 평평하게 당기세요" },
+        fCap: { ru: "Губы плоско в стороны", uk: "Губи пласко в боки", en: "Lips stretched flat sideways", ko: "입술을 옆으로 평평하게 당김" } },
+      "ㅣ": { read: "이", jawDy: -8, px: 140, py: 207, round: false, mw: 47, openH: 15,
+        tip: { ru: "Растяните уголки губ в улыбку, язык высоко спереди", uk: "Розтягніть кутики губ в усмішку, язик високо спереду", en: "Stretch corners into a smile, tongue high in front", ko: "입꼬리를 옆으로 당기고 혀를 앞쪽 위로 올리세요" },
+        fCap: { ru: "Уголки губ в стороны", uk: "Кутики губ у боки", en: "Wide smile shape", ko: "입꼬리를 옆으로 당김" } },
+      "ㅐ": { read: "애", jawDy: 4, px: 146, py: 232, round: false, mw: 44, openH: 28,
+        tip: { ru: "Приоткройте рот средне, язык ближе к передним зубам", uk: "Прочиніть рот середньо, язик ближче до передніх зубів", en: "Open moderately with your tongue toward the front", ko: "입을 중간 정도로 벌리고 혀를 앞쪽에 두세요" },
+        fCap: { ru: "Средне открытый рот", uk: "Середньо відкритий рот", en: "Medium front opening", ko: "입을 중간 정도로 벌림" } },
+      "ㅔ": { read: "에", jawDy: -2, px: 144, py: 220, round: false, mw: 42, openH: 18,
+        tip: { ru: "Откройте рот чуть меньше, чем для ㅐ, звук лёгкий", uk: "Відкрийте рот трохи менше, ніж для ㅐ, звук легкий", en: "Open slightly less than ㅐ for a crisp front sound", ko: "ㅐ보다 입을 조금 덜 벌리고 가볍게 소리 내세요" },
+        fCap: { ru: "Чуть уже, чем ㅐ", uk: "Трохи вужче, ніж ㅐ", en: "Slightly narrower than ㅐ", ko: "ㅐ보다 조금 덜 벌림" } }
+    };
+    const vowels = ["ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅐ", "ㅔ"];
+    const cur = vMap[v] || vMap["ㅏ"];
+    const lb = {
+      ru: { title: "Форма рта и положение языка (нажмите на гласную)", side: "Вид сбоку (язык)", front: "Вид спереди (губы)", frontLbl: "Перед", backLbl: "Зад", tongue: "Язык" },
+      uk: { title: "Форма рота і положення язика (натисніть на голосний)", side: "Вигляд збоку (язик)", front: "Вигляд спереду (губи)", frontLbl: "Перед", backLbl: "Зад", tongue: "Язик" },
+      en: { title: "Mouth Shape & Tongue Position (tap a vowel)", side: "Side View (Tongue)", front: "Front View (Lips)", frontLbl: "Front", backLbl: "Back", tongue: "Tongue" },
+      ko: { title: "모음별 입 모양과 혀 위치 (모음을 눌러 보세요)", side: "측면 단면도 (혀 위치)", front: "정면 입 모양 (입술)", frontLbl: "앞쪽", backLbl: "뒤쪽", tongue: "혀" }
+    }[state.lang] || { title: "모음별 입 모양과 혀 위치", side: "측면", front: "정면", frontLbl: "앞쪽", backLbl: "뒤쪽", tongue: "혀" };
+
+    const ty = 246 + cur.jawDy;
+    const isFront = cur.px < 165;
+    const isBack = cur.px > 190;
+    const tongueLine = isFront
+      ? `M 108 ${ty - 6} C 122 ${cur.py + 8}, 130 ${cur.py - 2}, ${cur.px} ${cur.py} C 176 ${cur.py + 12}, 228 ${ty - 4}, 266 ${ty + 24}`
+      : isBack
+      ? `M 108 ${ty} C 142 ${ty + 2}, 172 ${cur.py + 18}, ${cur.px} ${cur.py} C 238 ${cur.py - 2}, 256 ${cur.py + 26}, 266 ${ty + 24}`
+      : `M 108 ${ty} C 144 ${ty + 4}, 182 ${cur.py}, 220 ${ty - 2} C 244 ${ty}, 258 ${ty + 12}, 266 ${ty + 24}`;
+    const tongueArea = `${tongueLine} L 258 ${ty + 34} C 216 ${ty + 18}, 156 ${ty + 18}, 118 ${ty + 14} Z`;
+
+    const upperProfile = cur.round
+      ? `M 102 24 C 92 52, 82 72, 84 88 C 86 99, 78 110, 62 128 C 48 144, 42 152, 50 160 C 57 166, 70 165, 76 172 C 79 178, 66 184, 56 190 C 51 194, 59 201, 74 202 C 84 203, 91 205, 92 208`
+      : `M 102 24 C 92 52, 82 72, 84 88 C 86 99, 78 110, 62 128 C 48 144, 42 152, 50 160 C 57 166, 70 165, 76 172 C 80 177, 74 184, 67 190 C 63 194, 70 199, 80 200 C 87 201, 91 204, 92 208`;
+    const lowerProfile = cur.round
+      ? `M 106 244 C 104 234, 95 234, 91 242 C 87 248, 76 250, 62 254 C 55 258, 57 268, 70 274 C 81 279, 80 288, 79 296 C 78 309, 96 315, 124 312 C 166 308, 214 302, 244 307 C 254 309, 260 315, 264 322`
+      : `M 106 244 C 104 234, 95 234, 91 242 C 87 250, 86 254, 77 259 C 69 264, 70 270, 78 275 C 85 279, 80 288, 79 296 C 78 309, 96 315, 124 312 C 166 308, 214 302, 244 307 C 254 309, 260 315, 264 322`;
+
+    const mx = 205, my = 404;
+    let mouthOverlay = "";
+    if (cur.round) {
+      const rx = cur.rx, ry = cur.ry;
+      mouthOverlay = `
+        <ellipse cx="${mx}" cy="${my}" rx="${rx + 8}" ry="${ry + 7}" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5"/>
+        <ellipse cx="${mx}" cy="${my}" rx="${rx}" ry="${ry}" fill="${cavFillCol}" stroke="${lineCol}" stroke-width="1.3"/>
+      `;
+    } else {
+      const mw = cur.mw, openH = cur.openH;
+      const topY = my - openH * 0.42;
+      const botY = my + openH * 0.58;
+      const toothH = Math.min(11, Math.max(4, openH * 0.34));
+      const cavPath = `M ${mx - mw + 3} ${my} Q ${mx} ${topY - 1}, ${mx + mw - 3} ${my} Q ${mx} ${botY + 1}, ${mx - mw + 3} ${my} Z`;
+      mouthOverlay = `
+        <defs><clipPath id="wkVowelClip"><path d="${cavPath}"/></clipPath></defs>
+        <path d="${cavPath}" fill="${cavFillCol}"/>
+        <g clip-path="url(#wkVowelClip)">
+          <path d="M ${mx - 28} ${botY + 4} C ${mx - 18} ${botY - 10}, ${mx + 18} ${botY - 10}, ${mx + 28} ${botY + 4} Z" fill="#f08f9b"/>
+          <rect x="${mx - 31}" y="${topY - 2}" width="62" height="${toothH + 2}" rx="3" fill="#ffffff"/>
+        </g>
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${topY - 3}, ${mx - 12} ${topY - 6}, ${mx - 5} ${topY - 5} Q ${mx} ${topY - 3.2}, ${mx + 5} ${topY - 5} C ${mx + 12} ${topY - 6}, ${mx + 24} ${topY - 3}, ${mx + mw} ${my} Q ${mx} ${topY - 1}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M ${mx - mw} ${my} Q ${mx} ${botY + 1}, ${mx + mw} ${my} C ${mx + 24} ${botY + 7}, ${mx + 11} ${botY + 8.5}, ${mx} ${botY + 8.5} C ${mx - 11} ${botY + 8.5}, ${mx - 24} ${botY + 7}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5" stroke-linejoin="round"/>
+      `;
+    }
+
+    return `
+      <div class="wk-diag-widget">
+        <div class="wk-dw-controls">
+          <div class="wk-dw-lbl" style="font-size:12px;">${esc(lb.title)}</div>
+          <div class="wk-dw-row">
+            ${vowels.map(ch => `<button class="wk-dw-vchip ${ch === v ? "active" : ""}" data-dw-vowel="${ch}" data-dw-vsay="${vMap[ch].read}">${ch}</button>`).join("")}
+          </div>
+          <div class="wk-dw-tip"><strong>${v} (${cur.read})</strong> · ${esc(L(cur.tip))}</div>
+        </div>
+        <div class="wk-dw-grid">
+          <div class="wk-dw-pane">
+            <div class="wk-dw-lbl">${esc(lb.side)}</div>
+            <svg class="wk-dw-svg" viewBox="0 10 320 315" preserveAspectRatio="xMidYMid meet">
+              <rect x="0" y="10" width="320" height="315" rx="14" fill="${bgCol}" />
+              <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="${upperProfile}"/>
+                <path d="M 65 161 C 72 159, 80 161, 84 166" stroke-width="2.4"/>
+                <path d="M 94 148 C 104 152, 104 166, 90 170" stroke-width="2.2"/>
+                <path d="M 92 208 C 89 216, 94 221, 100 221 C 106 221, 107 215, 105 208 C 103 200, 110 192, 122 192 C 134 192, 146 202, 174 202 C 198 202, 218 199, 234 206 C 246 211, 254 220, 258 232"/>
+              </g>
+              <g transform="translate(0, ${cur.jawDy})" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="${lowerProfile}"/>
+                <path d="M 106 244 C 109 260, 120 268, 148 268 C 188 268, 230 268, 260 284" stroke-width="2.6"/>
+              </g>
+              <path d="${tongueArea}" fill="${tongueFill}" stroke="none"/>
+              <path d="${tongueLine}" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="${cur.px}" cy="${cur.py}" r="5.5" fill="#7c5cbf" opacity="0.92"/>
+              <circle cx="${cur.px}" cy="${cur.py}" r="11" fill="none" stroke="#7c5cbf" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+              <text x="112" y="182" font-size="10.5" font-weight="700" fill="${mutedCol}">${esc(lb.frontLbl)}</text>
+              <text x="200" y="188" font-size="10.5" font-weight="700" fill="${mutedCol}">${esc(lb.backLbl)}</text>
+              <text x="166" y="${268 + Math.round(cur.jawDy * 0.5)}" font-size="11" font-weight="800" fill="#c94f5d">${esc(lb.tongue)}</text>
+            </svg>
+          </div>
+          <div class="wk-dw-pane">
+            <div class="wk-dw-lbl">${esc(lb.front)}</div>
+            <svg class="wk-dw-svg" viewBox="52 322 306 244" preserveAspectRatio="xMidYMid meet">
+              <rect x="52" y="322" width="306" height="244" rx="14" fill="${bgCol}" />
+              <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 74 335 C 78 355, 84 378, 95 395 C 102 405, 114 416, 130 430 C 147 445, 166 460, 186 471 C 197 477, 213 477, 224 471 C 244 460, 263 445, 280 430 C 296 416, 308 405, 315 395 C 326 378, 332 355, 336 335"/>
+                <path d="M 114 418 C 116 446, 114 478, 106 502 C 102 513, 98 520, 94 526" stroke-width="2.8"/>
+                <path d="M 296 418 C 294 446, 296 478, 304 502 C 308 513, 312 520, 316 526" stroke-width="2.8"/>
+                <path d="M 192 360 Q 197 357, 201 362" stroke-width="2.8"/>
+                <path d="M 218 360 Q 213 357, 209 362" stroke-width="2.8"/>
+              </g>
+              ${mouthOverlay}
+              <text x="205" y="553" text-anchor="middle" font-size="14" font-weight="800" fill="${cur.round ? '#e5484d' : '#7c5cbf'}">${esc(L(cur.fCap))}</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function bindPlosiveDiag(container, onUpdate) {
+    container.querySelectorAll("[data-dw-place]").forEach(b => {
+      b.onclick = () => { state.wkDiagPlace = b.dataset.dwPlace; onUpdate(); };
+    });
+    container.querySelectorAll("[data-dw-type]").forEach(b => {
+      b.onclick = () => {
+        state.wkDiagType = b.dataset.dwType;
+        if (b.dataset.dwSay) speakText(b.dataset.dwSay);
+        onUpdate();
+      };
+    });
+    container.querySelectorAll("[data-dw-ph]").forEach(b => {
+      b.onclick = () => { state.wkDiagPhase = Number(b.dataset.dwPh); onUpdate(); };
+    });
+    const dwAnim = container.querySelector("#wkDwAnimBtn");
+    if (dwAnim) {
+      dwAnim.onclick = () => {
+        state.wkDiagPhase = 0;
+        onUpdate();
+        setTimeout(() => {
+          state.wkDiagPhase = 1;
+          onUpdate();
+        }, 650);
+      };
+    }
+  }
+
+  function bindVowelDiag(container, onUpdate) {
+    container.querySelectorAll("[data-dw-vowel]").forEach(b => {
+      b.onclick = () => {
+        state.hgVowelDiag = b.dataset.dwVowel;
+        if (b.dataset.dwVsay) speakText(b.dataset.dwVsay);
+        onUpdate();
+      };
+    });
+  }
+
   function renderWeaknessUnit(root, l1Id, unitId) {
     const reg = getWeaknessRegistry();
     const l1 = reg.find(r => r.id === l1Id) || reg[0];
@@ -1536,6 +1716,7 @@
           ${state.wkDetailOpen ? `<div class="wk-detail-drawer"><p class="wk-why-text">${esc(L(u.why))}</p></div>` : ""}
 
           ${u.id === "ru_p1" ? renderPlosiveDiagHtml() : ""}
+          ${u.id === "ru_p2" ? renderVowelDiagHtml() : ""}
 
           ${u.linkVowelLab ? `<div style="margin-top:12px;"><button class="btn primary" id="wkOpenVowelBtn">${t().wkOpenVowel}</button></div>` : ""}
           ${u.id === "ru_p1" ? `<div style="margin-top:12px;"><button class="btn primary" id="wkOpenConsBtn">${t().wkOpenCons}</button></div>` : ""}
@@ -1671,30 +1852,8 @@
     const consBtn = document.getElementById("wkOpenConsBtn");
     if (consBtn) consBtn.onclick = () => { window.location.href = "consonants/index.html"; };
 
-    root.querySelectorAll("[data-dw-place]").forEach(b => {
-      b.onclick = () => { state.wkDiagPlace = b.dataset.dwPlace; render(); };
-    });
-    root.querySelectorAll("[data-dw-type]").forEach(b => {
-      b.onclick = () => {
-        state.wkDiagType = b.dataset.dwType;
-        if (b.dataset.dwSay) speakText(b.dataset.dwSay);
-        render();
-      };
-    });
-    root.querySelectorAll("[data-dw-ph]").forEach(b => {
-      b.onclick = () => { state.wkDiagPhase = Number(b.dataset.dwPh); render(); };
-    });
-    const dwAnim = document.getElementById("wkDwAnimBtn");
-    if (dwAnim) {
-      dwAnim.onclick = () => {
-        state.wkDiagPhase = 0;
-        render();
-        setTimeout(() => {
-          state.wkDiagPhase = 1;
-          render();
-        }, 650);
-      };
-    }
+    bindPlosiveDiag(root, render);
+    bindVowelDiag(root, render);
 
     root.querySelectorAll("[data-wk-speak]").forEach(row => {
       row.onclick = () => {
@@ -1916,15 +2075,52 @@
           `).join("")
         : renderHgCards(mod.items);
 
-      body.innerHTML = sectionsHtml;
+      const hgDiagKind = mod.id === "hg_vowels" ? "vowel" : ((mod.id === "hg_consonants" || mod.id === "hg_double") ? "plosive" : null);
+      const renderHgDiagSlot = () => hgDiagKind === "vowel" ? renderVowelDiagHtml() : (hgDiagKind === "plosive" ? renderPlosiveDiagHtml() : "");
+
+      body.innerHTML = `${hgDiagKind ? `<div id="hgDiagSlot" style="margin-bottom:14px;">${renderHgDiagSlot()}</div>` : ""}${sectionsHtml}`;
+      const refreshHgDiag = () => {
+        const slot = document.getElementById("hgDiagSlot");
+        if (!slot) return;
+        slot.innerHTML = renderHgDiagSlot();
+        if (hgDiagKind === "vowel") bindVowelDiag(slot, refreshHgDiag);
+        if (hgDiagKind === "plosive") bindPlosiveDiag(slot, refreshHgDiag);
+      };
+      if (hgDiagKind) {
+        const slot = document.getElementById("hgDiagSlot");
+        if (slot) {
+          if (hgDiagKind === "vowel") bindVowelDiag(slot, refreshHgDiag);
+          if (hgDiagKind === "plosive") bindPlosiveDiag(slot, refreshHgDiag);
+        }
+      }
       body.querySelectorAll("[data-hgpart]").forEach(btn => {
         btn.onclick = () => {
           state.hgPartIdx = Number(btn.dataset.hgpart);
           renderHangulLesson(root, hgId);
         };
       });
+      const consSyncMap = {
+        "ㅂ": ["bilabial", "lax"], "ㅃ": ["bilabial", "tense"], "ㅍ": ["bilabial", "asp"],
+        "ㄷ": ["alveolar", "lax"], "ㄸ": ["alveolar", "tense"], "ㅌ": ["alveolar", "asp"],
+        "ㄱ": ["velar", "lax"], "ㄲ": ["velar", "tense"], "ㅋ": ["velar", "asp"],
+        "ㅈ": ["palatal", "lax"], "ㅉ": ["palatal", "tense"], "ㅊ": ["palatal", "asp"]
+      };
+      const vowelSyncSet = new Set(["ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅐ", "ㅔ"]);
       body.querySelectorAll("[data-hg-speak]").forEach(el => {
-        el.onclick = () => speakText(el.dataset.hgSpeak);
+        el.onclick = () => {
+          speakText(el.dataset.hgSpeak);
+          const card = el.closest(".hg-card");
+          const glyphEl = card && card.querySelector(".hg-glyph");
+          const ch = glyphEl ? glyphEl.textContent.trim() : "";
+          if (hgDiagKind === "vowel" && vowelSyncSet.has(ch)) {
+            state.hgVowelDiag = ch;
+            refreshHgDiag();
+          } else if (hgDiagKind === "plosive" && consSyncMap[ch]) {
+            state.wkDiagPlace = consSyncMap[ch][0];
+            state.wkDiagType = consSyncMap[ch][1];
+            refreshHgDiag();
+          }
+        };
       });
     } else if (state.hgTab === "trace") {
       renderHangulTracer(body, mod);

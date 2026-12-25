@@ -2634,6 +2634,16 @@ body {
   font-family: var(--font-ko); font-size: 12px; font-weight: 700; cursor: pointer;
 }
 .wk-dw-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.wk-dw-vchip {
+  min-width: 36px; height: 34px; padding: 0 9px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text); font-family: var(--font-ko);
+  font-size: 15px; font-weight: 800; cursor: pointer;
+}
+.wk-dw-vchip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.wk-dw-tip {
+  font-size: 12.5px; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 7px 10px; line-height: 1.45;
+}
 .wk-dw-syl {
   padding: 5px 10px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); font-family: var(--font-ko);
