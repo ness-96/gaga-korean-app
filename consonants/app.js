@@ -459,13 +459,6 @@
     const mw = isNarrow ? 46 : (isRelease ? 45 : 43);
     const openH = isShut ? 0 : (isNarrow ? 12 : (isRelease ? 34 : 20));
 
-    const tenseMarks = (type === "tense") ? `
-      <g stroke="#d97706" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.88">
-        <path d="M ${mx - mw - 14} ${my - 9} Q ${mx - mw - 7} ${my}, ${mx - mw - 14} ${my + 9}"/>
-        <path d="M ${mx + mw + 14} ${my - 9} Q ${mx + mw + 7} ${my}, ${mx + mw + 14} ${my + 9}"/>
-      </g>
-    ` : "";
-
     let mouthOverlay = "";
     if (isShut) {
       // Keep the portrait's exact closed lips and highlight the pressed seal cleanly
@@ -529,7 +522,6 @@
         <rect x="0" y="0" width="404" height="585" rx="18" fill="#ffffff" />
         <image href="face_front_base.png" x="0" y="0" width="404" height="547" />
         ${mouthOverlay}
-        ${tenseMarks}
         <text x="202" y="572" text-anchor="middle" font-size="18.5" font-weight="800" fill="${isShut ? '#e5484d' : '#6c47ff'}">${frontCaption}</text>
       </svg>
     `;
