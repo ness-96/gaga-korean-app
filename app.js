@@ -51,10 +51,10 @@
       srsEmpty: "Нет слов для повторения! Сохраняйте слова из уроков или чтения.", srsTitle: "Умное повторение (SRS)",
       again: "Снова", good: "Хорошо", easy: "Легко", flipHint: "Нажмите на карточку, чтобы перевернуть",
       allMedia: "Все", readerOnly: "Книги и мифы", podOnly: "Подкасты", cultureTitle: "Культура Кореи", keywords: "Ключевые слова",
-      wkTitle: "Клиника слабых мест по родному языку", wkSub: "21 модуль для русскоязычных (Начальный · Средний · Продвинутый) · скоро VI, NE",
-      wkBadge: "L1 КЛИНИКА", wkAllTiers: "Все уровни", wkBeg: "Начальный", wkInt: "Средний", wkAdv: "Продвинутый",
+      wkTitle: "Слабые места по языковым группам", wkSub: "21 урок для русскоязычных (Начальный · Средний · Продвинутый) · скоро VI, NE",
+      wkBadge: "ЯЗЫКОВАЯ ГРУППА", wkAllTiers: "Все уровни", wkBeg: "Начальный", wkInt: "Средний", wkAdv: "Продвинутый",
       wkAllTracks: "Все темы", wkTrPhon: "Фонетика", wkTrGram: "Грамматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
-      wkDone: "Пройдено", wkStep1: "1. Типичная ошибка (× → ○)", wkStep2: "2. Почему возникает ошибка? (L1 анализ)",
+      wkDone: "Пройдено", wkStep1: "1. Типичная ошибка (× → ○)", wkStep2: "2. Почему возникает ошибка?",
       wkStep3: "3. Сравнительная таблица (нажмите для прослушивания)", wkStep4: "4. Диагностический тест",
       wkNextUnit: "Следующий модуль →", wkOpenVowel: "Открыть тренажёр гласных →", wkUnitDone: "Модуль пройден!"
     },
@@ -100,10 +100,10 @@
       srsEmpty: "Немає слів для повторення! Зберігайте слова з уроків або читання.", srsTitle: "Розумне повторення (SRS)",
       again: "Знову", good: "Добре", easy: "Легко", flipHint: "Натисніть на картку, щоб перевернути",
       allMedia: "Усі", readerOnly: "Книги та міфи", podOnly: "Подкасти", cultureTitle: "Культура Кореї", keywords: "Ключові слова",
-      wkTitle: "Клініка слабких місць за рідною мовою", wkSub: "21 модуль для російськомовних (Початковий · Середній · Просунутий) · скоро VI, NE",
-      wkBadge: "L1 КЛІНІКА", wkAllTiers: "Усі рівні", wkBeg: "Початковий", wkInt: "Середній", wkAdv: "Просунутий",
+      wkTitle: "Слабкі місця за мовними групами", wkSub: "21 урок для російськомовних (Початковий · Середній · Просунутий) · скоро VI, NE",
+      wkBadge: "МОВНА ГРУПА", wkAllTiers: "Усі рівні", wkBeg: "Початковий", wkInt: "Середній", wkAdv: "Просунутий",
       wkAllTracks: "Усі теми", wkTrPhon: "Фонетика", wkTrGram: "Граматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
-      wkDone: "Пройдено", wkStep1: "1. Типова помилка (× → ○)", wkStep2: "2. Чому виникає помилка? (L1 аналіз)",
+      wkDone: "Пройдено", wkStep1: "1. Типова помилка (× → ○)", wkStep2: "2. Чому виникає помилка?",
       wkStep3: "3. Порівняльна таблиця (натисніть, щоб послухати)", wkStep4: "4. Діагностичний тест",
       wkNextUnit: "Наступний модуль →", wkOpenVowel: "Відкрити тренажер голосних →", wkUnitDone: "Модуль пройдено!"
     },
@@ -149,10 +149,10 @@
       srsEmpty: "No words due for review! Save words from lessons or stories.", srsTitle: "Smart Review (SRS)",
       again: "Again", good: "Good", easy: "Easy", flipHint: "Tap card to flip",
       allMedia: "All", readerOnly: "Myths & Tales", podOnly: "Podcasts", cultureTitle: "Korean Culture", keywords: "Key Expressions",
-      wkTitle: "L1 Weakness Clinic", wkSub: "21 research-backed units for Russian speakers (Beginner · Intermediate · Advanced) · VI & NE coming soon",
-      wkBadge: "L1 CLINIC", wkAllTiers: "All Levels", wkBeg: "Beginner", wkInt: "Intermediate", wkAdv: "Advanced",
+      wkTitle: "Weakness Practice by Language Group", wkSub: "21 targeted units for Russian speakers (Beginner · Intermediate · Advanced) · VI & NE coming soon",
+      wkBadge: "BY LANGUAGE GROUP", wkAllTiers: "All Levels", wkBeg: "Beginner", wkInt: "Intermediate", wkAdv: "Advanced",
       wkAllTracks: "All Areas", wkTrPhon: "Phonology", wkTrGram: "Grammar", wkTrVocab: "Vocab & Calques", wkTrPrag: "Pragmatics",
-      wkDone: "Completed", wkStep1: "1. Common Error Diagnosis (× → ○)", wkStep2: "2. Why Does This Happen? (L1 Contrast)",
+      wkDone: "Completed", wkStep1: "1. Common Error Diagnosis (× → ○)", wkStep2: "2. Why Does This Happen?",
       wkStep3: "3. Contrast Pattern Drill (tap to listen)", wkStep4: "4. Mastery Quiz",
       wkNextUnit: "Next Clinic Unit →", wkOpenVowel: "Open Vowel Practice Lab →", wkUnitDone: "Clinic Unit Completed!"
     },
@@ -198,10 +198,10 @@
       srsEmpty: "복습할 단어가 없습니다! 단어장이나 책읽기에서 단어를 저장해 보세요.", srsTitle: "망각곡선 복습 (SRS)",
       again: "다시", good: "보통", easy: "쉬움", flipHint: "카드를 눌러 뜻 확인하기",
       allMedia: "전체", readerOnly: "신화·민담", podOnly: "팟캐스트", cultureTitle: "한국 문화 허브", keywords: "핵심 표현",
-      wkTitle: "언어권별 약점 공략 클리닉", wkSub: "논문·말뭉치 기반 러시아어권 21단원 (초급·중급·고급) · 추후 베트남어·네팔어 확장",
-      wkBadge: "L1 약점 공략", wkAllTiers: "전체 급수", wkBeg: "초급", wkInt: "중급", wkAdv: "고급",
+      wkTitle: "언어권별 약점 공략", wkSub: "러시아어권 학습자 맞춤 21단원 (초급·중급·고급) · 추후 베트남어·네팔어 확장",
+      wkBadge: "언어권별 약점 공략", wkAllTiers: "전체 급수", wkBeg: "초급", wkInt: "중급", wkAdv: "고급",
       wkAllTracks: "전체 영역", wkTrPhon: "발음·음운", wkTrGram: "문법·통사", wkTrVocab: "어휘·직역", wkTrPrag: "화용·대화",
-      wkDone: "완료", wkStep1: "1. 흔한 오답 진단 (× → ○)", wkStep2: "2. 왜 틀릴까? (모국어 대조 분석)",
+      wkDone: "완료", wkStep1: "1. 흔한 오답 진단 (× → ○)", wkStep2: "2. 왜 틀릴까? (모국어 비교)",
       wkStep3: "3. 집중 패턴 비교표 (눌러서 듣기)", wkStep4: "4. 약점 정복 퀴즈",
       wkNextUnit: "다음 클리닉 단원 →", wkOpenVowel: "모음 발음 연습실 열기 →", wkUnitDone: "클리닉 단원 완료!"
     }
@@ -1084,10 +1084,10 @@
         code: "RU",
         name: { ru: "Русскоязычные", uk: "Російськомовні", en: "Russian Speakers", ko: "러시아어권" },
         sub: {
-          ru: "21 модуль на основе корпусных и фонетических исследований (NIKL · KCI)",
-          uk: "21 модуль на основі корпусних і фонетичних досліджень (NIKL · KCI)",
-          en: "21 modules grounded in KFL & NIKL learner-corpus error studies",
-          ko: "국내 KCI·RISS 논문 16편 및 국립국어원 말뭉치 오류 연구 기반 21개 집중 클리닉"
+          ru: "21 урок по частым ошибкам русскоязычных учащихся: фонетика, грамматика, лексика и общение.",
+          uk: "21 урок за частими помилками російськомовних учнів: фонетика, граматика, лексика та спілкування.",
+          en: "21 targeted units addressing the most frequent pronunciation, grammar, vocabulary, and conversation errors for Russian speakers.",
+          ko: "러시아어권 학습자가 자주 틀리는 발음·문법·어휘·대화 약점을 초급·중급·고급으로 나누어 집중 교정합니다."
         },
         units: ruUnits
       },
@@ -1292,7 +1292,6 @@
         </div>
         <h2 style="font-family:var(--font-ko);font-size:19px;font-weight:800;margin-bottom:4px;">${esc(L(u.title))}</h2>
         <p style="font-size:13px;color:var(--text-muted);">${esc(L(u.summary))}</p>
-        ${u.researchRef ? `<div class="wk-ref-note">${esc(L(u.researchRef))}</div>` : ""}
       </div>
 
       <!-- Step 1: Error Diagnosis -->
