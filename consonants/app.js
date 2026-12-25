@@ -362,8 +362,8 @@
     const tongueFill = isDark ? "rgba(239, 138, 148, 0.16)" : "rgba(239, 138, 148, 0.13)";
 
     // Jaw vertical shift (jawDy):
-    // 0 = neutral open (matching reference), -34 = lips shut (bilabial closure), +4 = release burst
-    const jawDy = (place === "bilabial" && ph === 0) ? -34 : (ph === 1 ? 4 : -4);
+    // 0 = neutral open (matching reference), -16 = bilabial jaw lift (with dedicated sealed lower lip), +4 = release burst
+    const jawDy = (place === "bilabial" && ph === 0) ? -16 : (ph === 1 ? 4 : -4);
 
     // Exact palate landmarks:
     // Upper lip bottom: (76, 192), Upper tooth bottom: (94, 212)
@@ -449,11 +449,11 @@
       }
     }
 
-    // Mouth opening (개구도) caliper between upper lip (y=192) and lower lip (y=244 + jawDy)
+    // Mouth opening (개구도) caliper between upper lip (y=192) and lower lip
     const upperLipY = 192;
-    const lowerLipY = 244 + jawDy;
+    const lowerLipY = (place === "bilabial" && ph === 0) ? 192 : (244 + jawDy);
     const gap = Math.max(0, lowerLipY - upperLipY);
-    const gapLbl = gap > 58 ? "WIDE" : gap > 28 ? "MID" : "SHUT";
+    const gapLbl = gap > 44 ? "WIDE" : gap > 14 ? "MID" : "SHUT";
 
     const vfColor = type === "lax" ? "#248a63" : (type === "tense" ? "#d97706" : "#7c5cbf");
     const vfText = type === "lax" ? "LOW" : (type === "tense" ? "TENSE · HIGH" : "OPEN · HIGH");
@@ -560,11 +560,19 @@
             <path d="M 67 190 C 78 188, 86 194, 95 204" stroke-width="1.8" opacity="0.6"/>
             <path d="M 92 208 C 89 216, 94 221, 100 221 C 106 221, 107 215, 105 208 C 103 200, 110 192, 122 192 C 134 192, 146 202, 174 202 C 198 202, 218 199, 234 206 C 246 211, 254 220, 258 232"/>
           </g>
-          <!-- Lower Jaw Group -->
-          <g transform="translate(0, ${jawDy})" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M 106 244 C 104 234, 95 234, 91 242 C 87 250, 86 254, 77 259 C 69 264, 70 270, 78 275 C 85 279, 80 288, 79 296 C 78 309, 96 315, 124 312 C 166 308, 214 302, 244 307 C 254 309, 260 315, 264 322"/>
-            <path d="M 106 244 C 109 260, 120 268, 148 268 C 188 268, 230 268, 260 284" stroke-width="2.6"/>
-          </g>
+          <!-- Lower Jaw Group (dedicated sealed lower-lip contour when bilabial lips are shut!) -->
+          ${isShut ? `
+            <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Lower lip physically sealed flush against upper lip at (69, 200), teeth neatly tucked behind -->
+              <path d="M 106 232 C 104 222, 95 222, 91 228 C 87 224, 84 205, 72 200 C 64 204, 65 214, 76 220 C 83 224, 79 238, 79 252 C 78 268, 96 276, 124 274 C 166 270, 214 266, 244 272 C 254 274, 260 280, 264 288"/>
+              <path d="M 106 232 C 109 246, 120 252, 148 252 C 188 252, 230 252, 260 268" stroke-width="2.6"/>
+            </g>
+          ` : `
+            <g transform="translate(0, ${jawDy})" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M 106 244 C 104 234, 95 234, 91 242 C 87 250, 86 254, 77 259 C 69 264, 70 270, 78 275 C 85 279, 80 288, 79 296 C 78 309, 96 315, 124 312 C 166 308, 214 302, 244 307 C 254 309, 260 315, 264 322"/>
+              <path d="M 106 244 C 109 260, 120 268, 148 268 C 188 268, 230 268, 260 284" stroke-width="2.6"/>
+            </g>
+          `}
           <!-- Dynamic Tongue -->
           <path d="${tongueArea}" fill="${tongueFill}" stroke="none"/>
           <path d="${tongueLine}" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
