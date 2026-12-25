@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gaga Korean · 파열음 발음 연습 (VOT · 피치 · 입 모양)</title>
+  <title>Gaga Korean · 자음 발음 연습 (숨 길이 · 음높이 · 입 모양)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -136,18 +136,22 @@
     .tract-wrap {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 10px; margin-bottom: 10px;
-      display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; align-items: center;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch;
     }
     .tract-pane {
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
     }
     .tract-pane-lbl {
-      font-size: 11px; font-weight: 800; color: var(--text-muted);
-      letter-spacing: 0.02em;
+      font-size: 11.5px; font-weight: 800; color: var(--text-muted);
+      letter-spacing: 0.01em;
     }
-    .tract-svg { width: 100%; height: auto; display: block; max-height: 270px; }
+    .tract-svg {
+      width: 100%; height: 228px; display: block;
+      border-radius: 12px; border: 1px solid var(--border);
+    }
     @media (max-width: 520px) {
       .tract-wrap { grid-template-columns: 1fr; }
+      .tract-svg { height: 236px; }
     }
     .phase-bar {
       display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -269,7 +273,7 @@
     <div class="topbar-left">
       <a class="back-link" href="../index.html#home" id="backLink">←</a>
       <span class="brand-badge">GAGA</span>
-      <span class="brand-title" id="pageTitle">파열음 발음 연습</span>
+      <span class="brand-title" id="pageTitle">자음 발음 연습</span>
     </div>
     <div class="topbar-right">
       <button class="icon-btn" id="themeBtn" aria-label="Theme">DARK</button>
@@ -284,7 +288,7 @@
 
   <main class="wrap">
     <section class="intro-card">
-      <h1 id="introTitle">한국어 파열음 3중 대립 연습 (VOT · 피치 · 입 모양)</h1>
+      <h1 id="introTitle">한국어 비슷한 자음 발음 연습 (가 · 까 · 카)</h1>
       <p id="introDesc"></p>
     </section>
 
@@ -312,11 +316,11 @@
         <div class="cue-grid" id="cueGrid"></div>
       </section>
 
-      <!-- Right: VOT x Relative Pitch Chart + Mic Recorder -->
+      <!-- Right: Breath x Voice Height Chart + Mic Recorder -->
       <section class="card">
         <div class="card-title">
-          <span id="chartCardTitle">파열음 발음 분포도 (VOT × 상대 피치)</span>
-          <span class="metric-pill" id="calBadge">F0 기준: 자동</span>
+          <span id="chartCardTitle">자음 발음 분포도 (숨 길이 × 목소리 높낮이)</span>
+          <span class="metric-pill" id="calBadge">목소리 기준: 자동</span>
         </div>
 
         <div class="feedback-box" id="feedbackBox">
@@ -339,19 +343,19 @@
         <div class="gauge-grid" id="gaugeGrid">
           <div class="gauge-card">
             <div class="gauge-head">
-              <span id="gH1Title">발성 긴장도 (H1 − H2)</span>
+              <span id="gH1Title">목 힘 (단단함 ↔ 부드러움)</span>
               <span class="gauge-val" id="gH1Val">—</span>
             </div>
             <div class="gauge-track"><div class="gauge-thumb" id="gH1Thumb" style="left:50%"></div></div>
-            <div class="gauge-ends"><span id="gH1L">죔소리 (경음)</span><span id="gH1R">숨소리 (평음)</span></div>
+            <div class="gauge-ends"><span id="gH1L">단단함 (까)</span><span id="gH1R">부드러움 (가)</span></div>
           </div>
           <div class="gauge-card">
             <div class="gauge-head">
-              <span id="gAspTitle">고주파 숨 세기 (기식성)</span>
+              <span id="gAspTitle">숨 세기</span>
               <span class="gauge-val" id="gAspVal">—</span>
             </div>
             <div class="gauge-track"><div class="gauge-thumb" id="gAspThumb" style="left:50%"></div></div>
-            <div class="gauge-ends"><span id="gAspL">약함 (경음)</span><span id="gAspR">강함 (격음)</span></div>
+            <div class="gauge-ends"><span id="gAspL">약한 숨 (까)</span><span id="gAspR">센 숨 (카)</span></div>
           </div>
         </div>
 
@@ -368,6 +372,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

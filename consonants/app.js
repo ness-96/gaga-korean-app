@@ -7,128 +7,134 @@
 
   const I18N = {
     ru: {
-      pageTitle: "Тренировка смычных (VOT · Тон)",
-      introTitle: "Тройной контраст корейских смычных (VOT · Тон · Артикуляция)",
-      introDesc: "Корейские смычные (가/까/카) различаются двумя параметрами: длительностью придыхания после взрыва (VOT, по горизонтали) и высотой тона гласного (F0, по вертикали). Красная зона слева внизу предупреждает о русской звонкости [g/d/b].",
-      artCardTitle: "Положение языка, губ и поток воздуха",
-      chartCardTitle: "Карта смычных (VOT × Относительный тон)",
+      pageTitle: "Тренировка согласных",
+      introTitle: "Похожие корейские согласные (가 · 까 · 카)",
+      introDesc: "Корейские звуки 가/까/카 различаются по двум простым признакам: как долго выходит воздух (слева направо) и насколько высоко звучит голос (снизу вверх). Красная зона внизу слева предупреждает, если голос включился слишком рано (как русские г/д/б).",
+      artCardTitle: "Положение языка, губ и дыхания",
+      chartCardTitle: "Карта произношения (Воздух × Высота голоса)",
       listen: "▶ Слушать",
       animPlay: "▶ Показать движение",
-      phases: ["1. Смычка (закрыть)", "2. Взрыв и воздух"],
-      gH1Title: "Тип фонации (H1 − H2)", gH1L: "Сжатый (경음)", gH1R: "Придыхат. (평음)",
-      gAspTitle: "Сила выдоха (ВЧ энергия)", gAspL: "Слабая (경음)", gAspR: "Сильная (격음)",
-      threeRank: (v, p, h) => `Контраст 3 звуков → VOT ${v ? "○" : "×"} · Тон ${p ? "○" : "×"} · Напряжение ${h ? "○" : "×"}`,
-      calBtn: "Калибровка тона ('아~')",
+      phases: ["1. Закрыть", "2. Выпустить воздух"],
+      gH1Title: "Сила горла", gH1L: "Напряжённо (까)", gH1R: "Мягко (가)",
+      gAspTitle: "Сила выдоха", gAspL: "Слабый (까)", gAspR: "Сильный (카)",
+      threeRank: (v, p, h) => `Сравнение 3 звуков → Воздух ${v ? "○" : "×"} · Высота ${p ? "○" : "×"} · Горло ${h ? "○" : "×"}`,
+      axisX: "Длительность выдоха (короче → длиннее)",
+      axisY: "Высота голоса (ниже → выше)",
+      calBtn: "Настроить мой голос ('아~')",
       recOne: "● Сказать слог (1.5с)",
       recThree: "● 3 подряд (가→까→카)",
       clear: "Сбросить",
       modeSyl: "Слоги (가/까/카)",
       modeWord: "Слова (공/꽁/콩)",
-      calAuto: "База F0: авто",
-      calSet: (hz) => `База F0: ${Math.round(hz)} Гц`,
-      waveTitle: "Волновая форма (Взрыв · VOT · Гласный)",
+      calAuto: "Мой голос: авто",
+      calSet: (hz) => `Мой голос: ${Math.round(hz)} Гц`,
+      waveTitle: "Форма звука (выдох · гласный)",
       readyTitle: "Нажмите кнопку микрофона и произнесите слог",
-      readyBody: "Совет: для лучшей точности сначала нажмите «Калибровка тона» (скажите «아~» 1 секунду) или выберите «3 подряд».",
-      calPrompt: "Скажите ровно «아~~~» в течение 1.2 секунды...",
+      readyBody: "Совет: сначала нажмите «Настроить мой голос» (скажите «아~» 1 секунду) или выберите «3 подряд».",
+      calPrompt: "Скажите спокойно «아~~~» в течение 1.2 секунды...",
       recOnePrompt: (s) => `Чётко произнесите «${s}»...`,
       recThreePrompt: (a, b, c) => `Произнесите с паузами: «${a}» ... «${b}» ... «${c}» (4 сек)...`,
       noMic: "Нет доступа к микрофону. Разрешите микрофон в браузере.",
       noSound: "Звук слишком тихий. Поднесите микрофон ближе и повторите.",
       threeFail: "Не удалось выделить 3 отдельных слога. Делайте короткую паузу (0.4с) между слогами.",
       threeDone: "Все 3 слога измерены! Посмотрите, как 3 точки образуют треугольник на карте.",
-      types: { lax: "Простой (평음)", tense: "Напряжённый (경음)", asp: "Придыхательный (격음)" },
+      types: { lax: "Обычный (가)", tense: "Твёрдый (까)", asp: "С сильным выдохом (카)" },
       lbls: {
-        lips: "Губы", alv: "Альвеолы", velum: "Мягк. нёбо", tongue: "Язык", vocal: "Связки", open: "Открытие рта",
-        sideView: "Вид сбоку (разрез)", frontView: "Вид спереди (губы)",
-        fShut: "Губы плотно сомкнуты (смычка)", fRelease: "Губы открываются (взрыв)",
-        fAlv: "Кончик языка за верхними зубами", fPal: "Узкая щель между зубами", fVel: "Задняя часть языка поднята внутри"
+        lips: "Губы", alv: "Дёсны", velum: "Задн. нёбо", tongue: "Язык", vocal: "Голос", open: "Открытие",
+        sideView: "Вид сбоку (язык)", frontView: "Вид спереди (губы)",
+        fShut: "Губы плотно сомкнуты", fRelease: "Губы открываются",
+        fAlv: "Кончик языка за зубами", fPal: "Узкая щель между зубами", fVel: "Язык поднят в глубине"
       },
-      cuePlace: "Язык / губы", cueAir: "Воздух (VOT)", cuePitch: "Связки и тон",
+      cuePlace: "Где язык / губы", cueAir: "Сколько воздуха", cuePitch: "Высота голоса",
       fb: {
-        ok: "Отлично! Попадание в целевую зону!",
-        preVoice: "Внимание: русская звонкость [g/d/b]! Связки зазвучали до взрыва — расслабьте горло и выпустите чуть больше воздуха.",
-        laxTooHigh: "Тон слишком высокий — звучит как придыхательный! Опустите голос ниже.",
-        laxTooShort: "Слишком короткий VOT — звучит как напряжённый! Добавьте мягкий выдох и опустите тон.",
-        tenseTooLong: "Слишком много воздуха (длинный VOT) — звучит как придыхательный! Задержите дыхание и взрывайте резко.",
-        tenseTooLow: "Тон слишком низкий — напрягите горло и поднимите тон выше.",
-        aspTooShort: "Недостаточно придыхания! Выпустите сильную струю воздуха (как будто задуваете свечу).",
-        aspTooLow: "Тон слишком низкий — произнесите выше и энергичнее."
+        ok: "Отлично! Точно в цель!",
+        preVoice: "Голос включился слишком рано (как русские г/д/б)! Расслабьте горло и выпустите чуть больше мягкого воздуха.",
+        laxTooHigh: "Голос слишком высокий — звучит как 카! Опустите голос ниже и расслабьтесь.",
+        laxTooShort: "Слишком мало воздуха — звучит как 까! Выдохните мягче и опустите голос.",
+        tenseTooLong: "Слишком много воздуха — звучит как 카! Задержите дыхание и произнесите коротко и резко.",
+        tenseTooLow: "Голос слишком низкий — напрягите горло и начните выше.",
+        aspTooShort: "Мало воздуха! Выпустите сильную струю (как будто задуваете свечу).",
+        aspTooLow: "Голос слишком низкий — произнесите выше и с сильным выдохом."
       },
-      legend: { lax: "평음 (средн. VOT · низк. тон)", tense: "경음 (коротк. VOT · высок. тон)", asp: "격음 (длин. VOT · высок. тон)", ruWarn: "Зона русской звонкости [g/d/b]" }
+      legend: { lax: "가 (мягкий выдох · низко)", tense: "까 (без выдоха · высоко)", asp: "카 (сильный выдох · высоко)", ruWarn: "Ранний голос [g/d/b]" }
     },
     uk: {
-      pageTitle: "Тренування проривних (VOT · Тон)",
-      introTitle: "Потрійний контраст корейських проривних (VOT · Тон · Артикуляція)",
-      introDesc: "Корейські проривні (가/까/카) розрізняються двома ознаками: тривалістю придиху після вибуху (VOT, горизонталь) і висотою тону голосного (F0, вертикаль). Червона зона ліворуч внизу попереджає про дзвінку вимову [g/d/b].",
-      artCardTitle: "Положення язика, губ і потік повітря",
-      chartCardTitle: "Карта проривних (VOT × Відносний тон)",
+      pageTitle: "Тренування приголосних",
+      introTitle: "Схожі корейські приголосні (가 · 까 · 카)",
+      introDesc: "Корейські звуки 가/까/카 розрізняються за двома простими ознаками: як довго виходить повітря (зліва направо) і наскільки високо звучить голос (знизу вгору). Червона зона внизу ліворуч попереджає, якщо голос увімкнувся зарано (як г/д/б).",
+      artCardTitle: "Положення язика, губ і дихання",
+      chartCardTitle: "Карта вимови (Повітря × Висота голосу)",
       listen: "▶ Слухати",
       animPlay: "▶ Показати рух",
-      phases: ["1. Змичка (закрити)", "2. Вибух і повітря"],
-      gH1Title: "Тип фонації (H1 − H2)", gH1L: "Стислий (경음)", gH1R: "Придих. (평음)",
-      gAspTitle: "Сила видиху (ВЧ енергія)", gAspL: "Слабка (경음)", gAspR: "Сильна (격음)",
-      threeRank: (v, p, h) => `Контраст 3 звуків → VOT ${v ? "○" : "×"} · Тон ${p ? "○" : "×"} · Напруження ${h ? "○" : "×"}`,
-      calBtn: "Калібрування тону ('아~')",
+      phases: ["1. Закрити", "2. Випустити повітря"],
+      gH1Title: "Сила горла", gH1L: "Напружено (까)", gH1R: "М'яко (가)",
+      gAspTitle: "Сила видиху", gAspL: "Слабкий (까)", gAspR: "Сильний (카)",
+      threeRank: (v, p, h) => `Порівняння 3 звуків → Повітря ${v ? "○" : "×"} · Висота ${p ? "○" : "×"} · Горло ${h ? "○" : "×"}`,
+      axisX: "Тривалість видиху (коротше → довше)",
+      axisY: "Висота голосу (нижче → вище)",
+      calBtn: "Налаштувати мій голос ('아~')",
       recOne: "● Сказати склад (1.5с)",
       recThree: "● 3 поспіль (가→까→카)",
       clear: "Скинути",
       modeSyl: "Склади (가/까/카)",
       modeWord: "Слова (공/꽁/콩)",
-      calAuto: "База F0: авто",
-      calSet: (hz) => `База F0: ${Math.round(hz)} Гц`,
-      waveTitle: "Хвильова форма (Вибух · VOT · Голосний)",
+      calAuto: "Мій голос: авто",
+      calSet: (hz) => `Мій голос: ${Math.round(hz)} Гц`,
+      waveTitle: "Форма звуку (видих · голосний)",
       readyTitle: "Натисніть кнопку мікрофона та вимовте склад",
-      readyBody: "Порада: спочатку натисніть «Калібрування тону» (вимовте «아~» 1 секунду) або оберіть «3 поспіль».",
-      calPrompt: "Вимовте рівно «아~~~» протягом 1.2 секунди...",
+      readyBody: "Порада: спочатку натисніть «Налаштувати мій голос» (вимовте «아~» 1 секунду) або оберіть «3 поспіль».",
+      calPrompt: "Вимовте спокійно «아~~~» протягом 1.2 секунди...",
       recOnePrompt: (s) => `Чітко вимовте «${s}»...`,
       recThreePrompt: (a, b, c) => `Вимовте з паузами: «${a}» ... «${b}» ... «${c}» (4 сек)...`,
       noMic: "Немає доступу до мікрофона. Дозвольте мікрофон у браузері.",
       noSound: "Звук занадто тихий. Піднесіть мікрофон ближче і повторіть.",
       threeFail: "Не вдалося виділити 3 окремі склади. Робіть коротку паузу (0.4с) між складами.",
       threeDone: "Усі 3 склади виміряно! Подивіться, як 3 точки утворюють трикутник на карті.",
-      types: { lax: "Простий (평음)", tense: "Напружений (경음)", asp: "Придиховий (격음)" },
+      types: { lax: "Звичайний (가)", tense: "Твердий (까)", asp: "З сильним видихом (카)" },
       lbls: {
-        lips: "Губи", alv: "Альвеоли", velum: "М'яке піднебіння", tongue: "Язик", vocal: "Зв'язки", open: "Відкриття рота",
-        sideView: "Вигляд збоку (розріз)", frontView: "Вигляд спереду (губи)",
-        fShut: "Губи щільно зімкнуті (змичка)", fRelease: "Губи відкриваються (вибух)",
-        fAlv: "Кінчик язика за верхніми зубами", fPal: "Вузька щілина між зубами", fVel: "Задня частина язика піднята всередині"
+        lips: "Губи", alv: "Ясна", velum: "Задн. піднебіння", tongue: "Язик", vocal: "Голос", open: "Відкриття",
+        sideView: "Вигляд збоку (язик)", frontView: "Вигляд спереду (губи)",
+        fShut: "Губи щільно зімкнуті", fRelease: "Губи відкриваються",
+        fAlv: "Кінчик язика за зубами", fPal: "Вузька щілина між зубами", fVel: "Язик піднятий у глибині"
       },
-      cuePlace: "Язик / губи", cueAir: "Повітря (VOT)", cuePitch: "Зв'язки і тон",
+      cuePlace: "Де язик / губи", cueAir: "Скільки повітря", cuePitch: "Висота голосу",
       fb: {
-        ok: "Чудово! Влучення в цільову зону!",
-        preVoice: "Увага: дзвінка вимова [g/d/b]! Зв'язки зазвучали до вибуху — розслабте горло й випустіть більше повітря.",
-        laxTooHigh: "Тон занадто високий — звучить як придиховий! Опустіть голос нижче.",
-        laxTooShort: "Занадто короткий VOT — звучить як напружений! Додайте м'який видих і опустіть тон.",
-        tenseTooLong: "Забагато повітря (довгий VOT) — звучить як придиховий! Затримайте дихання й вибухайте коротко.",
-        tenseTooLow: "Тон занадто низький — напружте горло й підніміть тон вище.",
-        aspTooShort: "Недостатньо придиху! Випустіть сильний струмінь повітря.",
-        aspTooLow: "Тон занадто низький — вимовте вище й енергійніше."
+        ok: "Чудово! Точно в ціль!",
+        preVoice: "Голос увімкнувся зарано (як г/д/б)! Розслабте горло й випустіть трохи більше м'якого повітря.",
+        laxTooHigh: "Голос занадто високий — звучить як 카! Опустіть голос нижче.",
+        laxTooShort: "Замало повітря — звучить як 까! Видихніть м'якше й опустіть голос.",
+        tenseTooLong: "Забагато повітря — звучить як 카! Затримайте дихання й вимовте коротко.",
+        tenseTooLow: "Голос занадто низький — напружте горло й почніть вище.",
+        aspTooShort: "Мало повітря! Випустіть сильний струмінь повітря.",
+        aspTooLow: "Голос занадто низький — вимовте вище й із сильним видихом."
       },
-      legend: { lax: "평음 (серед. VOT · низьк. тон)", tense: "경음 (коротк. VOT · вис. тон)", asp: "격음 (довг. VOT · вис. тон)", ruWarn: "Зона дзвінкої вимови [g/d/b]" }
+      legend: { lax: "가 (м'який видих · низько)", tense: "까 (без видиху · високо)", asp: "카 (сильний видих · високо)", ruWarn: "Ранній голос [g/d/b]" }
     },
     en: {
-      pageTitle: "Plosive Consonant Lab (VOT · Pitch)",
-      introTitle: "Korean 3-Way Plosive Contrast (VOT · Pitch · Articulation)",
-      introDesc: "Korean stops (가/까/카) are distinguished by two cues: breath burst duration after release (VOT, horizontal) and vowel pitch (F0, vertical). The red zone on the bottom-left flags voiced [g/d/b] transfer.",
-      artCardTitle: "Mouth Opening, Tongue Position & Airflow",
-      chartCardTitle: "Plosive Distribution Map (VOT × Relative Pitch)",
+      pageTitle: "Consonant Practice",
+      introTitle: "Similar Korean Consonants (가 · 까 · 카)",
+      introDesc: "Korean sounds like 가/까/카 differ in two simple ways: how long breath comes out (left → right) and how high or low your voice starts (bottom → top). The red zone warns when your throat vibrates too early (like voiced g/d/b).",
+      artCardTitle: "Tongue, Lips & Breath Guide",
+      chartCardTitle: "Pronunciation Map (Breath × Voice Height)",
       listen: "▶ Listen",
       animPlay: "▶ Play Motion",
-      phases: ["1. Closure", "2. Burst & Airflow"],
-      gH1Title: "Voice Quality (H1 − H2)", gH1L: "Pressed (Tense)", gH1R: "Breathy (Lax)",
-      gAspTitle: "Breath Strength (HF Energy)", gAspL: "Weak (Tense)", gAspR: "Strong (Asp.)",
-      threeRank: (v, p, h) => `3-Way Contrast → VOT ${v ? "○" : "×"} · Pitch ${p ? "○" : "×"} · Tension ${h ? "○" : "×"}`,
-      calBtn: "Calibrate Pitch ('아~')",
+      phases: ["1. Block Air", "2. Release Breath"],
+      gH1Title: "Throat Tension", gH1L: "Tight (까)", gH1R: "Soft (가)",
+      gAspTitle: "Breath Strength", gAspL: "Light (까)", gAspR: "Strong (카)",
+      threeRank: (v, p, h) => `3-Sound Check → Breath ${v ? "○" : "×"} · Height ${p ? "○" : "×"} · Throat ${h ? "○" : "×"}`,
+      axisX: "Breath Length (short → long)",
+      axisY: "Voice Height (low → high)",
+      calBtn: "Match My Voice ('아~')",
       recOne: "● Speak Syllable (1.5s)",
       recThree: "● Compare 3 in a Row",
       clear: "Clear",
       modeSyl: "Syllables (가/까/카)",
       modeWord: "Words (공/꽁/콩)",
-      calAuto: "Baseline F0: Auto",
-      calSet: (hz) => `Baseline F0: ${Math.round(hz)} Hz`,
-      waveTitle: "Waveform (Burst · VOT · Vowel)",
+      calAuto: "My Voice: Auto",
+      calSet: (hz) => `My Voice: ${Math.round(hz)} Hz`,
+      waveTitle: "Sound Wave (Breath · Vowel)",
       readyTitle: "Press the mic button and speak clearly",
-      readyBody: "Tip: Calibrate your personal pitch first ('아~' for 1 sec) or use 'Compare 3 in a Row' for automatic pitch scaling.",
+      readyBody: "Tip: Tap 'Match My Voice' first (say '아~' for 1 sec) or use 'Compare 3 in a Row' for automatic scaling.",
       calPrompt: "Say a steady '아~~~' for 1.2 seconds...",
       recOnePrompt: (s) => `Clearly pronounce '${s}'...`,
       recThreePrompt: (a, b, c) => `Speak with short pauses: '${a}' ... '${b}' ... '${c}' (4s)...`,
@@ -136,75 +142,77 @@
       noSound: "Audio was too quiet. Move closer to the mic and try again.",
       threeFail: "Could not detect 3 separate syllables. Leave a brief 0.4s pause between each syllable.",
       threeDone: "All 3 syllables measured! Check how the 3 dots separate into a triangle.",
-      types: { lax: "Lax (평음)", tense: "Tense (경음)", asp: "Aspirated (격음)" },
+      types: { lax: "Soft (가)", tense: "Tight (까)", asp: "Strong Breath (카)" },
       lbls: {
-        lips: "Lips", alv: "Alveolar Ridge", velum: "Soft Palate", tongue: "Tongue", vocal: "Vocal Folds", open: "Jaw Opening",
-        sideView: "Side Cross-Section", frontView: "Front Mouth View",
-        fShut: "Both lips tightly closed", fRelease: "Lips open on release burst",
-        fAlv: "Tongue tip behind upper teeth", fPal: "Narrow gap between teeth", fVel: "Back of tongue raised inside"
+        lips: "Lips", alv: "Upper Gum", velum: "Back Roof", tongue: "Tongue", vocal: "Voice", open: "Opening",
+        sideView: "Side View (Tongue)", frontView: "Front View (Lips)",
+        fShut: "Both lips tightly closed", fRelease: "Lips open to release",
+        fAlv: "Tongue tip behind teeth", fPal: "Narrow gap between teeth", fVel: "Back of tongue raised"
       },
-      cuePlace: "Tongue / Lips", cueAir: "Airflow (VOT)", cuePitch: "Vocal Folds & Pitch",
+      cuePlace: "Tongue / Lips", cueAir: "Breath Amount", cuePitch: "Voice Height",
       fb: {
         ok: "Great! Right inside the target zone!",
-        preVoice: "Voiced [g/d/b] detected! Your vocal folds vibrated before release — relax your throat and add a soft puff of air.",
-        laxTooHigh: "Pitch is too high — it sounds aspirated! Lower your voice pitch for lax stops.",
-        laxTooShort: "VOT is too short — it sounds tense! Release a gentler breath and lower your pitch.",
-        tenseTooLong: "Too much air (long VOT) — it sounds aspirated! Hold breath tightly and release sharply.",
-        tenseTooLow: "Pitch is too low — tense your throat slightly and start on a higher pitch.",
-        aspTooShort: "Not enough aspiration! Release a strong burst of air right after opening.",
-        aspTooLow: "Pitch is too low — start higher with a crisp burst of air."
+        preVoice: "Your voice started too early (like g/d/b)! Relax your throat and let out a gentle puff of air.",
+        laxTooHigh: "Voice is too high — it sounds like 카! Lower your voice and relax.",
+        laxTooShort: "Not enough breath — it sounds like 까! Let out a softer breath and lower your pitch.",
+        tenseTooLong: "Too much breath — it sounds like 카! Hold your breath tightly and release sharply.",
+        tenseTooLow: "Voice is too low — tense your throat slightly and start higher.",
+        aspTooShort: "Not enough breath! Push out a strong puff of air (like blowing out a candle).",
+        aspTooLow: "Voice is too low — start higher with a strong puff of air."
       },
-      legend: { lax: "Lax (mid VOT · low pitch)", tense: "Tense (short VOT · high pitch)", asp: "Aspirated (long VOT · high pitch)", ruWarn: "Voiced [g/d/b] transfer zone" }
+      legend: { lax: "가 (soft breath · low)", tense: "까 (no breath · high)", asp: "카 (strong breath · high)", ruWarn: "Early voice [g/d/b]" }
     },
     ko: {
-      pageTitle: "파열음·파찰음 발음 연습 (VOT · 피치)",
-      introTitle: "한국어 파열음·파찰음 3중 대립 연습 (기식성 VOT · 피치 · 입 모양)",
-      introDesc: "한국어 파열음(가/까/카)은 파열 후 숨이 나오는 시간(VOT, 가로축)과 뒤 모음의 음높이(상대 피치, 세로축) 두 가지로 구별됩니다. 왼쪽 아래 빨간 구역은 러시아어식 유성음 [g/d/b] 습관이 나올 때 경고로 표시됩니다.",
-      artCardTitle: "입 모양 개구도 · 혀 위치 · 숨 세기",
-      chartCardTitle: "파열음 발음 분포도 (VOT × 상대 피치)",
+      pageTitle: "자음 발음 연습",
+      introTitle: "한국어 비슷한 자음 발음 연습 (가 · 까 · 카)",
+      introDesc: "한국어의 비슷한 자음(가/까/카)은 입에서 숨이 나오는 길이(가로축)와 목소리의 높낮이(세로축) 두 가지로 구별해요. 왼쪽 아래 빨간 구역은 말하기 전에 목이 먼저 울릴 때(러시아어 г/д/б 습관) 알려줍니다.",
+      artCardTitle: "입 모양 · 혀 위치 · 숨 세기",
+      chartCardTitle: "자음 발음 분포도 (숨 길이 × 목소리 높낮이)",
       listen: "▶ 듣기",
       animPlay: "▶ 움직임 보기",
-      phases: ["1. 폐쇄 (막기)", "2. 파열 · 숨 (터뜨리기)"],
-      gH1Title: "발성 긴장도 (H1 − H2)", gH1L: "죔소리 (경음)", gH1R: "숨소리 (평음)",
-      gAspTitle: "고주파 숨 세기 (기식성)", gAspL: "약함 (경음)", gAspR: "강함 (격음)",
-      threeRank: (v, p, h) => `3중 대립 상대 판정 → VOT ${v ? "○" : "×"} · 피치 ${p ? "○" : "×"} · 긴장도(H1-H2) ${h ? "○" : "×"}`,
-      calBtn: "기준 피치 맞추기 ('아~')",
+      phases: ["1. 막기", "2. 터뜨리기"],
+      gH1Title: "목 힘", gH1L: "단단하게 (까)", gH1R: "부드럽게 (가)",
+      gAspTitle: "숨 세기", gAspL: "약한 숨 (까)", gAspR: "센 숨 (카)",
+      threeRank: (v, p, h) => `3소리 비교 결과 → 숨 길이 ${v ? "○" : "×"} · 음높이 ${p ? "○" : "×"} · 목 힘 ${h ? "○" : "×"}`,
+      axisX: "숨 나오는 길이 (짧음 → 김)",
+      axisY: "목소리 높낮이 (낮음 → 높음)",
+      calBtn: "내 목소리 높이 맞추기 ('아~')",
       recOne: "● 선택 글자 말하기 (1.5초)",
       recThree: "● 3개 연속 비교 (가→까→카)",
       clear: "초기화",
-      modeSyl: "기본 음절 (가/까/카)",
+      modeSyl: "기본 글자 (가/까/카)",
       modeWord: "실전 단어 (공/꽁/콩)",
-      calAuto: "기준 F0: 자동",
-      calSet: (hz) => `기준 F0: ${Math.round(hz)} Hz`,
-      waveTitle: "파형 분석 (파열 · 기식 VOT · 모음)",
+      calAuto: "내 목소리 기준: 자동",
+      calSet: (hz) => `내 목소리 기준: ${Math.round(hz)} Hz`,
+      waveTitle: "목소리 파형 (숨 구간 · 모음 구간)",
       readyTitle: "마이크 버튼을 눌러 발음해 보세요",
-      readyBody: "팁: 먼저 '기준 피치 맞추기'로 내 목소리 높이를 맞추거나, '3개 연속 비교'를 누르면 남녀 목소리 차이 없이 자동으로 비교됩니다.",
+      readyBody: "팁: 먼저 '내 목소리 높이 맞추기'로 기준을 잡거나, '3개 연속 비교'를 누르면 남녀 목소리 차이 없이 자동으로 비교됩니다.",
       calPrompt: "편안한 목소리로 '아~~~' 하고 1.2초간 말해 주세요...",
       recOnePrompt: (s) => `지금 '${s}'를 또렷하게 말해 보세요...`,
       recThreePrompt: (a, b, c) => `짧게 쉬면서 순서대로 말하세요: '${a}' ... '${b}' ... '${c}' (4초)...`,
       noMic: "마이크 권한이 필요합니다. 브라우저에서 마이크를 허용해 주세요.",
       noSound: "소리가 너무 작게 녹음되었습니다. 마이크 가까이에서 다시 말해 보세요.",
-      threeFail: "3개 음절이 뚜렷하게 나뉘지 않았습니다. 각 글자 사이에 0.4초씩 쉬며 다시 말해 보세요.",
+      threeFail: "3개 글자가 뚜렷하게 나뉘지 않았습니다. 각 글자 사이에 0.4초씩 쉬며 다시 말해 보세요.",
       threeDone: "3개 모두 측정 완료! 분포도 위에 세 점이 삼각형으로 벌어졌는지 확인해 보세요.",
-      types: { lax: "평음 (예사소리)", tense: "경음 (된소리)", asp: "격음 (거센소리)" },
+      types: { lax: "예사소리 (가)", tense: "된소리 (까)", asp: "거센소리 (카)" },
       lbls: {
-        lips: "입술", alv: "윗잇몸(치조)", velum: "연구개", tongue: "혀", vocal: "성대", open: "입 벌림(개구도)",
-        sideView: "측면 단면도 (혀·조음점)", frontView: "정면 입 모양 (입술 변화)",
-        fShut: "두 입술이 꽉 닫힘 (폐쇄)", fRelease: "입술이 열리며 숨 터짐 (파열)",
-        fAlv: "혀끝이 윗니 뒤에 닿음", fPal: "치아 사이가 좁혀짐 (마찰)", fVel: "입 안쪽에서 혀 뒤가 올라감"
+        lips: "입술", alv: "윗잇몸", velum: "입천장 뒤", tongue: "혀", vocal: "목소리", open: "입 벌림",
+        sideView: "측면 단면도 (혀 위치)", frontView: "정면 입 모양 (입술 변화)",
+        fShut: "두 입술이 꽉 닫힘", fRelease: "입술이 열리며 숨 터짐",
+        fAlv: "혀끝이 윗니 뒤에 닿음", fPal: "치아 사이가 좁혀짐", fVel: "입 안쪽에서 혀 뒤가 올라감"
       },
-      cuePlace: "혀·입술 위치", cueAir: "숨(기식성 VOT)", cuePitch: "성대 · 음높이",
+      cuePlace: "혀·입술 위치", cueAir: "숨 세기", cuePitch: "목소리 높낮이",
       fb: {
         ok: "정확해요! 목표 구역 안에 아주 잘 들어왔습니다!",
-        preVoice: "유성음 [g/d/b] 주의! 터지기 전에 성대가 먼저 울렸어요. 목의 울림을 빼고 부드럽게 숨을 내보내세요.",
-        laxTooHigh: "음이 너무 높아서 격음처럼 들려요. 목소리를 편안하게 낮춰 보세요.",
-        laxTooShort: "숨(VOT)이 너무 짧아서 경음처럼 들려요. 힘을 빼고 숨을 조금 더 내보내며 음을 낮추세요.",
-        tenseTooLong: "숨이 너무 길어서 격음처럼 들려요. 숨을 꽉 참고 짧고 단단하게 터뜨리세요.",
-        tenseTooLow: "음이 너무 낮아요. 목에 살짝 힘을 주고 높은 음에서 시작해 보세요.",
-        aspTooShort: "거센 숨(기식성)이 부족해요! 입 앞의 종이가 날릴 정도로 숨을 강하게 내보내세요.",
-        aspTooLow: "음이 너무 낮아요. 높은 음에서 강한 숨과 함께 터뜨려 보세요."
+        preVoice: "말하기 전에 목이 먼저 울렸어요(러시아어 г/д/б 습관)! 목의 울림을 빼고 부드럽게 숨을 내보내세요.",
+        laxTooHigh: "목소리가 너무 높아서 '카'처럼 들려요. 목소리를 편안하게 낮춰 보세요.",
+        laxTooShort: "숨이 너무 짧아서 '까'처럼 들려요. 힘을 빼고 숨을 조금 더 내보내며 낮게 말하세요.",
+        tenseTooLong: "숨이 너무 길어서 '카'처럼 들려요. 숨을 꽉 참고 짧고 단단하게 터뜨리세요.",
+        tenseTooLow: "목소리가 너무 낮아요. 목에 살짝 힘을 주고 높은 음에서 시작해 보세요.",
+        aspTooShort: "숨이 부족해요! 입 앞의 종이가 날릴 정도로 숨을 강하게 내보내세요.",
+        aspTooLow: "목소리가 너무 낮아요. 높은 음에서 강한 숨과 함께 터뜨려 보세요."
       },
-      legend: { lax: "평음 (중간 VOT · 낮은 음)", tense: "경음 (짧은 VOT · 높은 음)", asp: "격음 (긴 VOT · 높은 음)", ruWarn: "러시아어 유성음 주의 [g/d/b]" }
+      legend: { lax: "가 (부드러운 숨 · 낮은 음)", tense: "까 (숨 거의 없음 · 높은 음)", asp: "카 (강한 숨 · 높은 음)", ruWarn: "목 먼저 울림 [g/d/b]" }
     }
   };
 
@@ -278,16 +286,16 @@
 
   const TYPE_CUES = {
     lax: {
-      air: { ru: "Умеренный мягкий выдох (VOT 45–80 мс)", uk: "Помірний м'який видих (VOT 45–80 мс)", en: "Moderate gentle breath (VOT 45–80 ms)", ko: "부드럽고 적당한 숨 (VOT 45~80ms)" },
-      pitch: { ru: "Связки расслаблены → НИЗКИЙ тон (-3 ~ -0.5 ст)", uk: "Зв'язки розслаблені → НИЗЬКИЙ тон (-3 ~ -0.5 ст)", en: "Vocal folds relaxed → LOW pitch (-3 to -0.5 st)", ko: "성대 이완 → 낮은 음높이 (-3 ~ -0.5 반음)" }
+      air: { ru: "Мягкий, спокойный выдох", uk: "М'який, спокійний видих", en: "Gentle, moderate puff of breath", ko: "힘을 빼고 부드럽게 숨 내보내기" },
+      pitch: { ru: "Расслабленное горло → НИЗКИЙ голос", uk: "Розслаблене горло → НИЗЬКИЙ голос", en: "Relaxed throat → LOW voice", ko: "목에 힘을 빼고 낮은 목소리로 시작" }
     },
     tense: {
-      air: { ru: "Почти без выдоха, резкий старт (VOT 8–25 мс)", uk: "Майже без видиху, різкий старт (VOT 8–25 мс)", en: "Almost no breath burst, crisp start (VOT 8–25 ms)", ko: "숨이 거의 없이 짧고 단단하게 터짐 (VOT 8~25ms)" },
-      pitch: { ru: "Горло напряжено → ВЫСОКИЙ тон (+1.5 ~ +5 ст)", uk: "Горло напружене → ВИСОКИЙ тон (+1.5 ~ +5 ст)", en: "Throat & vocal folds tense → HIGH pitch (+1.5 to +5 st)", ko: "성대·목구멍 긴장 → 높은 음높이 (+1.5 ~ +5 반음)" }
+      air: { ru: "Почти без воздуха, короткий и чёткий старт", uk: "Майже без повітря, короткий і чіткий старт", en: "Almost no breath, short crisp release", ko: "숨이 거의 없이 짧고 단단하게 터뜨리기" },
+      pitch: { ru: "Напряжённое горло → ВЫСОКИЙ голос", uk: "Напружене горло → ВИСОКИЙ голос", en: "Tight throat → HIGH voice", ko: "목에 힘을 주고 높은 목소리로 시작" }
     },
     asp: {
-      air: { ru: "Сильная струя воздуха (VOT 70–120 мс)", uk: "Сильний струмінь повітря (VOT 70–120 мс)", en: "Strong puff of air (VOT 70–120 ms)", ko: "종이가 흔들릴 정도의 강한 숨 (VOT 70~120ms)" },
-      pitch: { ru: "Широкое раскрытие связок → ВЫСОКИЙ тон (+1.5 ~ +5.5 ст)", uk: "Широке розкриття зв'язок → ВИСОКИЙ тон (+1.5 ~ +5.5 ст)", en: "Wide glottal opening → HIGH pitch (+1.5 to +5.5 st)", ko: "성대가 크게 열림 → 높은 음높이 (+1.5 ~ +5.5 반음)" }
+      air: { ru: "Сильный выдох (как будто задуваете свечу)", uk: "Сильний видих (ніби задуваєте свічку)", en: "Strong breath (like blowing out a candle)", ko: "입 앞 종이가 흔들릴 정도로 숨을 세게 내보내기" },
+      pitch: { ru: "Энергичный старт → ВЫСОКИЙ голос", uk: "Енергійний старт → ВИСОКИЙ голос", en: "Energetic release → HIGH voice", ko: "강한 숨과 함께 높은 목소리로 시작" }
     }
   };
 
@@ -517,8 +525,8 @@
     const frontCaption = isShut ? lb.fShut : isRelease ? lb.fRelease : (place === "alveolar" ? lb.fAlv : place === "palatal" ? lb.fPal : lb.fVel);
 
     const frontSvg = `
-      <svg class="tract-svg" viewBox="52 325 306 238" style="max-height:265px;" xmlns="http://www.w3.org/2000/svg">
-        <rect x="52" y="325" width="306" height="238" rx="14" fill="${bgCol}" />
+      <svg class="tract-svg" viewBox="52 322 306 244" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <rect x="52" y="322" width="306" height="244" rx="14" fill="${bgCol}" />
 
         <!-- Pixel-traced lower face from user sketch (cropped cleanly below eyes, unified side-view line style) -->
         <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -535,14 +543,14 @@
         ${mouthOverlay}
 
         <!-- Clear caption -->
-        <text x="205" y="551" text-anchor="middle" font-size="14" font-weight="800" fill="${isShut ? '#e5484d' : '#7c5cbf'}">${frontCaption}</text>
+        <text x="205" y="553" text-anchor="middle" font-size="14" font-weight="800" fill="${isShut ? '#e5484d' : '#7c5cbf'}">${frontCaption}</text>
       </svg>
     `;
 
     document.getElementById("tractWrap").innerHTML = `
       <div class="tract-pane">
         <div class="tract-pane-lbl">${lb.sideView}</div>
-        <svg class="tract-svg" viewBox="0 0 320 330" style="max-height:270px;" xmlns="http://www.w3.org/2000/svg">
+        <svg class="tract-svg" viewBox="0 10 320 315" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
           <rect x="0" y="0" width="320" height="330" rx="14" fill="${bgCol}" />
           <!-- Upper Face Profile -->
           <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -787,27 +795,27 @@
       ctx.fillText(curText(s), x, y + 4);
     });
 
-    // Axis ticks & labels
+    // Axis ticks & easy-to-read labels
     ctx.fillStyle = isDark ? "#c4bfd2" : "#524e5c";
     ctx.font = "600 11px Montserrat, sans-serif";
     ctx.textAlign = "center";
     for (let v = -20; v <= 120; v += 20) {
       ctx.fillText(`${v}ms`, xOf(v), H - pad.b + 18);
     }
-    ctx.font = "700 12px 'Noto Sans KR', sans-serif";
-    ctx.fillText("VOT (ms)  →", pad.l + pw / 2, H - 10);
+    ctx.font = "700 12px 'Noto Sans KR', Montserrat, sans-serif";
+    ctx.fillText(T().axisX, pad.l + pw / 2, H - 10);
 
     ctx.textAlign = "right";
     ctx.font = "600 11px Montserrat, sans-serif";
     for (let s = -6; s <= 6; s += 2) {
-      ctx.fillText(`${s > 0 ? "+" : ""}${s}st`, pad.l - 8, yOf(s) + 4);
+      ctx.fillText(`${s > 0 ? "+" : ""}${s}`, pad.l - 8, yOf(s) + 4);
     }
     ctx.save();
     ctx.translate(16, pad.t + ph / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.textAlign = "center";
-    ctx.font = "700 12px 'Noto Sans KR', sans-serif";
-    ctx.fillText("Pitch (ΔSemitone)  →", 0, 0);
+    ctx.font = "700 12px 'Noto Sans KR', Montserrat, sans-serif";
+    ctx.fillText(T().axisY, 0, 0);
     ctx.restore();
   }
 
@@ -1292,10 +1300,9 @@
         drawWave(res.wave);
         const fb = evaluateFeedback(syl.type, res.vot, st, res.h1h2, res.aspPct);
         setFeedback(fb.kind, `${curText(syl)} · ${fb.msg}`, "", [
-          `VOT: ${Math.round(res.vot)} ms`,
-          `ΔPitch: ${st >= 0 ? "+" : ""}${st.toFixed(1)} st`,
-          `H1-H2: ${res.h1h2 >= 0 ? "+" : ""}${res.h1h2.toFixed(1)} dB`,
-          `Breath: ${Math.round(res.aspPct)}%`
+          `${T().cueAir}: ${Math.round(res.vot)}ms`,
+          `${T().cuePitch}: ${st >= 0 ? "+" : ""}${st.toFixed(1)}`,
+          `${T().gAspTitle}: ${Math.round(res.aspPct)}%`
         ]);
       }
     } catch (_) {
