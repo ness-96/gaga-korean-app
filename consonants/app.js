@@ -458,24 +458,30 @@
     const mw = isNarrow ? 45 : (isShut ? 43 : (isRelease ? 44 : 43));
     const openH = isShut ? 0 : (isNarrow ? 11 : (isRelease ? 32 : 18));
 
+    const lipFillCol = isDark ? "rgba(235, 138, 152, 0.58)" : "rgba(238, 142, 156, 0.52)";
+    const cavFillCol = isDark ? "#0d0a12" : "#3a222b";
+
     let mouthOverlay = "";
     if (isShut) {
-      // Closed lips in our unified clean line-art style + red bilabial contact seal
+      // Clearly visible slim closed upper & lower lips + red pressed contact seal
       mouthOverlay = `
-        <path d="M ${mx - mw} ${my} C ${mx - 24} ${my - 1}, ${mx - 14} ${my - 7}, ${mx - 7} ${my - 5} Q ${mx} ${my - 2}, ${mx + 7} ${my - 5} C ${mx + 14} ${my - 7}, ${mx + 24} ${my - 1}, ${mx + mw} ${my} Q ${mx} ${my + 16}, ${mx - mw} ${my} Z" fill="rgba(232, 142, 154, 0.20)"/>
-        <path d="M ${mx - mw} ${my} C ${mx - 24} ${my + 1}, ${mx - 14} ${my - 4}, ${mx - 7} ${my - 2} Q ${mx} ${my + 1}, ${mx + 7} ${my - 2} C ${mx + 14} ${my - 4}, ${mx + 24} ${my + 1}, ${mx + mw} ${my}" fill="none" stroke="#e5484d" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M ${mx - 24} ${my + 16} Q ${mx} ${my + 22}, ${mx + 24} ${my + 16}" fill="none" stroke="${lineCol}" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        <!-- Upper lip (slim, closed) -->
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${my - 6}, ${mx - 13} ${my - 11}, ${mx - 6} ${my - 9} Q ${mx} ${my - 6}, ${mx + 6} ${my - 9} C ${mx + 13} ${my - 11}, ${mx + 24} ${my - 6}, ${mx + mw} ${my} Q ${mx} ${my + 2}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Lower lip (slim, closed) -->
+        <path d="M ${mx - mw} ${my} Q ${mx} ${my + 2}, ${mx + mw} ${my} C ${mx + 26} ${my + 13}, ${mx + 12} ${my + 15}, ${mx} ${my + 15} C ${mx - 12} ${my + 15}, ${mx - 26} ${my + 13}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Pressed bilabial contact seal -->
+        <path d="M ${mx - mw + 2} ${my} Q ${mx} ${my + 2}, ${mx + mw - 2} ${my}" fill="none" stroke="#e5484d" stroke-width="3.2" stroke-linecap="round"/>
       `;
     } else {
       const topY = my - openH * 0.42;
       const botY = my + openH * 0.58;
       const toothH = Math.min(11, Math.max(5, openH * 0.36));
-      const cavPath = `M ${mx - mw + 3} ${my} Q ${mx} ${topY - 2}, ${mx + mw - 3} ${my} Q ${mx} ${botY + 2}, ${mx - mw + 3} ${my} Z`;
+      const cavPath = `M ${mx - mw + 3} ${my} Q ${mx} ${topY - 1}, ${mx + mw - 3} ${my} Q ${mx} ${botY + 1}, ${mx - mw + 3} ${my} Z`;
 
       let clippedInterior = "";
       if (place === "alveolar" && ph === 0) {
         clippedInterior = `
-          <path d="M ${mx - 28} ${botY + 4} C ${mx - 20} ${topY + 8}, ${mx + 20} ${topY + 8}, ${mx + 28} ${botY + 4} Z" fill="#ef8a94"/>
+          <path d="M ${mx - 28} ${botY + 4} C ${mx - 20} ${topY + 8}, ${mx + 20} ${topY + 8}, ${mx + 28} ${botY + 4} Z" fill="#f08f9b"/>
           <path d="M ${mx - 16} ${topY + 10} Q ${mx} ${topY + 6}, ${mx + 16} ${topY + 10}" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linecap="round"/>
         `;
       } else if (place === "velar" && ph === 0) {
@@ -484,11 +490,11 @@
         `;
       } else if (place === "palatal" && ph === 0) {
         clippedInterior = `
-          <path d="M ${mx - 25} ${botY + 2} Q ${mx} ${topY + 6.5}, ${mx + 25} ${botY + 2} Z" fill="#ef8a94"/>
+          <path d="M ${mx - 25} ${botY + 2} Q ${mx} ${topY + 6.5}, ${mx + 25} ${botY + 2} Z" fill="#f08f9b"/>
         `;
       } else {
         clippedInterior = `
-          <path d="M ${mx - 28} ${botY + 4} C ${mx - 18} ${botY - 12}, ${mx + 18} ${botY - 12}, ${mx + 28} ${botY + 4} Z" fill="#ef8a94"/>
+          <path d="M ${mx - 28} ${botY + 4} C ${mx - 18} ${botY - 11}, ${mx + 18} ${botY - 11}, ${mx + 28} ${botY + 4} Z" fill="#f08f9b"/>
         `;
       }
 
@@ -498,17 +504,16 @@
             <path d="${cavPath}"/>
           </clipPath>
         </defs>
-        <!-- Soft lip tint -->
-        <path d="M ${mx - mw} ${my} C ${mx - 24} ${topY - 5}, ${mx - 10} ${topY - 9}, ${mx} ${topY - 5} C ${mx + 10} ${topY - 9}, ${mx + 24} ${topY - 5}, ${mx + mw} ${my} C ${mx + 26} ${botY + 11}, ${mx - 26} ${botY + 11}, ${mx - mw} ${my} Z" fill="rgba(232, 142, 154, 0.20)"/>
         <!-- Dark oral cavity + strictly clipped tongue & upper teeth -->
-        <path d="${cavPath}" fill="#3f252e"/>
+        <path d="${cavPath}" fill="${cavFillCol}"/>
         <g clip-path="url(#mouthClip)">
           ${clippedInterior}
           <rect x="${mx - 31}" y="${topY - 2}" width="62" height="${toothH + 2}" rx="3" fill="#ffffff"/>
         </g>
-        <!-- Unified charcoal/light-mode lip lines matching side cross-section -->
-        <path d="M ${mx - mw} ${my} C ${mx - 22} ${topY - 1}, ${mx - 10} ${topY - 4.5}, ${mx} ${topY - 1.5} C ${mx + 10} ${topY - 4.5}, ${mx + 22} ${topY - 1}, ${mx + mw} ${my}" fill="none" stroke="${lineCol}" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M ${mx - 24} ${botY + 9} Q ${mx} ${botY + 15}, ${mx + 24} ${botY + 9}" fill="none" stroke="${lineCol}" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+        <!-- Clearly visible slim Upper Lip -->
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${topY - 6}, ${mx - 13} ${topY - 11}, ${mx - 6} ${topY - 9} Q ${mx} ${topY - 6}, ${mx + 6} ${topY - 9} C ${mx + 13} ${topY - 11}, ${mx + 24} ${topY - 6}, ${mx + mw} ${my} Q ${mx} ${topY - 1}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Clearly visible slim Lower Lip -->
+        <path d="M ${mx - mw} ${my} Q ${mx} ${botY + 1}, ${mx + mw} ${my} C ${mx + 26} ${botY + 13}, ${mx + 12} ${botY + 15}, ${mx} ${botY + 15} C ${mx - 12} ${botY + 15}, ${mx - 26} ${botY + 13}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
       `;
     }
 
