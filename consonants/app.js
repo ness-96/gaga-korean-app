@@ -450,79 +450,90 @@
     const vfColor = type === "lax" ? "#248a63" : (type === "tense" ? "#d97706" : "#7c5cbf");
     const vfText = type === "lax" ? "LOW" : (type === "tense" ? "TENSE · HIGH" : "OPEN · HIGH");
 
-    // ==================== FRONT VIEW USING CLEANED PORTRAIT (face_front_base.png) ====================
+    // ==================== FRONT VIEW: PIXEL-TRACED FROM SKETCH (BELOW NOSE ONLY, UNIFIED LINE STYLE) ====================
     const isShut = (place === "bilabial" && ph === 0);
     const isNarrow = (place === "palatal" && ph === 0);
     const isRelease = (ph === 1);
-    const ink = "#8b544c"; // matches exact warm-brown line color of face_front_base.png
-    const mx = 205, my = 408; // exact measured mouth center in 404x547 portrait
-    const mw = isNarrow ? 46 : (isRelease ? 45 : 43);
-    const openH = isShut ? 0 : (isNarrow ? 12 : (isRelease ? 34 : 20));
+    const mx = 205, my = 404; // exact mouth center from traced portrait
+    const mw = isNarrow ? 45 : (isShut ? 43 : (isRelease ? 44 : 43));
+    const openH = isShut ? 0 : (isNarrow ? 11 : (isRelease ? 32 : 18));
 
     let mouthOverlay = "";
     if (isShut) {
-      // Keep the portrait's exact closed lips and highlight the pressed seal cleanly
+      // Closed lips in our unified clean line-art style + red bilabial contact seal
       mouthOverlay = `
-        <path d="M ${mx - 42} 404 C ${mx - 24} 404, ${mx - 14} 399, ${mx - 7} 401 Q ${mx} 404, ${mx + 7} 401 C ${mx + 14} 399, ${mx + 24} 404, ${mx + 42} 404" fill="none" stroke="#e5484d" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${my - 1}, ${mx - 14} ${my - 7}, ${mx - 7} ${my - 5} Q ${mx} ${my - 2}, ${mx + 7} ${my - 5} C ${mx + 14} ${my - 7}, ${mx + 24} ${my - 1}, ${mx + mw} ${my} Q ${mx} ${my + 16}, ${mx - mw} ${my} Z" fill="rgba(232, 142, 154, 0.20)"/>
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${my + 1}, ${mx - 14} ${my - 4}, ${mx - 7} ${my - 2} Q ${mx} ${my + 1}, ${mx + 7} ${my - 2} C ${mx + 14} ${my - 4}, ${mx + 24} ${my + 1}, ${mx + mw} ${my}" fill="none" stroke="#e5484d" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M ${mx - 24} ${my + 16} Q ${mx} ${my + 22}, ${mx + 24} ${my + 16}" fill="none" stroke="${lineCol}" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
       `;
     } else {
       const topY = my - openH * 0.42;
       const botY = my + openH * 0.58;
-      const toothH = Math.min(12, Math.max(5.5, openH * 0.36));
+      const toothH = Math.min(11, Math.max(5, openH * 0.36));
       const cavPath = `M ${mx - mw + 3} ${my} Q ${mx} ${topY - 2}, ${mx + mw - 3} ${my} Q ${mx} ${botY + 2}, ${mx - mw + 3} ${my} Z`;
 
       let clippedInterior = "";
       if (place === "alveolar" && ph === 0) {
-        // Tongue tip visibly pressing right behind upper teeth (clipped strictly inside mouth!)
         clippedInterior = `
           <path d="M ${mx - 28} ${botY + 4} C ${mx - 20} ${topY + 8}, ${mx + 20} ${topY + 8}, ${mx + 28} ${botY + 4} Z" fill="#ef8a94"/>
           <path d="M ${mx - 16} ${topY + 10} Q ${mx} ${topY + 6}, ${mx + 16} ${topY + 10}" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linecap="round"/>
         `;
       } else if (place === "velar" && ph === 0) {
         clippedInterior = `
-          <ellipse cx="${mx}" cy="${my + 3}" rx="24" ry="${Math.max(6, openH * 0.35)}" fill="#d97580"/>
+          <ellipse cx="${mx}" cy="${my + 3}" rx="23" ry="${Math.max(5.5, openH * 0.35)}" fill="#d97580"/>
         `;
       } else if (place === "palatal" && ph === 0) {
         clippedInterior = `
-          <path d="M ${mx - 26} ${botY + 2} Q ${mx} ${topY + 7}, ${mx + 26} ${botY + 2} Z" fill="#ef8a94"/>
+          <path d="M ${mx - 25} ${botY + 2} Q ${mx} ${topY + 6.5}, ${mx + 25} ${botY + 2} Z" fill="#ef8a94"/>
         `;
       } else {
-        // Open release: tongue rests cleanly inside bottom of mouth cavity
         clippedInterior = `
           <path d="M ${mx - 28} ${botY + 4} C ${mx - 18} ${botY - 12}, ${mx + 18} ${botY - 12}, ${mx + 28} ${botY + 4} Z" fill="#ef8a94"/>
         `;
       }
 
       mouthOverlay = `
-        <!-- Clean white mask covering only the static closed mouth -->
-        <ellipse cx="${mx}" cy="414" rx="54" ry="26" fill="#ffffff"/>
         <defs>
           <clipPath id="mouthClip">
             <path d="${cavPath}"/>
           </clipPath>
         </defs>
         <!-- Soft lip tint -->
-        <path d="M ${mx - mw} ${my} C ${mx - 24} ${topY - 6}, ${mx - 10} ${topY - 10}, ${mx} ${topY - 6} C ${mx + 10} ${topY - 10}, ${mx + 24} ${topY - 6}, ${mx + mw} ${my} C ${mx + 26} ${botY + 11}, ${mx - 26} ${botY + 11}, ${mx - mw} ${my} Z" fill="rgba(232, 142, 154, 0.22)"/>
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${topY - 5}, ${mx - 10} ${topY - 9}, ${mx} ${topY - 5} C ${mx + 10} ${topY - 9}, ${mx + 24} ${topY - 5}, ${mx + mw} ${my} C ${mx + 26} ${botY + 11}, ${mx - 26} ${botY + 11}, ${mx - mw} ${my} Z" fill="rgba(232, 142, 154, 0.20)"/>
         <!-- Dark oral cavity + strictly clipped tongue & upper teeth -->
         <path d="${cavPath}" fill="#3f252e"/>
         <g clip-path="url(#mouthClip)">
           ${clippedInterior}
-          <rect x="${mx - 32}" y="${topY - 2}" width="64" height="${toothH + 2}" rx="3" fill="#ffffff"/>
+          <rect x="${mx - 31}" y="${topY - 2}" width="62" height="${toothH + 2}" rx="3" fill="#ffffff"/>
         </g>
-        <!-- Crisp warm-brown lip lines matching the portrait -->
-        <path d="M ${mx - mw} ${my} C ${mx - 22} ${topY - 1}, ${mx - 10} ${topY - 5}, ${mx} ${topY - 2} C ${mx + 10} ${topY - 5}, ${mx + 22} ${topY - 1}, ${mx + mw} ${my}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M ${mx - 24} ${botY + 9} Q ${mx} ${botY + 15}, ${mx + 24} ${botY + 9}" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+        <!-- Unified charcoal/light-mode lip lines matching side cross-section -->
+        <path d="M ${mx - mw} ${my} C ${mx - 22} ${topY - 1}, ${mx - 10} ${topY - 4.5}, ${mx} ${topY - 1.5} C ${mx + 10} ${topY - 4.5}, ${mx + 22} ${topY - 1}, ${mx + mw} ${my}" fill="none" stroke="${lineCol}" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M ${mx - 24} ${botY + 9} Q ${mx} ${botY + 15}, ${mx + 24} ${botY + 9}" fill="none" stroke="${lineCol}" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
       `;
     }
 
     const frontCaption = isShut ? lb.fShut : isRelease ? lb.fRelease : (place === "alveolar" ? lb.fAlv : place === "palatal" ? lb.fPal : lb.fVel);
 
     const frontSvg = `
-      <svg class="tract-svg" viewBox="0 0 404 585" style="max-height:272px;border-radius:12px;" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="404" height="585" rx="18" fill="#ffffff" />
-        <image href="face_front_base.png" x="0" y="0" width="404" height="547" />
+      <svg class="tract-svg" viewBox="52 325 306 238" style="max-height:265px;" xmlns="http://www.w3.org/2000/svg">
+        <rect x="52" y="325" width="306" height="238" rx="14" fill="${bgCol}" />
+
+        <!-- Pixel-traced lower face from user sketch (cropped cleanly below eyes, unified side-view line style) -->
+        <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Cheek -> Jawline -> Chin (exact traced contour from face_front_base.png) -->
+          <path d="M 74 335 C 78 355, 84 378, 95 395 C 102 405, 114 416, 130 430 C 147 445, 166 460, 186 471 C 197 477, 213 477, 224 471 C 244 460, 263 445, 280 430 C 296 416, 308 405, 315 395 C 326 378, 332 355, 336 335"/>
+          <!-- Slender Neck (exact traced contour) -->
+          <path d="M 114 418 C 116 446, 114 478, 106 502 C 102 513, 98 520, 94 526" stroke-width="2.8"/>
+          <path d="M 296 418 C 294 446, 296 478, 304 502 C 308 513, 312 520, 316 526" stroke-width="2.8"/>
+          <!-- Delicate Nostrils (exact traced position) -->
+          <path d="M 192 360 Q 197 357, 201 362" stroke-width="2.8"/>
+          <path d="M 218 360 Q 213 357, 209 362" stroke-width="2.8"/>
+        </g>
+
         ${mouthOverlay}
-        <text x="202" y="572" text-anchor="middle" font-size="18.5" font-weight="800" fill="${isShut ? '#e5484d' : '#6c47ff'}">${frontCaption}</text>
+
+        <!-- Clear caption -->
+        <text x="205" y="551" text-anchor="middle" font-size="14" font-weight="800" fill="${isShut ? '#e5484d' : '#7c5cbf'}">${frontCaption}</text>
       </svg>
     `;
 
