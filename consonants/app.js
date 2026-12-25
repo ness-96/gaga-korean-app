@@ -1,0 +1,1087 @@
+(function () {
+  "use strict";
+
+  const STORE_KEY = "gaga_korean_app_v1";
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch (_) {}
+
+  const I18N = {
+    ru: {
+      pageTitle: "Тренировка смычных (VOT · Тон)",
+      introTitle: "Тройной контраст корейских смычных (VOT · Тон · Артикуляция)",
+      introDesc: "Корейские смычные (가/까/카) различаются двумя параметрами: длительностью придыхания после взрыва (VOT, по горизонтали) и высотой тона гласного (F0, по вертикали). Красная зона слева внизу предупреждает о русской звонкости [g/d/b].",
+      artCardTitle: "Положение языка, губ и поток воздуха",
+      chartCardTitle: "Карта смычных (VOT × Относительный тон)",
+      listen: "▶ Слушать",
+      animPlay: "▶ Показать движение",
+      phases: ["1. Смычка (закрыть)", "2. Взрыв и воздух", "3. Открытие (ㅏ)"],
+      calBtn: "Калибровка тона ('아~')",
+      recOne: "● Сказать слог (1.5с)",
+      recThree: "● 3 подряд (가→까→카)",
+      clear: "Сбросить",
+      modeSyl: "Слоги (가/까/카)",
+      modeWord: "Слова (공/꽁/콩)",
+      calAuto: "База F0: авто",
+      calSet: (hz) => `База F0: ${Math.round(hz)} Гц`,
+      waveTitle: "Волновая форма (Взрыв · VOT · Гласный)",
+      readyTitle: "Нажмите кнопку микрофона и произнесите слог",
+      readyBody: "Совет: для лучшей точности сначала нажмите «Калибровка тона» (скажите «아~» 1 секунду) или выберите «3 подряд».",
+      calPrompt: "Скажите ровно «아~~~» в течение 1.2 секунды...",
+      recOnePrompt: (s) => `Чётко произнесите «${s}»...`,
+      recThreePrompt: (a, b, c) => `Произнесите с паузами: «${a}» ... «${b}» ... «${c}» (4 сек)...`,
+      noMic: "Нет доступа к микрофону. Разрешите микрофон в браузере.",
+      noSound: "Звук слишком тихий. Поднесите микрофон ближе и повторите.",
+      threeFail: "Не удалось выделить 3 отдельных слога. Делайте короткую паузу (0.4с) между слогами.",
+      threeDone: "Все 3 слога измерены! Посмотрите, как 3 точки образуют треугольник на карте.",
+      types: { lax: "Простой (평음)", tense: "Напряжённый (경음)", asp: "Придыхательный (격음)" },
+      lbls: { lips: "Губы", alv: "Альвеолы", velum: "Мягк. нёбо", tongue: "Язык", vocal: "Связки", open: "Открытие рта" },
+      cuePlace: "Язык / губы", cueAir: "Воздух (VOT)", cuePitch: "Связки и тон",
+      fb: {
+        ok: "Отлично! Попадание в целевую зону!",
+        preVoice: "Внимание: русская звонкость [g/d/b]! Связки зазвучали до взрыва — расслабьте горло и выпустите чуть больше воздуха.",
+        laxTooHigh: "Тон слишком высокий — звучит как придыхательный! Опустите голос ниже.",
+        laxTooShort: "Слишком короткий VOT — звучит как напряжённый! Добавьте мягкий выдох и опустите тон.",
+        tenseTooLong: "Слишком много воздуха (длинный VOT) — звучит как придыхательный! Задержите дыхание и взрывайте резко.",
+        tenseTooLow: "Тон слишком низкий — напрягите горло и поднимите тон выше.",
+        aspTooShort: "Недостаточно придыхания! Выпустите сильную струю воздуха (как будто задуваете свечу).",
+        aspTooLow: "Тон слишком низкий — произнесите выше и энергичнее."
+      },
+      legend: { lax: "평음 (средн. VOT · низк. тон)", tense: "경음 (коротк. VOT · высок. тон)", asp: "격음 (длин. VOT · высок. тон)", ruWarn: "Зона русской звонкости [g/d/b]" }
+    },
+    uk: {
+      pageTitle: "Тренування проривних (VOT · Тон)",
+      introTitle: "Потрійний контраст корейських проривних (VOT · Тон · Артикуляція)",
+      introDesc: "Корейські проривні (가/까/카) розрізняються двома ознаками: тривалістю придиху після вибуху (VOT, горизонталь) і висотою тону голосного (F0, вертикаль). Червона зона ліворуч внизу попереджає про дзвінку вимову [g/d/b].",
+      artCardTitle: "Положення язика, губ і потік повітря",
+      chartCardTitle: "Карта проривних (VOT × Відносний тон)",
+      listen: "▶ Слухати",
+      animPlay: "▶ Показати рух",
+      phases: ["1. Змичка (закрити)", "2. Вибух і повітря", "3. Відкриття (ㅏ)"],
+      calBtn: "Калібрування тону ('아~')",
+      recOne: "● Сказати склад (1.5с)",
+      recThree: "● 3 поспіль (가→까→카)",
+      clear: "Скинути",
+      modeSyl: "Склади (가/까/카)",
+      modeWord: "Слова (공/꽁/콩)",
+      calAuto: "База F0: авто",
+      calSet: (hz) => `База F0: ${Math.round(hz)} Гц`,
+      waveTitle: "Хвильова форма (Вибух · VOT · Голосний)",
+      readyTitle: "Натисніть кнопку мікрофона та вимовте склад",
+      readyBody: "Порада: спочатку натисніть «Калібрування тону» (вимовте «아~» 1 секунду) або оберіть «3 поспіль».",
+      calPrompt: "Вимовте рівно «아~~~» протягом 1.2 секунди...",
+      recOnePrompt: (s) => `Чітко вимовте «${s}»...`,
+      recThreePrompt: (a, b, c) => `Вимовте з паузами: «${a}» ... «${b}» ... «${c}» (4 сек)...`,
+      noMic: "Немає доступу до мікрофона. Дозвольте мікрофон у браузері.",
+      noSound: "Звук занадто тихий. Піднесіть мікрофон ближче і повторіть.",
+      threeFail: "Не вдалося виділити 3 окремі склади. Робіть коротку паузу (0.4с) між складами.",
+      threeDone: "Усі 3 склади виміряно! Подивіться, як 3 точки утворюють трикутник на карті.",
+      types: { lax: "Простий (평음)", tense: "Напружений (경음)", asp: "Придиховий (격음)" },
+      lbls: { lips: "Губи", alv: "Альвеоли", velum: "М'яке піднебіння", tongue: "Язик", vocal: "Зв'язки", open: "Відкриття рота" },
+      cuePlace: "Язик / губи", cueAir: "Повітря (VOT)", cuePitch: "Зв'язки і тон",
+      fb: {
+        ok: "Чудово! Влучення в цільову зону!",
+        preVoice: "Увага: дзвінка вимова [g/d/b]! Зв'язки зазвучали до вибуху — розслабте горло й випустіть більше повітря.",
+        laxTooHigh: "Тон занадто високий — звучить як придиховий! Опустіть голос нижче.",
+        laxTooShort: "Занадто короткий VOT — звучить як напружений! Додайте м'який видих і опустіть тон.",
+        tenseTooLong: "Забагато повітря (довгий VOT) — звучить як придиховий! Затримайте дихання й вибухайте коротко.",
+        tenseTooLow: "Тон занадто низький — напружте горло й підніміть тон вище.",
+        aspTooShort: "Недостатньо придиху! Випустіть сильний струмінь повітря.",
+        aspTooLow: "Тон занадто низький — вимовте вище й енергійніше."
+      },
+      legend: { lax: "평음 (серед. VOT · низьк. тон)", tense: "경음 (коротк. VOT · вис. тон)", asp: "격음 (довг. VOT · вис. тон)", ruWarn: "Зона дзвінкої вимови [g/d/b]" }
+    },
+    en: {
+      pageTitle: "Plosive Consonant Lab (VOT · Pitch)",
+      introTitle: "Korean 3-Way Plosive Contrast (VOT · Pitch · Articulation)",
+      introDesc: "Korean stops (가/까/카) are distinguished by two cues: breath burst duration after release (VOT, horizontal) and vowel pitch (F0, vertical). The red zone on the bottom-left flags voiced [g/d/b] transfer.",
+      artCardTitle: "Mouth Opening, Tongue Position & Airflow",
+      chartCardTitle: "Plosive Distribution Map (VOT × Relative Pitch)",
+      listen: "▶ Listen",
+      animPlay: "▶ Play Motion",
+      phases: ["1. Closure", "2. Burst & Air", "3. Open Vowel (ㅏ)"],
+      calBtn: "Calibrate Pitch ('아~')",
+      recOne: "● Speak Syllable (1.5s)",
+      recThree: "● Compare 3 in a Row",
+      clear: "Clear",
+      modeSyl: "Syllables (가/까/카)",
+      modeWord: "Words (공/꽁/콩)",
+      calAuto: "Baseline F0: Auto",
+      calSet: (hz) => `Baseline F0: ${Math.round(hz)} Hz`,
+      waveTitle: "Waveform (Burst · VOT · Vowel)",
+      readyTitle: "Press the mic button and speak clearly",
+      readyBody: "Tip: Calibrate your personal pitch first ('아~' for 1 sec) or use 'Compare 3 in a Row' for automatic pitch scaling.",
+      calPrompt: "Say a steady '아~~~' for 1.2 seconds...",
+      recOnePrompt: (s) => `Clearly pronounce '${s}'...`,
+      recThreePrompt: (a, b, c) => `Speak with short pauses: '${a}' ... '${b}' ... '${c}' (4s)...`,
+      noMic: "Microphone access denied. Please allow mic permission in your browser.",
+      noSound: "Audio was too quiet. Move closer to the mic and try again.",
+      threeFail: "Could not detect 3 separate syllables. Leave a brief 0.4s pause between each syllable.",
+      threeDone: "All 3 syllables measured! Check how the 3 dots separate into a triangle.",
+      types: { lax: "Lax (평음)", tense: "Tense (경음)", asp: "Aspirated (격음)" },
+      lbls: { lips: "Lips", alv: "Alveolar Ridge", velum: "Soft Palate", tongue: "Tongue", vocal: "Vocal Folds", open: "Jaw Opening" },
+      cuePlace: "Tongue / Lips", cueAir: "Airflow (VOT)", cuePitch: "Vocal Folds & Pitch",
+      fb: {
+        ok: "Great! Right inside the target zone!",
+        preVoice: "Voiced [g/d/b] detected! Your vocal folds vibrated before release — relax your throat and add a soft puff of air.",
+        laxTooHigh: "Pitch is too high — it sounds aspirated! Lower your voice pitch for lax stops.",
+        laxTooShort: "VOT is too short — it sounds tense! Release a gentler breath and lower your pitch.",
+        tenseTooLong: "Too much air (long VOT) — it sounds aspirated! Hold breath tightly and release sharply.",
+        tenseTooLow: "Pitch is too low — tense your throat slightly and start on a higher pitch.",
+        aspTooShort: "Not enough aspiration! Release a strong burst of air right after opening.",
+        aspTooLow: "Pitch is too low — start higher with a crisp burst of air."
+      },
+      legend: { lax: "Lax (mid VOT · low pitch)", tense: "Tense (short VOT · high pitch)", asp: "Aspirated (long VOT · high pitch)", ruWarn: "Voiced [g/d/b] transfer zone" }
+    },
+    ko: {
+      pageTitle: "파열음 발음 연습 (VOT · 피치)",
+      introTitle: "한국어 파열음 3중 대립 연습 (기식성 VOT · 피치 · 입 모양)",
+      introDesc: "한국어 파열음(가/까/카)은 파열 후 숨이 나오는 시간(VOT, 가로축)과 뒤 모음의 음높이(상대 피치, 세로축) 두 가지로 구별됩니다. 왼쪽 아래 빨간 구역은 러시아어식 유성음 [g/d/b] 습관이 나올 때 경고로 표시됩니다.",
+      artCardTitle: "입 모양 개구도 · 혀 위치 · 숨 세기",
+      chartCardTitle: "파열음 발음 분포도 (VOT × 상대 피치)",
+      listen: "▶ 듣기",
+      animPlay: "▶ 움직임 보기",
+      phases: ["1. 폐쇄 (막기)", "2. 파열 · 기식", "3. 모음 개구 (ㅏ)"],
+      calBtn: "기준 피치 맞추기 ('아~')",
+      recOne: "● 선택 글자 말하기 (1.5초)",
+      recThree: "● 3개 연속 비교 (가→까→카)",
+      clear: "초기화",
+      modeSyl: "기본 음절 (가/까/카)",
+      modeWord: "실전 단어 (공/꽁/콩)",
+      calAuto: "기준 F0: 자동",
+      calSet: (hz) => `기준 F0: ${Math.round(hz)} Hz`,
+      waveTitle: "파형 분석 (파열 · 기식 VOT · 모음)",
+      readyTitle: "마이크 버튼을 눌러 발음해 보세요",
+      readyBody: "팁: 먼저 '기준 피치 맞추기'로 내 목소리 높이를 맞추거나, '3개 연속 비교'를 누르면 남녀 목소리 차이 없이 자동으로 비교됩니다.",
+      calPrompt: "편안한 목소리로 '아~~~' 하고 1.2초간 말해 주세요...",
+      recOnePrompt: (s) => `지금 '${s}'를 또렷하게 말해 보세요...`,
+      recThreePrompt: (a, b, c) => `짧게 쉬면서 순서대로 말하세요: '${a}' ... '${b}' ... '${c}' (4초)...`,
+      noMic: "마이크 권한이 필요합니다. 브라우저에서 마이크를 허용해 주세요.",
+      noSound: "소리가 너무 작게 녹음되었습니다. 마이크 가까이에서 다시 말해 보세요.",
+      threeFail: "3개 음절이 뚜렷하게 나뉘지 않았습니다. 각 글자 사이에 0.4초씩 쉬며 다시 말해 보세요.",
+      threeDone: "3개 모두 측정 완료! 분포도 위에 세 점이 삼각형으로 벌어졌는지 확인해 보세요.",
+      types: { lax: "평음 (예사소리)", tense: "경음 (된소리)", asp: "격음 (거센소리)" },
+      lbls: { lips: "입술", alv: "윗잇몸(치조)", velum: "연구개", tongue: "혀", vocal: "성대", open: "입 벌림(개구도)" },
+      cuePlace: "혀·입술 위치", cueAir: "숨(기식성 VOT)", cuePitch: "성대 · 음높이",
+      fb: {
+        ok: "정확해요! 목표 구역 안에 아주 잘 들어왔습니다!",
+        preVoice: "유성음 [g/d/b] 주의! 터지기 전에 성대가 먼저 울렸어요. 목의 울림을 빼고 부드럽게 숨을 내보내세요.",
+        laxTooHigh: "음이 너무 높아서 격음처럼 들려요. 목소리를 편안하게 낮춰 보세요.",
+        laxTooShort: "숨(VOT)이 너무 짧아서 경음처럼 들려요. 힘을 빼고 숨을 조금 더 내보내며 음을 낮추세요.",
+        tenseTooLong: "숨이 너무 길어서 격음처럼 들려요. 숨을 꽉 참고 짧고 단단하게 터뜨리세요.",
+        tenseTooLow: "음이 너무 낮아요. 목에 살짝 힘을 주고 높은 음에서 시작해 보세요.",
+        aspTooShort: "거센 숨(기식성)이 부족해요! 입 앞의 종이가 날릴 정도로 숨을 강하게 내보내세요.",
+        aspTooLow: "음이 너무 낮아요. 높은 음에서 강한 숨과 함께 터뜨려 보세요."
+      },
+      legend: { lax: "평음 (중간 VOT · 낮은 음)", tense: "경음 (짧은 VOT · 높은 음)", asp: "격음 (긴 VOT · 높은 음)", ruWarn: "러시아어 유성음 주의 [g/d/b]" }
+    }
+  };
+
+  const SERIES = [
+    {
+      id: "velar",
+      label: "ㄱ · ㄲ · ㅋ",
+      place: "velar",
+      syls: [
+        { type: "lax", ch: "가", ipa: "[ka]", word: "공", wordIpa: "[koŋ]" },
+        { type: "tense", ch: "까", ipa: "[k͈a]", word: "꽁", wordIpa: "[k͈oŋ]" },
+        { type: "asp", ch: "카", ipa: "[kʰa]", word: "콩", wordIpa: "[kʰoŋ]" }
+      ],
+      placeDesc: {
+        ru: "Задняя часть языка поднимается и плотно касается мягкого нёба (연구개).",
+        uk: "Задня частина язика піднімається й щільно торкається м'якого піднебіння (연구개).",
+        en: "The back of the tongue rises to press tightly against the soft palate (velum).",
+        ko: "혀의 뒤쪽(후설)을 들어 올려 입천장 뒤쪽(연구개)에 붙였다가 뗍니다."
+      }
+    },
+    {
+      id: "alveolar",
+      label: "ㄷ · ㄸ · ㅌ",
+      place: "alveolar",
+      syls: [
+        { type: "lax", ch: "다", ipa: "[ta]", word: "달", wordIpa: "[tal]" },
+        { type: "tense", ch: "따", ipa: "[t͈a]", word: "딸", wordIpa: "[t͈al]" },
+        { type: "asp", ch: "타", ipa: "[tʰa]", word: "탈", wordIpa: "[tʰal]" }
+      ],
+      placeDesc: {
+        ru: "Кончик языка прижимается к альвеолам (бугорку сразу за верхними зубами).",
+        uk: "Кінчик язика притискається до альвеол (горбка одразу за верхніми зубами).",
+        en: "The tongue tip presses firmly against the alveolar ridge right behind the upper teeth.",
+        ko: "혀끝을 윗니 바로 뒤 잇몸(치조)에 대고 막았다가 떼며 소리를 냅니다."
+      }
+    },
+    {
+      id: "bilabial",
+      label: "ㅂ · ㅃ · ㅍ",
+      place: "bilabial",
+      syls: [
+        { type: "lax", ch: "바", ipa: "[pa]", word: "불", wordIpa: "[pul]" },
+        { type: "tense", ch: "빠", ipa: "[p͈a]", word: "뿔", wordIpa: "[p͈ul]" },
+        { type: "asp", ch: "파", ipa: "[pʰa]", word: "풀", wordIpa: "[pʰul]" }
+      ],
+      placeDesc: {
+        ru: "Обе губы плотно смыкаются, полностью перекрывая воздух, затем раскрываются.",
+        uk: "Обидві губи щільно змикаються, повністю перекриваючи повітря, потім розкриваються.",
+        en: "Both lips press tightly shut to block airflow, then burst open into the vowel.",
+        ko: "위·아래 두 입술을 완전히 닫아 공기를 막았다가 터뜨리며 입을 벌립니다."
+      }
+    }
+  ];
+
+  const TYPE_CUES = {
+    lax: {
+      air: { ru: "Умеренный мягкий выдох (VOT 45–80 мс)", uk: "Помірний м'який видих (VOT 45–80 мс)", en: "Moderate gentle breath (VOT 45–80 ms)", ko: "부드럽고 적당한 숨 (VOT 45~80ms)" },
+      pitch: { ru: "Связки расслаблены → НИЗКИЙ тон (-3 ~ -0.5 ст)", uk: "Зв'язки розслаблені → НИЗЬКИЙ тон (-3 ~ -0.5 ст)", en: "Vocal folds relaxed → LOW pitch (-3 to -0.5 st)", ko: "성대 이완 → 낮은 음높이 (-3 ~ -0.5 반음)" }
+    },
+    tense: {
+      air: { ru: "Почти без выдоха, резкий старт (VOT 8–25 мс)", uk: "Майже без видиху, різкий старт (VOT 8–25 мс)", en: "Almost no breath burst, crisp start (VOT 8–25 ms)", ko: "숨이 거의 없이 짧고 단단하게 터짐 (VOT 8~25ms)" },
+      pitch: { ru: "Горло напряжено → ВЫСОКИЙ тон (+1.5 ~ +5 ст)", uk: "Горло напружене → ВИСОКИЙ тон (+1.5 ~ +5 ст)", en: "Throat & vocal folds tense → HIGH pitch (+1.5 to +5 st)", ko: "성대·목구멍 긴장 → 높은 음높이 (+1.5 ~ +5 반음)" }
+    },
+    asp: {
+      air: { ru: "Сильная струя воздуха (VOT 70–120 мс)", uk: "Сильний струмінь повітря (VOT 70–120 мс)", en: "Strong puff of air (VOT 70–120 ms)", ko: "종이가 흔들릴 정도의 강한 숨 (VOT 70~120ms)" },
+      pitch: { ru: "Широкое раскрытие связок → ВЫСОКИЙ тон (+1.5 ~ +5.5 ст)", uk: "Широке розкриття зв'язок → ВИСОКИЙ тон (+1.5 ~ +5.5 ст)", en: "Wide glottal opening → HIGH pitch (+1.5 to +5.5 st)", ko: "성대가 크게 열림 → 높은 음높이 (+1.5 ~ +5.5 반음)" }
+    }
+  };
+
+  // Target zones in (VOT ms, Relative Semitone)
+  const ZONES = {
+    lax: { votMin: 35, votMax: 85, stMin: -4.5, stMax: -0.2, color: "#248a63", fill: "rgba(36, 138, 99, 0.14)" },
+    tense: { votMin: 5, votMax: 28, stMin: 0.8, stMax: 5.5, color: "#d97706", fill: "rgba(217, 119, 6, 0.15)" },
+    asp: { votMin: 65, votMax: 125, stMin: 0.8, stMax: 6.0, color: "#7c5cbf", fill: "rgba(124, 92, 191, 0.16)" }
+  };
+
+  const state = {
+    lang: saved.lang || "ru",
+    theme: saved.theme || "light",
+    seriesIdx: 0,
+    sylIdx: 0, // 0=lax, 1=tense, 2=asp
+    wordMode: false,
+    phase: 0, // 0=closure, 1=release, 2=vowel
+    f0Ref: null, // calibrated baseline Hz
+    points: { lax: null, tense: null, asp: null },
+    lastWave: null,
+    recording: false,
+    animTimer: null
+  };
+
+  function T() { return I18N[state.lang] || I18N.ru; }
+  function curSeries() { return SERIES[state.seriesIdx]; }
+  function curSyl() { return curSeries().syls[state.sylIdx]; }
+  function curText(s) { return state.wordMode ? s.word : s.ch; }
+  function curIpa(s) { return state.wordMode ? s.wordIpa : s.ipa; }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.getElementById("themeBtn").textContent = state.theme === "dark" ? "LIGHT" : "DARK";
+    drawChart();
+    if (state.lastWave) drawWave(state.lastWave);
+  }
+
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ko-KR";
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  }
+
+  // ==================== INTERACTIVE SAGITTAL VOCAL TRACT SVG ====================
+  function renderVocalTract() {
+    const place = curSeries().place;
+    const type = curSyl().type;
+    const ph = state.phase; // 0=closure, 1=release, 2=vowel(ㅏ open)
+    const lb = T().lbls;
+    const isDark = state.theme === "dark";
+    const strokeCol = isDark ? "#c4bfd2" : "#3a3548";
+    const cavityBg = isDark ? "#252232" : "#f7f3ff";
+    const palateCol = isDark ? "#534a6b" : "#d9cde8";
+
+    // Jaw / Lip opening dynamics (개구도)
+    const lipClosed = (place === "bilabial" && ph === 0);
+    const upperLipY = lipClosed ? 116 : (ph === 2 ? 98 : 108);
+    const lowerLipY = lipClosed ? 120 : (ph === 2 ? 156 : (ph === 1 ? 136 : 128));
+    const jawDrop = lowerLipY - 122;
+
+    // Tongue path dynamically morphs by Place + Phase
+    let tonguePath = "";
+    let contactDot = "";
+    if (ph === 2) {
+      // Open vowel ㅏ: tongue low and back, wide mouth opening!
+      tonguePath = `M 92 ${154 + jawDrop * 0.25} Q 145 ${146 + jawDrop * 0.2}, 192 146 Q 222 146, 224 188 L 224 218 L 122 218 Q 92 204, 92 ${154 + jawDrop * 0.25} Z`;
+    } else if (place === "velar") {
+      // Back of tongue hits velum (x~185, y~78) on closure, drops slightly on release
+      const peakY = ph === 0 ? 79 : 97;
+      tonguePath = `M 96 146 Q 134 134, 178 ${peakY} Q 214 ${peakY + 4}, 220 146 L 220 218 L 122 218 Q 94 198, 96 146 Z`;
+      if (ph === 0) contactDot = `<circle cx="184" cy="77" r="7" fill="#d1495b" opacity="0.88"/><circle cx="184" cy="77" r="12" fill="none" stroke="#d1495b" stroke-width="2" stroke-dasharray="3 2"/>`;
+    } else if (place === "alveolar") {
+      // Tongue tip hits alveolar ridge (x~114, y~85) on closure, drops on release
+      const tipY = ph === 0 ? 84 : 104;
+      tonguePath = `M 102 ${tipY} Q 124 ${tipY + 4}, 156 122 Q 204 132, 218 164 L 218 218 L 122 218 Q 94 188, 102 ${tipY} Z`;
+      if (ph === 0) contactDot = `<circle cx="110" cy="83" r="7" fill="#d1495b" opacity="0.88"/><circle cx="110" cy="83" r="12" fill="none" stroke="#d1495b" stroke-width="2" stroke-dasharray="3 2"/>`;
+    } else {
+      // Bilabial: tongue neutral, contact dot on lips!
+      tonguePath = `M 98 140 Q 146 128, 194 134 Q 218 140, 222 174 L 222 218 L 122 218 Q 94 192, 98 140 Z`;
+      if (ph === 0) contactDot = `<circle cx="72" cy="118" r="7" fill="#d1495b" opacity="0.88"/><circle cx="72" cy="118" r="12" fill="none" stroke="#d1495b" stroke-width="2" stroke-dasharray="3 2"/>`;
+    }
+
+    // Airflow / Aspiration arrows on phase 1 (release)
+    let airflowSvg = "";
+    if (ph === 1) {
+      if (type === "asp") {
+        airflowSvg = `
+          <g stroke="#3b82f6" stroke-width="3.2" fill="none" stroke-linecap="round">
+            <path d="M 118 112 Q 78 106, 26 100"/>
+            <path d="M 118 122 Q 74 122, 18 122"/>
+            <path d="M 118 132 Q 78 138, 26 144"/>
+            <polyline points="34,94 24,100 34,107"/>
+            <polyline points="26,115 16,122 26,129"/>
+            <polyline points="34,137 24,144 34,151"/>
+          </g>
+        `;
+      } else if (type === "lax") {
+        airflowSvg = `
+          <g stroke="#248a63" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="5 3">
+            <path d="M 110 120 Q 76 120, 40 120"/>
+            <polyline points="48,114 38,120 48,126"/>
+          </g>
+        `;
+      } else {
+        airflowSvg = `
+          <g stroke="#d97706" stroke-width="2.2" fill="none" stroke-linecap="round">
+            <path d="M 88 120 L 66 120"/>
+            <polyline points="72,115 65,120 72,125"/>
+          </g>
+        `;
+      }
+    }
+
+    // Mouth opening (개구도) caliper indicator
+    const gapPx = Math.max(2, lowerLipY - upperLipY);
+    const openIndicator = `
+      <g stroke="#7c5cbf" stroke-width="1.8">
+        <line x1="48" y1="${upperLipY}" x2="48" y2="${lowerLipY}"/>
+        <line x1="43" y1="${upperLipY}" x2="53" y2="${upperLipY}"/>
+        <line x1="43" y1="${lowerLipY}" x2="53" y2="${lowerLipY}"/>
+      </g>
+      <text x="12" y="${Math.round((upperLipY + lowerLipY) / 2) + 4}" font-size="10.5" font-weight="700" fill="#7c5cbf">${gapPx > 42 ? "WIDE" : gapPx > 20 ? "MID" : "SHUT"}</text>
+    `;
+
+    // Vocal folds indicator at throat
+    const vfColor = type === "lax" ? "#248a63" : (type === "tense" ? "#d97706" : "#7c5cbf");
+    const vfText = type === "lax" ? "LOW" : (type === "tense" ? "TENSE · HIGH" : "OPEN · HIGH");
+
+    document.getElementById("tractWrap").innerHTML = `
+      <svg class="tract-svg" viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
+        <!-- Head silhouette & oral cavity -->
+        <rect x="6" y="6" width="328" height="218" rx="14" fill="${cavityBg}" />
+        <!-- Nasal + upper profile -->
+        <path d="M 76 24 Q 72 52, 56 76 Q 52 84, 68 88 L 72 ${upperLipY} L 92 ${upperLipY} L 96 86 Q 112 72, 152 68 Q 198 66, 218 92 Q 232 114, 232 162 L 232 218 L 280 218 L 280 24 Z" fill="${palateCol}" stroke="${strokeCol}" stroke-width="2" />
+        <!-- Upper & lower teeth -->
+        <rect x="86" y="${upperLipY - 6}" width="10" height="14" rx="3" fill="#ffffff" stroke="${strokeCol}" stroke-width="1.5"/>
+        <rect x="86" y="${lowerLipY - 8}" width="10" height="14" rx="3" fill="#ffffff" stroke="${strokeCol}" stroke-width="1.5"/>
+        <!-- Lower lip & chin -->
+        <path d="M 72 ${lowerLipY} L 92 ${lowerLipY} L 96 ${lowerLipY + 26} Q 86 ${lowerLipY + 46}, 108 218 L 76 218 Q 62 ${lowerLipY + 34}, 72 ${lowerLipY} Z" fill="${palateCol}" stroke="${strokeCol}" stroke-width="2"/>
+        <!-- Dynamic Tongue -->
+        <path d="${tonguePath}" fill="#ef8a94" stroke="#b94c5b" stroke-width="2.2"/>
+        <!-- Contact Point Highlight -->
+        ${contactDot}
+        <!-- Airflow / Aspiration -->
+        ${airflowSvg}
+        <!-- Mouth Opening Caliper -->
+        ${openIndicator}
+        <!-- Vocal Folds Box -->
+        <rect x="206" y="184" width="116" height="30" rx="8" fill="${isDark ? '#19191f' : '#ffffff'}" stroke="${vfColor}" stroke-width="2"/>
+        <path d="M 216 199 Q 222 ${type === 'tense' ? '194' : '192'}, 228 199 T 240 199" fill="none" stroke="${vfColor}" stroke-width="2.4"/>
+        <text x="247" y="196" font-size="9.5" font-weight="800" fill="${vfColor}">${lb.vocal}</text>
+        <text x="247" y="208" font-size="9.5" font-weight="800" fill="${strokeCol}">${vfText}</text>
+        <!-- Anatomical Labels -->
+        <text x="100" y="60" font-size="10.5" font-weight="700" fill="${strokeCol}">${lb.alv}</text>
+        <text x="176" y="56" font-size="10.5" font-weight="700" fill="${strokeCol}">${lb.velum}</text>
+        <text x="148" y="182" font-size="11.5" font-weight="800" fill="#7a1c28">${lb.tongue}</text>
+        <text x="12" y="${upperLipY - 6}" font-size="10" font-weight="700" fill="${strokeCol}">${lb.lips}</text>
+      </svg>
+    `;
+  }
+
+  function renderUI() {
+    const t = T();
+    const ser = curSeries();
+    const syl = curSyl();
+    document.getElementById("pageTitle").textContent = t.pageTitle;
+    document.getElementById("introTitle").textContent = t.introTitle;
+    document.getElementById("introDesc").textContent = t.introDesc;
+    document.getElementById("artCardTitle").textContent = t.artCardTitle;
+    document.getElementById("chartCardTitle").textContent = t.chartCardTitle;
+    document.getElementById("listenBtn").textContent = t.listen;
+    document.getElementById("animPhaseBtn").textContent = t.animPlay;
+    document.getElementById("calBtn").textContent = t.calBtn;
+    document.getElementById("recOneBtn").textContent = t.recOne;
+    document.getElementById("recThreeBtn").textContent = t.recThree.replace("가→까→카", ser.syls.map(curText).join("→"));
+    document.getElementById("clearPtsBtn").textContent = t.clear;
+    document.getElementById("waveTitle").textContent = t.waveTitle;
+    document.getElementById("calBadge").textContent = state.f0Ref ? t.calSet(state.f0Ref) : t.calAuto;
+    document.getElementById("langSel").value = state.lang;
+
+    // Series chips
+    document.getElementById("seriesChips").innerHTML = SERIES.map((s, i) =>
+      `<button class="chip ${i === state.seriesIdx ? "active" : ""}" data-ser="${i}">${s.label}</button>`
+    ).join("");
+    document.querySelectorAll("[data-ser]").forEach(b => {
+      b.onclick = () => {
+        state.seriesIdx = Number(b.dataset.ser);
+        state.points = { lax: null, tense: null, asp: null };
+        renderUI();
+      };
+    });
+
+    // Mode chips (syllables vs real words)
+    document.getElementById("wordModeChips").innerHTML = `
+      <button class="chip ${!state.wordMode ? "active" : ""}" id="modeSylBtn">${t.modeSyl}</button>
+      <button class="chip ${state.wordMode ? "active" : ""}" id="modeWordBtn">${t.modeWord}</button>
+    `;
+    document.getElementById("modeSylBtn").onclick = () => { state.wordMode = false; renderUI(); };
+    document.getElementById("modeWordBtn").onclick = () => { state.wordMode = true; renderUI(); };
+
+    // Syllable 3-way picker
+    document.getElementById("sylPicker").innerHTML = ser.syls.map((s, i) => `
+      <button class="syl-btn ${s.type} ${i === state.sylIdx ? "active" : ""}" data-syl="${i}">
+        <span class="big">${curText(s)}</span>
+        <span class="ipa">${curIpa(s)}</span>
+        <span class="lbl">${t.types[s.type]}</span>
+      </button>
+    `).join("");
+    document.querySelectorAll("[data-syl]").forEach(b => {
+      b.onclick = () => { state.sylIdx = Number(b.dataset.syl); renderUI(); };
+    });
+
+    // Phase buttons
+    document.getElementById("phaseBtns").innerHTML = t.phases.map((p, i) =>
+      `<button class="phase-btn ${i === state.phase ? "active" : ""}" data-ph="${i}">${p}</button>`
+    ).join("");
+    document.querySelectorAll("[data-ph]").forEach(b => {
+      b.onclick = () => { state.phase = Number(b.dataset.ph); renderUI(); };
+    });
+
+    // Cues
+    const tc = TYPE_CUES[syl.type];
+    document.getElementById("cueGrid").innerHTML = `
+      <div class="cue-item"><strong>${t.cuePlace}</strong>${ser.placeDesc[state.lang] || ser.placeDesc.ko}</div>
+      <div class="cue-item"><strong>${t.cueAir}</strong>${tc.air[state.lang] || tc.air.ko}</div>
+      <div class="cue-item"><strong>${t.cuePitch}</strong>${tc.pitch[state.lang] || tc.pitch.ko}</div>
+    `;
+
+    // Legend
+    document.getElementById("legendRow").innerHTML = `
+      <span><span class="leg-dot" style="background:#248a63"></span>${t.legend.lax}</span>
+      <span><span class="leg-dot" style="background:#d97706"></span>${t.legend.tense}</span>
+      <span><span class="leg-dot" style="background:#7c5cbf"></span>${t.legend.asp}</span>
+      <span><span class="leg-dot" style="background:#d1495b"></span>${t.legend.ruWarn}</span>
+    `;
+
+    renderVocalTract();
+    drawChart();
+  }
+
+  function setFeedback(kind, title, body, metrics) {
+    const box = document.getElementById("feedbackBox");
+    box.className = "feedback-box" + (kind ? " " + kind : "");
+    document.getElementById("fbTitle").textContent = title;
+    document.getElementById("fbBody").textContent = body || "";
+    document.getElementById("fbMetrics").innerHTML = (metrics || []).map(m => `<span class="metric-pill">${m}</span>`).join("");
+  }
+
+  // ==================== 2D VOT × RELATIVE PITCH CHART ====================
+  function drawChart() {
+    const canvas = document.getElementById("votChart");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+    const isDark = state.theme === "dark";
+    const pad = { l: 58, r: 24, t: 26, b: 48 };
+    const pw = W - pad.l - pad.r;
+    const ph = H - pad.t - pad.b;
+
+    const votMin = -20, votMax = 135;
+    const stMin = -6, stMax = 7;
+    const xOf = (v) => pad.l + ((Math.max(votMin, Math.min(votMax, v)) - votMin) / (votMax - votMin)) * pw;
+    const yOf = (s) => pad.t + ((stMax - Math.max(stMin, Math.min(stMax, s))) / (stMax - stMin)) * ph;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = isDark ? "#1a1824" : "#fcfbff";
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid lines
+    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.08)" : "rgba(40,30,70,0.08)";
+    ctx.lineWidth = 1;
+    for (let v = -20; v <= 120; v += 20) {
+      const x = xOf(v);
+      ctx.beginPath(); ctx.moveTo(x, pad.t); ctx.lineTo(x, H - pad.b); ctx.stroke();
+    }
+    for (let s = -6; s <= 6; s += 2) {
+      const y = yOf(s);
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+    }
+
+    // Zero axes (VOT=0ms and Pitch=0st)
+    ctx.strokeStyle = isDark ? "rgba(255,255,255,0.28)" : "rgba(40,30,70,0.28)";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(xOf(0), pad.t); ctx.lineTo(xOf(0), H - pad.b); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad.l, yOf(0)); ctx.lineTo(W - pad.r, yOf(0)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Russian voiced [g/d/b] warning zone (VOT -20..5, st -5..0)
+    const wx1 = xOf(-18), wx2 = xOf(5), wy1 = yOf(0), wy2 = yOf(-5.2);
+    ctx.fillStyle = "rgba(209, 73, 91, 0.12)";
+    ctx.strokeStyle = "#d1495b";
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([5, 4]);
+    ctx.fillRect(wx1, wy1, wx2 - wx1, wy2 - wy1);
+    ctx.strokeRect(wx1, wy1, wx2 - wx1, wy2 - wy1);
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#d1495b";
+    ctx.font = "700 11px Montserrat, 'Noto Sans KR', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("[g/d/b]", (wx1 + wx2) / 2, (wy1 + wy2) / 2 + 4);
+
+    // 3 Target Ellipses
+    const ser = curSeries();
+    ser.syls.forEach((s) => {
+      const z = ZONES[s.type];
+      const cx = xOf((z.votMin + z.votMax) / 2);
+      const cy = yOf((z.stMin + z.stMax) / 2);
+      const rx = (xOf(z.votMax) - xOf(z.votMin)) / 2;
+      const ry = (yOf(z.stMin) - yOf(z.stMax)) / 2;
+
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = z.fill;
+      ctx.fill();
+      ctx.strokeStyle = z.color;
+      ctx.lineWidth = s.type === curSyl().type ? 2.6 : 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = z.color;
+      ctx.font = "800 17px 'Noto Sans KR', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(curText(s), cx, cy + 6);
+    });
+
+    // Connect recorded 3 points with a contrast triangle!
+    const pts = ["lax", "tense", "asp"].map(k => state.points[k] ? { k, ...state.points[k] } : null).filter(Boolean);
+    if (pts.length >= 2) {
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const x = xOf(p.vot), y = yOf(p.st);
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      if (pts.length === 3) ctx.closePath();
+      ctx.strokeStyle = isDark ? "rgba(255,255,255,0.45)" : "rgba(60,40,120,0.45)";
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([5, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Draw recorded user dots
+    ser.syls.forEach((s) => {
+      const p = state.points[s.type];
+      if (!p) return;
+      const z = ZONES[s.type];
+      const x = xOf(p.vot), y = yOf(p.st);
+      ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2);
+      ctx.fillStyle = z.color; ctx.fill();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 12px 'Noto Sans KR', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(curText(s), x, y + 4);
+    });
+
+    // Axis ticks & labels
+    ctx.fillStyle = isDark ? "#c4bfd2" : "#524e5c";
+    ctx.font = "600 11px Montserrat, sans-serif";
+    ctx.textAlign = "center";
+    for (let v = -20; v <= 120; v += 20) {
+      ctx.fillText(`${v}ms`, xOf(v), H - pad.b + 18);
+    }
+    ctx.font = "700 12px 'Noto Sans KR', sans-serif";
+    ctx.fillText("VOT (ms)  →", pad.l + pw / 2, H - 10);
+
+    ctx.textAlign = "right";
+    ctx.font = "600 11px Montserrat, sans-serif";
+    for (let s = -6; s <= 6; s += 2) {
+      ctx.fillText(`${s > 0 ? "+" : ""}${s}st`, pad.l - 8, yOf(s) + 4);
+    }
+    ctx.save();
+    ctx.translate(16, pad.t + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = "center";
+    ctx.font = "700 12px 'Noto Sans KR', sans-serif";
+    ctx.fillText("Pitch (ΔSemitone)  →", 0, 0);
+    ctx.restore();
+  }
+
+  function drawWave(info) {
+    const canvas = document.getElementById("waveCanvas");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+    const isDark = state.theme === "dark";
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = isDark ? "#1a1824" : "#fcfbff";
+    ctx.fillRect(0, 0, W, H);
+
+    const { seg, burstIdx, voiceIdx, sr } = info;
+    if (!seg || !seg.length) return;
+    const xOf = (i) => (i / seg.length) * W;
+
+    // Highlight VOT band
+    if (burstIdx >= 0 && voiceIdx > burstIdx) {
+      ctx.fillStyle = "rgba(217, 119, 6, 0.22)";
+      ctx.fillRect(xOf(burstIdx), 0, Math.max(2, xOf(voiceIdx) - xOf(burstIdx)), H);
+    }
+    // Highlight Vowel F0 window (first 80ms)
+    if (voiceIdx >= 0) {
+      const vwEnd = Math.min(seg.length, voiceIdx + Math.round(sr * 0.08));
+      ctx.fillStyle = "rgba(124, 92, 191, 0.18)";
+      ctx.fillRect(xOf(voiceIdx), 0, xOf(vwEnd) - xOf(voiceIdx), H);
+    }
+
+    // Draw waveform
+    let peak = 0.001;
+    for (let i = 0; i < seg.length; i++) { const a = Math.abs(seg[i]); if (a > peak) peak = a; }
+    ctx.strokeStyle = isDark ? "#c4bfd2" : "#3a3548";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    const step = Math.max(1, Math.floor(seg.length / W));
+    for (let x = 0; x < W; x++) {
+      const i = Math.min(seg.length - 1, Math.floor((x / W) * seg.length));
+      let maxV = 0;
+      for (let j = i; j < Math.min(seg.length, i + step); j++) {
+        if (Math.abs(seg[j]) > Math.abs(maxV)) maxV = seg[j];
+      }
+      const y = H / 2 - (maxV / peak) * (H * 0.42);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Burst & Voice Onset markers
+    if (burstIdx >= 0) {
+      ctx.strokeStyle = "#d97706"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(xOf(burstIdx), 0); ctx.lineTo(xOf(burstIdx), H); ctx.stroke();
+    }
+    if (voiceIdx >= 0) {
+      ctx.strokeStyle = "#7c5cbf"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(xOf(voiceIdx), 0); ctx.lineTo(xOf(voiceIdx), H); ctx.stroke();
+    }
+  }
+
+  // ==================== RAW PCM CAPTURE & YIN / VOT DSP ====================
+  async function captureRawPCM(durationMs) {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+    });
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const sr = ctx.sampleRate;
+    const src = ctx.createMediaStreamSource(stream);
+    const proc = ctx.createScriptProcessor(2048, 1, 1);
+    const chunks = [];
+    proc.onaudioprocess = (e) => {
+      chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+    };
+    src.connect(proc);
+    proc.connect(ctx.destination);
+
+    await new Promise(r => setTimeout(r, durationMs));
+    proc.disconnect();
+    src.disconnect();
+    stream.getTracks().forEach(tr => tr.stop());
+    await ctx.close();
+
+    const total = chunks.reduce((a, c) => a + c.length, 0);
+    const out = new Float32Array(total);
+    let off = 0;
+    for (const c of chunks) { out.set(c, off); off += c.length; }
+    return { samples: out, sr };
+  }
+
+  function yinPitch(frame, sr) {
+    const N = frame.length;
+    const minLag = Math.max(20, Math.floor(sr / 420));
+    const maxLag = Math.min(Math.floor(N / 2), Math.floor(sr / 75));
+    const diff = new Float32Array(maxLag + 1);
+    for (let tau = 1; tau <= maxLag; tau++) {
+      let s = 0;
+      for (let i = 0; i < N - maxLag; i++) {
+        const d = frame[i] - frame[i + tau];
+        s += d * d;
+      }
+      diff[tau] = s;
+    }
+    let running = 0;
+    const cmnd = new Float32Array(maxLag + 1);
+    cmnd[0] = 1;
+    for (let tau = 1; tau <= maxLag; tau++) {
+      running += diff[tau];
+      cmnd[tau] = running > 0 ? (diff[tau] * tau) / running : 1;
+    }
+    let bestTau = -1;
+    for (let tau = minLag; tau <= maxLag; tau++) {
+      if (cmnd[tau] < 0.22) {
+        while (tau + 1 <= maxLag && cmnd[tau + 1] < cmnd[tau]) tau++;
+        bestTau = tau;
+        break;
+      }
+    }
+    if (bestTau < 0) {
+      let minV = 1;
+      for (let tau = minLag; tau <= maxLag; tau++) {
+        if (cmnd[tau] < minV) { minV = cmnd[tau]; bestTau = tau; }
+      }
+      if (minV > 0.36) return { f0: 0, conf: 0 };
+    }
+    // Parabolic interpolation
+    let refined = bestTau;
+    if (bestTau > minLag && bestTau < maxLag) {
+      const s0 = cmnd[bestTau - 1], s1 = cmnd[bestTau], s2 = cmnd[bestTau + 1];
+      const den = 2 * (2 * s1 - s2 - s0);
+      if (Math.abs(den) > 1e-6) refined = bestTau + (s2 - s0) / den;
+    }
+    return { f0: sr / refined, conf: 1 - cmnd[bestTau] };
+  }
+
+  function median(arr) {
+    if (!arr.length) return 0;
+    const a = arr.slice().sort((x, y) => x - y);
+    const m = Math.floor(a.length / 2);
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+
+  function extractBaselineF0(samples, sr) {
+    const win = Math.round(sr * 0.032);
+    const hop = Math.round(sr * 0.012);
+    const f0s = [];
+    for (let i = 0; i + win < samples.length; i += hop) {
+      const fr = samples.subarray(i, i + win);
+      let rms = 0;
+      for (let j = 0; j < fr.length; j++) rms += fr[j] * fr[j];
+      rms = Math.sqrt(rms / fr.length);
+      if (rms < 0.015) continue;
+      const res = yinPitch(fr, sr);
+      if (res.f0 >= 75 && res.f0 <= 400 && res.conf > 0.72) f0s.push(res.f0);
+    }
+    return median(f0s);
+  }
+
+  function analyzePlosiveSegment(samples, sr) {
+    // High-pass emphasis for burst & aspiration detection
+    const hp = new Float32Array(samples.length);
+    for (let i = 1; i < samples.length; i++) hp[i] = samples[i] - 0.92 * samples[i - 1];
+
+    const hop = Math.round(sr * 0.002); // 2ms hop
+    const win = Math.round(sr * 0.006); // 6ms window
+    const nFrames = Math.floor((samples.length - win) / hop);
+    if (nFrames < 20) return null;
+
+    const rmsArr = new Float32Array(nFrames);
+    const hpArr = new Float32Array(nFrames);
+    let maxRms = 0, maxHp = 0;
+    for (let f = 0; f < nFrames; f++) {
+      const s0 = f * hop;
+      let r = 0, h = 0;
+      for (let j = 0; j < win; j++) {
+        r += samples[s0 + j] * samples[s0 + j];
+        h += hp[s0 + j] * hp[s0 + j];
+      }
+      rmsArr[f] = Math.sqrt(r / win);
+      hpArr[f] = Math.sqrt(h / win);
+      if (rmsArr[f] > maxRms) maxRms = rmsArr[f];
+      if (hpArr[f] > maxHp) maxHp = hpArr[f];
+    }
+    if (maxRms < 0.015) return null;
+
+    // Noise floor from first 40ms
+    const nfFrames = Math.min(20, Math.floor(nFrames / 4));
+    let nfHp = 0;
+    for (let f = 0; f < nfFrames; f++) nfHp += hpArr[f];
+    nfHp = Math.max(0.002, nfHp / nfFrames);
+
+    // Find vowel peak
+    let peakF = 0;
+    for (let f = 0; f < nFrames; f++) if (rmsArr[f] > rmsArr[peakF]) peakF = f;
+
+    // Search backwards from vowel peak (up to 160ms) for Voice Onset (periodic YIN + strong raw RMS)
+    const yinWin = Math.round(sr * 0.024);
+    let voiceF = peakF;
+    const minSearchF = Math.max(0, peakF - 90); // 180ms back
+    for (let f = minSearchF; f <= peakF; f++) {
+      if (rmsArr[f] < maxRms * 0.22) continue;
+      const idx = f * hop;
+      if (idx + yinWin >= samples.length) break;
+      const res = yinPitch(samples.subarray(idx, idx + yinWin), sr);
+      if (res.f0 >= 75 && res.f0 <= 410 && res.conf > 0.68) {
+        voiceF = f;
+        break;
+      }
+    }
+
+    // Search backwards from voiceF (up to 140ms) for Burst Onset (sharp HP spike)
+    let burstF = voiceF;
+    const burstThresh = Math.max(nfHp * 3.5, maxHp * 0.08);
+    const burstSearchStart = Math.max(0, voiceF - 70);
+    for (let f = burstSearchStart; f <= voiceF; f++) {
+      if (hpArr[f] >= burstThresh) {
+        burstF = f;
+        break;
+      }
+    }
+
+    // Check pre-voicing (Russian voiced [g/d/b] before burst)
+    let preVoiced = false;
+    if (burstF >= 8) {
+      const preIdx = Math.max(0, (burstF - 10) * hop);
+      if (preIdx + yinWin < samples.length) {
+        const pr = yinPitch(samples.subarray(preIdx, preIdx + yinWin), sr);
+        if (pr.f0 >= 75 && pr.f0 <= 360 && pr.conf > 0.72 && rmsArr[burstF - 6] > maxRms * 0.08) {
+          preVoiced = true;
+        }
+      }
+    }
+
+    let votMs = (voiceF - burstF) * 2;
+    if (preVoiced && votMs < 14) votMs = -12;
+
+    // Compute Vowel F0 over first 30–100ms after voice onset
+    const f0List = [];
+    for (let ms = 16; ms <= 96; ms += 10) {
+      const idx = voiceF * hop + Math.round((ms / 1000) * sr);
+      if (idx + yinWin >= samples.length) break;
+      const res = yinPitch(samples.subarray(idx, idx + yinWin), sr);
+      if (res.f0 >= 75 && res.f0 <= 410 && res.conf > 0.68) f0List.push(res.f0);
+    }
+    const f0 = median(f0List);
+    if (!f0) return null;
+
+    // Extract trimmed waveform around burst..vowel+160ms
+    const segStart = Math.max(0, burstF * hop - Math.round(sr * 0.03));
+    const segEnd = Math.min(samples.length, voiceF * hop + Math.round(sr * 0.16));
+    const seg = samples.subarray(segStart, segEnd);
+
+    return {
+      vot: votMs,
+      f0,
+      preVoiced,
+      wave: {
+        seg,
+        burstIdx: burstF * hop - segStart,
+        voiceIdx: voiceF * hop - segStart,
+        sr
+      }
+    };
+  }
+
+  function evaluateFeedback(type, vot, st) {
+    const t = T();
+    const z = ZONES[type];
+    const inVot = vot >= z.votMin && vot <= z.votMax;
+    const inSt = st >= z.stMin && st <= z.stMax;
+    if (inVot && inSt) return { kind: "ok", msg: t.fb.ok };
+    if (vot < 5 && st < 0.5) return { kind: "bad", msg: t.fb.preVoice };
+    if (type === "lax") {
+      if (st > z.stMax) return { kind: "warn", msg: t.fb.laxTooHigh };
+      if (vot < z.votMin) return { kind: "warn", msg: t.fb.laxTooShort };
+      return { kind: "warn", msg: t.fb.laxTooHigh };
+    }
+    if (type === "tense") {
+      if (vot > z.votMax) return { kind: "warn", msg: t.fb.tenseTooLong };
+      return { kind: "warn", msg: t.fb.tenseTooLow };
+    }
+    if (vot < z.votMin) return { kind: "warn", msg: t.fb.aspTooShort };
+    return { kind: "warn", msg: t.fb.aspTooLow };
+  }
+
+  function splitThreeIslands(samples, sr) {
+    const hop = Math.round(sr * 0.01); // 10ms
+    const n = Math.floor(samples.length / hop);
+    const env = new Float32Array(n);
+    let maxE = 0;
+    for (let i = 0; i < n; i++) {
+      let s = 0;
+      for (let j = 0; j < hop; j++) s += samples[i * hop + j] * samples[i * hop + j];
+      env[i] = Math.sqrt(s / hop);
+      if (env[i] > maxE) maxE = env[i];
+    }
+    if (maxE < 0.015) return [];
+    const th = maxE * 0.14;
+    const islands = [];
+    let start = -1;
+    for (let i = 0; i < n; i++) {
+      if (env[i] >= th && start < 0) start = i;
+      else if (env[i] < th && start >= 0) {
+        if (i - start >= 6) islands.push([start, i]);
+        start = -1;
+      }
+    }
+    if (start >= 0 && n - start >= 6) islands.push([start, n]);
+    // Merge islands closer than 120ms
+    const merged = [];
+    for (const isl of islands) {
+      if (merged.length && isl[0] - merged[merged.length - 1][1] < 12) {
+        merged[merged.length - 1][1] = isl[1];
+      } else {
+        merged.push(isl);
+      }
+    }
+    if (merged.length < 3) return [];
+    // Keep top 3 loudest islands in chronological order
+    const scored = merged.map(isl => {
+      let pk = 0;
+      for (let i = isl[0]; i < isl[1]; i++) if (env[i] > pk) pk = env[i];
+      return { isl, pk };
+    }).sort((a, b) => b.pk - a.pk).slice(0, 3).sort((a, b) => a.isl[0] - b.isl[0]);
+
+    return scored.map(({ isl }) => {
+      const a = Math.max(0, (isl[0] - 8) * hop);
+      const b = Math.min(samples.length, (isl[1] + 8) * hop);
+      return samples.subarray(a, b);
+    });
+  }
+
+  function setBusy(busy, activeBtnId) {
+    state.recording = busy;
+    ["calBtn", "recOneBtn", "recThreeBtn"].forEach(id => {
+      const el = document.getElementById(id);
+      el.disabled = busy;
+      el.classList.toggle("recording", busy && id === activeBtnId);
+    });
+  }
+
+  // ==================== EVENTS ====================
+  document.getElementById("themeBtn").onclick = () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
+  };
+  document.getElementById("langSel").onchange = (e) => {
+    state.lang = e.target.value;
+    renderUI();
+  };
+  document.getElementById("listenBtn").onclick = () => speak(curText(curSyl()));
+  document.getElementById("animPhaseBtn").onclick = () => {
+    if (state.animTimer) clearInterval(state.animTimer);
+    state.phase = 0;
+    renderUI();
+    let step = 0;
+    state.animTimer = setInterval(() => {
+      step++;
+      if (step > 2) {
+        clearInterval(state.animTimer);
+        state.animTimer = null;
+        return;
+      }
+      state.phase = step;
+      renderUI();
+    }, 650);
+  };
+  document.getElementById("clearPtsBtn").onclick = () => {
+    state.points = { lax: null, tense: null, asp: null };
+    state.lastWave = null;
+    drawChart();
+    const wc = document.getElementById("waveCanvas");
+    wc.getContext("2d").clearRect(0, 0, wc.width, wc.height);
+    setFeedback("", T().readyTitle, T().readyBody, []);
+  };
+
+  document.getElementById("calBtn").onclick = async () => {
+    if (state.recording) return;
+    setBusy(true, "calBtn");
+    setFeedback("warn", T().calPrompt, "", []);
+    try {
+      const { samples, sr } = await captureRawPCM(1300);
+      const f0 = extractBaselineF0(samples, sr);
+      if (!f0) {
+        setFeedback("bad", T().noSound, "", []);
+      } else {
+        state.f0Ref = f0;
+        document.getElementById("calBadge").textContent = T().calSet(f0);
+        setFeedback("ok", T().calSet(f0), T().readyBody, [`F0 = ${Math.round(f0)} Hz`]);
+      }
+    } catch (_) {
+      setFeedback("bad", T().noMic, "", []);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  document.getElementById("recOneBtn").onclick = async () => {
+    if (state.recording) return;
+    const syl = curSyl();
+    setBusy(true, "recOneBtn");
+    setFeedback("warn", T().recOnePrompt(curText(syl)), "", []);
+    try {
+      const { samples, sr } = await captureRawPCM(1500);
+      const res = analyzePlosiveSegment(samples, sr);
+      if (!res) {
+        setFeedback("bad", T().noSound, "", []);
+      } else {
+        const ref = state.f0Ref || (res.f0 > 175 ? 210 : 125);
+        const st = 12 * Math.log2(res.f0 / ref);
+        state.points[syl.type] = { vot: res.vot, st, f0: res.f0 };
+        state.lastWave = res.wave;
+        drawChart();
+        drawWave(res.wave);
+        const fb = evaluateFeedback(syl.type, res.vot, st);
+        setFeedback(fb.kind, `${curText(syl)} · ${fb.msg}`, "", [
+          `VOT: ${Math.round(res.vot)} ms`,
+          `F0: ${Math.round(res.f0)} Hz`,
+          `ΔPitch: ${st >= 0 ? "+" : ""}${st.toFixed(1)} st`
+        ]);
+      }
+    } catch (_) {
+      setFeedback("bad", T().noMic, "", []);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  document.getElementById("recThreeBtn").onclick = async () => {
+    if (state.recording) return;
+    const ser = curSeries();
+    const names = ser.syls.map(curText);
+    setBusy(true, "recThreeBtn");
+    setFeedback("warn", T().recThreePrompt(names[0], names[1], names[2]), "", []);
+    try {
+      const { samples, sr } = await captureRawPCM(4200);
+      const segs = splitThreeIslands(samples, sr);
+      if (segs.length < 3) {
+        setFeedback("bad", T().threeFail, "", []);
+      } else {
+        const raw = segs.map(seg => analyzePlosiveSegment(seg, sr));
+        if (raw.some(r => !r)) {
+          setFeedback("bad", T().threeFail, "", []);
+        } else {
+          // Automatic baseline = geometric mean F0 of the 3 syllables!
+          const autoRef = Math.cbrt(raw[0].f0 * raw[1].f0 * raw[2].f0);
+          state.f0Ref = autoRef;
+          document.getElementById("calBadge").textContent = T().calSet(autoRef);
+          const metrics = [];
+          ser.syls.forEach((s, i) => {
+            const st = 12 * Math.log2(raw[i].f0 / autoRef);
+            state.points[s.type] = { vot: raw[i].vot, st, f0: raw[i].f0 };
+            metrics.push(`${curText(s)}: ${Math.round(raw[i].vot)}ms / ${st >= 0 ? "+" : ""}${st.toFixed(1)}st`);
+          });
+          state.lastWave = raw[2].wave;
+          drawChart();
+          drawWave(raw[2].wave);
+          setFeedback("ok", T().threeDone, "", metrics);
+        }
+      }
+    } catch (_) {
+      setFeedback("bad", T().noMic, "", []);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  applyTheme();
+  renderUI();
+  setFeedback("", T().readyTitle, T().readyBody, []);
+})();

@@ -56,7 +56,7 @@
       wkAllTracks: "Все темы", wkTrPhon: "Фонетика", wkTrGram: "Грамматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
       wkDone: "Пройдено", wkStep1: "1. Типичная ошибка (× → ○)", wkStep2: "2. Почему возникает ошибка?",
       wkStep3: "3. Сравнительная таблица (нажмите для прослушивания)", wkStep4: "4. Диагностический тест",
-      wkNextUnit: "Следующий модуль →", wkOpenVowel: "Открыть тренажёр гласных →", wkUnitDone: "Модуль пройден!"
+      wkNextUnit: "Следующий модуль →", wkOpenVowel: "Открыть тренажёр гласных →", wkOpenCons: "Открыть тренажёр смычных (VOT · Тон) →", wkUnitDone: "Модуль пройден!"
     },
     uk: {
       navHome: "Головна", navCourses: "Курси", navMedia: "Читання·Подкаст", navCulture: "Культура", navReview: "Повтор",
@@ -105,7 +105,7 @@
       wkAllTracks: "Усі теми", wkTrPhon: "Фонетика", wkTrGram: "Граматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
       wkDone: "Пройдено", wkStep1: "1. Типова помилка (× → ○)", wkStep2: "2. Чому виникає помилка?",
       wkStep3: "3. Порівняльна таблиця (натисніть, щоб послухати)", wkStep4: "4. Діагностичний тест",
-      wkNextUnit: "Наступний модуль →", wkOpenVowel: "Відкрити тренажер голосних →", wkUnitDone: "Модуль пройдено!"
+      wkNextUnit: "Наступний модуль →", wkOpenVowel: "Відкрити тренажер голосних →", wkOpenCons: "Відкрити тренажер проривних (VOT · Тон) →", wkUnitDone: "Модуль пройдено!"
     },
     en: {
       navHome: "Home", navCourses: "Courses", navMedia: "Read·Pod", navCulture: "Culture", navReview: "Review",
@@ -154,7 +154,7 @@
       wkAllTracks: "All Areas", wkTrPhon: "Phonology", wkTrGram: "Grammar", wkTrVocab: "Vocab & Calques", wkTrPrag: "Pragmatics",
       wkDone: "Completed", wkStep1: "1. Common Error Diagnosis (× → ○)", wkStep2: "2. Why Does This Happen?",
       wkStep3: "3. Contrast Pattern Drill (tap to listen)", wkStep4: "4. Mastery Quiz",
-      wkNextUnit: "Next Clinic Unit →", wkOpenVowel: "Open Vowel Practice Lab →", wkUnitDone: "Clinic Unit Completed!"
+      wkNextUnit: "Next Clinic Unit →", wkOpenVowel: "Open Vowel Practice Lab →", wkOpenCons: "Open Plosive Consonant Lab (VOT · Pitch) →", wkUnitDone: "Clinic Unit Completed!"
     },
     ko: {
       navHome: "홈", navCourses: "커리큘럼", navMedia: "읽기·팟캐스트", navCulture: "문화", navReview: "SRS 복습",
@@ -203,7 +203,7 @@
       wkAllTracks: "전체 영역", wkTrPhon: "발음·음운", wkTrGram: "문법·통사", wkTrVocab: "어휘·직역", wkTrPrag: "화용·대화",
       wkDone: "완료", wkStep1: "1. 흔한 오답 진단 (× → ○)", wkStep2: "2. 왜 틀릴까? (모국어 비교)",
       wkStep3: "3. 집중 패턴 비교표 (눌러서 듣기)", wkStep4: "4. 약점 정복 퀴즈",
-      wkNextUnit: "다음 클리닉 단원 →", wkOpenVowel: "모음 발음 연습실 열기 →", wkUnitDone: "클리닉 단원 완료!"
+      wkNextUnit: "다음 클리닉 단원 →", wkOpenVowel: "모음 발음 연습실 열기 →", wkOpenCons: "파열음 발음 연습실 열기 (VOT · 피치 · 입 모양) →", wkUnitDone: "클리닉 단원 완료!"
     }
   };
 
@@ -902,6 +902,13 @@
           </div>
           <button class="play-main-btn" id="openAiCoachTop">${t().hgAiBtn}</button>
         </div>
+        <div class="ai-banner" style="margin-top:10px;background:linear-gradient(135deg,#2a1d59,#6c47ff);">
+          <div>
+            <div style="font-size:11px;font-weight:800;opacity:0.8;">PLOSIVE CONSONANT LAB</div>
+            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">파열음 3중 대립 연습 (ㄱ/ㄲ/ㅋ · ㄷ/ㄸ/ㅌ · ㅂ/ㅃ/ㅍ · VOT · 피치 · 입 모양)</div>
+          </div>
+          <button class="play-main-btn" id="openConsLabTop">${t().wkOpenCons}</button>
+        </div>
         ${hgList.map(m => {
           const cnt = m.sections ? m.sections.reduce((a, s) => a + s.items.length, 0) : m.items.length;
           return `
@@ -916,6 +923,8 @@
         `; }).join("")}
       `;
       document.getElementById("openAiCoachTop").onclick = () => { window.location.href = "vowels/index.html"; };
+      const consTop = document.getElementById("openConsLabTop");
+      if (consTop) consTop.onclick = () => { window.location.href = "consonants/index.html"; };
       root.querySelectorAll("[data-open-hg]").forEach(el => {
         el.onclick = () => {
           state.subView = { type: "hangul", id: el.dataset.openHg };
@@ -1324,6 +1333,11 @@
             <button class="btn primary" id="wkOpenVowelBtn">${t().wkOpenVowel}</button>
           </div>
         ` : ""}
+        ${u.id === "ru_p1" ? `
+          <div style="margin-top:12px;">
+            <button class="btn primary" id="wkOpenConsBtn">${t().wkOpenCons}</button>
+          </div>
+        ` : ""}
       </div>
 
       <!-- Step 3: Contrast Pairs -->
@@ -1394,6 +1408,9 @@
 
     const vowelBtn = document.getElementById("wkOpenVowelBtn");
     if (vowelBtn) vowelBtn.onclick = () => { window.location.href = "vowels/index.html"; };
+
+    const consBtn = document.getElementById("wkOpenConsBtn");
+    if (consBtn) consBtn.onclick = () => { window.location.href = "consonants/index.html"; };
 
     root.querySelectorAll("[data-wk-speak]").forEach(row => {
       row.onclick = () => {
