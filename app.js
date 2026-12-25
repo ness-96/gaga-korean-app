@@ -274,7 +274,10 @@
     weaknessTier: "all",
     weaknessTrack: "all",
     weaknessDone: saved.weaknessDone || {},
-    wkQuizState: {}
+    wkQuizState: {},
+    wkStep: 0,
+    wkDetailOpen: false,
+    wkQIdx: 0
   };
 
   function saveStore() {
@@ -1254,6 +1257,9 @@
     root.querySelectorAll("[data-open-wk]").forEach(card => {
       card.onclick = () => {
         state.wkQuizState = {};
+        state.wkStep = 0;
+        state.wkDetailOpen = false;
+        state.wkQIdx = 0;
         state.subView = { type: "weaknessUnit", l1: activeL1.id, unitId: card.dataset.openWk };
         render();
       };
@@ -1270,144 +1276,204 @@
     const nextUnit = units[idx + 1] || null;
     const isDone = Boolean(state.weaknessDone && state.weaknessDone[u.id]);
     const qState = state.wkQuizState || {};
-    const answeredCount = (u.quiz || []).filter((_, qi) => qState[qi] !== undefined).length;
-    const allAnswered = (u.quiz || []).length > 0 && answeredCount === u.quiz.length;
+    const step = Math.max(0, Math.min(3, state.wkStep || 0));
+    const stepLbls = {
+      ru: ["1. Ощутить", "2. Суть", "3. Примеры", "4. Тест"],
+      uk: ["1. Відчути", "2. Суть", "3. Приклади", "4. Тест"],
+      en: ["1. Try It", "2. Why", "3. Compare", "4. Quiz"],
+      ko: ["1. 체험", "2. 핵심 원리", "3. 비교", "4. 퀴즈"]
+    }[state.lang] || ["1. Try", "2. Why", "3. Compare", "4. Quiz"];
+
+    const detailBtnLbl = state.wkDetailOpen
+      ? ({ ru: "Скрыть подробности ▲", uk: "Сховати деталі ▲", en: "Hide Details ▲", ko: "상세 설명 접기 ▲" }[state.lang] || "Hide ▲")
+      : ({ ru: "Подробнее: почему так? ▼", uk: "Детальніше: чому так? ▼", en: "Learn More: Deep Dive ▼", ko: "자세히 알아보기 (원리 펼치기) ▼" }[state.lang] || "More ▼");
+    const prevLbl = { ru: "← Назад", uk: "← Назад", en: "← Back", ko: "← 이전" }[state.lang] || "← Back";
+    const skipLbl = { ru: "Пропустить →", uk: "Пропустити →", en: "Skip →", ko: "건너뛰기 →" }[state.lang] || "Skip →";
+
+    const quizzes = u.quiz || [];
+    const qi = Math.max(0, Math.min(quizzes.length - 1, state.wkQIdx || 0));
+    const curQ = quizzes[qi];
+    const picked = qState[qi];
+    const isQAnswered = picked !== undefined;
+    const answeredCount = quizzes.filter((_, i) => qState[i] !== undefined).length;
+    const correctCount = quizzes.filter((q, i) => qState[i] === q.ans).length;
+    const allAnswered = quizzes.length > 0 && answeredCount === quizzes.length;
+
+    let stepBody = "";
+    if (step === 0) {
+      stepBody = `
+        <div class="card wk-section-card wk-step-card">
+          <div class="wk-step-title">${t().wkStep1}</div>
+          ${u.warmup ? `
+            <div class="wk-warmup-box">
+              <div class="wk-quiz-q" style="margin-bottom:12px;">
+                <span style="font-size:15px;">${esc(L(u.warmup.prompt))}</span>
+                ${u.warmup.speak ? `<button class="btn primary" id="wkWarmupSpeakBtn" style="padding:7px 14px;font-size:13px;">▶ ${state.lang === "ko" ? "소리 듣기" : state.lang === "en" ? "Listen" : "Слушать"}</button>` : ""}
+              </div>
+              <div class="wk-quiz-opts">
+                ${(u.warmup.opts || []).map((opt, oi) => {
+                  const wp = qState.warmup;
+                  const wDone = wp !== undefined;
+                  let cls = "";
+                  if (wDone) {
+                    if (oi === u.warmup.ans) cls = "ok";
+                    else if (oi === wp) cls = "no";
+                  }
+                  return `<button class="wk-opt-btn ${cls}" data-wk-wopt="${oi}" ${wDone ? "disabled" : ""}>${esc(opt)}</button>`;
+                }).join("")}
+              </div>
+              ${qState.warmup !== undefined ? `
+                <div class="wk-quiz-exp ${qState.warmup === u.warmup.ans ? "ok" : "no"}" style="margin-top:12px;">
+                  <div>${esc(L(u.warmup.aha))}</div>
+                </div>
+              ` : ""}
+            </div>
+          ` : `<p style="font-size:14px;color:var(--text-muted);">${esc(L(u.summary))}</p>`}
+          <div class="wk-step-nav">
+            <span></span>
+            ${qState.warmup !== undefined || !u.warmup
+              ? `<button class="btn primary" id="wkStepNextBtn">${t().next}</button>`
+              : `<button class="btn" id="wkStepNextBtn">${skipLbl}</button>`}
+          </div>
+        </div>
+      `;
+    } else if (step === 1) {
+      stepBody = `
+        <div class="card wk-section-card wk-step-card">
+          <div class="wk-step-title">${t().wkStep2}</div>
+          <p class="wk-core-summary">${esc(L(u.summary))}</p>
+          <div class="wk-diag-grid" style="margin-bottom:12px;">
+            <div class="wk-diag-box bad">
+              <div class="wk-diag-tag">× ${state.lang === "ko" ? "자주 하는 실수" : state.lang === "en" ? "COMMON MISTAKE" : "ЧАСТАЯ ОШИБКА"}</div>
+              <div class="wk-diag-ko">${esc(u.diagnosis.wrongKo)}</div>
+              <div class="wk-diag-note">${esc(L(u.diagnosis.wrongNote))}</div>
+            </div>
+            <div class="wk-diag-box good">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div class="wk-diag-tag">○ ${state.lang === "ko" ? "자연스러운 표현" : state.lang === "en" ? "NATURAL KOREAN" : "ЕСТЕСТВЕННО"}</div>
+                <button class="mini-btn" id="wkDiagSpeakBtn" aria-label="Listen">▶</button>
+              </div>
+              <div class="wk-diag-ko">${esc(u.diagnosis.rightKo)}</div>
+              <div class="wk-diag-note">${esc(L(u.diagnosis.rightNote))}</div>
+            </div>
+          </div>
+
+          <button class="wk-detail-toggle" id="wkDetailToggleBtn">${detailBtnLbl}</button>
+          ${state.wkDetailOpen ? `<div class="wk-detail-drawer"><p class="wk-why-text">${esc(L(u.why))}</p></div>` : ""}
+
+          ${u.linkVowelLab ? `<div style="margin-top:12px;"><button class="btn primary" id="wkOpenVowelBtn">${t().wkOpenVowel}</button></div>` : ""}
+          ${u.id === "ru_p1" ? `<div style="margin-top:12px;"><button class="btn primary" id="wkOpenConsBtn">${t().wkOpenCons}</button></div>` : ""}
+
+          <div class="wk-step-nav">
+            <button class="btn" id="wkStepPrevBtn">${prevLbl}</button>
+            <button class="btn primary" id="wkStepNextBtn">${t().next}</button>
+          </div>
+        </div>
+      `;
+    } else if (step === 2) {
+      stepBody = `
+        <div class="card wk-section-card wk-step-card">
+          <div class="wk-step-title">${t().wkStep3}</div>
+          <div class="wk-pairs-list">
+            ${(u.pairs || []).map((p, pi) => `
+              <div class="wk-pair-row clickable" data-wk-speak="${pi}">
+                <div class="wk-pair-main">
+                  <div class="wk-pair-top">
+                    <span class="wk-pair-tag">${esc(p.tag)}</span>
+                    <span class="wk-pair-left">${esc(p.left)}</span>
+                    <span class="wk-pair-arr">→</span>
+                    <span class="wk-pair-right">${esc(p.right)}</span>
+                  </div>
+                  <div class="wk-pair-tr">${esc(L(p.tr))}</div>
+                </div>
+                <span class="mini-btn">▶</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="wk-step-nav">
+            <button class="btn" id="wkStepPrevBtn">${prevLbl}</button>
+            <button class="btn primary" id="wkStepNextBtn">${stepLbls[3]} →</button>
+          </div>
+        </div>
+      `;
+    } else {
+      stepBody = `
+        <div class="card wk-section-card wk-step-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div class="wk-step-title" style="margin:0;">${t().wkStep4}</div>
+            <span class="pill">${qi + 1} / ${quizzes.length}</span>
+          </div>
+          <div class="wk-q-progress"><div class="wk-q-progress-fill" style="width:${Math.round(((qi + (isQAnswered ? 1 : 0)) / Math.max(1, quizzes.length)) * 100)}%"></div></div>
+          ${curQ ? `
+            <div class="wk-quiz-item" style="margin-top:10px;">
+              <div class="wk-quiz-q">
+                <span style="font-size:15px;">Q${qi + 1}. ${esc(L(curQ.prompt))}</span>
+                ${curQ.speak ? `<button class="btn primary" data-wk-qspeak="${qi}" style="padding:6px 12px;font-size:12.5px;">▶ ${state.lang === "ko" ? "듣기" : state.lang === "en" ? "Listen" : "Слушать"}</button>` : ""}
+              </div>
+              <div class="wk-quiz-opts">
+                ${(curQ.opts || []).map((opt, oi) => {
+                  let cls = "";
+                  if (isQAnswered) {
+                    if (oi === curQ.ans) cls = "ok";
+                    else if (oi === picked) cls = "no";
+                  }
+                  return `<button class="wk-opt-btn ${cls}" data-wk-qi="${qi}" data-wk-oi="${oi}" ${isQAnswered ? "disabled" : ""}>${esc(opt)}</button>`;
+                }).join("")}
+              </div>
+              ${isQAnswered ? `
+                <div class="wk-quiz-exp ${picked === curQ.ans ? "ok" : "no"}">
+                  <strong>${picked === curQ.ans ? t().correctMsg : t().wrongSrs}</strong>
+                  <div>${esc(L(curQ.exp))}</div>
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
+          <div class="wk-step-nav">
+            <button class="btn" id="wkStepPrevBtn">${prevLbl}</button>
+            ${isQAnswered && qi < quizzes.length - 1
+              ? `<button class="btn primary" id="wkNextQBtn">${t().next}</button>`
+              : allAnswered
+                ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span class="pill green">${t().wkUnitDone} (${correctCount}/${quizzes.length})</span>${nextUnit ? `<button class="btn primary" id="wkNextUnitBtn">${t().wkNextUnit}</button>` : ""}</div>`
+                : `<span></span>`}
+          </div>
+        </div>
+      `;
+    }
 
     root.innerHTML = `
       <div class="wk-unit-banner">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px;">
           <span class="wk-code-badge">${esc(u.code)}</span>
           <span class="pill">${tierLabel(u.tier)}</span>
           <span class="pill">${trackLabel(u.track)}</span>
           ${isDone ? `<span class="pill green">${t().wkDone}</span>` : ""}
         </div>
-        <h2 style="font-family:var(--font-ko);font-size:19px;font-weight:800;margin-bottom:4px;">${esc(L(u.title))}</h2>
-        <p style="font-size:13px;color:var(--text-muted);">${esc(L(u.summary))}</p>
+        <h2 style="font-family:var(--font-ko);font-size:19px;font-weight:800;margin:0;">${esc(L(u.title))}</h2>
       </div>
 
-      <!-- Step 1: Discovery Warm-up (Listen / Try First -> Aha! Reveal) -->
-      <div class="card wk-section-card">
-        <div class="wk-step-title">${t().wkStep1}</div>
-        ${u.warmup ? `
-          <div class="wk-warmup-box">
-            <div class="wk-quiz-q" style="margin-bottom:10px;">
-              <span>${esc(L(u.warmup.prompt))}</span>
-              ${u.warmup.speak ? `<button class="btn primary" id="wkWarmupSpeakBtn" style="padding:6px 12px;font-size:12.5px;">▶ ${state.lang === "ko" ? "소리 듣기" : state.lang === "en" ? "Listen" : "Слушать"}</button>` : ""}
-            </div>
-            <div class="wk-quiz-opts">
-              ${(u.warmup.opts || []).map((opt, oi) => {
-                const wp = qState.warmup;
-                const wDone = wp !== undefined;
-                let cls = "";
-                if (wDone) {
-                  if (oi === u.warmup.ans) cls = "ok";
-                  else if (oi === wp) cls = "no";
-                }
-                return `<button class="wk-opt-btn ${cls}" data-wk-wopt="${oi}" ${wDone ? "disabled" : ""}>${esc(opt)}</button>`;
-              }).join("")}
-            </div>
-            ${qState.warmup !== undefined ? `
-              <div class="wk-quiz-exp ${qState.warmup === u.warmup.ans ? "ok" : "no"}" style="margin-top:10px;">
-                <div>${esc(L(u.warmup.aha))}</div>
-              </div>
-            ` : ""}
-          </div>
-        ` : ""}
-        <div class="wk-diag-grid" style="margin-top:${u.warmup ? "12px" : "0"};">
-          <div class="wk-diag-box bad">
-            <div class="wk-diag-tag">× ${state.lang === "ko" ? "자주 하는 실수" : state.lang === "en" ? "COMMON MISTAKE" : "ЧАСТАЯ ОШИБКА"}</div>
-            <div class="wk-diag-ko">${esc(u.diagnosis.wrongKo)}</div>
-            <div class="wk-diag-note">${esc(L(u.diagnosis.wrongNote))}</div>
-          </div>
-          <div class="wk-diag-box good">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div class="wk-diag-tag">○ ${state.lang === "ko" ? "자연스러운 표현" : state.lang === "en" ? "NATURAL KOREAN" : "ЕСТЕСТВЕННО"}</div>
-              <button class="mini-btn" id="wkDiagSpeakBtn" aria-label="Listen">▶</button>
-            </div>
-            <div class="wk-diag-ko">${esc(u.diagnosis.rightKo)}</div>
-            <div class="wk-diag-note">${esc(L(u.diagnosis.rightNote))}</div>
-          </div>
-        </div>
+      <div class="wk-stepper">
+        ${stepLbls.map((lbl, si) => `
+          <button class="wk-stepper-btn ${si === step ? "active" : (si < step ? "done" : "")}" data-wk-step="${si}">${esc(lbl)}</button>
+        `).join("")}
       </div>
 
-      <!-- Step 2: Why (L1 Contrast) -->
-      <div class="card wk-section-card">
-        <div class="wk-step-title">${t().wkStep2}</div>
-        <p class="wk-why-text">${esc(L(u.why))}</p>
-        ${u.linkVowelLab ? `
-          <div style="margin-top:12px;">
-            <button class="btn primary" id="wkOpenVowelBtn">${t().wkOpenVowel}</button>
-          </div>
-        ` : ""}
-        ${u.id === "ru_p1" ? `
-          <div style="margin-top:12px;">
-            <button class="btn primary" id="wkOpenConsBtn">${t().wkOpenCons}</button>
-          </div>
-        ` : ""}
-      </div>
-
-      <!-- Step 3: Contrast Pairs -->
-      <div class="card wk-section-card">
-        <div class="wk-step-title">${t().wkStep3}</div>
-        <div class="wk-pairs-list">
-          ${(u.pairs || []).map((p, pi) => `
-            <div class="wk-pair-row clickable" data-wk-speak="${pi}">
-              <div class="wk-pair-main">
-                <div class="wk-pair-top">
-                  <span class="wk-pair-tag">${esc(p.tag)}</span>
-                  <span class="wk-pair-left">${esc(p.left)}</span>
-                  <span class="wk-pair-arr">→</span>
-                  <span class="wk-pair-right">${esc(p.right)}</span>
-                </div>
-                <div class="wk-pair-tr">${esc(L(p.tr))}</div>
-              </div>
-              <span class="mini-btn">▶</span>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-
-      <!-- Step 4: Diagnostic Quiz -->
-      <div class="card wk-section-card">
-        <div class="wk-step-title">${t().wkStep4} (${answeredCount} / ${(u.quiz || []).length})</div>
-        <div class="wk-quiz-list">
-          ${(u.quiz || []).map((q, qi) => {
-            const picked = qState[qi];
-            const isAnswered = picked !== undefined;
-            return `
-              <div class="wk-quiz-item">
-                <div class="wk-quiz-q">
-                  <span>Q${qi + 1}. ${esc(L(q.prompt))}</span>
-                  ${q.speak ? `<button class="mini-btn" data-wk-qspeak="${qi}">▶</button>` : ""}
-                </div>
-                <div class="wk-quiz-opts">
-                  ${(q.opts || []).map((opt, oi) => {
-                    let cls = "";
-                    if (isAnswered) {
-                      if (oi === q.ans) cls = "ok";
-                      else if (oi === picked) cls = "no";
-                    }
-                    return `<button class="wk-opt-btn ${cls}" data-wk-qi="${qi}" data-wk-oi="${oi}" ${isAnswered ? "disabled" : ""}>${esc(opt)}</button>`;
-                  }).join("")}
-                </div>
-                ${isAnswered ? `
-                  <div class="wk-quiz-exp ${picked === q.ans ? "ok" : "no"}">
-                    <strong>${picked === q.ans ? t().correctMsg : t().wrongSrs}</strong>
-                    <div>${esc(L(q.exp))}</div>
-                  </div>
-                ` : ""}
-              </div>
-            `;
-          }).join("")}
-        </div>
-        ${allAnswered ? `
-          <div class="wk-complete-bar">
-            <span class="pill green">${t().wkUnitDone}</span>
-            ${nextUnit ? `<button class="btn primary" id="wkNextUnitBtn">${t().wkNextUnit}</button>` : ""}
-          </div>
-        ` : ""}
-      </div>
+      ${stepBody}
     `;
+
+    root.querySelectorAll("[data-wk-step]").forEach(b => {
+      b.onclick = () => { state.wkStep = Number(b.dataset.wkStep); render(); };
+    });
+    const prevBtn = document.getElementById("wkStepPrevBtn");
+    if (prevBtn) prevBtn.onclick = () => {
+      if (step === 3 && state.wkQIdx > 0) { state.wkQIdx--; }
+      else { state.wkStep = Math.max(0, step - 1); }
+      render();
+    };
+    const stepNextBtn = document.getElementById("wkStepNextBtn");
+    if (stepNextBtn) stepNextBtn.onclick = () => { state.wkStep = Math.min(3, step + 1); render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
+    const detBtn = document.getElementById("wkDetailToggleBtn");
+    if (detBtn) detBtn.onclick = () => { state.wkDetailOpen = !state.wkDetailOpen; render(); };
 
     const diagSpeak = document.getElementById("wkDiagSpeakBtn");
     if (diagSpeak) diagSpeak.onclick = () => speakText(u.diagnosis.speak || u.diagnosis.rightKo);
@@ -1446,11 +1512,11 @@
 
     root.querySelectorAll("[data-wk-qi]").forEach(btn => {
       btn.onclick = () => {
-        const qi = Number(btn.dataset.wkQi);
+        const qIdx = Number(btn.dataset.wkQi);
         const oi = Number(btn.dataset.wkOi);
-        const q = u.quiz[qi];
-        if (!q || state.wkQuizState[qi] !== undefined) return;
-        state.wkQuizState[qi] = oi;
+        const q = u.quiz[qIdx];
+        if (!q || state.wkQuizState[qIdx] !== undefined) return;
+        state.wkQuizState[qIdx] = oi;
         if (oi !== q.ans && q.srs) {
           addToSRS({ word: q.srs.word, ru: q.srs.ru, uk: q.srs.uk, en: q.srs.en, ko: q.srs.ko, ex: "" });
         }
@@ -1463,10 +1529,16 @@
       };
     });
 
+    const nextQBtn = document.getElementById("wkNextQBtn");
+    if (nextQBtn) nextQBtn.onclick = () => { state.wkQIdx = Math.min(quizzes.length - 1, qi + 1); render(); };
+
     const nextBtn = document.getElementById("wkNextUnitBtn");
     if (nextBtn && nextUnit) {
       nextBtn.onclick = () => {
         state.wkQuizState = {};
+        state.wkStep = 0;
+        state.wkDetailOpen = false;
+        state.wkQIdx = 0;
         state.subView = { type: "weaknessUnit", l1: l1.id, unitId: nextUnit.id };
         render();
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1540,6 +1612,9 @@
     root.querySelectorAll("[data-l1-clinic]").forEach(btn => {
       btn.onclick = () => {
         state.wkQuizState = {};
+        state.wkStep = 0;
+        state.wkDetailOpen = false;
+        state.wkQIdx = 0;
         state.subView = { type: "weaknessUnit", l1: state.weaknessL1 || "ru", unitId: btn.dataset.l1Clinic };
         render();
       };

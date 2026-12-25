@@ -2575,3 +2575,48 @@ body {
 }
 .l1-tip-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .l1-tip-text { font-size: 13px; line-height: 1.55; color: var(--text); font-weight: 500; }
+
+/* App-native 4-step Weakness Clinic Stepper & Collapsible Detail */
+.wk-stepper {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+  margin-bottom: 14px;
+}
+.wk-stepper-btn {
+  padding: 8px 6px; border-radius: 11px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-muted); font-family: var(--font-ko);
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: all 0.15s ease;
+}
+.wk-stepper-btn.active {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(108, 71, 255, 0.26);
+}
+.wk-stepper-btn.done {
+  background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.4);
+  color: #059669;
+}
+[data-theme="dark"] .wk-stepper-btn.done { color: #34d399; }
+.wk-step-card { animation: fadeInStep 0.2s ease; }
+@keyframes fadeInStep { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.wk-core-summary { font-size: 14px; font-weight: 600; color: var(--text); margin: 0 0 12px; line-height: 1.55; }
+.wk-detail-toggle {
+  width: 100%; padding: 10px 12px; border-radius: 11px;
+  border: 1px dashed rgba(108, 71, 255, 0.36); background: var(--surface-soft);
+  color: var(--primary); font-family: var(--font-ko); font-size: 13px; font-weight: 700;
+  cursor: pointer; text-align: center;
+}
+.wk-detail-drawer {
+  margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+  background: var(--surface-soft); border: 1px solid var(--border);
+}
+.wk-step-nav {
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.wk-q-progress {
+  height: 6px; border-radius: 999px; background: var(--surface-soft); overflow: hidden;
+}
+.wk-q-progress-fill {
+  height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease;
+}
