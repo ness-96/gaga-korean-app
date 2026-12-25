@@ -54,8 +54,8 @@
       wkTitle: "Слабые места по языковым группам", wkSub: "21 урок для русскоязычных (Начальный · Средний · Продвинутый)",
       wkBadge: "ЯЗЫКОВАЯ ГРУППА", wkAllTiers: "Все уровни", wkBeg: "Начальный", wkInt: "Средний", wkAdv: "Продвинутый",
       wkAllTracks: "Все темы", wkTrPhon: "Фонетика", wkTrGram: "Грамматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
-      wkDone: "Пройдено", wkStep1: "1. Типичная ошибка (× → ○)", wkStep2: "2. Почему возникает ошибка?",
-      wkStep3: "3. Сравнительная таблица (нажмите для прослушивания)", wkStep4: "4. Диагностический тест",
+      wkDone: "Пройдено", wkStep1: "1. Попробуйте сначала сами!", wkStep2: "2. Почему это путают?",
+      wkStep3: "3. Сравните на слух (нажмите для прослушивания)", wkStep4: "4. Проверка на практике",
       wkNextUnit: "Следующий модуль →", wkOpenVowel: "Открыть тренажёр гласных →", wkOpenCons: "Открыть тренажёр смычных (VOT · Тон) →", wkUnitDone: "Модуль пройден!"
     },
     uk: {
@@ -103,8 +103,8 @@
       wkTitle: "Слабкі місця за мовними групами", wkSub: "21 урок для російськомовних (Початковий · Середній · Просунутий)",
       wkBadge: "МОВНА ГРУПА", wkAllTiers: "Усі рівні", wkBeg: "Початковий", wkInt: "Середній", wkAdv: "Просунутий",
       wkAllTracks: "Усі теми", wkTrPhon: "Фонетика", wkTrGram: "Граматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
-      wkDone: "Пройдено", wkStep1: "1. Типова помилка (× → ○)", wkStep2: "2. Чому виникає помилка?",
-      wkStep3: "3. Порівняльна таблиця (натисніть, щоб послухати)", wkStep4: "4. Діагностичний тест",
+      wkDone: "Пройдено", wkStep1: "1. Спробуйте спочатку самі!", wkStep2: "2. Чому це плутають?",
+      wkStep3: "3. Порівняйте на слух (натисніть, щоб послухати)", wkStep4: "4. Перевірка на практиці",
       wkNextUnit: "Наступний модуль →", wkOpenVowel: "Відкрити тренажер голосних →", wkOpenCons: "Відкрити тренажер проривних (VOT · Тон) →", wkUnitDone: "Модуль пройдено!"
     },
     en: {
@@ -152,8 +152,8 @@
       wkTitle: "Weakness Practice by Language Group", wkSub: "21 targeted units for Russian speakers (Beginner · Intermediate · Advanced)",
       wkBadge: "BY LANGUAGE GROUP", wkAllTiers: "All Levels", wkBeg: "Beginner", wkInt: "Intermediate", wkAdv: "Advanced",
       wkAllTracks: "All Areas", wkTrPhon: "Phonology", wkTrGram: "Grammar", wkTrVocab: "Vocab & Calques", wkTrPrag: "Pragmatics",
-      wkDone: "Completed", wkStep1: "1. Common Error Diagnosis (× → ○)", wkStep2: "2. Why Does This Happen?",
-      wkStep3: "3. Contrast Pattern Drill (tap to listen)", wkStep4: "4. Mastery Quiz",
+      wkDone: "Completed", wkStep1: "1. Try It Yourself First!", wkStep2: "2. Why Is This Confusing?",
+      wkStep3: "3. Listen & Compare (tap any row)", wkStep4: "4. Quick Practice Quiz",
       wkNextUnit: "Next Clinic Unit →", wkOpenVowel: "Open Vowel Practice Lab →", wkOpenCons: "Open Plosive Consonant Lab (VOT · Pitch) →", wkUnitDone: "Clinic Unit Completed!"
     },
     ko: {
@@ -201,8 +201,8 @@
       wkTitle: "언어권별 약점 공략", wkSub: "러시아어권 학습자 맞춤 21단원 (초급 · 중급 · 고급)",
       wkBadge: "언어권별 약점 공략", wkAllTiers: "전체 급수", wkBeg: "초급", wkInt: "중급", wkAdv: "고급",
       wkAllTracks: "전체 영역", wkTrPhon: "발음·음운", wkTrGram: "문법·통사", wkTrVocab: "어휘·직역", wkTrPrag: "화용·대화",
-      wkDone: "완료", wkStep1: "1. 흔한 오답 진단 (× → ○)", wkStep2: "2. 왜 틀릴까? (모국어 비교)",
-      wkStep3: "3. 집중 패턴 비교표 (눌러서 듣기)", wkStep4: "4. 약점 정복 퀴즈",
+      wkDone: "완료", wkStep1: "1. 먼저 직접 느껴보기!", wkStep2: "2. 왜 헷갈릴까요?",
+      wkStep3: "3. 소리·표현 비교하기 (눌러서 듣기)", wkStep4: "4. 실전 확인 퀴즈",
       wkNextUnit: "다음 클리닉 단원 →", wkOpenVowel: "모음 발음 연습실 열기 →", wkOpenCons: "파열음 발음 연습실 열기 (VOT · 피치 · 입 모양) →", wkUnitDone: "클리닉 단원 완료!"
     }
   };
@@ -1285,19 +1285,43 @@
         <p style="font-size:13px;color:var(--text-muted);">${esc(L(u.summary))}</p>
       </div>
 
-      <!-- Step 1: Error Diagnosis -->
+      <!-- Step 1: Discovery Warm-up (Listen / Try First -> Aha! Reveal) -->
       <div class="card wk-section-card">
         <div class="wk-step-title">${t().wkStep1}</div>
-        <div class="wk-l1-origin">L1: ${esc(u.diagnosis.l1Origin)}</div>
-        <div class="wk-diag-grid">
+        ${u.warmup ? `
+          <div class="wk-warmup-box">
+            <div class="wk-quiz-q" style="margin-bottom:10px;">
+              <span>${esc(L(u.warmup.prompt))}</span>
+              ${u.warmup.speak ? `<button class="btn primary" id="wkWarmupSpeakBtn" style="padding:6px 12px;font-size:12.5px;">▶ ${state.lang === "ko" ? "소리 듣기" : state.lang === "en" ? "Listen" : "Слушать"}</button>` : ""}
+            </div>
+            <div class="wk-quiz-opts">
+              ${(u.warmup.opts || []).map((opt, oi) => {
+                const wp = qState.warmup;
+                const wDone = wp !== undefined;
+                let cls = "";
+                if (wDone) {
+                  if (oi === u.warmup.ans) cls = "ok";
+                  else if (oi === wp) cls = "no";
+                }
+                return `<button class="wk-opt-btn ${cls}" data-wk-wopt="${oi}" ${wDone ? "disabled" : ""}>${esc(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${qState.warmup !== undefined ? `
+              <div class="wk-quiz-exp ${qState.warmup === u.warmup.ans ? "ok" : "no"}" style="margin-top:10px;">
+                <div>${esc(L(u.warmup.aha))}</div>
+              </div>
+            ` : ""}
+          </div>
+        ` : ""}
+        <div class="wk-diag-grid" style="margin-top:${u.warmup ? "12px" : "0"};">
           <div class="wk-diag-box bad">
-            <div class="wk-diag-tag">× WRONG</div>
+            <div class="wk-diag-tag">× ${state.lang === "ko" ? "자주 하는 실수" : state.lang === "en" ? "COMMON MISTAKE" : "ЧАСТАЯ ОШИБКА"}</div>
             <div class="wk-diag-ko">${esc(u.diagnosis.wrongKo)}</div>
             <div class="wk-diag-note">${esc(L(u.diagnosis.wrongNote))}</div>
           </div>
           <div class="wk-diag-box good">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div class="wk-diag-tag">○ NATURAL</div>
+              <div class="wk-diag-tag">○ ${state.lang === "ko" ? "자연스러운 표현" : state.lang === "en" ? "NATURAL KOREAN" : "ЕСТЕСТВЕННО"}</div>
               <button class="mini-btn" id="wkDiagSpeakBtn" aria-label="Listen">▶</button>
             </div>
             <div class="wk-diag-ko">${esc(u.diagnosis.rightKo)}</div>
@@ -1387,6 +1411,17 @@
 
     const diagSpeak = document.getElementById("wkDiagSpeakBtn");
     if (diagSpeak) diagSpeak.onclick = () => speakText(u.diagnosis.speak || u.diagnosis.rightKo);
+
+    const wSpeak = document.getElementById("wkWarmupSpeakBtn");
+    if (wSpeak && u.warmup && u.warmup.speak) wSpeak.onclick = () => speakText(u.warmup.speak);
+
+    root.querySelectorAll("[data-wk-wopt]").forEach(btn => {
+      btn.onclick = () => {
+        if (state.wkQuizState.warmup !== undefined) return;
+        state.wkQuizState.warmup = Number(btn.dataset.wkWopt);
+        render();
+      };
+    });
 
     const vowelBtn = document.getElementById("wkOpenVowelBtn");
     if (vowelBtn) vowelBtn.onclick = () => { window.location.href = "vowels/index.html"; };
