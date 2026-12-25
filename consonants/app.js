@@ -37,7 +37,12 @@
       threeFail: "Не удалось выделить 3 отдельных слога. Делайте короткую паузу (0.4с) между слогами.",
       threeDone: "Все 3 слога измерены! Посмотрите, как 3 точки образуют треугольник на карте.",
       types: { lax: "Простой (평음)", tense: "Напряжённый (경음)", asp: "Придыхательный (격음)" },
-      lbls: { lips: "Губы", alv: "Альвеолы", velum: "Мягк. нёбо", tongue: "Язык", vocal: "Связки", open: "Открытие рта", sideView: "Вид сбоку (разрез)", frontView: "Вид спереди (губы)" },
+      lbls: {
+        lips: "Губы", alv: "Альвеолы", velum: "Мягк. нёбо", tongue: "Язык", vocal: "Связки", open: "Открытие рта",
+        sideView: "Вид сбоку (разрез)", frontView: "Вид спереди (губы)",
+        fShut: "Губы плотно сомкнуты (смычка)", fRelease: "Губы открываются (взрыв)",
+        fAlv: "Кончик языка за верхними зубами", fPal: "Узкая щель между зубами", fVel: "Задняя часть языка поднята внутри"
+      },
       cuePlace: "Язык / губы", cueAir: "Воздух (VOT)", cuePitch: "Связки и тон",
       fb: {
         ok: "Отлично! Попадание в целевую зону!",
@@ -82,7 +87,12 @@
       threeFail: "Не вдалося виділити 3 окремі склади. Робіть коротку паузу (0.4с) між складами.",
       threeDone: "Усі 3 склади виміряно! Подивіться, як 3 точки утворюють трикутник на карті.",
       types: { lax: "Простий (평음)", tense: "Напружений (경음)", asp: "Придиховий (격음)" },
-      lbls: { lips: "Губи", alv: "Альвеоли", velum: "М'яке піднебіння", tongue: "Язик", vocal: "Зв'язки", open: "Відкриття рота", sideView: "Вигляд збоку (розріз)", frontView: "Вигляд спереду (губи)" },
+      lbls: {
+        lips: "Губи", alv: "Альвеоли", velum: "М'яке піднебіння", tongue: "Язик", vocal: "Зв'язки", open: "Відкриття рота",
+        sideView: "Вигляд збоку (розріз)", frontView: "Вигляд спереду (губи)",
+        fShut: "Губи щільно зімкнуті (змичка)", fRelease: "Губи відкриваються (вибух)",
+        fAlv: "Кінчик язика за верхніми зубами", fPal: "Вузька щілина між зубами", fVel: "Задня частина язика піднята всередині"
+      },
       cuePlace: "Язик / губи", cueAir: "Повітря (VOT)", cuePitch: "Зв'язки і тон",
       fb: {
         ok: "Чудово! Влучення в цільову зону!",
@@ -127,7 +137,12 @@
       threeFail: "Could not detect 3 separate syllables. Leave a brief 0.4s pause between each syllable.",
       threeDone: "All 3 syllables measured! Check how the 3 dots separate into a triangle.",
       types: { lax: "Lax (평음)", tense: "Tense (경음)", asp: "Aspirated (격음)" },
-      lbls: { lips: "Lips", alv: "Alveolar Ridge", velum: "Soft Palate", tongue: "Tongue", vocal: "Vocal Folds", open: "Jaw Opening", sideView: "Side Cross-Section", frontView: "Front Mouth View" },
+      lbls: {
+        lips: "Lips", alv: "Alveolar Ridge", velum: "Soft Palate", tongue: "Tongue", vocal: "Vocal Folds", open: "Jaw Opening",
+        sideView: "Side Cross-Section", frontView: "Front Mouth View",
+        fShut: "Both lips tightly closed", fRelease: "Lips open on release burst",
+        fAlv: "Tongue tip behind upper teeth", fPal: "Narrow gap between teeth", fVel: "Back of tongue raised inside"
+      },
       cuePlace: "Tongue / Lips", cueAir: "Airflow (VOT)", cuePitch: "Vocal Folds & Pitch",
       fb: {
         ok: "Great! Right inside the target zone!",
@@ -172,7 +187,12 @@
       threeFail: "3개 음절이 뚜렷하게 나뉘지 않았습니다. 각 글자 사이에 0.4초씩 쉬며 다시 말해 보세요.",
       threeDone: "3개 모두 측정 완료! 분포도 위에 세 점이 삼각형으로 벌어졌는지 확인해 보세요.",
       types: { lax: "평음 (예사소리)", tense: "경음 (된소리)", asp: "격음 (거센소리)" },
-      lbls: { lips: "입술", alv: "윗잇몸(치조)", velum: "연구개", tongue: "혀", vocal: "성대", open: "입 벌림(개구도)", sideView: "측면 단면도 (혀·조음점)", frontView: "정면 입 모양 (입술 변화)" },
+      lbls: {
+        lips: "입술", alv: "윗잇몸(치조)", velum: "연구개", tongue: "혀", vocal: "성대", open: "입 벌림(개구도)",
+        sideView: "측면 단면도 (혀·조음점)", frontView: "정면 입 모양 (입술 변화)",
+        fShut: "두 입술이 꽉 닫힘 (폐쇄)", fRelease: "입술이 열리며 숨 터짐 (파열)",
+        fAlv: "혀끝이 윗니 뒤에 닿음", fPal: "치아 사이가 좁혀짐 (마찰)", fVel: "입 안쪽에서 혀 뒤가 올라감"
+      },
       cuePlace: "혀·입술 위치", cueAir: "숨(기식성 VOT)", cuePitch: "성대 · 음높이",
       fb: {
         ok: "정확해요! 목표 구역 안에 아주 잘 들어왔습니다!",
@@ -430,139 +450,87 @@
     const vfColor = type === "lax" ? "#248a63" : (type === "tense" ? "#d97706" : "#7c5cbf");
     const vfText = type === "lax" ? "LOW" : (type === "tense" ? "TENSE · HIGH" : "OPEN · HIGH");
 
-    // ==================== MINIMALIST KOREAN LINE-ART FRONT FACE SVG ====================
+    // ==================== FRONT VIEW USING CLEANED PORTRAIT (face_front_base.png) ====================
     const isShut = (place === "bilabial" && ph === 0);
     const isNarrow = (place === "palatal" && ph === 0);
     const isRelease = (ph === 1);
-    const mw = isNarrow ? 25 : (isShut ? 23 : (isRelease ? 23 : 22)); // delicate natural mouth width
-    const openH = isShut ? 0 : (isNarrow ? 5 : (isRelease ? 18 : 10));
-    const cy = 178;
-    const lipFill = isDark ? "rgba(232, 134, 148, 0.24)" : "rgba(232, 142, 154, 0.22)";
-    const cavityFill = isDark ? "#261b2d" : "#40262f";
-    const toothFill = "#ffffff";
-    const chinDrop = isShut ? -1 : (isRelease ? 5 : 0);
-    const chinY = 216 + chinDrop;
+    const ink = "#8b544c"; // matches exact warm-brown line color of face_front_base.png
+    const mx = 205, my = 408; // exact measured mouth center in 404x547 portrait
+    const mw = isNarrow ? 46 : (isRelease ? 45 : 43);
+    const openH = isShut ? 0 : (isNarrow ? 12 : (isRelease ? 34 : 20));
 
     const tenseMarks = (type === "tense") ? `
-      <g stroke="#d97706" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.88">
-        <path d="M ${120 - mw - 8} ${cy - 4} Q ${120 - mw - 4} ${cy}, ${120 - mw - 8} ${cy + 4}"/>
-        <path d="M ${120 + mw + 8} ${cy - 4} Q ${120 + mw + 4} ${cy}, ${120 + mw + 8} ${cy + 4}"/>
+      <g stroke="#d97706" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.88">
+        <path d="M ${mx - mw - 14} ${my - 9} Q ${mx - mw - 7} ${my}, ${mx - mw - 14} ${my + 9}"/>
+        <path d="M ${mx + mw + 14} ${my - 9} Q ${mx + mw + 7} ${my}, ${mx + mw + 14} ${my + 9}"/>
       </g>
     ` : "";
 
-    let frontAir = "";
-    if (isRelease) {
-      if (type === "asp") {
-        frontAir = `
-          <g fill="none" stroke="#e5484d" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M 103 203 Q 120 211, 137 203" stroke-width="2" opacity="0.85"/>
-            <path d="M 94 214 Q 120 225, 146 214" stroke-width="1.8" stroke-dasharray="4 3.5" opacity="0.7"/>
-            <path d="M 120 194 L 120 226" stroke-width="2.2"/>
-            <path d="M 115 220 L 120 227 L 125 220" stroke-width="2.2"/>
-          </g>
-        `;
-      } else if (type === "lax") {
-        frontAir = `
-          <g fill="none" stroke="#248a63" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 3">
-            <path d="M 120 195 L 120 215" stroke-width="1.9"/>
-            <path d="M 116 210 L 120 216 L 124 210" stroke-width="1.9" stroke-dasharray="none"/>
-          </g>
-        `;
-      } else {
-        frontAir = `
-          <g fill="none" stroke="#d97706" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M 120 195 L 120 206" stroke-width="1.9"/>
-            <path d="M 117 201 L 120 207 L 123 201" stroke-width="1.9"/>
-          </g>
-        `;
-      }
-    }
-
-    let mouthGroup = "";
+    let mouthOverlay = "";
     if (isShut) {
-      // Exact minimalist reference style: thin graceful Cupid-dip lip line + tiny lower lip shadow curve
-      mouthGroup = `
-        <path d="M ${120 - mw} ${cy} C ${120 - 14} ${cy - 1}, ${120 - 8} ${cy - 5}, ${120 - 4} ${cy - 4} Q 120 ${cy - 2.2}, ${120 + 4} ${cy - 4} C ${120 + 8} ${cy - 5}, ${120 + 14} ${cy - 1}, ${120 + mw} ${cy} Q 120 ${cy + 8}, ${120 - mw} ${cy} Z" fill="${lipFill}" stroke="none"/>
-        <!-- Crisp red bilabial closure line (matching the delicate reference M-curve) -->
-        <path d="M ${120 - mw} ${cy} C ${120 - 14} ${cy + 0.5}, ${120 - 8} ${cy - 2.2}, ${120 - 4} ${cy - 1.2} Q 120 ${cy + 0.8}, ${120 + 4} ${cy - 1.2} C ${120 + 8} ${cy - 2.2}, ${120 + 14} ${cy + 0.5}, ${120 + mw} ${cy}" fill="none" stroke="#e5484d" stroke-width="2.1" stroke-linecap="round"/>
-        <!-- Delicate lower lip arc (only center curve, no heavy box outline) -->
-        <path d="M ${120 - 12} ${cy + 8} Q 120 ${cy + 11.5}, ${120 + 12} ${cy + 8}" fill="none" stroke="${lineCol}" stroke-width="1.4" stroke-linecap="round" opacity="0.72"/>
+      // Keep the portrait's exact closed lips and highlight the pressed seal cleanly
+      mouthOverlay = `
+        <path d="M ${mx - 42} 404 C ${mx - 24} 404, ${mx - 14} 399, ${mx - 7} 401 Q ${mx} 404, ${mx + 7} 401 C ${mx + 14} 399, ${mx + 24} 404, ${mx + 42} 404" fill="none" stroke="#e5484d" stroke-width="3.6" stroke-linecap="round"/>
       `;
     } else {
-      const topIn = cy - openH * 0.42;
-      const botIn = cy + openH * 0.58;
-      const toothH = Math.min(6.5, Math.max(3, openH * 0.36));
+      const topY = my - openH * 0.42;
+      const botY = my + openH * 0.58;
+      const toothH = Math.min(12, Math.max(5.5, openH * 0.36));
+      const cavPath = `M ${mx - mw + 3} ${my} Q ${mx} ${topY - 2}, ${mx + mw - 3} ${my} Q ${mx} ${botY + 2}, ${mx - mw + 3} ${my} Z`;
 
-      let innerTongue = "";
+      let clippedInterior = "";
       if (place === "alveolar" && ph === 0) {
-        innerTongue = `
-          <path d="M 106 ${botIn - 1} C 110 ${topIn + 4}, 130 ${topIn + 4}, 134 ${botIn - 1} Z" fill="#ef8a94"/>
-          <path d="M 112 ${topIn + 5} Q 120 ${topIn + 3.2}, 128 ${topIn + 5}" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-linecap="round"/>
+        // Tongue tip visibly pressing right behind upper teeth (clipped strictly inside mouth!)
+        clippedInterior = `
+          <path d="M ${mx - 28} ${botY + 4} C ${mx - 20} ${topY + 8}, ${mx + 20} ${topY + 8}, ${mx + 28} ${botY + 4} Z" fill="#ef8a94"/>
+          <path d="M ${mx - 16} ${topY + 10} Q ${mx} ${topY + 6}, ${mx + 16} ${topY + 10}" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linecap="round"/>
         `;
       } else if (place === "velar" && ph === 0) {
-        innerTongue = `
-          <ellipse cx="120" cy="${cy + 1}" rx="12" ry="${Math.max(3, openH * 0.32)}" fill="#d97580"/>
-          <path d="M 113 ${cy - 0.5} Q 120 ${cy - 3}, 127 ${cy - 0.5}" fill="none" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="2.2 1.8" stroke-linecap="round"/>
+        clippedInterior = `
+          <ellipse cx="${mx}" cy="${my + 3}" rx="24" ry="${Math.max(6, openH * 0.35)}" fill="#d97580"/>
         `;
       } else if (place === "palatal" && ph === 0) {
-        innerTongue = `<path d="M 107 ${botIn - 0.5} Q 120 ${topIn + 3}, 133 ${botIn - 0.5} Z" fill="#ef8a94" opacity="0.9"/>`;
+        clippedInterior = `
+          <path d="M ${mx - 26} ${botY + 2} Q ${mx} ${topY + 7}, ${mx + 26} ${botY + 2} Z" fill="#ef8a94"/>
+        `;
       } else {
-        innerTongue = `<path d="M 105 ${botIn} C 110 ${botIn - 7}, 130 ${botIn - 7}, 135 ${botIn} Z" fill="#ef8a94"/>`;
+        // Open release: tongue rests cleanly inside bottom of mouth cavity
+        clippedInterior = `
+          <path d="M ${mx - 28} ${botY + 4} C ${mx - 18} ${botY - 12}, ${mx + 18} ${botY - 12}, ${mx + 28} ${botY + 4} Z" fill="#ef8a94"/>
+        `;
       }
 
-      mouthGroup = `
-        <!-- Subtle lip tint -->
-        <path d="M ${120 - mw} ${cy} C ${120 - 13} ${topIn - 3}, ${120 - 6} ${topIn - 5}, 120 ${topIn - 3} C ${120 + 6} ${topIn - 5}, ${120 + 13} ${topIn - 3}, ${120 + mw} ${cy} C ${120 + 14} ${botIn + 6}, ${120 - 14} ${botIn + 6}, ${120 - mw} ${cy} Z" fill="${lipFill}" stroke="none"/>
-        <!-- Oral opening -->
-        <path d="M ${120 - mw + 2} ${cy} Q 120 ${topIn - 1}, ${120 + mw - 2} ${cy} Q 120 ${botIn + 1.5}, ${120 - mw + 2} ${cy} Z" fill="${cavityFill}"/>
-        ${innerTongue}
-        <!-- Clean upper teeth -->
-        <path d="M ${120 - 15} ${topIn + 0.5} Q 120 ${topIn - 0.5}, ${120 + 15} ${topIn + 0.5} L ${120 + 13.5} ${topIn + toothH} Q 120 ${topIn + toothH + 0.8}, ${120 - 13.5} ${topIn + toothH} Z" fill="${toothFill}"/>
-        <!-- Delicate upper lip edge & subtle lower lip arc -->
-        <path d="M ${120 - mw} ${cy} C ${120 - 13} ${topIn - 0.5}, ${120 - 6} ${topIn - 2.5}, 120 ${topIn - 0.8} C ${120 + 6} ${topIn - 2.5}, ${120 + 13} ${topIn - 0.5}, ${120 + mw} ${cy}" fill="none" stroke="${lineCol}" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M ${120 - 12} ${botIn + 5} Q 120 ${botIn + 8}, ${120 + 12} ${botIn + 5}" fill="none" stroke="${lineCol}" stroke-width="1.35" stroke-linecap="round" opacity="0.72"/>
+      mouthOverlay = `
+        <!-- Clean white mask covering only the static closed mouth -->
+        <ellipse cx="${mx}" cy="414" rx="54" ry="26" fill="#ffffff"/>
+        <defs>
+          <clipPath id="mouthClip">
+            <path d="${cavPath}"/>
+          </clipPath>
+        </defs>
+        <!-- Soft lip tint -->
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${topY - 6}, ${mx - 10} ${topY - 10}, ${mx} ${topY - 6} C ${mx + 10} ${topY - 10}, ${mx + 24} ${topY - 6}, ${mx + mw} ${my} C ${mx + 26} ${botY + 11}, ${mx - 26} ${botY + 11}, ${mx - mw} ${my} Z" fill="rgba(232, 142, 154, 0.22)"/>
+        <!-- Dark oral cavity + strictly clipped tongue & upper teeth -->
+        <path d="${cavPath}" fill="#3f252e"/>
+        <g clip-path="url(#mouthClip)">
+          ${clippedInterior}
+          <rect x="${mx - 32}" y="${topY - 2}" width="64" height="${toothH + 2}" rx="3" fill="#ffffff"/>
+        </g>
+        <!-- Crisp warm-brown lip lines matching the portrait -->
+        <path d="M ${mx - mw} ${my} C ${mx - 22} ${topY - 1}, ${mx - 10} ${topY - 5}, ${mx} ${topY - 2} C ${mx + 10} ${topY - 5}, ${mx + 22} ${topY - 1}, ${mx + mw} ${my}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M ${mx - 24} ${botY + 9} Q ${mx} ${botY + 15}, ${mx + 24} ${botY + 9}" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
       `;
     }
 
+    const frontCaption = isShut ? lb.fShut : isRelease ? lb.fRelease : (place === "alveolar" ? lb.fAlv : place === "palatal" ? lb.fPal : lb.fVel);
+
     const frontSvg = `
-      <svg class="tract-svg" viewBox="0 0 240 272" style="max-height:270px;" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="240" height="272" rx="14" fill="${bgCol}" />
-
-        <!-- Delicate Korean Line-Art Face (exact slender oval-V proportions from reference) -->
-        <g fill="none" stroke="${lineCol}" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Soft outer hair/head dome -->
-          <path d="M 52 114 C 46 86, 46 60, 58 40 C 74 18, 96 12, 120 12 C 144 12, 166 18, 182 40 C 194 60, 194 86, 188 114" stroke-width="1.6" opacity="0.45"/>
-          <!-- Hairline forehead arch -->
-          <path d="M 56 108 C 60 80, 74 56, 90 46 C 108 42, 132 42, 150 46 C 166 56, 180 80, 184 108" stroke-width="1.5" opacity="0.42"/>
-          <!-- Simple clean ears -->
-          <path d="M 56 108 C 47 104, 46 124, 52 142 C 55 152, 60 156, 65 153" stroke-width="1.6" opacity="0.65"/>
-          <path d="M 184 108 C 193 104, 194 124, 188 142 C 185 152, 180 156, 175 153" stroke-width="1.6" opacity="0.65"/>
-          <!-- Graceful Cheek -> Soft Jaw Bend -> Slender V-Line -> Small Refined Chin -->
-          <path d="M 56 108 C 58 134, 64 162, 74 178 C 84 190, 102 ${chinY - 4}, 112 ${chinY} C 117 ${chinY + 1.5}, 123 ${chinY + 1.5}, 128 ${chinY} C 138 ${chinY - 4}, 156 190, 166 178 C 176 162, 182 134, 184 108" stroke-width="2" opacity="0.88"/>
-          <!-- Slender Graceful Neck curving softly outward -->
-          <path d="M 84 190 C 86 208, 84 226, 74 242" stroke-width="1.8" opacity="0.72"/>
-          <path d="M 156 190 C 154 208, 156 226, 166 242" stroke-width="1.8" opacity="0.72"/>
-          <!-- Minimalist Brows & Calm Eyes (light, unobtrusive so focus stays on mouth!) -->
-          <path d="M 66 102 Q 84 95, 102 101" stroke-width="1.3" opacity="0.45"/>
-          <path d="M 138 101 Q 156 95, 174 102" stroke-width="1.3" opacity="0.45"/>
-          <path d="M 72 118 Q 86 108, 102 119" stroke-width="1.4" opacity="0.5"/>
-          <path d="M 75 122 Q 87 126, 100 120" stroke-width="1.1" opacity="0.35"/>
-          <circle cx="87" cy="118" r="6" stroke-width="1.1" opacity="0.32"/>
-          <path d="M 138 119 Q 154 108, 168 118" stroke-width="1.4" opacity="0.5"/>
-          <path d="M 140 120 Q 153 126, 165 122" stroke-width="1.1" opacity="0.35"/>
-          <circle cx="153" cy="118" r="6" stroke-width="1.1" opacity="0.32"/>
-          <!-- Ultra-delicate minimalist nostrils (just two tiny strokes like reference!) -->
-          <path d="M 113 157 Q 116 155, 118 158" stroke-width="1.6" opacity="0.72"/>
-          <path d="M 127 157 Q 124 155, 122 158" stroke-width="1.6" opacity="0.72"/>
-        </g>
-
-        <!-- Minimalist Sculpted Mouth -->
-        ${mouthGroup}
+      <svg class="tract-svg" viewBox="0 0 404 585" style="max-height:272px;border-radius:12px;" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="404" height="585" rx="18" fill="#ffffff" />
+        <image href="face_front_base.png" x="0" y="0" width="404" height="547" />
+        ${mouthOverlay}
         ${tenseMarks}
-        ${frontAir}
-
-        <!-- Status caption -->
-        <text x="120" y="262" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isShut ? '#e5484d' : '#7c5cbf'}">${isShut ? "LIPS CLOSED (입술 폐쇄)" : isRelease ? "OPEN · RELEASE (파열)" : isNarrow ? "NARROW (좁힘)" : "SLIGHTLY OPEN"}</text>
+        <text x="202" y="572" text-anchor="middle" font-size="18.5" font-weight="800" fill="${isShut ? '#e5484d' : '#6c47ff'}">${frontCaption}</text>
       </svg>
     `;
 
