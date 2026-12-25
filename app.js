@@ -51,7 +51,7 @@
       srsEmpty: "Нет слов для повторения! Сохраняйте слова из уроков или чтения.", srsTitle: "Умное повторение (SRS)",
       again: "Снова", good: "Хорошо", easy: "Легко", flipHint: "Нажмите на карточку, чтобы перевернуть",
       allMedia: "Все", readerOnly: "Книги и мифы", podOnly: "Подкасты", cultureTitle: "Культура Кореи", keywords: "Ключевые слова",
-      wkTitle: "Слабые места по языковым группам", wkSub: "21 урок для русскоязычных (Начальный · Средний · Продвинутый) · скоро VI, NE",
+      wkTitle: "Слабые места по языковым группам", wkSub: "21 урок для русскоязычных (Начальный · Средний · Продвинутый)",
       wkBadge: "ЯЗЫКОВАЯ ГРУППА", wkAllTiers: "Все уровни", wkBeg: "Начальный", wkInt: "Средний", wkAdv: "Продвинутый",
       wkAllTracks: "Все темы", wkTrPhon: "Фонетика", wkTrGram: "Грамматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
       wkDone: "Пройдено", wkStep1: "1. Типичная ошибка (× → ○)", wkStep2: "2. Почему возникает ошибка?",
@@ -100,7 +100,7 @@
       srsEmpty: "Немає слів для повторення! Зберігайте слова з уроків або читання.", srsTitle: "Розумне повторення (SRS)",
       again: "Знову", good: "Добре", easy: "Легко", flipHint: "Натисніть на картку, щоб перевернути",
       allMedia: "Усі", readerOnly: "Книги та міфи", podOnly: "Подкасти", cultureTitle: "Культура Кореї", keywords: "Ключові слова",
-      wkTitle: "Слабкі місця за мовними групами", wkSub: "21 урок для російськомовних (Початковий · Середній · Просунутий) · скоро VI, NE",
+      wkTitle: "Слабкі місця за мовними групами", wkSub: "21 урок для російськомовних (Початковий · Середній · Просунутий)",
       wkBadge: "МОВНА ГРУПА", wkAllTiers: "Усі рівні", wkBeg: "Початковий", wkInt: "Середній", wkAdv: "Просунутий",
       wkAllTracks: "Усі теми", wkTrPhon: "Фонетика", wkTrGram: "Граматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
       wkDone: "Пройдено", wkStep1: "1. Типова помилка (× → ○)", wkStep2: "2. Чому виникає помилка?",
@@ -149,7 +149,7 @@
       srsEmpty: "No words due for review! Save words from lessons or stories.", srsTitle: "Smart Review (SRS)",
       again: "Again", good: "Good", easy: "Easy", flipHint: "Tap card to flip",
       allMedia: "All", readerOnly: "Myths & Tales", podOnly: "Podcasts", cultureTitle: "Korean Culture", keywords: "Key Expressions",
-      wkTitle: "Weakness Practice by Language Group", wkSub: "21 targeted units for Russian speakers (Beginner · Intermediate · Advanced) · VI & NE coming soon",
+      wkTitle: "Weakness Practice by Language Group", wkSub: "21 targeted units for Russian speakers (Beginner · Intermediate · Advanced)",
       wkBadge: "BY LANGUAGE GROUP", wkAllTiers: "All Levels", wkBeg: "Beginner", wkInt: "Intermediate", wkAdv: "Advanced",
       wkAllTracks: "All Areas", wkTrPhon: "Phonology", wkTrGram: "Grammar", wkTrVocab: "Vocab & Calques", wkTrPrag: "Pragmatics",
       wkDone: "Completed", wkStep1: "1. Common Error Diagnosis (× → ○)", wkStep2: "2. Why Does This Happen?",
@@ -198,7 +198,7 @@
       srsEmpty: "복습할 단어가 없습니다! 단어장이나 책읽기에서 단어를 저장해 보세요.", srsTitle: "망각곡선 복습 (SRS)",
       again: "다시", good: "보통", easy: "쉬움", flipHint: "카드를 눌러 뜻 확인하기",
       allMedia: "전체", readerOnly: "신화·민담", podOnly: "팟캐스트", cultureTitle: "한국 문화 허브", keywords: "핵심 표현",
-      wkTitle: "언어권별 약점 공략", wkSub: "러시아어권 학습자 맞춤 21단원 (초급·중급·고급) · 추후 베트남어·네팔어 확장",
+      wkTitle: "언어권별 약점 공략", wkSub: "러시아어권 학습자 맞춤 21단원 (초급 · 중급 · 고급)",
       wkBadge: "언어권별 약점 공략", wkAllTiers: "전체 급수", wkBeg: "초급", wkInt: "중급", wkAdv: "고급",
       wkAllTracks: "전체 영역", wkTrPhon: "발음·음운", wkTrGram: "문법·통사", wkTrVocab: "어휘·직역", wkTrPrag: "화용·대화",
       wkDone: "완료", wkStep1: "1. 흔한 오답 진단 (× → ○)", wkStep2: "2. 왜 틀릴까? (모국어 비교)",
@@ -1115,40 +1115,6 @@
           ko: "러시아어권 학습자가 자주 틀리는 발음·문법·어휘·대화 약점을 초급·중급·고급으로 나누어 집중 교정합니다."
         },
         units: ruUnits
-      },
-      {
-        id: "vi",
-        status: "soon",
-        code: "VI",
-        name: { ru: "Вьетнамский (скоро)", uk: "В'єтнамська (скоро)", en: "Vietnamese (Soon)", ko: "베트남어권 (준비 중)" },
-        sub: {
-          ru: "Скоро: интерференция тонов, выпадение патчимов ㄱ·ㄷ·ㅂ·ㄹ, придыхательные согласные, чтение многосложных слов.",
-          uk: "Скоро: інтерференція тонів, випадіння патчимів ㄱ·ㄷ·ㅂ·ㄹ, придихові приголосні, читання багатоскладових слів.",
-          en: "Coming soon: tonal pitch interference, final batchim drop (ㄱ·ㄷ·ㅂ·ㄹ), aspirated stops, and polysyllabic rhythm.",
-          ko: "확장 예정: 성조 간섭(억양 왜곡), 받침(ㄱ·ㄷ·ㅂ·ㄹ) 탈락, 격음 구분, 단음절어 끊어 읽기 습관 집중 교정."
-        },
-        preview: [
-          { tier: "beginner", ko: "성조 간섭 제거 & 받침(ㄱ·ㄷ·ㅂ·ㄹ) 끝소리 살리기" },
-          { tier: "intermediate", ko: "시제·어미 활용 & 한자어 거짓 친구(False Friends) 구별" },
-          { tier: "advanced", ko: "복문 연결어미 & 한국어 격식체·높임법 실전" }
-        ]
-      },
-      {
-        id: "ne",
-        status: "soon",
-        code: "NE",
-        name: { ru: "Непальский (скоро)", uk: "Непальська (скоро)", en: "Nepali (Soon)", ko: "네팔어권 (준비 중)" },
-        sub: {
-          ru: "Скоро: ретрофлексные согласные, контраст 4-рядных смычных с корейскими, частицы и вежливые формы.",
-          uk: "Скоро: ретрофлексні приголосні, контраст з корейськими змичними, частки та форми ввічливості.",
-          en: "Coming soon: retroflex/aspirated consonant transfer, SOV advantage vs Korean particles, batchim assimilation & honorifics.",
-          ko: "확장 예정: 권설음·유기음 전이 교정, SOV 어순 강점 활용 vs 한국어 조사·받침 음운변동·높임법 집중 교정."
-        },
-        preview: [
-          { tier: "beginner", ko: "권설음·유성유기음 간섭 제거 & 한국어 3중 대립" },
-          { tier: "intermediate", ko: "주격·부사격 조사 정밀 구분 & 음운 변동 규칙" },
-          { tier: "advanced", ko: "주체·객체 높임법 & 직장·생활 화용 표현" }
-        ]
       }
     ];
   }
