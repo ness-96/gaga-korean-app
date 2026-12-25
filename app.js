@@ -1464,7 +1464,7 @@
             ${typeList.map(tp => `<button class="wk-dw-syl ${tp.id === type ? "active" : ""}" data-dw-type="${tp.id}" data-dw-say="${tp.ch}"><strong>${tp.ch}</strong> <span>${esc(tp.lbl)}</span></button>`).join("")}
           </div>
           ${isPlosive ? `
-            <div class="wk-dw-row" style="justify-content:space-between;">
+            <div class="wk-dw-row wk-dw-phase-row" style="justify-content:space-between;">
               <div style="display:flex;gap:5px;">
                 <button class="wk-dw-chip ${ph === 0 ? "active" : ""}" data-dw-ph="0">${esc(lb.p0)}</button>
                 <button class="wk-dw-chip ${ph === 1 ? "active" : ""}" data-dw-ph="1">${esc(lb.p1)}</button>
@@ -1476,8 +1476,8 @@
         <div class="wk-dw-grid">
           <div class="wk-dw-pane">
             <div class="wk-dw-lbl">${esc(lb.side)}</div>
-            <svg class="wk-dw-svg" viewBox="0 10 320 315" preserveAspectRatio="xMidYMid meet">
-              <rect x="0" y="10" width="320" height="315" rx="14" fill="${bgCol}" />
+            <svg class="wk-dw-svg" viewBox="0 10 320 332" preserveAspectRatio="xMidYMid meet">
+              <rect x="0" y="10" width="320" height="332" rx="14" fill="${bgCol}" />
               <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M 102 24 C 92 52, 82 72, 84 88 C 86 99, 78 110, 62 128 C 48 144, 42 152, 50 160 C 57 166, 70 165, 76 172 C 80 177, 74 184, 67 190 C 63 194, 70 199, 80 200 C 87 201, 91 204, 92 208"/>
                 <path d="M 65 161 C 72 159, 80 161, 84 166" stroke-width="2.4"/>
@@ -1486,8 +1486,8 @@
               </g>
               ${isShut ? `
                 <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M 106 232 C 104 222, 95 222, 91 228 C 87 224, 84 205, 72 200 C 64 204, 65 214, 76 220 C 83 224, 79 238, 79 252 C 78 268, 96 276, 124 274 C 166 270, 214 266, 244 272 C 254 274, 260 280, 264 288"/>
-                  <path d="M 106 232 C 109 246, 120 252, 148 252 C 188 252, 230 252, 260 268" stroke-width="2.6"/>
+                  <path d="M 106 232 C 104 222, 95 222, 91 228 C 87 224, 84 205, 72 200 C 64 204, 65 216, 76 226 C 83 234, 79 254, 79 270 C 78 286, 96 294, 124 292 C 166 288, 214 282, 244 288 C 254 290, 260 296, 264 304"/>
+                  <path d="M 106 232 C 109 248, 120 256, 148 256 C 188 256, 230 256, 260 272" stroke-width="2.6"/>
                 </g>
               ` : `
                 <g transform="translate(0, ${jawDy})" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -1626,8 +1626,8 @@
         <div class="wk-dw-grid">
           <div class="wk-dw-pane">
             <div class="wk-dw-lbl">${esc(lb.side)}</div>
-            <svg class="wk-dw-svg" viewBox="0 10 320 315" preserveAspectRatio="xMidYMid meet">
-              <rect x="0" y="10" width="320" height="315" rx="14" fill="${bgCol}" />
+            <svg class="wk-dw-svg" viewBox="0 10 320 332" preserveAspectRatio="xMidYMid meet">
+              <rect x="0" y="10" width="320" height="332" rx="14" fill="${bgCol}" />
               <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="${upperProfile}"/>
                 <path d="M 65 161 C 72 159, 80 161, 84 166" stroke-width="2.4"/>
@@ -1667,26 +1667,31 @@
     `;
   }
 
+  let diagAnimTimer = null;
   function bindPlosiveDiag(container, onUpdate) {
+    const stopAnim = () => { if (diagAnimTimer) { clearTimeout(diagAnimTimer); diagAnimTimer = null; } };
     container.querySelectorAll("[data-dw-place]").forEach(b => {
-      b.onclick = () => { state.wkDiagPlace = b.dataset.dwPlace; onUpdate(); };
+      b.onclick = () => { stopAnim(); state.wkDiagPlace = b.dataset.dwPlace; onUpdate(); };
     });
     container.querySelectorAll("[data-dw-type]").forEach(b => {
       b.onclick = () => {
+        stopAnim();
         state.wkDiagType = b.dataset.dwType;
         if (b.dataset.dwSay) speakText(b.dataset.dwSay);
         onUpdate();
       };
     });
     container.querySelectorAll("[data-dw-ph]").forEach(b => {
-      b.onclick = () => { state.wkDiagPhase = Number(b.dataset.dwPh); onUpdate(); };
+      b.onclick = () => { stopAnim(); state.wkDiagPhase = Number(b.dataset.dwPh); onUpdate(); };
     });
     const dwAnim = container.querySelector("#wkDwAnimBtn");
     if (dwAnim) {
       dwAnim.onclick = () => {
+        stopAnim();
         state.wkDiagPhase = 0;
         onUpdate();
-        setTimeout(() => {
+        diagAnimTimer = setTimeout(() => {
+          diagAnimTimer = null;
           state.wkDiagPhase = 1;
           onUpdate();
         }, 650);
@@ -1799,8 +1804,7 @@
           <button class="wk-detail-toggle" id="wkDetailToggleBtn">${detailBtnLbl}</button>
           ${state.wkDetailOpen ? `<div class="wk-detail-drawer"><p class="wk-why-text">${esc(L(u.why))}</p></div>` : ""}
 
-          ${u.id === "ru_p1" ? renderPlosiveDiagHtml() : ""}
-          ${u.id === "ru_p2" ? renderVowelDiagHtml() : ""}
+          ${(u.id === "ru_p1" || u.id === "ru_p2") ? `<div id="wkDiagSlot">${u.id === "ru_p1" ? renderPlosiveDiagHtml("plosive") : renderVowelDiagHtml()}</div>` : ""}
 
           ${u.linkVowelLab ? `<div style="margin-top:12px;"><button class="btn primary" id="wkOpenVowelBtn">${t().wkOpenVowel}</button></div>` : ""}
           ${u.id === "ru_p1" ? `<div style="margin-top:12px;"><button class="btn primary" id="wkOpenConsBtn">${t().wkOpenCons}</button></div>` : ""}
@@ -1936,8 +1940,22 @@
     const consBtn = document.getElementById("wkOpenConsBtn");
     if (consBtn) consBtn.onclick = () => { window.location.href = "consonants/index.html"; };
 
-    bindPlosiveDiag(root, render);
-    bindVowelDiag(root, render);
+    const refreshWkDiag = () => {
+      const slot = document.getElementById("wkDiagSlot");
+      if (!slot) return;
+      if (u.id === "ru_p1") {
+        slot.innerHTML = renderPlosiveDiagHtml("plosive");
+        bindPlosiveDiag(slot, refreshWkDiag);
+      } else if (u.id === "ru_p2") {
+        slot.innerHTML = renderVowelDiagHtml();
+        bindVowelDiag(slot, refreshWkDiag);
+      }
+    };
+    const wkSlot = document.getElementById("wkDiagSlot");
+    if (wkSlot) {
+      if (u.id === "ru_p1") bindPlosiveDiag(wkSlot, refreshWkDiag);
+      if (u.id === "ru_p2") bindVowelDiag(wkSlot, refreshWkDiag);
+    }
 
     root.querySelectorAll("[data-wk-speak]").forEach(row => {
       row.onclick = () => {
