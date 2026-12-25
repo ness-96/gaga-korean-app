@@ -134,10 +134,21 @@
 
     /* Vocal tract SVG box */
     .tract-wrap {
-      background: var(--surface-soft); border: 1px solid var(--border);
+      background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 10px; margin-bottom: 10px;
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; align-items: center;
     }
-    .tract-svg { width: 100%; height: auto; display: block; max-height: 255px; }
+    .tract-pane {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .tract-pane-lbl {
+      font-size: 11px; font-weight: 800; color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .tract-svg { width: 100%; height: auto; display: block; max-height: 270px; }
+    @media (max-width: 520px) {
+      .tract-wrap { grid-template-columns: 1fr; }
+    }
     .phase-bar {
       display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between;
       margin-bottom: 10px;
@@ -357,6 +368,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

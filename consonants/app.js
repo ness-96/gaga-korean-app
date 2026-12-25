@@ -37,7 +37,7 @@
       threeFail: "Не удалось выделить 3 отдельных слога. Делайте короткую паузу (0.4с) между слогами.",
       threeDone: "Все 3 слога измерены! Посмотрите, как 3 точки образуют треугольник на карте.",
       types: { lax: "Простой (평음)", tense: "Напряжённый (경음)", asp: "Придыхательный (격음)" },
-      lbls: { lips: "Губы", alv: "Альвеолы", velum: "Мягк. нёбо", tongue: "Язык", vocal: "Связки", open: "Открытие рта" },
+      lbls: { lips: "Губы", alv: "Альвеолы", velum: "Мягк. нёбо", tongue: "Язык", vocal: "Связки", open: "Открытие рта", sideView: "Вид сбоку (разрез)", frontView: "Вид спереди (губы)" },
       cuePlace: "Язык / губы", cueAir: "Воздух (VOT)", cuePitch: "Связки и тон",
       fb: {
         ok: "Отлично! Попадание в целевую зону!",
@@ -82,7 +82,7 @@
       threeFail: "Не вдалося виділити 3 окремі склади. Робіть коротку паузу (0.4с) між складами.",
       threeDone: "Усі 3 склади виміряно! Подивіться, як 3 точки утворюють трикутник на карті.",
       types: { lax: "Простий (평음)", tense: "Напружений (경음)", asp: "Придиховий (격음)" },
-      lbls: { lips: "Губи", alv: "Альвеоли", velum: "М'яке піднебіння", tongue: "Язик", vocal: "Зв'язки", open: "Відкриття рота" },
+      lbls: { lips: "Губи", alv: "Альвеоли", velum: "М'яке піднебіння", tongue: "Язик", vocal: "Зв'язки", open: "Відкриття рота", sideView: "Вигляд збоку (розріз)", frontView: "Вигляд спереду (губи)" },
       cuePlace: "Язик / губи", cueAir: "Повітря (VOT)", cuePitch: "Зв'язки і тон",
       fb: {
         ok: "Чудово! Влучення в цільову зону!",
@@ -127,7 +127,7 @@
       threeFail: "Could not detect 3 separate syllables. Leave a brief 0.4s pause between each syllable.",
       threeDone: "All 3 syllables measured! Check how the 3 dots separate into a triangle.",
       types: { lax: "Lax (평음)", tense: "Tense (경음)", asp: "Aspirated (격음)" },
-      lbls: { lips: "Lips", alv: "Alveolar Ridge", velum: "Soft Palate", tongue: "Tongue", vocal: "Vocal Folds", open: "Jaw Opening" },
+      lbls: { lips: "Lips", alv: "Alveolar Ridge", velum: "Soft Palate", tongue: "Tongue", vocal: "Vocal Folds", open: "Jaw Opening", sideView: "Side Cross-Section", frontView: "Front Mouth View" },
       cuePlace: "Tongue / Lips", cueAir: "Airflow (VOT)", cuePitch: "Vocal Folds & Pitch",
       fb: {
         ok: "Great! Right inside the target zone!",
@@ -172,7 +172,7 @@
       threeFail: "3개 음절이 뚜렷하게 나뉘지 않았습니다. 각 글자 사이에 0.4초씩 쉬며 다시 말해 보세요.",
       threeDone: "3개 모두 측정 완료! 분포도 위에 세 점이 삼각형으로 벌어졌는지 확인해 보세요.",
       types: { lax: "평음 (예사소리)", tense: "경음 (된소리)", asp: "격음 (거센소리)" },
-      lbls: { lips: "입술", alv: "윗잇몸(치조)", velum: "연구개", tongue: "혀", vocal: "성대", open: "입 벌림(개구도)" },
+      lbls: { lips: "입술", alv: "윗잇몸(치조)", velum: "연구개", tongue: "혀", vocal: "성대", open: "입 벌림(개구도)", sideView: "측면 단면도 (혀·조음점)", frontView: "정면 입 모양 (입술 변화)" },
       cuePlace: "혀·입술 위치", cueAir: "숨(기식성 VOT)", cuePitch: "성대 · 음높이",
       fb: {
         ok: "정확해요! 목표 구역 안에 아주 잘 들어왔습니다!",
@@ -307,6 +307,7 @@
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     document.getElementById("themeBtn").textContent = state.theme === "dark" ? "LIGHT" : "DARK";
+    renderVocalTract();
     drawChart();
     if (state.lastWave) drawWave(state.lastWave);
   }
@@ -429,60 +430,151 @@
     const vfColor = type === "lax" ? "#248a63" : (type === "tense" ? "#d97706" : "#7c5cbf");
     const vfText = type === "lax" ? "LOW" : (type === "tense" ? "TENSE · HIGH" : "OPEN · HIGH");
 
-    document.getElementById("tractWrap").innerHTML = `
-      <svg class="tract-svg" viewBox="0 0 320 330" style="max-height:295px;" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="320" height="330" rx="14" fill="${bgCol}" />
+    // Build Front Mouth View SVG (정면 입 모양 변화: 양순음 닫힘→열림, 치조·파찰·연구개 정면 변화)
+    const isShut = (place === "bilabial" && ph === 0);
+    const isNarrow = (place === "palatal" && ph === 0);
+    const isRelease = (ph === 1);
+    const mouthHalfW = isNarrow ? 54 : (isShut ? 50 : (isRelease ? 48 : 46));
+    const openH = isShut ? 0 : (isNarrow ? 10 : (isRelease ? 32 : 18));
+    const cy = 132;
+    const lipFill = isDark ? "rgba(239, 138, 148, 0.22)" : "rgba(239, 138, 148, 0.20)";
+    const cavityFill = isDark ? "#2a2234" : "#3a252d";
+    const toothFill = "#ffffff";
 
-        <!-- Upper Face Profile (Forehead -> Nose -> Upper Lip -> Upper Tooth -> Alveolar Ridge -> Palate -> Velum) -->
-        <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Forehead, brow, nose bridge, nose tip, philtrum, upper lip -->
-          <path d="M 102 24 C 92 52, 82 72, 84 88 C 86 99, 78 110, 62 128 C 48 144, 42 152, 50 160 C 57 166, 70 165, 76 172 C 80 177, 74 184, 67 190 C 63 194, 70 199, 80 200 C 87 201, 91 204, 92 208"/>
-          <!-- Nostril & nose wing -->
-          <path d="M 65 161 C 72 159, 80 161, 84 166" stroke-width="2.4"/>
-          <path d="M 94 148 C 104 152, 104 166, 90 170" stroke-width="2.2"/>
-          <!-- Upper lip soft inner contour -->
-          <path d="M 67 190 C 78 188, 86 194, 95 204" stroke-width="1.8" opacity="0.6"/>
-          <!-- Upper incisor tooth + Alveolar ridge + Hard palate + Velum -->
-          <path d="M 92 208 C 89 216, 94 221, 100 221 C 106 221, 107 215, 105 208 C 103 200, 110 192, 122 192 C 134 192, 146 202, 174 202 C 198 202, 218 199, 234 206 C 246 211, 254 220, 258 232"/>
+    // Tension cheek lines for tense (경음)
+    const tenseMarks = (type === "tense") ? `
+      <g stroke="#d97706" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+        <path d="M ${110 - mouthHalfW - 14} ${cy - 8} Q ${110 - mouthHalfW - 8} ${cy}, ${110 - mouthHalfW - 14} ${cy + 8}" fill="none"/>
+        <path d="M ${110 + mouthHalfW + 14} ${cy - 8} Q ${110 + mouthHalfW + 8} ${cy}, ${110 + mouthHalfW + 14} ${cy + 8}" fill="none"/>
+      </g>
+    ` : "";
+
+    // Front airflow puff rings on release
+    let frontAir = "";
+    if (isRelease) {
+      if (type === "asp") {
+        frontAir = `
+          <g fill="none" stroke="#e5484d" stroke-linecap="round">
+            <path d="M 88 186 Q 110 198, 132 186" stroke-width="3.2"/>
+            <path d="M 76 202 Q 110 218, 144 202" stroke-width="2.6" stroke-dasharray="5 4"/>
+            <line x1="110" y1="168" x2="110" y2="218" stroke-width="3"/>
+            <polyline points="102,208 110,219 118,208" stroke-width="3"/>
+          </g>
+        `;
+      } else if (type === "lax") {
+        frontAir = `
+          <g fill="none" stroke="#248a63" stroke-linecap="round" stroke-dasharray="5 4">
+            <line x1="110" y1="170" x2="110" y2="202" stroke-width="2.5"/>
+            <polyline points="104,195 110,203 116,195" stroke-width="2.5"/>
+          </g>
+        `;
+      } else {
+        frontAir = `
+          <g fill="none" stroke="#d97706" stroke-linecap="round">
+            <line x1="110" y1="170" x2="110" y2="186" stroke-width="2.4"/>
+            <polyline points="105,180 110,187 115,180" stroke-width="2.4"/>
+          </g>
+        `;
+      }
+    }
+
+    let mouthInterior = "";
+    if (isShut) {
+      // Bilabial closure: lips pressed firmly shut with red seal highlight
+      mouthInterior = `
+        <!-- Upper lip closed -->
+        <path d="M ${110 - mouthHalfW} ${cy} C ${110 - 26} ${cy - 20}, ${110 - 10} ${cy - 18}, 110 ${cy - 12} C ${110 + 10} ${cy - 18}, ${110 + 26} ${cy - 20}, ${110 + mouthHalfW} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Lower lip closed -->
+        <path d="M ${110 - mouthHalfW} ${cy} C ${110 - 28} ${cy + 20}, ${110 + 28} ${cy + 20}, ${110 + mouthHalfW} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="2.6" stroke-linejoin="round"/>
+        <!-- Tight seal line -->
+        <line x1="${110 - mouthHalfW}" y1="${cy}" x2="${110 + mouthHalfW}" y2="${cy}" stroke="#e5484d" stroke-width="3.2" stroke-linecap="round"/>
+      `;
+    } else {
+      const topY = cy - openH * 0.48;
+      const botY = cy + openH * 0.58;
+      const innerTongue = (place === "alveolar" && ph === 0)
+        ? `<path d="M ${110 - 24} ${topY + 12} Q 110 ${topY + 2}, ${110 + 24} ${topY + 12} Q 110 ${botY}, ${110 - 24} ${topY + 12} Z" fill="#ef8a94" stroke="#b94c5b" stroke-width="1.6"/>`
+        : (place === "velar" && ph === 0)
+        ? `<ellipse cx="110" cy="${cy + 3}" rx="20" ry="${Math.max(4, openH * 0.34)}" fill="#ef8a94" opacity="0.85"/>`
+        : `<path d="M ${110 - 26} ${botY - 2} Q 110 ${botY - 12}, ${110 + 26} ${botY - 2} Z" fill="#ef8a94"/>`;
+
+      mouthInterior = `
+        <!-- Mouth cavity opening -->
+        <path d="M ${110 - mouthHalfW + 4} ${cy} Q 110 ${topY - 2}, ${110 + mouthHalfW - 4} ${cy} Q 110 ${botY + 4}, ${110 - mouthHalfW + 4} ${cy} Z" fill="${cavityFill}"/>
+        <!-- Upper teeth strip -->
+        <path d="M ${110 - 28} ${topY + 1} Q 110 ${topY - 1}, ${110 + 28} ${topY + 1} L ${110 + 25} ${topY + 9} Q 110 ${topY + 10}, ${110 - 25} ${topY + 9} Z" fill="${toothFill}" stroke="${lineCol}" stroke-width="1.2"/>
+        <!-- Tongue inside -->
+        ${innerTongue}
+        <!-- Upper lip arch -->
+        <path d="M ${110 - mouthHalfW} ${cy} C ${110 - 26} ${topY - 16}, ${110 - 10} ${topY - 14}, 110 ${topY - 8} C ${110 + 10} ${topY - 14}, ${110 + 26} ${topY - 16}, ${110 + mouthHalfW} ${cy} Q 110 ${topY}, ${110 - mouthHalfW} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Lower lip curve -->
+        <path d="M ${110 - mouthHalfW} ${cy} Q 110 ${botY}, ${110 + mouthHalfW} ${cy} C ${110 + 28} ${botY + 18}, ${110 - 28} ${botY + 18}, ${110 - mouthHalfW} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="2.5" stroke-linejoin="round"/>
+      `;
+    }
+
+    const frontSvg = `
+      <svg class="tract-svg" viewBox="0 0 220 250" style="max-height:255px;" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="220" height="250" rx="14" fill="${bgCol}" />
+        <!-- Minimalist lower face & nose reference -->
+        <g fill="none" stroke="${lineCol}" stroke-width="2.2" stroke-linecap="round" opacity="0.45">
+          <path d="M 38 42 C 36 122, 56 184, 110 198 C 164 184, 184 122, 182 42"/>
+          <path d="M 96 78 C 102 84, 118 84, 124 78"/>
+          <path d="M 102 88 L 102 98 M 118 88 L 118 98" stroke-width="1.6"/>
         </g>
-
-        <!-- Lower Jaw Group (moves cleanly with jawDy for 개구도!) -->
-        <g transform="translate(0, ${jawDy})" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Lower incisor tooth + lower lip + chin + jawline -->
-          <path d="M 106 244 C 104 234, 95 234, 91 242 C 87 250, 86 254, 77 259 C 69 264, 70 270, 78 275 C 85 279, 80 288, 79 296 C 78 309, 96 315, 124 312 C 166 308, 214 302, 244 307 C 254 309, 260 315, 264 322"/>
-          <!-- Mouth floor curve inside lower jaw -->
-          <path d="M 106 244 C 109 260, 120 268, 148 268 C 188 268, 230 268, 260 284" stroke-width="2.6"/>
-        </g>
-
-        <!-- Dynamic Tongue -->
-        <path d="${tongueArea}" fill="${tongueFill}" stroke="none"/>
-        <path d="${tongueLine}" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-
-        <!-- Contact Point Highlight -->
-        ${contactHighlight}
-
-        <!-- Curved Airflow Arrow -->
-        ${airflowSvg}
-
-        <!-- Mouth Opening (개구도) Caliper -->
-        <g stroke="#7c5cbf" stroke-width="1.8" stroke-linecap="round">
-          <line x1="38" y1="${upperLipY}" x2="38" y2="${lowerLipY + 12}"/>
-          <line x1="33" y1="${upperLipY}" x2="43" y2="${upperLipY}"/>
-          <line x1="33" y1="${lowerLipY + 12}" x2="43" y2="${lowerLipY + 12}"/>
-        </g>
-        <text x="6" y="${Math.round((upperLipY + lowerLipY + 12) / 2) + 4}" font-size="10" font-weight="800" fill="#7c5cbf">${gapLbl}</text>
-
-        <!-- Clean Minimalist Anatomical Labels -->
-        <text x="110" y="182" font-size="10.5" font-weight="700" fill="${mutedCol}">${lb.alv}</text>
-        <text x="196" y="188" font-size="10.5" font-weight="700" fill="${mutedCol}">${lb.velum}</text>
-        <text x="166" y="${262 + Math.round(jawDy * 0.6)}" font-size="11" font-weight="800" fill="#c94f5d">${lb.tongue}</text>
-
-        <!-- Vocal Folds Pill (top-right, clean out of the way of the face) -->
-        <rect x="192" y="14" width="118" height="34" rx="9" fill="${isDark ? '#23212c' : '#f8f6fc'}" stroke="${vfColor}" stroke-width="1.8"/>
-        <path d="M 202 31 Q 208 ${type === 'tense' ? '26' : '24'}, 214 31 T 226 31" fill="none" stroke="${vfColor}" stroke-width="2.4" stroke-linecap="round"/>
-        <text x="232" y="28" font-size="9.5" font-weight="800" fill="${vfColor}">${lb.vocal}</text>
-        <text x="232" y="40" font-size="9.5" font-weight="800" fill="${lineCol}">${vfText}</text>
+        <!-- Mouth -->
+        ${mouthInterior}
+        ${tenseMarks}
+        ${frontAir}
+        <!-- Status caption -->
+        <text x="110" y="238" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isShut ? '#e5484d' : '#7c5cbf'}">${isShut ? "LIPS CLOSED (폐쇄)" : isRelease ? "OPEN · RELEASE (파열)" : isNarrow ? "NARROW (좁힘)" : "SLIGHTLY OPEN"}</text>
       </svg>
+    `;
+
+    document.getElementById("tractWrap").innerHTML = `
+      <div class="tract-pane">
+        <div class="tract-pane-lbl">${lb.sideView}</div>
+        <svg class="tract-svg" viewBox="0 0 320 330" style="max-height:270px;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="320" height="330" rx="14" fill="${bgCol}" />
+          <!-- Upper Face Profile -->
+          <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 102 24 C 92 52, 82 72, 84 88 C 86 99, 78 110, 62 128 C 48 144, 42 152, 50 160 C 57 166, 70 165, 76 172 C 80 177, 74 184, 67 190 C 63 194, 70 199, 80 200 C 87 201, 91 204, 92 208"/>
+            <path d="M 65 161 C 72 159, 80 161, 84 166" stroke-width="2.4"/>
+            <path d="M 94 148 C 104 152, 104 166, 90 170" stroke-width="2.2"/>
+            <path d="M 67 190 C 78 188, 86 194, 95 204" stroke-width="1.8" opacity="0.6"/>
+            <path d="M 92 208 C 89 216, 94 221, 100 221 C 106 221, 107 215, 105 208 C 103 200, 110 192, 122 192 C 134 192, 146 202, 174 202 C 198 202, 218 199, 234 206 C 246 211, 254 220, 258 232"/>
+          </g>
+          <!-- Lower Jaw Group -->
+          <g transform="translate(0, ${jawDy})" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 106 244 C 104 234, 95 234, 91 242 C 87 250, 86 254, 77 259 C 69 264, 70 270, 78 275 C 85 279, 80 288, 79 296 C 78 309, 96 315, 124 312 C 166 308, 214 302, 244 307 C 254 309, 260 315, 264 322"/>
+            <path d="M 106 244 C 109 260, 120 268, 148 268 C 188 268, 230 268, 260 284" stroke-width="2.6"/>
+          </g>
+          <!-- Dynamic Tongue -->
+          <path d="${tongueArea}" fill="${tongueFill}" stroke="none"/>
+          <path d="${tongueLine}" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          ${contactHighlight}
+          ${airflowSvg}
+          <!-- Mouth Opening Caliper -->
+          <g stroke="#7c5cbf" stroke-width="1.8" stroke-linecap="round">
+            <line x1="38" y1="${upperLipY}" x2="38" y2="${lowerLipY + 12}"/>
+            <line x1="33" y1="${upperLipY}" x2="43" y2="${upperLipY}"/>
+            <line x1="33" y1="${lowerLipY + 12}" x2="43" y2="${lowerLipY + 12}"/>
+          </g>
+          <text x="6" y="${Math.round((upperLipY + lowerLipY + 12) / 2) + 4}" font-size="10" font-weight="800" fill="#7c5cbf">${gapLbl}</text>
+          <!-- Labels -->
+          <text x="110" y="182" font-size="10.5" font-weight="700" fill="${mutedCol}">${lb.alv}</text>
+          <text x="196" y="188" font-size="10.5" font-weight="700" fill="${mutedCol}">${lb.velum}</text>
+          <text x="166" y="${262 + Math.round(jawDy * 0.6)}" font-size="11" font-weight="800" fill="#c94f5d">${lb.tongue}</text>
+          <!-- Vocal Folds Pill -->
+          <rect x="192" y="14" width="118" height="34" rx="9" fill="${isDark ? '#23212c' : '#f8f6fc'}" stroke="${vfColor}" stroke-width="1.8"/>
+          <path d="M 202 31 Q 208 ${type === 'tense' ? '26' : '24'}, 214 31 T 226 31" fill="none" stroke="${vfColor}" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="232" y="28" font-size="9.5" font-weight="800" fill="${vfColor}">${lb.vocal}</text>
+          <text x="232" y="40" font-size="9.5" font-weight="800" fill="${lineCol}">${vfText}</text>
+        </svg>
+      </div>
+      <div class="tract-pane">
+        <div class="tract-pane-lbl">${lb.frontView}</div>
+        ${frontSvg}
+      </div>
     `;
   }
 
