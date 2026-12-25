@@ -10,9 +10,9 @@
   };
   const UI = {
     ru: {
-      navHome: "Главная", navCourses: "Курсы", navMedia: "Чтение·Подкаст", navCulture: "Культура", navReview: "Повтор",
-      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, подкастов и 6-го уровня по стандарту NIKL.",
-      dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение · Подкаст · Культура",
+      navHome: "Главная", navCourses: "Курсы", navMedia: "Чтение", navCulture: "Культура", navReview: "Повтор",
+      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, культуры и 6-го уровня по стандарту NIKL.",
+      dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение и культура",
       open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", grammarTab: "Грамматика", fcTab: "Карточки", practiceTab: "Практика (5)", readingTab: "Чтение",
       gStudyTab: "Конспект", gPracticeTab: "Тренажёр", gStartBtn: "Начать практику →", gFormLbl: "Форма и присоединение",
       gModeCloze: "1. Пропуск", gModeConj: "2. Спряжение", gModeError: "3. Найди ошибку", gModeDial: "4. Мини-диалог", gModeProduce: "5. Сборка·Письмо",
@@ -31,8 +31,8 @@
       searchPh: "Поиск среди 1 529 слов и 272 грамматик...", searchEmpty: "Введите слово или грамматику (KR / RU / UK / EN)", searchNoHit: "Ничего не найдено",
       compareTitle: "Не путайте", readingHlHint: "Оранжевым выделены слова этого урока.",
       wTitle: "Корейский — от первой буквы до свободной речи",
-      wSub: "Авторский курс NIKL 1–6 · Тренировка произношения · Визуальная грамматика · Подкасты и мифы",
-      wPill1: "Хангыль и произношение", wPill2: "1 529 слов · 272 грамматики", wPill3: "Чтение · Подкасты · Культура",
+      wSub: "Авторский курс NIKL 1–6 · Тренировка произношения · Визуальная грамматика · Мифы и культура",
+      wPill1: "Хангыль и произношение", wPill2: "1 529 слов · 272 грамматики", wPill3: "Мифы · Сказки · Культура",
       wStart: "Начать обучение →", wTest: "Определить мой уровень (1 мин)", wResume: "Продолжить с прошлого урока",
       pmMatch: "Пары", pmCloze: "Пропуск", pmScramble: "Порядок слов", pmDict: "Диктант", pmWrite: "Свои фразы",
       check: "Проверить", next: "Далее →", reset: "Сбросить", hint: "Подсказка",
@@ -59,9 +59,9 @@
       wkNextUnit: "Следующий модуль →", wkOpenVowel: "Открыть тренажёр гласных →", wkOpenCons: "Открыть тренажёр смычных (VOT · Тон) →", wkUnitDone: "Модуль пройден!"
     },
     uk: {
-      navHome: "Головна", navCourses: "Курси", navMedia: "Читання·Подкаст", navCulture: "Культура", navReview: "Повтор",
-      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейська крок за кроком", heroDesc: "Від фонетики з AI до міфів, подкастів і 6-го рівня за стандартом NIKL.",
-      dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання · Подкаст · Культура",
+      navHome: "Головна", navCourses: "Курси", navMedia: "Читання", navCulture: "Культура", navReview: "Повтор",
+      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейська крок за кроком", heroDesc: "Від фонетики з AI до міфів, культури та 6-го рівня за стандартом NIKL.",
+      dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання та культура",
       open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", grammarTab: "Граматика", fcTab: "Картки", practiceTab: "Практика (5)", readingTab: "Читання",
       gStudyTab: "Конспект", gPracticeTab: "Тренажер", gStartBtn: "Почати практику →", gFormLbl: "Форма та приєднання",
       gModeCloze: "1. Пропуск", gModeConj: "2. Відмінювання", gModeError: "3. Знайди помилку", gModeDial: "4. Міні-діалог", gModeProduce: "5. Збірка·Письмо",
@@ -80,8 +80,8 @@
       searchPh: "Пошук серед 1 529 слів і 272 граматик...", searchEmpty: "Введіть слово або граматику (KR / RU / UK / EN)", searchNoHit: "Нічого не знайдено",
       compareTitle: "Не плутайте", readingHlHint: "Помаранчевим виділено слова цього уроку.",
       wTitle: "Корейська — від першої літери до вільної розмови",
-      wSub: "Авторський курс NIKL 1–6 · Тренування вимови · Візуальна граматика · Подкасти та міфи",
-      wPill1: "Хангиль і вимова", wPill2: "1 529 слів · 272 граматики", wPill3: "Читання · Подкасти · Культура",
+      wSub: "Авторський курс NIKL 1–6 · Тренування вимови · Візуальна граматика · Міфи та культура",
+      wPill1: "Хангиль і вимова", wPill2: "1 529 слів · 272 граматики", wPill3: "Міфи · Казки · Культура",
       wStart: "Почати навчання →", wTest: "Визначити мій рівень (1 хв)", wResume: "Продовжити з минулого уроку",
       pmMatch: "Пари", pmCloze: "Пропуск", pmScramble: "Порядок слів", pmDict: "Диктант", pmWrite: "Свої фрази",
       check: "Перевірити", next: "Далі →", reset: "Скинути", hint: "Підказка",
@@ -108,9 +108,9 @@
       wkNextUnit: "Наступний модуль →", wkOpenVowel: "Відкрити тренажер голосних →", wkOpenCons: "Відкрити тренажер проривних (VOT · Тон) →", wkUnitDone: "Модуль пройдено!"
     },
     en: {
-      navHome: "Home", navCourses: "Courses", navMedia: "Read·Pod", navCulture: "Culture", navReview: "Review",
-      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Master Korean, Step by Step", heroDesc: "From AI pronunciation coaching to Korean myths, podcasts, and NIKL Levels 1–6.",
-      dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reader · Podcast · Culture",
+      navHome: "Home", navCourses: "Courses", navMedia: "Reading", navCulture: "Culture", navReview: "Review",
+      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Master Korean, Step by Step", heroDesc: "From AI pronunciation coaching to Korean myths, culture, and NIKL Levels 1–6.",
+      dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reading & Culture",
       open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", grammarTab: "Grammar", fcTab: "Flashcards", practiceTab: "Practice (5)", readingTab: "Reading",
       gStudyTab: "Grammar Notes", gPracticeTab: "Grammar Practice", gStartBtn: "Start Practice →", gFormLbl: "Form & Conjugation",
       gModeCloze: "1. Cloze Fill", gModeConj: "2. Conjugation", gModeError: "3. Fix Error", gModeDial: "4. Mini-Dialogue", gModeProduce: "5. Build & Write",
@@ -129,8 +129,8 @@
       searchPh: "Search 1,529 words & 272 grammar patterns...", searchEmpty: "Type any word or grammar (KR / EN / RU / UK)", searchNoHit: "No matches found",
       compareTitle: "Compare & Don't Confuse", readingHlHint: "Highlighted words are from this lesson's vocabulary.",
       wTitle: "Korean — from your first letter to fluent conversation",
-      wSub: "Original NIKL Levels 1–6 · Live Vowel Practice · Visual Grammar · Myths & Podcasts",
-      wPill1: "Hangul & Pronunciation", wPill2: "1,529 Words · 272 Grammar", wPill3: "Reader · Podcasts · Culture",
+      wSub: "Original NIKL Levels 1–6 · Live Vowel Practice · Visual Grammar · Myths & Culture",
+      wPill1: "Hangul & Pronunciation", wPill2: "1,529 Words · 272 Grammar", wPill3: "Myths · Folktales · Culture",
       wStart: "Get Started →", wTest: "Find My Level (1-Min Test)", wResume: "Continue where you left off",
       pmMatch: "Speed Match", pmCloze: "Fill Blank", pmScramble: "Sentence Order", pmDict: "Dictation", pmWrite: "Writing",
       check: "Check", next: "Next →", reset: "Reset", hint: "Hint",
@@ -157,9 +157,9 @@
       wkNextUnit: "Next Clinic Unit →", wkOpenVowel: "Open Vowel Practice Lab →", wkOpenCons: "Open Plosive Consonant Lab (VOT · Pitch) →", wkUnitDone: "Clinic Unit Completed!"
     },
     ko: {
-      navHome: "홈", navCourses: "커리큘럼", navMedia: "읽기·팟캐스트", navCulture: "문화", navReview: "SRS 복습",
-      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "기초 발음부터 고급·문화까지", heroDesc: "국립국어원 1~6급 표준 자체 커리큘럼 + 신화·민담 읽기 + 팟캐스트 올인원.",
-      dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "책읽기 · 팟캐스트 · 문화",
+      navHome: "홈", navCourses: "커리큘럼", navMedia: "읽기", navCulture: "문화", navReview: "SRS 복습",
+      heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "기초 발음부터 고급·문화까지", heroDesc: "국립국어원 1~6급 표준 자체 커리큘럼 + 신화·민담·문화 읽기 올인원.",
+      dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "읽기 · 한국 문화",
       open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", grammarTab: "문법", fcTab: "플래시카드", practiceTab: "연습 5종", readingTab: "읽기 과제",
       gStudyTab: "문법 노트", gPracticeTab: "문법 연습", gStartBtn: "문법 연습 시작 →", gFormLbl: "접속 · 활용 규칙",
       gModeCloze: "1. 문맥 빈칸", gModeConj: "2. 활용 변형", gModeError: "3. 오류 고치기", gModeDial: "4. 2턴 대화", gModeProduce: "5. 조립·쓰기",
@@ -178,8 +178,8 @@
       searchPh: "1,529단어 · 272문법 통합 검색...", searchEmpty: "한국어·러시아어·우크라이나어·영어로 검색해 보세요", searchNoHit: "검색 결과가 없습니다",
       compareTitle: "헷갈리는 문법 비교", readingHlHint: "주황색 밑줄은 이번 단원에서 배운 핵심 단어입니다.",
       wTitle: "한국어, 첫 글자부터 자연스러운 대화까지",
-      wSub: "국립국어원 1~6급 자체 커리큘럼 · 모음 발음 연습 · 그림 문법 · 신화 읽기 & 팟캐스트",
-      wPill1: "한글 · 발음 연습", wPill2: "1,529단어 · 272문법", wPill3: "읽기 · 팟캐스트 · 문화",
+      wSub: "국립국어원 1~6급 자체 커리큘럼 · 모음 발음 연습 · 그림 문법 · 신화·민담 & 한국 문화",
+      wPill1: "한글 · 발음 연습", wPill2: "1,529단어 · 272문법", wPill3: "신화 · 민담 · 한국 문화",
       wStart: "지금 바로 시작하기 →", wTest: "내 수준 찾기 (1분 레벨 테스트)", wResume: "이전 학습 이어서 하기",
       pmMatch: "스피드 매칭", pmCloze: "예문 빈칸", pmScramble: "문장 배열", pmDict: "받아쓰기", pmWrite: "한 줄 쓰기",
       check: "정답 확인", next: "다음 →", reset: "다시", hint: "힌트",
@@ -831,21 +831,16 @@
       <div class="section-title">
         <h2>${t().immersionTitle}</h2>
       </div>
-      <div class="grid-3">
+      <div class="grid-2">
         <div class="card clickable" data-jump-nav="media" data-filter="reader">
           <span class="pill"> Reader</span>
           <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().readerOnly}</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);">호랑이와 곶감 · 단군신화</p>
+          <p style="font-size:12.5px;color:var(--text-muted);">호랑이와 곶감 · 단군신화 · 심청전</p>
         </div>
-        <div class="card clickable" data-jump-nav="media" data-filter="podcast">
-          <span class="pill warn"> Podcast</span>
-          <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().podOnly}</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);">EP.01 한국 편의점 간식</p>
-        </div>
-        <div class="card clickable" data-jump-nav="culture">
+        <div class="card clickable" data-jump-nav="media" data-filter="culture">
           <span class="pill green"> Culture</span>
           <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().cultureTitle}</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);">나이 문화 · 식당 호출벨</p>
+          <p style="font-size:12.5px;color:var(--text-muted);">세종대왕과 훈민정음 · 정과 눈치 · 나이 문화</p>
         </div>
       </div>
     `;
@@ -2177,7 +2172,7 @@
           `).join("")
         : renderHgCards(mod.items);
 
-      const hgDiagKind = mod.id === "hg_vowels" ? "vowel" : ((mod.id === "hg_consonants" || mod.id === "hg_double") ? "plosive" : null);
+      const hgDiagKind = mod.id === "hg_vowels" ? "vowel" : (mod.id === "hg_consonants" ? "plosive" : null);
       const renderHgDiagSlot = () => hgDiagKind === "vowel" ? renderVowelDiagHtml() : (hgDiagKind === "plosive" ? renderPlosiveDiagHtml("all") : "");
 
       body.innerHTML = `${hgDiagKind ? `<div id="hgDiagSlot" style="margin-bottom:14px;">${renderHgDiagSlot()}</div>` : ""}${sectionsHtml}`;
@@ -3750,58 +3745,84 @@
     return "";
   }
 
+  const CULTURE_BOOK_IDS = new Set(["rd_sejong", "rd_jeong"]);
   function renderMediaList(root) {
-    const items = window.GAGA_MEDIA.filter(m => state.mediaFilter === "all" || m.type === state.mediaFilter);
+    const mf = (state.mediaFilter === "reader" || state.mediaFilter === "culture") ? state.mediaFilter : "all";
+    state.mediaFilter = mf;
+    const allReaders = (window.GAGA_MEDIA || []).filter(m => m.type === "reader");
+    const mythBooks = allReaders.filter(m => !CULTURE_BOOK_IDS.has(m.id));
+    const cultureBooks = allReaders.filter(m => CULTURE_BOOK_IDS.has(m.id));
+    const cultureGuides = window.GAGA_CULTURE || [];
     const coverPalettes = ["book-indigo", "book-celadon", "book-coral", "book-plum", "book-amber", "book-forest", "book-sky", "book-crimson"];
     let bookColorIdx = 0;
-    const allBooks = items.length > 0 && items.every(m => m.type === "reader");
+
+    const renderBookCard = (m) => {
+      const pal = coverPalettes[bookColorIdx++ % coverPalettes.length];
+      const pgCnt = Array.isArray(m.pages) ? m.pages.length : Math.max(1, Math.ceil((m.lines || []).length / 6));
+      const cov = BOOK_COVERS[m.id] || "";
+      return `
+        <div class="book-cover-card ${pal}" data-open-media="${m.id}">
+          <div class="book-spine"></div>
+          <div class="book-cover-body">
+            ${cov ? `<div class="book-cover-art"><img src="${cov}" alt="${esc(m.titleKo)}" loading="lazy" /></div>` : `<div class="book-cover-art book-art-placeholder"><span>${esc(m.titleKo.slice(0, 2))}</span></div>`}
+            <div class="book-cover-inner">
+              <div class="stage-card-head" style="margin-bottom:4px;">
+                <span class="book-ribbon">${esc(m.level)}</span>
+                <span class="book-lvl">${pgCnt}p · ${esc(m.duration)}</span>
+              </div>
+              <h3 class="book-cover-title">${esc(m.titleKo)}</h3>
+              <p class="book-cover-sub">${esc(L(m.title))}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    };
+
+    const mythsHtml = (mf === "all" || mf === "reader") ? `
+      ${mf === "all" ? `<div class="section-title" style="margin-top:4px;"><h2>${t().readerOnly}</h2><span class="pill">${mythBooks.length}</span></div>` : ""}
+      <div class="book-shelf-grid">
+        ${mythBooks.map(renderBookCard).join("")}
+      </div>
+    ` : "";
+
+    const cultureHtml = (mf === "all" || mf === "culture") ? `
+      ${mf === "all" ? `<div class="section-title" style="margin-top:22px;"><h2>${t().cultureTitle}</h2><span class="pill green">${cultureBooks.length + cultureGuides.length}</span></div>` : ""}
+      <div class="book-shelf-grid">
+        ${cultureBooks.map(renderBookCard).join("")}
+      </div>
+      ${cultureGuides.length ? `
+        <div class="grid-2" style="margin-top:14px;">
+          ${cultureGuides.map(c => `
+            <div class="card clickable" data-open-cul="${c.id}">
+              <div class="stage-card-head">
+                <span class="pill green">${esc(L(c.tag))}</span>
+                <span class="pill">${esc(c.level)}</span>
+              </div>
+              <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(L(c.title))}</h3>
+              <p style="font-size:13px;color:var(--text-muted);">${esc(L(c.summary))}</p>
+            </div>
+          `).join("")}
+        </div>
+      ` : ""}
+    ` : "";
+
     root.innerHTML = `
       <div class="tabs">
-        <button class="tab-btn ${state.mediaFilter === "all" ? "active" : ""}" data-mf="all">${t().allMedia}</button>
-        <button class="tab-btn ${state.mediaFilter === "reader" ? "active" : ""}" data-mf="reader">${t().readerOnly}</button>
-        <button class="tab-btn ${state.mediaFilter === "podcast" ? "active" : ""}" data-mf="podcast">${t().podOnly}</button>
+        <button class="tab-btn ${mf === "all" ? "active" : ""}" data-mf="all">${t().allMedia}</button>
+        <button class="tab-btn ${mf === "reader" ? "active" : ""}" data-mf="reader">${t().readerOnly}</button>
+        <button class="tab-btn ${mf === "culture" ? "active" : ""}" data-mf="culture">${t().cultureTitle}</button>
       </div>
-      <div class="${allBooks ? "book-shelf-grid" : "book-shelf-grid"}">
-        ${items.map(m => {
-          if (m.type === "reader") {
-            const pal = coverPalettes[bookColorIdx++ % coverPalettes.length];
-            const pgCnt = Array.isArray(m.pages) ? m.pages.length : Math.max(1, Math.ceil((m.lines || []).length / 6));
-            const cov = BOOK_COVERS[m.id] || "";
-            return `
-              <div class="book-cover-card ${pal}" data-open-media="${m.id}">
-                <div class="book-spine"></div>
-                <div class="book-cover-body">
-                  ${cov ? `<div class="book-cover-art"><img src="${cov}" alt="${esc(m.titleKo)}" loading="lazy" /></div>` : `<div class="book-cover-art book-art-placeholder"><span>${esc(m.titleKo.slice(0, 2))}</span></div>`}
-                  <div class="book-cover-inner">
-                    <div class="stage-card-head" style="margin-bottom:4px;">
-                      <span class="book-ribbon">${esc(m.level)}</span>
-                      <span class="book-lvl">${pgCnt}p · ${esc(m.duration)}</span>
-                    </div>
-                    <h3 class="book-cover-title">${esc(m.titleKo)}</h3>
-                    <p class="book-cover-sub">${esc(L(m.title))}</p>
-                  </div>
-                </div>
-              </div>
-            `;
-          }
-          return `
-            <div class="card clickable" data-open-media="${m.id}" style="padding:14px;">
-              <div class="stage-card-head">
-                <span class="pill warn">${esc(L(m.category))}</span>
-                <span class="pill green">${esc(m.level)} · ${esc(m.duration)}</span>
-              </div>
-              <h3 style="font-family:var(--font-ko);font-size:15px;margin:6px 0 4px;">${esc(m.titleKo)}</h3>
-              <p style="font-size:12px;color:var(--text-muted);">${esc(L(m.title))}</p>
-            </div>
-          `;
-        }).join("")}
-      </div>
+      ${mythsHtml}
+      ${cultureHtml}
     `;
     root.querySelectorAll("[data-mf]").forEach(btn => {
       btn.onclick = () => { state.mediaFilter = btn.dataset.mf; renderMediaList(root); };
     });
     root.querySelectorAll("[data-open-media]").forEach(el => {
       el.onclick = () => { state.mediaPage = 0; state.subView = { type: "mediaItem", id: el.dataset.openMedia }; render(); };
+    });
+    root.querySelectorAll("[data-open-cul]").forEach(el => {
+      el.onclick = () => { state.subView = { type: "cultureItem", id: el.dataset.openCul }; render(); };
     });
   }
 
@@ -4390,7 +4411,7 @@
     if (state.nav === "home") renderHome(root);
     else if (state.nav === "courses") renderCoursesOverview(root);
     else if (state.nav === "media") renderMediaList(root);
-    else if (state.nav === "culture") renderCulture(root);
+    else if (state.nav === "culture") { state.nav = "media"; state.mediaFilter = "culture"; renderMediaList(root); }
     else if (state.nav === "review") renderReview(root);
   }
 
