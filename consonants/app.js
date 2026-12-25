@@ -559,28 +559,57 @@
       `;
     }
 
+    const skinShade = isDark ? "rgba(180, 170, 210, 0.08)" : "rgba(120, 96, 84, 0.065)";
+    const neckShade = isDark ? "rgba(180, 170, 210, 0.13)" : "rgba(120, 96, 84, 0.11)";
+    const chinY = 214 + chinDrop;
+
     const frontSvg = `
-      <svg class="tract-svg" viewBox="0 0 240 270" style="max-height:265px;" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0" y="0" width="240" height="270" rx="14" fill="${bgCol}" />
-        <!-- Refined Lower Face Contour (Cheekbones -> Jawline -> Chin) -->
+      <svg class="tract-svg" viewBox="0 0 240 272" style="max-height:270px;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="faceGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="${skinShade}"/>
+            <stop offset="22%" stop-color="rgba(0,0,0,0)"/>
+            <stop offset="78%" stop-color="rgba(0,0,0,0)"/>
+            <stop offset="100%" stop-color="${skinShade}"/>
+          </linearGradient>
+          <linearGradient id="neckGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${neckShade}"/>
+            <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="240" height="272" rx="14" fill="${bgCol}" />
+
+        <!-- Natural Neck + Under-Chin 3D Cast Shadow -->
+        <path d="M 84 ${chinY - 12} C 84 ${chinY + 12}, 80 ${chinY + 26}, 72 246 L 168 246 C 160 ${chinY + 26}, 156 ${chinY + 12}, 156 ${chinY - 12} Z" fill="url(#neckGrad)"/>
+        <g fill="none" stroke="${lineCol}" stroke-width="2" stroke-linecap="round" opacity="0.48">
+          <path d="M 84 ${chinY - 6} C 84 ${chinY + 10}, 80 ${chinY + 22}, 74 242"/>
+          <path d="M 156 ${chinY - 6} C 156 ${chinY + 10}, 160 ${chinY + 22}, 166 242"/>
+        </g>
+
+        <!-- Sculpted 3D Lower Face (Cheekbones -> Subtle Cheek Taper -> Jaw Angle -> Chin) -->
+        <path d="M 42 40 C 38 66, 40 94, 46 122 C 50 140, 52 156, 60 170 C 70 188, 92 ${chinY - 6}, 106 ${chinY} C 115 ${chinY + 3}, 125 ${chinY + 3}, 134 ${chinY} C 148 ${chinY - 6}, 170 188, 180 170 C 188 156, 190 140, 194 122 C 200 94, 202 66, 198 40 Z" fill="url(#faceGrad)"/>
         <g fill="none" stroke="${lineCol}" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Face silhouette -->
-          <path d="M 38 46 C 36 106, 44 152, 66 186 C 82 210, 102 ${224 + chinDrop}, 120 ${226 + chinDrop} C 138 ${224 + chinDrop}, 158 210, 174 186 C 196 152, 204 106, 202 46" stroke-width="2.5" opacity="0.55"/>
-          <!-- Sculpted Nose (bridge hints, rounded tip, nostrils, nose wings) -->
-          <path d="M 106 42 C 105 64, 102 78, 96 88" stroke-width="1.8" opacity="0.4"/>
-          <path d="M 134 42 C 135 64, 138 78, 144 88" stroke-width="1.8" opacity="0.4"/>
-          <!-- Nose wings -->
-          <path d="M 96 86 C 88 90, 88 100, 96 103" stroke-width="2.2" opacity="0.65"/>
-          <path d="M 144 86 C 152 90, 152 100, 144 103" stroke-width="2.2" opacity="0.65"/>
-          <!-- Nose tip & nostrils -->
-          <path d="M 100 102 C 107 107, 114 109, 120 109 C 126 109, 133 107, 140 102" stroke-width="2.4" opacity="0.75"/>
-          <path d="M 101 101 Q 106 98, 111 102" stroke-width="2" opacity="0.65"/>
-          <path d="M 139 101 Q 134 98, 129 102" stroke-width="2" opacity="0.65"/>
+          <!-- Main anatomical jawline contour -->
+          <path d="M 42 44 C 38 68, 40 96, 46 122 C 50 140, 52 156, 60 170 C 70 188, 92 ${chinY - 6}, 106 ${chinY} C 115 ${chinY + 3}, 125 ${chinY + 3}, 134 ${chinY} C 148 ${chinY - 6}, 170 188, 180 170 C 188 156, 190 140, 194 122 C 200 96, 202 68, 198 44" stroke-width="2.4" opacity="0.68"/>
+          <!-- Subtle ear-lobe hints for natural proportion -->
+          <path d="M 40 76 C 33 78, 33 96, 41 102" stroke-width="1.8" opacity="0.38"/>
+          <path d="M 200 76 C 207 78, 207 96, 199 102" stroke-width="1.8" opacity="0.38"/>
+          <!-- Subtle cheekbone & nasolabial 3D depth hints -->
+          <path d="M 78 118 C 72 130, 68 142, 69 152" stroke-width="1.4" opacity="0.22"/>
+          <path d="M 162 118 C 168 130, 172 142, 171 152" stroke-width="1.4" opacity="0.22"/>
+          <!-- Sculpted Nose (bridge, wings, tip, nostrils) -->
+          <path d="M 108 42 C 107 64, 104 78, 98 88" stroke-width="1.7" opacity="0.42"/>
+          <path d="M 132 42 C 133 64, 136 78, 142 88" stroke-width="1.7" opacity="0.42"/>
+          <path d="M 97 86 C 89 90, 89 100, 97 103" stroke-width="2.1" opacity="0.68"/>
+          <path d="M 143 86 C 151 90, 151 100, 143 103" stroke-width="2.1" opacity="0.68"/>
+          <path d="M 101 102 C 108 107, 114 109, 120 109 C 126 109, 132 107, 139 102" stroke-width="2.3" opacity="0.78"/>
+          <path d="M 102 101 Q 107 98, 112 102" stroke-width="1.9" opacity="0.68"/>
+          <path d="M 138 101 Q 133 98, 128 102" stroke-width="1.9" opacity="0.68"/>
           <!-- Philtrum subtle dimple -->
-          <path d="M 114 114 C 114 121, 113 126, 111 130" stroke-width="1.5" opacity="0.35"/>
-          <path d="M 126 114 C 126 121, 127 126, 129 130" stroke-width="1.5" opacity="0.35"/>
-          <!-- Subtle chin fold under lower lip -->
-          <path d="M 104 ${cy + openH * 0.55 + 28} Q 120 ${cy + openH * 0.55 + 32}, 136 ${cy + openH * 0.55 + 28}" stroke-width="1.6" opacity="0.35"/>
+          <path d="M 114 114 C 114 121, 113 126, 111 130" stroke-width="1.4" opacity="0.34"/>
+          <path d="M 126 114 C 126 121, 127 126, 129 130" stroke-width="1.4" opacity="0.34"/>
+          <!-- Mentolabial chin shadow fold -->
+          <path d="M 105 ${cy + openH * 0.55 + 26} Q 120 ${cy + openH * 0.55 + 30}, 135 ${cy + openH * 0.55 + 26}" stroke-width="1.6" opacity="0.38"/>
         </g>
 
         <!-- Sculpted Mouth -->
@@ -589,7 +618,7 @@
         ${frontAir}
 
         <!-- Status caption -->
-        <text x="120" y="256" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isShut ? '#e5484d' : '#7c5cbf'}">${isShut ? "LIPS CLOSED (입술 폐쇄)" : isRelease ? "OPEN · RELEASE (파열)" : isNarrow ? "NARROW (좁힘)" : "SLIGHTLY OPEN"}</text>
+        <text x="120" y="261" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isShut ? '#e5484d' : '#7c5cbf'}">${isShut ? "LIPS CLOSED (입술 폐쇄)" : isRelease ? "OPEN · RELEASE (파열)" : isNarrow ? "NARROW (좁힘)" : "SLIGHTLY OPEN"}</text>
       </svg>
     `;
 
