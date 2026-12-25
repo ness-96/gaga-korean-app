@@ -10,7 +10,7 @@
   };
   const UI = {
     ru: {
-      navHome: "Главная", navCourses: "Курсы", navWeakness: "Клиника", navMedia: "Чтение", navCulture: "Культура", navReview: "Повтор",
+      navHome: "Главная", navCourses: "Курсы", navWeakness: "По языку", navMedia: "Чтение", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, культуры и 6-го уровня по стандарту NIKL.",
       dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение и культура",
       open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", grammarTab: "Грамматика", fcTab: "Карточки", practiceTab: "Практика (5)", readingTab: "Чтение",
@@ -51,15 +51,15 @@
       srsEmpty: "Нет слов для повторения! Сохраняйте слова из уроков или чтения.", srsTitle: "Умное повторение (SRS)",
       again: "Снова", good: "Хорошо", easy: "Легко", flipHint: "Нажмите на карточку, чтобы перевернуть",
       allMedia: "Все", readerOnly: "Книги и мифы", podOnly: "Подкасты", cultureTitle: "Культура Кореи", keywords: "Ключевые слова",
-      wkTitle: "Слабые места по языковым группам", wkSub: "21 урок для русскоязычных (Начальный · Средний · Продвинутый)",
-      wkBadge: "ЯЗЫКОВАЯ ГРУППА", wkAllTiers: "Все уровни", wkBeg: "Начальный", wkInt: "Средний", wkAdv: "Продвинутый",
+      wkTitle: "Изучение слабых мест по языку", wkSub: "30 уроков для русскоязычных (Начальный · Средний · Продвинутый)",
+      wkBadge: "ПО ЯЗЫКУ", wkAllTiers: "Все уровни", wkBeg: "Начальный", wkInt: "Средний", wkAdv: "Продвинутый",
       wkAllTracks: "Все темы", wkTrPhon: "Фонетика", wkTrGram: "Грамматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
       wkDone: "Пройдено", wkStep1: "1. Попробуйте сначала сами!", wkStep2: "2. Почему это путают?",
       wkStep3: "3. Сравните на слух (нажмите для прослушивания)", wkStep4: "4. Проверка на практике",
-      wkNextUnit: "Следующий модуль →", wkOpenVowel: "Открыть тренажёр гласных →", wkOpenCons: "Открыть тренажёр смычных (VOT · Тон) →", wkUnitDone: "Модуль пройден!"
+      wkNextUnit: "Следующий модуль →", wkOpenVowel: "Открыть тренажёр гласных →", wkOpenCons: "Открыть тренажёр согласных →", wkUnitDone: "Модуль пройден!"
     },
     uk: {
-      navHome: "Головна", navCourses: "Курси", navWeakness: "Клініка", navMedia: "Читання", navCulture: "Культура", navReview: "Повтор",
+      navHome: "Головна", navCourses: "Курси", navWeakness: "За мовою", navMedia: "Читання", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейська крок за кроком", heroDesc: "Від фонетики з AI до міфів, культури та 6-го рівня за стандартом NIKL.",
       dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання та культура",
       open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", grammarTab: "Граматика", fcTab: "Картки", practiceTab: "Практика (5)", readingTab: "Читання",
@@ -100,15 +100,15 @@
       srsEmpty: "Немає слів для повторення! Зберігайте слова з уроків або читання.", srsTitle: "Розумне повторення (SRS)",
       again: "Знову", good: "Добре", easy: "Легко", flipHint: "Натисніть на картку, щоб перевернути",
       allMedia: "Усі", readerOnly: "Книги та міфи", podOnly: "Подкасти", cultureTitle: "Культура Кореї", keywords: "Ключові слова",
-      wkTitle: "Слабкі місця за мовними групами", wkSub: "21 урок для російськомовних (Початковий · Середній · Просунутий)",
-      wkBadge: "МОВНА ГРУПА", wkAllTiers: "Усі рівні", wkBeg: "Початковий", wkInt: "Середній", wkAdv: "Просунутий",
+      wkTitle: "Вивчення слабких місць за мовою", wkSub: "30 уроків для російськомовних (Початковий · Середній · Просунутий)",
+      wkBadge: "ЗА МОВОЮ", wkAllTiers: "Усі рівні", wkBeg: "Початковий", wkInt: "Середній", wkAdv: "Просунутий",
       wkAllTracks: "Усі теми", wkTrPhon: "Фонетика", wkTrGram: "Граматика", wkTrVocab: "Лексика·Кальки", wkTrPrag: "Прагматика",
       wkDone: "Пройдено", wkStep1: "1. Спробуйте спочатку самі!", wkStep2: "2. Чому це плутають?",
       wkStep3: "3. Порівняйте на слух (натисніть, щоб послухати)", wkStep4: "4. Перевірка на практиці",
-      wkNextUnit: "Наступний модуль →", wkOpenVowel: "Відкрити тренажер голосних →", wkOpenCons: "Відкрити тренажер проривних (VOT · Тон) →", wkUnitDone: "Модуль пройдено!"
+      wkNextUnit: "Наступний модуль →", wkOpenVowel: "Відкрити тренажер голосних →", wkOpenCons: "Відкрити тренажер приголосних →", wkUnitDone: "Модуль пройдено!"
     },
     en: {
-      navHome: "Home", navCourses: "Courses", navWeakness: "Clinic", navMedia: "Reading", navCulture: "Culture", navReview: "Review",
+      navHome: "Home", navCourses: "Courses", navWeakness: "By Language", navMedia: "Reading", navCulture: "Culture", navReview: "Review",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Master Korean, Step by Step", heroDesc: "From AI pronunciation coaching to Korean myths, culture, and NIKL Levels 1–6.",
       dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reading & Culture",
       open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", grammarTab: "Grammar", fcTab: "Flashcards", practiceTab: "Practice (5)", readingTab: "Reading",
@@ -149,15 +149,15 @@
       srsEmpty: "No words due for review! Save words from lessons or stories.", srsTitle: "Smart Review (SRS)",
       again: "Again", good: "Good", easy: "Easy", flipHint: "Tap card to flip",
       allMedia: "All", readerOnly: "Myths & Tales", podOnly: "Podcasts", cultureTitle: "Korean Culture", keywords: "Key Expressions",
-      wkTitle: "Weakness Practice by Language Group", wkSub: "21 targeted units for Russian speakers (Beginner · Intermediate · Advanced)",
-      wkBadge: "BY LANGUAGE GROUP", wkAllTiers: "All Levels", wkBeg: "Beginner", wkInt: "Intermediate", wkAdv: "Advanced",
+      wkTitle: "Language-Specific Weakness Study", wkSub: "30 targeted units for Russian speakers (Beginner · Intermediate · Advanced)",
+      wkBadge: "BY LANGUAGE", wkAllTiers: "All Levels", wkBeg: "Beginner", wkInt: "Intermediate", wkAdv: "Advanced",
       wkAllTracks: "All Areas", wkTrPhon: "Phonology", wkTrGram: "Grammar", wkTrVocab: "Vocab & Calques", wkTrPrag: "Pragmatics",
       wkDone: "Completed", wkStep1: "1. Try It Yourself First!", wkStep2: "2. Why Is This Confusing?",
       wkStep3: "3. Listen & Compare (tap any row)", wkStep4: "4. Quick Practice Quiz",
-      wkNextUnit: "Next Clinic Unit →", wkOpenVowel: "Open Vowel Practice Lab →", wkOpenCons: "Open Plosive Consonant Lab (VOT · Pitch) →", wkUnitDone: "Clinic Unit Completed!"
+      wkNextUnit: "Next Clinic Unit →", wkOpenVowel: "Open Vowel Practice Lab →", wkOpenCons: "Open Consonant Practice Lab →", wkUnitDone: "Clinic Unit Completed!"
     },
     ko: {
-      navHome: "홈", navCourses: "커리큘럼", navWeakness: "약점 공략", navMedia: "읽기", navCulture: "문화", navReview: "SRS 복습",
+      navHome: "홈", navCourses: "커리큘럼", navWeakness: "언어별 약점", navMedia: "읽기", navCulture: "문화", navReview: "SRS 복습",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "기초 발음부터 고급·문화까지", heroDesc: "국립국어원 1~6급 표준 자체 커리큘럼 + 신화·민담·문화 읽기 올인원.",
       dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "읽기 · 한국 문화",
       open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", grammarTab: "문법", fcTab: "플래시카드", practiceTab: "연습 5종", readingTab: "읽기 과제",
@@ -198,12 +198,12 @@
       srsEmpty: "복습할 단어가 없습니다! 단어장이나 책읽기에서 단어를 저장해 보세요.", srsTitle: "망각곡선 복습 (SRS)",
       again: "다시", good: "보통", easy: "쉬움", flipHint: "카드를 눌러 뜻 확인하기",
       allMedia: "전체", readerOnly: "신화·민담", podOnly: "팟캐스트", cultureTitle: "한국 문화 허브", keywords: "핵심 표현",
-      wkTitle: "언어권별 약점 공략", wkSub: "러시아어권 학습자 맞춤 21단원 (초급 · 중급 · 고급)",
-      wkBadge: "언어권별 약점 공략", wkAllTiers: "전체 급수", wkBeg: "초급", wkInt: "중급", wkAdv: "고급",
+      wkTitle: "언어별 약점 공부", wkSub: "러시아어권 학습자 맞춤 30단원 (초급 · 중급 · 고급)",
+      wkBadge: "언어별 약점 공부", wkAllTiers: "전체 급수", wkBeg: "초급", wkInt: "중급", wkAdv: "고급",
       wkAllTracks: "전체 영역", wkTrPhon: "발음·음운", wkTrGram: "문법·통사", wkTrVocab: "어휘·직역", wkTrPrag: "화용·대화",
       wkDone: "완료", wkStep1: "1. 먼저 직접 느껴보기!", wkStep2: "2. 왜 헷갈릴까요?",
       wkStep3: "3. 소리·표현 비교하기 (눌러서 듣기)", wkStep4: "4. 실전 확인 퀴즈",
-      wkNextUnit: "다음 클리닉 단원 →", wkOpenVowel: "모음 발음 연습실 열기 →", wkOpenCons: "파열음 발음 연습실 열기 (VOT · 피치 · 입 모양) →", wkUnitDone: "클리닉 단원 완료!"
+      wkNextUnit: "다음 단원 →", wkOpenVowel: "모음 발음 연습실 열기 →", wkOpenCons: "자음 발음 연습실 열기 →", wkUnitDone: "단원 완료!"
     }
   };
 
@@ -796,13 +796,13 @@
         <div class="wk-banner-left">
           <div class="wk-banner-badges">
             <span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.28);">${t().wkBadge}</span>
-            <span class="pill green">RU 21 · LIVE</span>
+            <span class="pill green">RU ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 30}</span>
           </div>
           <h3>${t().wkTitle}</h3>
           <p>${t().wkSub}</p>
         </div>
         <div class="wk-banner-right">
-          <span class="wk-prog-pill">${Object.keys(state.weaknessDone || {}).length} / 21</span>
+          <span class="wk-prog-pill">${Object.keys(state.weaknessDone || {}).length} / ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 30}</span>
           <span class="wk-arrow">${t().open}</span>
         </div>
       </div>
@@ -1038,13 +1038,13 @@
         <div class="wk-banner-left">
           <div class="wk-banner-badges">
             <span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.28);">${t().wkBadge}</span>
-            <span class="pill green">RU 21 · LIVE</span>
+            <span class="pill green">RU ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 30}</span>
           </div>
           <h3>${t().wkTitle}</h3>
           <p>${t().wkSub}</p>
         </div>
         <div class="wk-banner-right">
-          <span class="wk-prog-pill">${Object.keys(state.weaknessDone || {}).length} / 21</span>
+          <span class="wk-prog-pill">${Object.keys(state.weaknessDone || {}).length} / ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 30}</span>
           <span class="wk-arrow">${t().open}</span>
         </div>
       </div>
@@ -1113,10 +1113,10 @@
         code: "RU",
         name: { ru: "Русскоязычные", uk: "Російськомовні", en: "Russian Speakers", ko: "러시아어권" },
         sub: {
-          ru: "21 урок по частым ошибкам русскоязычных учащихся: фонетика, грамматика, лексика и общение.",
-          uk: "21 урок за частими помилками російськомовних учнів: фонетика, граматика, лексика та спілкування.",
-          en: "21 targeted units addressing the most frequent pronunciation, grammar, vocabulary, and conversation errors for Russian speakers.",
-          ko: "러시아어권 학습자가 자주 틀리는 발음·문법·어휘·대화 약점을 초급·중급·고급으로 나누어 집중 교정합니다."
+          ru: "30 уроков по частым ошибкам русскоязычных учащихся: фонетика, грамматика, лексика и общение.",
+          uk: "30 уроків за частими помилками російськомовних учнів: фонетика, граматика, лексика та спілкування.",
+          en: "30 targeted units addressing the most frequent pronunciation, grammar, vocabulary, and conversation errors for Russian speakers.",
+          ko: "러시아어권 학습자가 자주 틀리는 발음·문법·어휘·대화 약점을 초급·중급·고급 각 10단원으로 집중 공부합니다."
         },
         units: ruUnits
       }
@@ -1167,13 +1167,6 @@
       ? ["beginner", "intermediate", "advanced"]
       : [state.weaknessTier];
 
-    const labCopy = {
-      ru: { head: "Тренажёры произношения с микрофоном", vTitle: "Тренажёр гласных", vSub: "어 · 오 · 으 · 우 — проверьте форму рта и свой голос", cTitle: "Тренажёр согласных", cSub: "가 · 까 · 카 — проверьте выдох, высоту голоса и рот" },
-      uk: { head: "Тренажери вимови з мікрофоном", vTitle: "Тренажер голосних", vSub: "어 · 오 · 으 · 우 — перевірте форму рота й свій голос", cTitle: "Тренажер приголосних", cSub: "가 · 까 · 카 — перевірте видих, висоту голосу та рот" },
-      en: { head: "Live Microphone Pronunciation Labs", vTitle: "Vowel Practice Lab", vSub: "어 · 오 · 으 · 우 — check your mouth shape & voice", cTitle: "Consonant Practice Lab", cSub: "가 · 까 · 카 — check breath strength, pitch & mouth" },
-      ko: { head: "마이크로 바로 확인하는 발음 연습실", vTitle: "모음 발음 연습실", vSub: "어 · 오 · 으 · 우 — 입 모양과 내 발음 위치 확인", cTitle: "자음 발음 연습실", cSub: "가 · 까 · 카 — 숨 세기·목소리 높이·입 모양 확인" }
-    }[state.lang] || { head: "발음 연습실", vTitle: "모음 발음 연습실", vSub: "어 · 오 · 으 · 우", cTitle: "자음 발음 연습실", cSub: "가 · 까 · 카" };
-
     root.innerHTML = `
       <div class="wk-hero">
         <div class="wk-hero-top">
@@ -1189,28 +1182,6 @@
               <span>${L(r.name)}</span>
             </button>
           `).join("")}
-        </div>
-      </div>
-
-      <div class="section-title" style="margin-top:14px;">
-        <h2>${esc(labCopy.head)}</h2>
-      </div>
-      <div class="grid-2" style="margin-bottom:16px;">
-        <div class="card clickable" id="wkHubVowelLabBtn" style="padding:14px 16px;">
-          <div class="stage-card-head" style="margin-bottom:4px;">
-            <span class="pill green">어 · 오 · 으 · 우</span>
-            <span style="font-size:12px;font-weight:800;color:var(--primary);">→</span>
-          </div>
-          <h3 style="font-family:var(--font-ko);font-size:15.5px;margin:4px 0;">${esc(labCopy.vTitle)}</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);margin:0;">${esc(labCopy.vSub)}</p>
-        </div>
-        <div class="card clickable" id="wkHubConsLabBtn" style="padding:14px 16px;">
-          <div class="stage-card-head" style="margin-bottom:4px;">
-            <span class="pill">가 · 까 · 카</span>
-            <span style="font-size:12px;font-weight:800;color:var(--primary);">→</span>
-          </div>
-          <h3 style="font-family:var(--font-ko);font-size:15.5px;margin:4px 0;">${esc(labCopy.cTitle)}</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);margin:0;">${esc(labCopy.cSub)}</p>
         </div>
       </div>
 
@@ -1259,13 +1230,7 @@
                       </div>
                       ${isDone ? `<span class="pill green">${t().wkDone}</span>` : ""}
                     </div>
-                    <h3 class="wk-unit-title">${esc(L(u.title))}</h3>
-                    <p class="wk-unit-sum">${esc(L(u.summary))}</p>
-                    <div class="wk-mini-diff">
-                      <span class="wk-diff-bad">× ${esc(u.diagnosis.wrongKo)}</span>
-                      <span class="wk-diff-arrow">→</span>
-                      <span class="wk-diff-good">○ ${esc(u.diagnosis.rightKo)}</span>
-                    </div>
+                    <h3 class="wk-unit-title" style="margin-bottom:0;">${esc(L(u.title))}</h3>
                   </div>
                 `;
               }).join("")}
@@ -1275,10 +1240,6 @@
       `}
     `;
 
-    const vLabBtn = document.getElementById("wkHubVowelLabBtn");
-    if (vLabBtn) vLabBtn.onclick = () => { window.location.href = "vowels/index.html"; };
-    const cLabBtn = document.getElementById("wkHubConsLabBtn");
-    if (cLabBtn) cLabBtn.onclick = () => { window.location.href = "consonants/index.html"; };
     root.querySelectorAll("[data-wk-l1]").forEach(btn => {
       btn.onclick = () => { state.weaknessL1 = btn.dataset.wkL1; render(); };
     });
