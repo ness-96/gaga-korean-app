@@ -3841,7 +3841,13 @@
       btn.onclick = () => { state.mediaFilter = btn.dataset.mf; renderMediaList(root); };
     });
     root.querySelectorAll("[data-open-media]").forEach(el => {
-      el.onclick = () => { state.mediaPage = 0; state.subView = { type: "mediaItem", id: el.dataset.openMedia }; render(); };
+      el.onclick = () => {
+        state.mediaPage = 0;
+        state.mediaQuizAns = {};
+        state.mediaTextPeek = false;
+        state.subView = { type: "mediaItem", id: el.dataset.openMedia };
+        render();
+      };
     });
     root.querySelectorAll("[data-open-cul]").forEach(el => {
       el.onclick = () => { state.subView = { type: "cultureItem", id: el.dataset.openCul }; render(); };
@@ -3867,23 +3873,145 @@
 
     const hasPages = Boolean(pages && pages.length > 0);
     const totalPages = hasPages ? pages.length : 1;
-    const curPage = hasPages ? Math.max(0, Math.min(state.mediaPage || 0, totalPages - 1)) : 0;
-    const pageObj = hasPages ? pages[curPage] : null;
-    const activeLines = hasPages ? pageObj.lines : item.lines;
+    const qList = Array.isArray(item.quiz) ? item.quiz : (item.quiz ? [{ q: item.quiz.question, opts: item.quiz.options, ans: item.quiz.answer }] : []);
+    const hasQuiz = qList.length > 0;
+    const maxPageIdx = hasPages ? (hasQuiz ? totalPages : totalPages - 1) : 0;
+    const curPage = hasPages ? Math.max(0, Math.min(state.mediaPage || 0, maxPageIdx)) : 0;
+    const isQuizPage = hasPages && hasQuiz && curPage === totalPages;
+    const pageObj = (hasPages && !isQuizPage) ? pages[curPage] : null;
+    const activeLines = pageObj ? pageObj.lines : (item.lines || []);
     const pagePlayItem = { id: hasPages ? `${item.id}_p${curPage}` : item.id, lines: activeLines };
+
+    const qCopy = {
+      ru: {
+        startQuiz: "Пройти тест →",
+        peekOpen: "Скрыть текст истории ▲",
+        peekClosed: "Подсмотреть текст истории ▼",
+        doneTitle: "История прочитана!",
+        score: "Результат",
+        retry: "Пройти заново",
+        reread: "Читать сначала",
+        toList: "К списку книг",
+        nextBook: "Следующая книга →"
+      },
+      uk: {
+        startQuiz: "Пройти тест →",
+        peekOpen: "Сховати текст історії ▲",
+        peekClosed: "Переглянути текст історії ▼",
+        doneTitle: "Історію прочитано!",
+        score: "Результат",
+        retry: "Пройти знову",
+        reread: "Читати спочатку",
+        toList: "До списку книг",
+        nextBook: "Наступна книга →"
+      },
+      en: {
+        startQuiz: "Take Quiz →",
+        peekOpen: "Hide Story Text ▲",
+        peekClosed: "Peek at Story Text ▼",
+        doneTitle: "Story Complete!",
+        score: "Score",
+        retry: "Try Quiz Again",
+        reread: "Read From Start",
+        toList: "Back to Bookshelf",
+        nextBook: "Next Story →"
+      },
+      ko: {
+        startQuiz: "내용 이해 퀴즈 풀기 →",
+        peekOpen: "본문 접기 ▲",
+        peekClosed: "본문 다시 보기 ▼",
+        doneTitle: "읽기 & 퀴즈 완료!",
+        score: "정답",
+        retry: "다시 풀기",
+        reread: "처음부터 다시 읽기",
+        toList: "목록으로 가기",
+        nextBook: "다음 이야기 읽기 →"
+      }
+    }[state.lang] || { startQuiz: "Quiz →", peekOpen: "Hide ▲", peekClosed: "Peek ▼", doneTitle: "Complete!", score: "Score", retry: "Retry", reread: "Read Again", toList: "List", nextBook: "Next →" };
 
     const pagerHtml = hasPages ? `
       <div class="podcast-pager">
         <button class="mini-btn" data-mpage="${curPage - 1}" ${curPage === 0 ? "disabled" : ""}>← Prev</button>
         <div class="pager-dots">
           ${pages.map((_, pi) => `<button class="pager-dot ${pi === curPage ? "active" : ""}" data-mpage="${pi}">${pi + 1}</button>`).join("")}
+          ${hasQuiz ? `<button class="pager-dot pager-dot-quiz ${isQuizPage ? "active" : ""}" data-mpage="${totalPages}">Q</button>` : ""}
         </div>
-        <button class="mini-btn" data-mpage="${curPage + 1}" ${curPage >= totalPages - 1 ? "disabled" : ""}>Next →</button>
+        ${(!isQuizPage && hasQuiz && curPage === totalPages - 1)
+          ? `<button class="btn primary" data-mpage="${totalPages}" style="padding:7px 13px;font-size:12.5px;">${esc(qCopy.startQuiz)}</button>`
+          : `<button class="mini-btn" data-mpage="${curPage + 1}" ${curPage >= maxPageIdx ? "disabled" : ""}>Next →</button>`}
       </div>
     ` : "";
 
     let bodyHtml = "";
-    if (isBook && hasPages) {
+    if (isQuizPage) {
+      const ansMap = state.mediaQuizAns || {};
+      const answeredCnt = qList.filter((_, qi) => ansMap[qi] !== undefined).length;
+      const correctCnt = qList.filter((qItem, qi) => ansMap[qi] === qItem.ans).length;
+      const allDone = answeredCnt === qList.length;
+
+      const sameGroupBooks = (window.GAGA_MEDIA || []).filter(m =>
+        m.type === "reader" && (CULTURE_BOOK_IDS.has(m.id) === CULTURE_BOOK_IDS.has(item.id))
+      );
+      const curIdx = sameGroupBooks.findIndex(m => m.id === item.id);
+      const nextBook = (curIdx >= 0 && curIdx < sameGroupBooks.length - 1) ? sameGroupBooks[curIdx + 1] : null;
+
+      bodyHtml = `
+        <div class="card media-quiz-page">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <h3 style="margin:0;font-family:var(--font-ko);font-size:17px;">${t().quizTitle}</h3>
+            <span class="pill">${answeredCnt} / ${qList.length}</span>
+          </div>
+
+          <button class="wk-detail-toggle" id="mediaPeekToggleBtn" style="margin-bottom:12px;">
+            ${esc(state.mediaTextPeek ? qCopy.peekOpen : qCopy.peekClosed)}
+          </button>
+          ${state.mediaTextPeek ? `
+            <div class="media-peek-drawer">
+              ${pages.map((pg, pi) => `
+                <div class="media-peek-page">
+                  <div class="media-peek-head">${esc(pg.heading ? L(pg.heading) : `p. ${pi + 1}`)}</div>
+                  <div class="media-peek-ko">
+                    ${(pg.lines || []).map(ln => ln.ko.split(/(\s+)/).map(part => !part.trim() ? part : `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`).join("")).join(" ")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          ${qList.map((qItem, qi) => {
+            const picked = ansMap[qi];
+            const isAns = picked !== undefined;
+            return `
+              <div class="quiz-box" style="margin-top:10px;">
+                <div style="font-size:14.5px;font-weight:800;margin-bottom:8px;">Q${qi + 1}. ${esc(L(qItem.q))}</div>
+                ${qItem.opts.map((opt, oi) => {
+                  let cls = "";
+                  if (isAns) {
+                    if (oi === qItem.ans) cls = "ok";
+                    else if (oi === picked) cls = "bad";
+                  }
+                  return `<button class="quiz-opt ${cls}" data-mq="${qi}" data-mo="${oi}" ${isAns ? "disabled" : ""}>${esc(opt)}</button>`;
+                }).join("")}
+              </div>
+            `;
+          }).join("")}
+
+          ${allDone ? `
+            <div class="media-quiz-done">
+              <div class="media-quiz-done-title">${esc(qCopy.doneTitle)}</div>
+              <div class="media-quiz-done-score">${esc(qCopy.score)}: <strong>${correctCnt} / ${qList.length}</strong></div>
+              <div class="media-quiz-done-actions">
+                <button class="btn" id="mediaRetryQuizBtn">${esc(qCopy.retry)}</button>
+                <button class="btn" id="mediaRereadBtn">${esc(qCopy.reread)}</button>
+                <button class="btn" id="mediaBackListBtn">${esc(qCopy.toList)}</button>
+                ${nextBook ? `<button class="btn primary" id="mediaNextStoryBtn" data-next-id="${esc(nextBook.id)}">${esc(qCopy.nextBook)}</button>` : ""}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+        ${pagerHtml}
+      `;
+    } else if (isBook && hasPages) {
       const pageText = activeLines.map(ln => ln.ko).join(" ");
       const pageNotes = Object.entries(item.glossary || {})
         .filter(([k]) => pageText.includes(k))
@@ -3955,41 +4083,39 @@
         <h2>${esc(item.titleKo)}</h2>
         <span class="pill">${esc(item.level)} · ${esc(item.duration)}</span>
       </div>
-      <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;"> ${t().clickHint}</p>
+      ${!isQuizPage ? `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;"> ${t().clickHint}</p>` : ""}
 
-      <div class="player-bar ${isBook ? "player-bar-book" : ""}">
-        <div class="player-controls">
-          <button class="play-main-btn" id="syncPlayBtn">${state.playingMediaId === pagePlayItem.id ? t().stop : t().playAll}</button>
+      ${!isQuizPage ? `
+        <div class="player-bar ${isBook ? "player-bar-book" : ""}">
+          <div class="player-controls">
+            <button class="play-main-btn" id="syncPlayBtn">${state.playingMediaId === pagePlayItem.id ? t().stop : t().playAll}</button>
+          </div>
+          <button class="mini-btn ${state.showTrans ? "active" : ""}" id="toggleTrBtn">${t().toggleTr}</button>
         </div>
-        <button class="mini-btn ${state.showTrans ? "active" : ""}" id="toggleTrBtn">${t().toggleTr}</button>
-      </div>
+      ` : ""}
 
       ${bodyHtml}
-
-      ${(!hasPages || curPage === totalPages - 1) ? (() => {
-        const qList = Array.isArray(item.quiz) ? item.quiz : (item.quiz ? [{ q: item.quiz.question, opts: item.quiz.options, ans: item.quiz.answer }] : []);
-        return qList.map((qItem, qi) => `
-          <div class="quiz-box">
-            <div style="font-weight:800;margin-bottom:6px;">${t().quizTitle} ${qList.length > 1 ? `#${qi + 1}` : ""}</div>
-            <div style="font-size:14px;font-weight:700;margin-bottom:6px;">${esc(L(qItem.q))}</div>
-            ${qItem.opts.map((opt, oi) => `<button class="quiz-opt" data-mq="${qi}" data-mo="${oi}">${esc(opt)}</button>`).join("")}
-          </div>
-        `).join("");
-      })() : ""}
     `;
 
-    document.getElementById("syncPlayBtn").onclick = () => {
+    const syncBtn = document.getElementById("syncPlayBtn");
+    if (syncBtn) syncBtn.onclick = () => {
       if (state.playingMediaId === pagePlayItem.id) { stopAudio(); updateSyncHighlights(); }
       else playSyncFrom(pagePlayItem, 0);
     };
-    document.getElementById("toggleTrBtn").onclick = () => {
+    const trBtn = document.getElementById("toggleTrBtn");
+    if (trBtn) trBtn.onclick = () => {
       state.showTrans = !state.showTrans;
+      renderMediaPlayer(root, mediaId);
+    };
+    const peekBtn = document.getElementById("mediaPeekToggleBtn");
+    if (peekBtn) peekBtn.onclick = () => {
+      state.mediaTextPeek = !state.mediaTextPeek;
       renderMediaPlayer(root, mediaId);
     };
     root.querySelectorAll("[data-mpage]").forEach(btn => {
       btn.onclick = () => {
         const nextP = Number(btn.dataset.mpage);
-        if (nextP < 0 || nextP >= totalPages) return;
+        if (nextP < 0 || nextP > maxPageIdx) return;
         stopAudio();
         state.mediaPage = nextP;
         renderMediaPlayer(root, mediaId);
@@ -4009,16 +4135,47 @@
         showWordPopover(tokEl, tokEl.dataset.tok, item, e.clientX, e.clientY);
       };
     });
-    const qList = Array.isArray(item.quiz) ? item.quiz : (item.quiz ? [{ q: item.quiz.question, opts: item.quiz.options, ans: item.quiz.answer }] : []);
     root.querySelectorAll("[data-mq]").forEach(btn => {
       btn.onclick = () => {
         const qi = Number(btn.dataset.mq);
         const oi = Number(btn.dataset.mo);
+        if (!state.mediaQuizAns) state.mediaQuizAns = {};
+        if (state.mediaQuizAns[qi] !== undefined) return;
+        state.mediaQuizAns[qi] = oi;
         const ok = qList[qi] && oi === qList[qi].ans;
-        btn.classList.add(ok ? "ok" : "bad");
         if (ok) showToast(t().correctMsg);
+        renderMediaPlayer(root, mediaId);
       };
     });
+    const retryQBtn = document.getElementById("mediaRetryQuizBtn");
+    if (retryQBtn) retryQBtn.onclick = () => {
+      state.mediaQuizAns = {};
+      renderMediaPlayer(root, mediaId);
+    };
+    const rereadBtn = document.getElementById("mediaRereadBtn");
+    if (rereadBtn) rereadBtn.onclick = () => {
+      state.mediaPage = 0;
+      state.mediaTextPeek = false;
+      renderMediaPlayer(root, mediaId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    const backListBtn = document.getElementById("mediaBackListBtn");
+    if (backListBtn) backListBtn.onclick = () => {
+      stopAudio();
+      state.subView = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    const nextStoryBtn = document.getElementById("mediaNextStoryBtn");
+    if (nextStoryBtn) nextStoryBtn.onclick = () => {
+      stopAudio();
+      state.mediaPage = 0;
+      state.mediaQuizAns = {};
+      state.mediaTextPeek = false;
+      state.subView = { type: "mediaItem", id: nextStoryBtn.dataset.nextId };
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
   }
 
   function renderCulture(root) {

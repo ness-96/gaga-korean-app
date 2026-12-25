@@ -2653,6 +2653,24 @@ body {
   font-size: 12.5px; font-weight: 700; cursor: pointer;
 }
 .wk-audio-pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Dedicated Reading Quiz Page (4th Page) + Story Peek Drawer + Completion Card */
+.pager-dot-quiz { font-weight: 900; border-color: rgba(108, 71, 255, 0.4); color: var(--primary); }
+.media-quiz-page { padding: 18px; }
+.media-peek-drawer {
+  margin-bottom: 14px; padding: 12px 14px; border-radius: 12px;
+  background: var(--surface-soft); border: 1px solid var(--border);
+  max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+}
+.media-peek-head { font-size: 11.5px; font-weight: 800; color: var(--primary); margin-bottom: 3px; }
+.media-peek-ko { font-family: var(--font-ko); font-size: 14px; line-height: 1.75; color: var(--text); }
+.media-quiz-done {
+  margin-top: 16px; padding: 18px 16px; border-radius: 14px; text-align: center;
+  background: rgba(16, 185, 129, 0.1); border: 1.5px solid rgba(16, 185, 129, 0.35);
+}
+.media-quiz-done-title { font-family: var(--font-ko); font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.media-quiz-done-score { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; }
+.media-quiz-done-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .wk-dw-syl {
   padding: 5px 10px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); font-family: var(--font-ko);
