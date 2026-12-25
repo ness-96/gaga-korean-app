@@ -14,7 +14,10 @@
       chartCardTitle: "Карта смычных (VOT × Относительный тон)",
       listen: "▶ Слушать",
       animPlay: "▶ Показать движение",
-      phases: ["1. Смычка (закрыть)", "2. Взрыв и воздух", "3. Открытие (ㅏ)"],
+      phases: ["1. Смычка (закрыть)", "2. Взрыв и воздух"],
+      gH1Title: "Тип фонации (H1 − H2)", gH1L: "Сжатый (경음)", gH1R: "Придыхат. (평음)",
+      gAspTitle: "Сила выдоха (ВЧ энергия)", gAspL: "Слабая (경음)", gAspR: "Сильная (격음)",
+      threeRank: (v, p, h) => `Контраст 3 звуков → VOT ${v ? "○" : "×"} · Тон ${p ? "○" : "×"} · Напряжение ${h ? "○" : "×"}`,
       calBtn: "Калибровка тона ('아~')",
       recOne: "● Сказать слог (1.5с)",
       recThree: "● 3 подряд (가→까→카)",
@@ -56,7 +59,10 @@
       chartCardTitle: "Карта проривних (VOT × Відносний тон)",
       listen: "▶ Слухати",
       animPlay: "▶ Показати рух",
-      phases: ["1. Змичка (закрити)", "2. Вибух і повітря", "3. Відкриття (ㅏ)"],
+      phases: ["1. Змичка (закрити)", "2. Вибух і повітря"],
+      gH1Title: "Тип фонації (H1 − H2)", gH1L: "Стислий (경음)", gH1R: "Придих. (평음)",
+      gAspTitle: "Сила видиху (ВЧ енергія)", gAspL: "Слабка (경음)", gAspR: "Сильна (격음)",
+      threeRank: (v, p, h) => `Контраст 3 звуків → VOT ${v ? "○" : "×"} · Тон ${p ? "○" : "×"} · Напруження ${h ? "○" : "×"}`,
       calBtn: "Калібрування тону ('아~')",
       recOne: "● Сказати склад (1.5с)",
       recThree: "● 3 поспіль (가→까→카)",
@@ -98,7 +104,10 @@
       chartCardTitle: "Plosive Distribution Map (VOT × Relative Pitch)",
       listen: "▶ Listen",
       animPlay: "▶ Play Motion",
-      phases: ["1. Closure", "2. Burst & Air", "3. Open Vowel (ㅏ)"],
+      phases: ["1. Closure", "2. Burst & Airflow"],
+      gH1Title: "Voice Quality (H1 − H2)", gH1L: "Pressed (Tense)", gH1R: "Breathy (Lax)",
+      gAspTitle: "Breath Strength (HF Energy)", gAspL: "Weak (Tense)", gAspR: "Strong (Asp.)",
+      threeRank: (v, p, h) => `3-Way Contrast → VOT ${v ? "○" : "×"} · Pitch ${p ? "○" : "×"} · Tension ${h ? "○" : "×"}`,
       calBtn: "Calibrate Pitch ('아~')",
       recOne: "● Speak Syllable (1.5s)",
       recThree: "● Compare 3 in a Row",
@@ -140,7 +149,10 @@
       chartCardTitle: "파열음 발음 분포도 (VOT × 상대 피치)",
       listen: "▶ 듣기",
       animPlay: "▶ 움직임 보기",
-      phases: ["1. 폐쇄 (막기)", "2. 파열 · 기식", "3. 모음 개구 (ㅏ)"],
+      phases: ["1. 폐쇄 (막기)", "2. 파열 · 숨 (터뜨리기)"],
+      gH1Title: "발성 긴장도 (H1 − H2)", gH1L: "죔소리 (경음)", gH1R: "숨소리 (평음)",
+      gAspTitle: "고주파 숨 세기 (기식성)", gAspL: "약함 (경음)", gAspR: "강함 (격음)",
+      threeRank: (v, p, h) => `3중 대립 상대 판정 → VOT ${v ? "○" : "×"} · 피치 ${p ? "○" : "×"} · 긴장도(H1-H2) ${h ? "○" : "×"}`,
       calBtn: "기준 피치 맞추기 ('아~')",
       recOne: "● 선택 글자 말하기 (1.5초)",
       recThree: "● 3개 연속 비교 (가→까→카)",
@@ -321,8 +333,8 @@
     const tongueFill = isDark ? "rgba(239, 138, 148, 0.16)" : "rgba(239, 138, 148, 0.13)";
 
     // Jaw vertical shift (jawDy):
-    // 0 = neutral open (matching reference), -34 = lips shut (bilabial closure), +16 = wide vowel ㅏ
-    const jawDy = (place === "bilabial" && ph === 0) ? -34 : (ph === 2 ? 16 : (ph === 1 ? 2 : -4));
+    // 0 = neutral open (matching reference), -34 = lips shut (bilabial closure), +4 = release burst
+    const jawDy = (place === "bilabial" && ph === 0) ? -34 : (ph === 1 ? 4 : -4);
 
     // Exact palate landmarks:
     // Upper lip bottom: (76, 192), Upper tooth bottom: (94, 212)
@@ -333,11 +345,7 @@
     let tongueArea = "";
     let contactHighlight = "";
 
-    if (ph === 2) {
-      // Open vowel ㅏ: jaw drops wide, tongue rests low and smooth
-      tongueLine = `M 108 ${ty} C 142 ${ty + 4}, 182 ${ty - 6}, 218 ${ty - 2} C 244 ${ty + 2}, 258 ${ty + 14}, 266 ${ty + 26}`;
-      tongueArea = `${tongueLine} L 258 ${ty + 34} C 216 ${ty + 18}, 156 ${ty + 18}, 118 ${ty + 14} Z`;
-    } else if (place === "velar") {
+    if (place === "velar") {
       // ㄱ/ㄲ/ㅋ: back of tongue rises cleanly to touch velum at (210, 200)
       const peakY = ph === 0 ? 201 : 222;
       tongueLine = `M 108 ${ty} C 138 ${ty + 2}, 168 ${peakY + 18}, 210 ${peakY} C 238 ${peakY - 4}, 256 ${peakY + 28}, 266 ${ty + 26}`;
@@ -494,6 +502,12 @@
     document.getElementById("recThreeBtn").textContent = t.recThree.replace("가→까→카", ser.syls.map(curText).join("→"));
     document.getElementById("clearPtsBtn").textContent = t.clear;
     document.getElementById("waveTitle").textContent = t.waveTitle;
+    document.getElementById("gH1Title").textContent = t.gH1Title;
+    document.getElementById("gH1L").textContent = t.gH1L;
+    document.getElementById("gH1R").textContent = t.gH1R;
+    document.getElementById("gAspTitle").textContent = t.gAspTitle;
+    document.getElementById("gAspL").textContent = t.gAspL;
+    document.getElementById("gAspR").textContent = t.gAspR;
     document.getElementById("calBadge").textContent = state.f0Ref ? t.calSet(state.f0Ref) : t.calAuto;
     document.getElementById("langSel").value = state.lang;
 
@@ -848,10 +862,44 @@
     return median(f0s);
   }
 
+  function harmonicAmp(frame, sr, freq) {
+    // Hann-windowed single-frequency DFT magnitude (Goertzel-equivalent) at exact harmonic freq
+    const N = frame.length;
+    let re = 0, im = 0;
+    const w0 = (2 * Math.PI * freq) / sr;
+    for (let i = 0; i < N; i++) {
+      const win = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N - 1)));
+      const v = frame[i] * win;
+      re += v * Math.cos(w0 * i);
+      im -= v * Math.sin(w0 * i);
+    }
+    return Math.sqrt(re * re + im * im) / N;
+  }
+
+  function updateGauges(h1h2, aspPct) {
+    if (h1h2 === null || h1h2 === undefined) {
+      document.getElementById("gH1Val").textContent = "—";
+      document.getElementById("gH1Thumb").style.left = "50%";
+    } else {
+      document.getElementById("gH1Val").textContent = `${h1h2 >= 0 ? "+" : ""}${h1h2.toFixed(1)} dB`;
+      // Map -4 dB (pressed/tense, left 0%) .. +10 dB (breathy/lax, right 100%)
+      const pct = Math.max(4, Math.min(96, ((h1h2 + 4) / 14) * 100));
+      document.getElementById("gH1Thumb").style.left = `${pct.toFixed(1)}%`;
+    }
+    if (aspPct === null || aspPct === undefined) {
+      document.getElementById("gAspVal").textContent = "—";
+      document.getElementById("gAspThumb").style.left = "50%";
+    } else {
+      document.getElementById("gAspVal").textContent = `${Math.round(aspPct)}%`;
+      const pct = Math.max(4, Math.min(96, aspPct));
+      document.getElementById("gAspThumb").style.left = `${pct.toFixed(1)}%`;
+    }
+  }
+
   function analyzePlosiveSegment(samples, sr) {
-    // High-pass emphasis for burst & aspiration detection
+    // High-pass emphasis for burst & aspiration detection (>1.5kHz)
     const hp = new Float32Array(samples.length);
-    for (let i = 1; i < samples.length; i++) hp[i] = samples[i] - 0.92 * samples[i - 1];
+    for (let i = 1; i < samples.length; i++) hp[i] = samples[i] - 0.94 * samples[i - 1];
 
     const hop = Math.round(sr * 0.002); // 2ms hop
     const win = Math.round(sr * 0.006); // 6ms window
@@ -873,41 +921,55 @@
       if (rmsArr[f] > maxRms) maxRms = rmsArr[f];
       if (hpArr[f] > maxHp) maxHp = hpArr[f];
     }
-    if (maxRms < 0.015) return null;
+    if (maxRms < 0.014) return null;
 
-    // Noise floor from first 40ms
-    const nfFrames = Math.min(20, Math.floor(nFrames / 4));
-    let nfHp = 0;
-    for (let f = 0; f < nfFrames; f++) nfHp += hpArr[f];
-    nfHp = Math.max(0.002, nfHp / nfFrames);
+    // Noise floor from quietest 25% of frames
+    const sortedHp = Array.from(hpArr).sort((a, b) => a - b);
+    const nfHp = Math.max(0.0015, sortedHp[Math.floor(sortedHp.length * 0.25)]);
 
     // Find vowel peak
     let peakF = 0;
     for (let f = 0; f < nFrames; f++) if (rmsArr[f] > rmsArr[peakF]) peakF = f;
 
-    // Search backwards from vowel peak (up to 160ms) for Voice Onset (periodic YIN + strong raw RMS)
-    const yinWin = Math.round(sr * 0.024);
+    // 1. Accurate Voice Onset: walk backwards from vowel peak until periodicity or low-freq energy drops
+    const yinWin = Math.round(sr * 0.022);
     let voiceF = peakF;
-    const minSearchF = Math.max(0, peakF - 90); // 180ms back
-    for (let f = minSearchF; f <= peakF; f++) {
-      if (rmsArr[f] < maxRms * 0.22) continue;
+    const minVoiceSearch = Math.max(0, peakF - 90);
+    for (let f = peakF; f >= minVoiceSearch; f--) {
+      if (rmsArr[f] < maxRms * 0.12) break;
       const idx = f * hop;
-      if (idx + yinWin >= samples.length) break;
+      if (idx + yinWin >= samples.length) continue;
       const res = yinPitch(samples.subarray(idx, idx + yinWin), sr);
-      if (res.f0 >= 75 && res.f0 <= 410 && res.conf > 0.68) {
+      if (res.f0 >= 75 && res.f0 <= 420 && res.conf > 0.58) {
         voiceF = f;
+      } else if (peakF - f > 6) {
         break;
       }
     }
 
-    // Search backwards from voiceF (up to 140ms) for Burst Onset (sharp HP spike)
-    let burstF = voiceF;
-    const burstThresh = Math.max(nfHp * 3.5, maxHp * 0.08);
-    const burstSearchStart = Math.max(0, voiceF - 70);
-    for (let f = burstSearchStart; f <= voiceF; f++) {
-      if (hpArr[f] >= burstThresh) {
-        burstF = f;
-        break;
+    // 2. Accurate Burst Onset: walk backwards from voiceF (max 135ms), stopping at any >=18ms silence valley
+    const maxBackF = Math.max(0, voiceF - 68);
+    let contiguousStart = voiceF;
+    let silentRun = 0;
+    let burstPeakF = voiceF;
+    let burstPeakVal = 0;
+    const silentTh = Math.max(nfHp * 2.2, maxHp * 0.035);
+    for (let f = voiceF - 1; f >= maxBackF; f--) {
+      if (hpArr[f] > burstPeakVal) { burstPeakVal = hpArr[f]; burstPeakF = f; }
+      if (hpArr[f] < silentTh) {
+        silentRun++;
+        if (silentRun >= 9) break; // 18ms silence gap -> ignore earlier noise/lip smacks!
+      } else {
+        silentRun = 0;
+        contiguousStart = f;
+      }
+    }
+    let burstF = contiguousStart;
+    if (burstPeakVal > silentTh * 1.5) {
+      const edgeTh = Math.max(silentTh, burstPeakVal * 0.22);
+      for (let f = burstPeakF; f >= contiguousStart; f--) {
+        if (hpArr[f] >= edgeTh) burstF = f;
+        else break;
       }
     }
 
@@ -926,18 +988,35 @@
     let votMs = (voiceF - burstF) * 2;
     if (preVoiced && votMs < 14) votMs = -12;
 
-    // Compute Vowel F0 over first 30–100ms after voice onset
+    // 3. Vowel F0 (first 16-90ms after voice onset)
     const f0List = [];
-    for (let ms = 16; ms <= 96; ms += 10) {
+    for (let ms = 14; ms <= 90; ms += 10) {
       const idx = voiceF * hop + Math.round((ms / 1000) * sr);
       if (idx + yinWin >= samples.length) break;
       const res = yinPitch(samples.subarray(idx, idx + yinWin), sr);
-      if (res.f0 >= 75 && res.f0 <= 410 && res.conf > 0.68) f0List.push(res.f0);
+      if (res.f0 >= 75 && res.f0 <= 420 && res.conf > 0.65) f0List.push(res.f0);
     }
     const f0 = median(f0List);
     if (!f0) return null;
 
-    // Extract trimmed waveform around burst..vowel+160ms
+    // 4. Voice Quality: H1 - H2 (dB) on 38ms vowel onset window (breathy lax vs pressed tense)
+    const hWinLen = Math.round(sr * 0.038);
+    const hStart = Math.min(samples.length - hWinLen - 1, voiceF * hop + Math.round(sr * 0.015));
+    let h1h2 = 2.0;
+    if (hStart >= 0 && hStart + hWinLen < samples.length) {
+      const hFrame = samples.subarray(hStart, hStart + hWinLen);
+      const a1 = harmonicAmp(hFrame, sr, f0);
+      const a2 = harmonicAmp(hFrame, sr, f0 * 2);
+      h1h2 = Math.max(-8, Math.min(14, 20 * Math.log10((a1 + 1e-6) / (a2 + 1e-6))));
+    }
+
+    // 5. High-frequency aspiration energy integral during [burstF..voiceF] normalized by vowel RMS
+    let hfSum = 0;
+    for (let f = burstF; f < voiceF; f++) hfSum += hpArr[f];
+    const aspNorm = (hfSum / Math.max(0.02, maxRms)) * 6.5; // scaled 0..100%
+    const aspPct = Math.max(0, Math.min(100, aspNorm));
+
+    // Trimmed waveform for visualization
     const segStart = Math.max(0, burstF * hop - Math.round(sr * 0.03));
     const segEnd = Math.min(samples.length, voiceF * hop + Math.round(sr * 0.16));
     const seg = samples.subarray(segStart, segEnd);
@@ -945,6 +1024,8 @@
     return {
       vot: votMs,
       f0,
+      h1h2,
+      aspPct,
       preVoiced,
       wave: {
         seg,
@@ -955,23 +1036,31 @@
     };
   }
 
-  function evaluateFeedback(type, vot, st) {
+  function evaluateFeedback(type, vot, st, h1h2, aspPct) {
     const t = T();
     const z = curZones()[type];
     const inVot = vot >= z.votMin && vot <= z.votMax;
     const inSt = st >= z.stMin && st <= z.stMax;
-    if (inVot && inSt) return { kind: "ok", msg: t.fb.ok };
+
+    // 4D tolerance: allow strong secondary acoustic cues (H1-H2 & HF aspiration) to confirm borderline VOT!
+    const laxStrong = (st <= 0.1) && (vot >= 24) && (h1h2 >= 2.2);
+    const tenseStrong = (st >= 0.4) && (vot <= (curSeries().isAffricate ? 52 : 34)) && (h1h2 <= 2.2 || aspPct < 32);
+    const aspStrong = (st >= 0.5) && (vot >= 55) && (aspPct >= 38);
+
     if (vot < 5 && st < 0.5) return { kind: "bad", msg: t.fb.preVoice };
+    if ((inVot && inSt) || (type === "lax" && laxStrong) || (type === "tense" && tenseStrong) || (type === "asp" && aspStrong)) {
+      return { kind: "ok", msg: t.fb.ok };
+    }
     if (type === "lax") {
       if (st > z.stMax) return { kind: "warn", msg: t.fb.laxTooHigh };
       if (vot < z.votMin) return { kind: "warn", msg: t.fb.laxTooShort };
       return { kind: "warn", msg: t.fb.laxTooHigh };
     }
     if (type === "tense") {
-      if (vot > z.votMax) return { kind: "warn", msg: t.fb.tenseTooLong };
+      if (vot > z.votMax || aspPct > 55) return { kind: "warn", msg: t.fb.tenseTooLong };
       return { kind: "warn", msg: t.fb.tenseTooLow };
     }
-    if (vot < z.votMin) return { kind: "warn", msg: t.fb.aspTooShort };
+    if (vot < z.votMin && aspPct < 35) return { kind: "warn", msg: t.fb.aspTooShort };
     return { kind: "warn", msg: t.fb.aspTooLow };
   }
 
@@ -1042,24 +1131,19 @@
   };
   document.getElementById("listenBtn").onclick = () => speak(curText(curSyl()));
   document.getElementById("animPhaseBtn").onclick = () => {
-    if (state.animTimer) clearInterval(state.animTimer);
+    if (state.animTimer) clearTimeout(state.animTimer);
     state.phase = 0;
     renderUI();
-    let step = 0;
-    state.animTimer = setInterval(() => {
-      step++;
-      if (step > 2) {
-        clearInterval(state.animTimer);
-        state.animTimer = null;
-        return;
-      }
-      state.phase = step;
+    state.animTimer = setTimeout(() => {
+      state.phase = 1;
       renderUI();
-    }, 650);
+      state.animTimer = null;
+    }, 700);
   };
   document.getElementById("clearPtsBtn").onclick = () => {
     state.points = { lax: null, tense: null, asp: null };
     state.lastWave = null;
+    updateGauges(null, null);
     drawChart();
     const wc = document.getElementById("waveCanvas");
     wc.getContext("2d").clearRect(0, 0, wc.width, wc.height);
@@ -1100,15 +1184,17 @@
       } else {
         const ref = state.f0Ref || (res.f0 > 175 ? 210 : 125);
         const st = 12 * Math.log2(res.f0 / ref);
-        state.points[syl.type] = { vot: res.vot, st, f0: res.f0 };
+        state.points[syl.type] = { vot: res.vot, st, f0: res.f0, h1h2: res.h1h2, aspPct: res.aspPct };
         state.lastWave = res.wave;
+        updateGauges(res.h1h2, res.aspPct);
         drawChart();
         drawWave(res.wave);
-        const fb = evaluateFeedback(syl.type, res.vot, st);
+        const fb = evaluateFeedback(syl.type, res.vot, st, res.h1h2, res.aspPct);
         setFeedback(fb.kind, `${curText(syl)} · ${fb.msg}`, "", [
           `VOT: ${Math.round(res.vot)} ms`,
-          `F0: ${Math.round(res.f0)} Hz`,
-          `ΔPitch: ${st >= 0 ? "+" : ""}${st.toFixed(1)} st`
+          `ΔPitch: ${st >= 0 ? "+" : ""}${st.toFixed(1)} st`,
+          `H1-H2: ${res.h1h2 >= 0 ? "+" : ""}${res.h1h2.toFixed(1)} dB`,
+          `Breath: ${Math.round(res.aspPct)}%`
         ]);
       }
     } catch (_) {
@@ -1141,13 +1227,19 @@
           const metrics = [];
           ser.syls.forEach((s, i) => {
             const st = 12 * Math.log2(raw[i].f0 / autoRef);
-            state.points[s.type] = { vot: raw[i].vot, st, f0: raw[i].f0 };
+            state.points[s.type] = { vot: raw[i].vot, st, f0: raw[i].f0, h1h2: raw[i].h1h2, aspPct: raw[i].aspPct };
             metrics.push(`${curText(s)}: ${Math.round(raw[i].vot)}ms / ${st >= 0 ? "+" : ""}${st.toFixed(1)}st`);
           });
+          // Relative 3-way check: VOT(tense < asp), Pitch(lax < tense & asp), H1-H2(tense < lax)
+          const votOk = raw[1].vot < raw[2].vot - 10;
+          const pitchOk = raw[0].f0 < raw[1].f0 && raw[0].f0 < raw[2].f0;
+          const h1Ok = raw[1].h1h2 < raw[0].h1h2;
+          const passed = [votOk, pitchOk, h1Ok].filter(Boolean).length;
+          updateGauges(raw[2].h1h2, raw[2].aspPct);
           state.lastWave = raw[2].wave;
           drawChart();
           drawWave(raw[2].wave);
-          setFeedback("ok", T().threeDone, "", metrics);
+          setFeedback(passed >= 2 ? "ok" : "warn", T().threeDone, T().threeRank(votOk, pitchOk, h1Ok), metrics);
         }
       }
     } catch (_) {

@@ -212,6 +212,37 @@
       display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px;
       vertical-align: middle;
     }
+    .gauge-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 10px;
+    }
+    .gauge-card {
+      padding: 9px 11px; border-radius: 12px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .gauge-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; font-weight: 800; margin-bottom: 6px;
+    }
+    .gauge-val { color: var(--primary); font-family: var(--font-display); }
+    .gauge-track {
+      position: relative; height: 8px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(217,119,6,0.35), rgba(124,92,191,0.28), rgba(36,138,99,0.35));
+      margin-bottom: 4px;
+    }
+    .gauge-thumb {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--primary); border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.28); transition: left 0.25s ease;
+    }
+    .gauge-ends {
+      display: flex; justify-content: space-between;
+      font-size: 10.5px; color: var(--text-light); font-weight: 700;
+    }
+    @media (max-width: 520px) {
+      .gauge-grid { grid-template-columns: 1fr; }
+    }
 
     @media (max-width: 820px) {
       .grid-main { grid-template-columns: 1fr; }
@@ -294,6 +325,25 @@
           <canvas id="votChart" width="680" height="440"></canvas>
         </div>
 
+        <div class="gauge-grid" id="gaugeGrid">
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <span id="gH1Title">발성 긴장도 (H1 − H2)</span>
+              <span class="gauge-val" id="gH1Val">—</span>
+            </div>
+            <div class="gauge-track"><div class="gauge-thumb" id="gH1Thumb" style="left:50%"></div></div>
+            <div class="gauge-ends"><span id="gH1L">죔소리 (경음)</span><span id="gH1R">숨소리 (평음)</span></div>
+          </div>
+          <div class="gauge-card">
+            <div class="gauge-head">
+              <span id="gAspTitle">고주파 숨 세기 (기식성)</span>
+              <span class="gauge-val" id="gAspVal">—</span>
+            </div>
+            <div class="gauge-track"><div class="gauge-thumb" id="gAspThumb" style="left:50%"></div></div>
+            <div class="gauge-ends"><span id="gAspL">약함 (경음)</span><span id="gAspR">강함 (격음)</span></div>
+          </div>
+        </div>
+
         <div class="wave-wrap">
           <div class="wave-head">
             <span id="waveTitle">파형 분석 (폐쇄 · 기식 VOT · 모음)</span>
@@ -307,6 +357,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
