@@ -310,5 +310,187 @@ window.GAGA_HANGUL = [
       }
     ],
     items: []
+  },
+  {
+    id: "hg6",
+    num: "0-6",
+    phase: 3,
+    title: {
+      ru: "0-6. Продвинутые звуковые изменения",
+      uk: "0-6. Поглиблені звукові зміни",
+      en: "0-6. Advanced Sound Changes",
+      ko: "0-6. 심화 음운 변동 (유음화 · 구개음화 · ㅎ 탈락 · ㄴ 첨가)"
+    },
+    sub: {
+      ru: "신라 [실라] · 같이 [가치] · 좋아 [조아] · 한여름 [한녀름]",
+      uk: "신라 [실라] · 같이 [가치] · 좋아 [조아] · 한여름 [한녀름]",
+      en: "Liquidization · Palatalization · ㅎ-drop · ㄴ-insertion",
+      ko: "유음화 · 구개음화 · ㅎ 탈락 · ㄴ 첨가 4가지 핵심 규칙"
+    },
+    intro: {
+      ru: "4 правила, которые делают вашу корейскую речь по-настоящему естественной на среднем и продвинутом уровнях.",
+      uk: "4 правила, які роблять вашу корейську вимову по-справжньому природною на середньому та просунутому рівнях.",
+      en: "4 essential sound-change rules that bridge textbook spelling and natural everyday Korean speech.",
+      ko: "표기와 실제 발음이 달라 초·중급 학습자가 자주 틀리는 4가지 핵심 음운 변동 규칙을 익힙니다."
+    },
+    builderMode: null,
+    hideTrace: true,
+    phonologyQuiz: true,
+    partTabs: true,
+    sections: [
+      {
+        tabLabel: { ru: "PART 1 · 유음화 (Л-ассимиляция)", uk: "PART 1 · 유음화 (Л-асиміляція)", en: "PART 1 · 유음화 (Liquidization)", ko: "PART 1 · 유음화" },
+        ruleDesc: {
+          ru: "Когда ㄴ и ㄹ встречаются рядом (ㄴ+ㄹ или ㄹ+ㄴ), ㄴ превращается в мягкий двойной [l.l] → ㄹ+ㄹ.",
+          uk: "Коли ㄴ і ㄹ зустрічаються поруч (ㄴ+ㄹ або ㄹ+ㄴ), ㄴ перетворюється на м'який подвійний [l.l] → ㄹ+ㄹ.",
+          en: "When ㄴ and ㄹ meet in either order (ㄴ+ㄹ or ㄹ+ㄴ), ㄴ assimilates into ㄹ, producing a smooth [l.l].",
+          ko: "ㄴ과 ㄹ이 앞뒤로 만나면(ㄴ+ㄹ, ㄹ+ㄴ) ㄴ이 ㄹ로 바뀌어 부드러운 [ㄹ+ㄹ]로 발음됩니다."
+        },
+        heading: { ru: "PART 1 · 유음화 (ㄴ+ㄹ / ㄹ+ㄴ → [ㄹ+ㄹ])", uk: "PART 1 · 유음화 (ㄴ+ㄹ / ㄹ+ㄴ → [ㄹ+ㄹ])", en: "PART 1 · Liquidization (ㄴ+ㄹ / ㄹ+ㄴ → [l.l])", ko: "PART 1 · 유음화 (ㄴ과 ㄹ이 만나면 [ㄹ+ㄹ])" },
+        items: [
+          { char: "신라", read: "신라", spoken: "[실라]", distractors: ["[신라]", "[신나]"], ipa: "[ɕil.la]", rom: "sil-la", tip: { ru: "ㄴ + ㄹ → [실라]", uk: "ㄴ + ㄹ → [실라]", en: "ㄴ + ㄹ → [실라]", ko: "ㄴ + ㄹ → [실라]" }, ex: "경주는 신라의 수도였어요." },
+          { char: "연락", read: "연락", spoken: "[열락]", distractors: ["[연락]", "[연낙]"], ipa: "[jʌl.lak̚]", rom: "yeol-lak", tip: { ru: "ㄴ + ㄹ → [열락]", uk: "ㄴ + ㄹ → [열락]", en: "ㄴ + ㄹ → [열락]", ko: "ㄴ + ㄹ → [열락]" }, ex: "도착하면 꼭 연락하세요." },
+          { char: "설날", read: "설날", spoken: "[설랄]", distractors: ["[설날]", "[선날]"], ipa: "[sʌl.lal]", rom: "seol-lal", tip: { ru: "ㄹ + ㄴ → [설랄]", uk: "ㄹ + ㄴ → [설랄]", en: "ㄹ + ㄴ → [설랄]", ko: "ㄹ + ㄴ → [설랄]" }, ex: "설날에 떡국을 먹어요." },
+          { char: "일년", read: "일년", spoken: "[일련]", distractors: ["[일년]", "[인년]"], ipa: "[il.ljʌn]", rom: "il-lyeon", tip: { ru: "ㄹ + ㄴ → [일련]", uk: "ㄹ + ㄴ → [일련]", en: "ㄹ + ㄴ → [일련]", ko: "ㄹ + ㄴ → [일련]" }, ex: "한국에서 일년 살았어요." },
+          { char: "편리하다", read: "편리하다", spoken: "[펼리하다]", distractors: ["[편리하다]", "[편니하다]"], ipa: "[pʰjʌl.li.ha.da]", rom: "pyeol-li-ha-da", tip: { ru: "ㄴ + ㄹ → [펼리하다]", uk: "ㄴ + ㄹ → [펼리하다]", en: "ㄴ + ㄹ → [펼리하다]", ko: "ㄴ + ㄹ → [펼리하다]" }, ex: "지하철이 아주 편리해요." },
+          { char: "관리", read: "관리", spoken: "[괄리]", distractors: ["[관리]", "[관니]"], ipa: "[kwal.li]", rom: "gwal-li", tip: { ru: "ㄴ + ㄹ → [괄리]", uk: "ㄴ + ㄹ → [괄리]", en: "ㄴ + ㄹ → [괄리]", ko: "ㄴ + ㄹ → [괄리]" }, ex: "건강 관리를 잘해야 해요." }
+        ]
+      },
+      {
+        tabLabel: { ru: "PART 2 · 구개음화 (Палатализация)", uk: "PART 2 · 구개음화 (Палаталізація)", en: "PART 2 · 구개음화 (Palatalization)", ko: "PART 2 · 구개음화" },
+        ruleDesc: {
+          ru: "Патчимы ㄷ и ㅌ перед грамматическим окончанием 이 переходят в ㅈ [tɕ] и ㅊ [tɕʰ].",
+          uk: "Патчими ㄷ і ㅌ перед граматичним закінченням 이 переходять у ㅈ [tɕ] та ㅊ [tɕʰ].",
+          en: "Final ㄷ and ㅌ before grammatical 이 shift to palatal ㅈ [tɕ] and ㅊ [tɕʰ].",
+          ko: "받침 ㄷ·ㅌ 뒤에 조사나 접미사 '이'가 오면 ㅈ·ㅊ으로 바뀌어 발음됩니다."
+        },
+        heading: { ru: "PART 2 · 구개음화 (ㄷ/ㅌ + 이 → [지/치])", uk: "PART 2 · 구개음화 (ㄷ/ㅌ + 이 → [지/치])", en: "PART 2 · Palatalization (ㄷ/ㅌ + 이 → [지/치])", ko: "PART 2 · 구개음화 (받침 ㄷ·ㅌ + 이 → 지·치)" },
+        items: [
+          { char: "같이", read: "같이", spoken: "[가치]", distractors: ["[가티]", "[가디]"], ipa: "[ka.tɕʰi]", rom: "ga-chi", tip: { ru: "ㅌ + 이 → [가치]", uk: "ㅌ + 이 → [가치]", en: "ㅌ + 이 → [가치]", ko: "받침 ㅌ + 이 → [가치]" }, ex: "우리 같이 점심 먹어요." },
+          { char: "굳이", read: "굳이", spoken: "[구지]", distractors: ["[구디]", "[구치]"], ipa: "[ku.dʑi]", rom: "gu-ji", tip: { ru: "ㄷ + 이 → [구지]", uk: "ㄷ + 이 → [구지]", en: "ㄷ + 이 → [구지]", ko: "받침 ㄷ + 이 → [구지]" }, ex: "굳이 지금 갈 필요 없어요." },
+          { char: "해돋이", read: "해돋이", spoken: "[해도지]", distractors: ["[해도디]", "[해도치]"], ipa: "[hɛ.do.dʑi]", rom: "hae-do-ji", tip: { ru: "ㄷ + 이 → [해도지]", uk: "ㄷ + 이 → [해도지]", en: "ㄷ + 이 → [해도지]", ko: "받침 ㄷ + 이 → [해도지]" }, ex: "동해에서 해돋이를 봤어요." },
+          { char: "붙이다", read: "붙이다", spoken: "[부치다]", distractors: ["[부티다]", "[부지다]"], ipa: "[pu.tɕʰi.da]", rom: "bu-chi-da", tip: { ru: "ㅌ + 이 → [부치다]", uk: "ㅌ + 이 → [부치다]", en: "ㅌ + 이 → [부치다]", ko: "받침 ㅌ + 이 → [부치다]" }, ex: "봉투에 우표를 붙였어요." },
+          { char: "끝이", read: "끝이", spoken: "[끄치]", distractors: ["[끄티]", "[끄디]"], ipa: "[k͈ɯ.tɕʰi]", rom: "kkeu-chi", tip: { ru: "ㅌ + 이 → [끄치]", uk: "ㅌ + 이 → [끄치]", en: "ㅌ + 이 → [끄치]", ko: "받침 ㅌ + 이 → [끄치]" }, ex: "드디어 시험이 끝이 났어요." },
+          { char: "닫히다", read: "닫히다", spoken: "[다치다]", distractors: ["[다티다]", "[다디다]"], ipa: "[ta.tɕʰi.da]", rom: "da-chi-da", tip: { ru: "ㄷ + 히 → 티 → [다치다]", uk: "ㄷ + 히 → 티 → [다치다]", en: "ㄷ + 히 → 티 → [다치다]", ko: "ㄷ+ㅎ→ㅌ 후 구개음화 → [다치다]" }, ex: "바람에 문이 닫혔어요." }
+        ]
+      },
+      {
+        tabLabel: { ru: "PART 3 · ㅎ 탈락 (Выпадение ㅎ)", uk: "PART 3 · ㅎ 탈락 (Випадіння ㅎ)", en: "PART 3 · ㅎ 탈락 (ㅎ-Drop)", ko: "PART 3 · ㅎ 탈락" },
+        ruleDesc: {
+          ru: "Патчим ㅎ (включая ㄶ, ㅀ) перед гласной полностью исчезает и не произносится.",
+          uk: "Патчим ㅎ (включно з ㄶ, ㅀ) перед голосним повністю зникає і не вимовляється.",
+          en: "Final ㅎ (including in ㄶ and ㅀ) drops completely before a vowel.",
+          ko: "받침 ㅎ(ㄶ·ㅀ 포함) 뒤에 모음이 오면 ㅎ 소리가 사라집니다."
+        },
+        heading: { ru: "PART 3 · ㅎ 탈락 (ㅎ + гласная → ㅎ не звучит)", uk: "PART 3 · ㅎ 탈락 (ㅎ + голосний → ㅎ не звучить)", en: "PART 3 · ㅎ-Drop (Final ㅎ + Vowel → Silent)", ko: "PART 3 · ㅎ 탈락 (받침 ㅎ + 모음 → ㅎ 탈락)" },
+        items: [
+          { char: "좋아요", read: "좋아요", spoken: "[조아요]", distractors: ["[조하요]", "[졷아요]"], ipa: "[tɕo.a.jo]", rom: "jo-a-yo", tip: { ru: "ㅎ перед 아 исчезает → [조아요]", uk: "ㅎ перед 아 зникає → [조아요]", en: "ㅎ drops before 아 → [조아요]", ko: "받침 ㅎ 탈락 → [조아요]" }, ex: "오늘 기분이 정말 좋아요." },
+          { char: "많아요", read: "많아요", spoken: "[마나요]", distractors: ["[만하요]", "[만아요]"], ipa: "[ma.na.jo]", rom: "ma-na-yo", tip: { ru: "ㅎ исчезает, ㄴ переходит к 아 → [마나요]", uk: "ㅎ зникає, ㄴ переходить до 아 → [마나요]", en: "ㅎ drops, ㄴ links to 아 → [마나요]", ko: "ㅎ 탈락 후 ㄴ 연음 → [마나요]" }, ex: "주말에 사람이 많아요." },
+          { char: "싫어요", read: "싫어요", spoken: "[시러요]", distractors: ["[실허요]", "[실어요]"], ipa: "[ɕi.ɾʌ.jo]", rom: "si-reo-yo", tip: { ru: "ㅎ исчезает, ㄹ переходит к 어 → [시러요]", uk: "ㅎ зникає, ㄹ переходить до 어 → [시러요]", en: "ㅎ drops, ㄹ links to 어 → [시러요]", ko: "ㅎ 탈락 후 ㄹ 연음 → [시러요]" }, ex: "너무 추운 날씨는 싫어요." },
+          { char: "넣어요", read: "넣어요", spoken: "[너어요]", distractors: ["[너허요]", "[넏어요]"], ipa: "[nʌ.ʌ.jo]", rom: "neo-eo-yo", tip: { ru: "ㅎ перед 어 исчезает → [너어요]", uk: "ㅎ перед 어 зникає → [너어요]", en: "ㅎ drops before 어 → [너어요]", ko: "받침 ㅎ 탈락 → [너어요]" }, ex: "가방에 책을 넣어요." },
+          { char: "괜찮아요", read: "괜찮아요", spoken: "[괜차나요]", distractors: ["[괜찬하요]", "[괜차아요]"], ipa: "[kwɛn.tɕʰa.na.jo]", rom: "gwaen-cha-na-yo", tip: { ru: "ㅎ исчезает, ㄴ переходит к 아 → [괜차나요]", uk: "ㅎ зникає, ㄴ переходить до 아 → [괜차나요]", en: "ㅎ drops, ㄴ links to 아 → [괜차나요]", ko: "ㅎ 탈락 후 ㄴ 연음 → [괜차나요]" }, ex: "천천히 오셔도 괜찮아요." },
+          { char: "놓아", read: "놓아", spoken: "[노아]", distractors: ["[노하]", "[녿아]"], ipa: "[no.a]", rom: "no-a", tip: { ru: "ㅎ перед 아 исчезает → [노아]", uk: "ㅎ перед 아 зникає → [노아]", en: "ㅎ drops before 아 → [노아]", ko: "받침 ㅎ 탈락 → [노아]" }, ex: "여기에 잠깐 놓아 주세요." }
+        ]
+      },
+      {
+        tabLabel: { ru: "PART 4 · ㄴ 첨가 (Вставка ㄴ)", uk: "PART 4 · ㄴ 첨가 (Вставка ㄴ)", en: "PART 4 · ㄴ 첨가 (ㄴ-Insertion)", ko: "PART 4 · ㄴ 첨가" },
+        ruleDesc: {
+          ru: "В сложных словах, если первая часть оканчивается на патчим, а вторая начинается на 이/야/여/요/유, вставляется звук [ㄴ].",
+          uk: "У складних словах, якщо перша частина закінчується на патчим, а друга починається на 이/야/여/요/유, вставляється звук [ㄴ].",
+          en: "In compound words where part 1 ends in a consonant and part 2 starts with 이/야/여/요/유, an extra [n] is inserted.",
+          ko: "합성어나 파생어에서 앞말이 받침으로 끝나고 뒷말이 이·야·여·요·유로 시작하면 [ㄴ] 소리가 덧납니다."
+        },
+        heading: { ru: "PART 4 · ㄴ 첨가 (патчим + 이/야/여/요/유 → +ㄴ)", uk: "PART 4 · ㄴ 첨가 (патчим + 이/야/여/요/유 → +ㄴ)", en: "PART 4 · ㄴ-Insertion (Batchim + 이/야/여/요/유 → +[n])", ko: "PART 4 · ㄴ 첨가 (받침 + 이·야·여·요·유 → ㄴ 소리 첨가)" },
+        items: [
+          { char: "한여름", read: "한여름", spoken: "[한녀름]", distractors: ["[하녀름]", "[한여름]"], ipa: "[han.njʌ.ɾɯm]", rom: "han-nyeo-reum", tip: { ru: "한 + 여름 → вставка ㄴ → [한녀름]", uk: "한 + 여름 → вставка ㄴ → [한녀름]", en: "한 + 여름 → insert ㄴ → [한녀름]", ko: "한 + 여름 → ㄴ 첨가 → [한녀름]" }, ex: "한여름에는 바다가 시원해요." },
+          { char: "색연필", read: "색연필", spoken: "[생년필]", distractors: ["[새견필]", "[색연필]"], ipa: "[sɛŋ.njʌn.pʰil]", rom: "saeng-nyeon-pil", tip: { ru: "ㄴ-вставка [색년필] → назализация → [생년필]", uk: "ㄴ-вставка [색년필] → назалізація → [생년필]", en: "ㄴ-insertion [색년필] → nasalization → [생년필]", ko: "ㄴ 첨가 후 비음화 → [생년필]" }, ex: "색연필로 그림을 그려요." },
+          { char: "서울역", read: "서울역", spoken: "[서울력]", distractors: ["[서우력]", "[서울역]"], ipa: "[sʌ.ul.ljʌk̚]", rom: "seo-ul-lyeok", tip: { ru: "ㄴ-вставка [서울녁] → 유음화 → [서울력]", uk: "ㄴ-вставка [서울녁] → 유음화 → [서울력]", en: "ㄴ-insertion [서울녁] → liquidization → [서울력]", ko: "ㄴ 첨가 후 유음화 → [서울력]" }, ex: "서울역에서 기차를 타요." },
+          { char: "한국 요리", read: "한국 요리", spoken: "[한궁뇨리]", distractors: ["[한구교리]", "[한국요리]"], ipa: "[han.ɡuŋ.njo.ɾi]", rom: "han-gung-nyo-ri", tip: { ru: "ㄴ-вставка + назализация → [한궁뇨리]", uk: "ㄴ-вставка + назалізація → [한궁뇨리]", en: "ㄴ-insertion + nasalization → [한궁뇨리]", ko: "ㄴ 첨가 후 비음화 → [한궁뇨리]" }, ex: "한국 요리를 배우고 있어요." },
+          { char: "나뭇잎", read: "나뭇잎", spoken: "[나문닙]", distractors: ["[나무십]", "[나문입]"], ipa: "[na.mun.nip̚]", rom: "na-mun-nip", tip: { ru: "ㅅ→ㄷ + ㄴ-вставка + назализация → [나문닙]", uk: "ㅅ→ㄷ + ㄴ-вставка + назалізація → [나문닙]", en: "ㅅ→ㄷ + ㄴ-insertion + nasalization → [나문닙]", ko: "받침 대표음 + ㄴ 첨가 + 비음화 → [나문닙]" }, ex: "가을에 나뭇잎이 떨어져요." },
+          { char: "꽃잎", read: "꽃잎", spoken: "[꼰닙]", distractors: ["[꼬칩]", "[꼳입]"], ipa: "[k͈on.nip̚]", rom: "kkon-nip", tip: { ru: "ㅊ→ㄷ + ㄴ-вставка + назализация → [꼰닙]", uk: "ㅊ→ㄷ + ㄴ-вставка + назалізація → [꼰닙]", en: "ㅊ→ㄷ + ㄴ-insertion + nasalization → [꼰닙]", ko: "받침 대표음 + ㄴ 첨가 + 비음화 → [꼰닙]" }, ex: "봄바람에 꽃잎이 날려요." }
+        ]
+      }
+    ],
+    items: []
+  },
+  {
+    id: "hg7",
+    num: "0-7",
+    phase: 4,
+    title: {
+      ru: "0-7. Ритм, паузы и интонация",
+      uk: "0-7. Ритм, паузи та інтонація",
+      en: "0-7. Korean Rhythm, Phrasing & Intonation",
+      ko: "0-7. 한국어 리듬 · 끊어 읽기 · 문장 억양"
+    },
+    sub: {
+      ru: "Ровный ритм без редукции · Интонация вопроса · Смысловые паузы",
+      uk: "Рівний ритм без редукції · Інтонація питання · Смислові паузи",
+      en: "Syllable-timed rhythm · Statement vs Question · Natural phrasing",
+      ko: "음절박자 리듬 · 평서문/의문문 억양 · 자연스러운 끊어 읽기"
+    },
+    intro: {
+      ru: "В корейском нет сильного словесного ударения: каждый слог звучит чётко и ровно, а смысл предложения часто меняет именно интонация в конце и паузы.",
+      uk: "У корейській немає сильного словесного наголосу: кожен склад звучить чітко й рівно, а зміст речення часто змінює саме інтонація в кінці та паузи.",
+      en: "Korean has no word stress that weakens vowels. Every syllable stays crisp, while phrase pauses and ending intonation carry key meaning.",
+      ko: "한국어는 단어 강세로 모음이 약해지지 않고 모든 음절이 고르게 들립니다. 문장 끝 억양과 끊어 읽기로 자연스러운 한국어 리듬을 익힙니다."
+    },
+    builderMode: null,
+    hideTrace: true,
+    phonologyQuiz: true,
+    partTabs: true,
+    sections: [
+      {
+        tabLabel: { ru: "PART 1 · Ровный ритм", uk: "PART 1 · Рівний ритм", en: "PART 1 · Even Rhythm", ko: "PART 1 · 고른 음절 리듬" },
+        ruleDesc: {
+          ru: "Произносите каждый слог с равной длительностью. Не превращайте безударное ㅗ в ㅏ (как русское аканье: молоко → малако).",
+          uk: "Вимовляйте кожен склад однаково чітко. Не перетворюйте ненаголошене ㅗ на ㅏ.",
+          en: "Give every syllable equal time and clear vowel quality — never mumble or reduce unstressed vowels.",
+          ko: "강세 없이 모든 음절을 같은 박자로 또렷하게 발음하세요. 모음 ㅗ·ㅓ가 흐려지지 않게 유지합니다."
+        },
+        heading: { ru: "PART 1 · Слоговой ритм (каждый слог чёткий)", uk: "PART 1 · Складовий ритм (кожен склад чіткий)", en: "PART 1 · Syllable-Timed Rhythm (Every Syllable Clear)", ko: "PART 1 · 음절박자 리듬 (모든 모음을 또렷하게)" },
+        items: [
+          { char: "고구마", read: "고구마", spoken: "[고-구-마]", distractors: ["[가-구-마]", "[고-구-머]"], ipa: "[ko.ɡu.ma]", rom: "go-gu-ma", tip: { ru: "Оба гласных ㅗ и ㅜ звучат чисто, НЕ [가구마]", uk: "Обидва голосні ㅗ і ㅜ звучать чисто, НЕ [가구마]", en: "Keep ㅗ rounded and clear — not reduced to ㅏ", ko: "첫 음절 '고'가 약해지지 않고 세 박자 고르게" }, ex: "겨울에 군고구마가 맛있어요." },
+          { char: "도서관", read: "도서관", spoken: "[도-서-관]", distractors: ["[다-서-관]", "[도-소-관]"], ipa: "[to.sʌ.ɡwan]", rom: "do-seo-gwan", tip: { ru: "Чётко различайте ㅗ [o] и ㅓ [ʌ], ровный ритм 1-2-3", uk: "Чітко розрізняйте ㅗ [o] та ㅓ [ʌ], рівний ритм 1-2-3", en: "Keep ㅗ and ㅓ distinct with even 1-2-3 timing", ko: "ㅗ와 ㅓ를 분명히 구별하며 3박자 고르게" }, ex: "오늘 도서관에서 공부해요." },
+          { char: "오토바이", read: "오토바이", spoken: "[오-토-바-이]", distractors: ["[아-토-바-이]", "[오-타-바-이]"], ipa: "[o.tʰo.ba.i]", rom: "o-to-ba-i", tip: { ru: "Оба ㅗ остаются округлёнными [o], без редукции в [a]", uk: "Обидва ㅗ залишаються округленими [o], без редукції в [a]", en: "Both ㅗ vowels stay crisp and rounded", ko: "두 '오·토' 모두 모음 ㅗ를 또렷하게 유지" }, ex: "길에 오토바이가 지나가요." },
+          { char: "어머니", read: "어머니", spoken: "[어-머-니]", distractors: ["[오-모-니]", "[아-마-니]"], ipa: "[ʌ.mʌ.ni]", rom: "eo-meo-ni", tip: { ru: "Оба ㅓ открытые и ровные, без округления в ㅗ", uk: "Обидва ㅓ відкриті й рівні, без округлення в ㅗ", en: "Keep both ㅓ vowels unrounded and even", ko: "두 '어·머' 모두 입술을 둥글리지 않고 고르게" }, ex: "어머니께 전화를 드렸어요." },
+          { char: "토마토", read: "토마토", spoken: "[토-마-토]", distractors: ["[타-마-토]", "[토-마-타]"], ipa: "[tʰo.ma.tʰo]", rom: "to-ma-to", tip: { ru: "Не ослабляйте первый и последний слог ㅗ", uk: "Не послаблюйте перший і останній склад ㅗ", en: "No stress reduction on first or last ㅗ", ko: "첫 음절과 끝 음절 '토'를 똑같이 또렷하게" }, ex: "신선한 토마토를 샀어요." }
+        ]
+      },
+      {
+        tabLabel: { ru: "PART 2 · Интонация конца", uk: "PART 2 · Інтонація кінця", en: "PART 2 · Ending Intonation", ko: "PART 2 · 문장 끝 억양" },
+        ruleDesc: {
+          ru: "Одинаковая фраза «가요» с нисходящим тоном (↘) — утверждение, с восходящим (↗) — вопрос!",
+          uk: "Однакова фраза «가요» зі спадним тоном (↘) — твердження, з висхідним (↗) — питання!",
+          en: "The exact same words '가요' mean a statement with falling pitch (↘) and a question with rising pitch (↗).",
+          ko: "같은 '-아요/어요' 문장도 끝을 내리면 평서문(↘), 끝을 올리면 의문문(↗)이 됩니다."
+        },
+        heading: { ru: "PART 2 · Утверждение (↘) vs Вопрос (↗)", uk: "PART 2 · Твердження (↘) vs Питання (↗)", en: "PART 2 · Statement (↘) vs Question (↗)", ko: "PART 2 · 평서문 (↘) vs 의문문 (↗)" },
+        items: [
+          { char: "집에 가요.", read: "집에 가요.", spoken: "[지베 가요↘]", distractors: ["[지베 가요↗]", "[집에 가요↗]"], ipa: "[tɕi.be ka.jo↘]", rom: "ji-be ga-yo (↘)", tip: { ru: "Конец мягко падает вниз → утверждение «Я иду домой»", uk: "Кінець м'яко падає вниз → твердження «Я йду додому»", en: "Gentle falling tone → statement 'I am going home.'", ko: "끝을 부드럽게 내림 → 평서문(집에 갑니다)" }, ex: "수업이 끝나서 집에 가요." },
+          { char: "집에 가요?", read: "집에 가요?", spoken: "[지베 가요↗]", distractors: ["[지베 가요↘]", "[집에 가요↘]"], ipa: "[tɕi.be ka.jo↗]", rom: "ji-be ga-yo (↗)", tip: { ru: "Последний слог «요» поднимается вверх → вопрос «Вы идёте домой?»", uk: "Останній склад «요» піднімається вгору → питання «Ви йдете додому?»", en: "Final '요' rises cleanly → question 'Are you going home?'", ko: "마지막 '요'를 올림 → 의문문(집에 가세요?)" }, ex: "지금 바로 집에 가요?" },
+          { char: "밥 먹었어요?", read: "밥 먹었어요?", spoken: "[밤 머거써요↗]", distractors: ["[밤 머거써요↘]", "[밥 먹었어요↘]"], ipa: "[pam mʌ.ɡʌ.s͈ʌ.jo↗]", rom: "bam meo-geo-sseo-yo (↗)", tip: { ru: "Подъём в конце (↗) превращает фразу в дружеский вопрос", uk: "Підйом у кінці (↗) перетворює фразу на дружнє питання", en: "Rising ending (↗) makes a friendly yes/no question", ko: "끝을 올려 묻는 친근한 안부 의문문" }, ex: "점심 밥 먹었어요?" },
+          { char: "뭐 먹어요?", read: "뭐 먹어요?", spoken: "[뭐 머거요↘/↗]", distractors: ["[뭐 먹어요]", "[머 머거요]"], ipa: "[mwʌ mʌ.ɡʌ.jo]", rom: "mwo meo-geo-yo", tip: { ru: "С вопросительным словом (뭐/어디/누구) конец мягко снижается или слегка приподнимается", uk: "Із питальним словом (뭐/어디/누구) кінець м'яко знижується або злегка підіймається", en: "With wh-words (뭐/어디), pitch peaks on the question word and falls gently", ko: "의문사(뭐·어디)가 있으면 의문사를 살리고 끝을 자연스럽게 마무리" }, ex: "오늘 저녁에 뭐 먹어요?" },
+          { char: "정말요?", read: "정말요?", spoken: "[정말료↗]", distractors: ["[정말요↘]", "[정만요↗]"], ipa: "[tɕʌŋ.mal.ljo↗]", rom: "jeong-mal-lyo (↗)", tip: { ru: "Высокий подъём выражает удивление «Правда?!»", uk: "Високий підйом виражає здивування «Правда?!»", en: "High rising pitch expresses genuine surprise 'Really?!'", ko: "끝을 높게 올려 놀람을 표현" }, ex: "정말요? 축하해요!" }
+        ]
+      },
+      {
+        tabLabel: { ru: "PART 3 · Смысловые паузы", uk: "PART 3 · Смислові паузи", en: "PART 3 · Natural Phrasing", ko: "PART 3 · 끊어 읽기" },
+        ruleDesc: {
+          ru: "В корейском паузу делают ПОСЛЕ частицы (은/는, 이/가, 에서, 을/를), а не перед ней!",
+          uk: "У корейській паузу роблять ПІСЛЯ частки (은/는, 이/가, 에서, 을/를), а не перед нею!",
+          en: "Always pause AFTER a particle (은/는, 에서, 을/를) — never detach a particle from its noun.",
+          ko: "한국어는 조사(은/는·에서·을/를)를 앞 명사에 붙이고, 조사 뒤에서 자연스럽게 끊어 읽습니다."
+        },
+        heading: { ru: "PART 3 · Где делать паузу ( / )", uk: "PART 3 · Де робити паузу ( / )", en: "PART 3 · Where to Pause ( / )", ko: "PART 3 · 의미 단위로 끊어 읽기 ( / )" },
+        items: [
+          { char: "저는 / 한국어를 / 배워요.", read: "저는 한국어를 배워요.", spoken: "[저는 / 한구거를 / 배워요]", distractors: ["[저 / 는 한국어 / 를 배워요]", "[저는 한국어를 배워요↗]"], ipa: "[tɕʌ.nɯn / han.ɡu.ɡʌ.ɾɯl / pɛ.wʌ.jo]", rom: "jeo-neun / han-gu-geo-reul / bae-wo-yo", tip: { ru: "Пауза после 는 и 를: не отрывайте частицу от слова", uk: "Пауза після 는 і 를: не відривайте частку від слова", en: "Pause after 는 and 를 — keep noun+particle glued", ko: "'저는 / 한국어를 / 배워요'처럼 조사 뒤에서 끊기" }, ex: "저는 한국어를 열심히 배워요." },
+          { char: "어제 / 카페에서 / 친구를 만났어요.", read: "어제 카페에서 친구를 만났어요.", spoken: "[어제 / 카페에서 / 친구를 만나써요]", distractors: ["[어제 카페 / 에서 친구 / 를 만났어요]", "[어제 카페에서 / 친구를]"], ipa: "[ʌ.dʑe / kʰa.pʰe.e.sʌ / tɕʰin.ɡu.ɾɯl man.na.s͈ʌ.jo]", rom: "eo-je / ka-pe-e-seo / chin-gu-reul man-na-sseo-yo", tip: { ru: "Время / Место+에서 / Объект+глагол — естественный ритм", uk: "Час / Місце+에서 / Об'єкт+дієслово — природний ритм", en: "Time / Place+에서 / Object+verb phrasing", ko: "시간 / 장소 / 목적어+동사 단위로 묶어 읽기" }, ex: "어제 카페에서 친구를 만났어요." },
+          { char: "아버지가 / 방에 / 들어가신다.", read: "아버지가 방에 들어가신다.", spoken: "[아버지가 / 방에 / 드러가신다]", distractors: ["[아버지 / 가방에 / 들어가신다]", "[아버지가 방 / 에 들어가신다]"], ipa: "[a.bʌ.dʑi.ɡa / paŋ.e / tɯ.ɾʌ.ɡa.ɕin.da]", rom: "a-beo-ji-ga / bang-e / deu-reo-ga-sin-da", tip: { ru: "Классический пример: пауза после 가 меняет «в комнату» vs «в сумку (가방에)»!", uk: "Класичний приклад: пауза після 가 змінює «у кімнату» vs «у сумку (가방에)»!", en: "Classic phrasing contrast: '아버지가 / 방에' (father enters room) vs '아버지 / 가방에' (into bag)!", ko: "끊어 읽기 대표 예시: '아버지가 / 방에' vs '아버지 / 가방에'" }, ex: "아버지가 방에 들어가신다." },
+          { char: "어제 만난 / 친구와 / 영화를 봤어요.", read: "어제 만난 친구와 영화를 봤어요.", spoken: "[어제 만난 친구와 / 영화를 봐써요]", distractors: ["[어제 / 만난 / 친구 / 와 영화]", "[어제 만난 / 친구 / 와]"], ipa: "[ʌ.dʑe man.nan tɕʰin.ɡu.wa / jʌŋ.hwa.ɾɯl pwa.s͈ʌ.jo]", rom: "eo-je man-nan chin-gu-wa / yeong-hwa-reul bwa-sseo-yo", tip: { ru: "Определение «어제 만난» читается слитно с существительным «친구와»", uk: "Означення «어제 만난» читається злито з іменником «친구와»", en: "Keep pre-nominal modifier '어제 만난' linked smoothly to '친구와'", ko: "관형절 '어제 만난'은 뒤 명사 '친구와'까지 한 호흡으로" }, ex: "어제 만난 친구와 영화를 봤어요." }
+        ]
+      }
+    ],
+    items: []
   }
 ];

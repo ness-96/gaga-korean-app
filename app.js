@@ -890,6 +890,12 @@
 
     if (stageId === "foundation") {
       const hgList = window.GAGA_HANGUL || [];
+      const phaseMeta = [
+        { phase: 1, ids: ["hg_vowels", "hg_consonants", "hg_double"], lbl: { ru: "Шаг 1 · Базовые звуки (гласные и согласные)", uk: "Крок 1 · Базові звуки (голосні та приголосні)", en: "Step 1 · Core Sounds (Vowels & Consonants)", ko: "1단계 · 소리 기초 (모음 · 자음 · 쌍자음 · 이중모음)" } },
+        { phase: 2, ids: ["hg_batchim"], lbl: { ru: "Шаг 2 · Слоги и патчим (конечные согласные)", uk: "Крок 2 · Склади та патчим (кінцеві приголосні)", en: "Step 2 · Syllables & Batchim", ko: "2단계 · 음절과 받침 (단일 받침 · 겹받침)" } },
+        { phase: 3, ids: ["hg_phonology", "hg6"], lbl: { ru: "Шаг 3 · Чтение слов (звуковые изменения)", uk: "Крок 3 · Читання слів (звукові зміни)", en: "Step 3 · Reading Words (Sound Changes)", ko: "3단계 · 단어 읽기 (기초 · 심화 음운 변동)" } },
+        { phase: 4, ids: ["hg7"], lbl: { ru: "Шаг 4 · Ритм, паузы и интонация", uk: "Крок 4 · Ритм, паузи та інтонація", en: "Step 4 · Rhythm, Phrasing & Intonation", ko: "4단계 · 문장 리듬 · 끊어 읽기 · 억양" } }
+      ];
       root.innerHTML = `
         <div class="section-title">
           <h2>${L(stage.title)}</h2>
@@ -904,23 +910,33 @@
         </div>
         <div class="ai-banner" style="margin-top:10px;background:linear-gradient(135deg,#2a1d59,#6c47ff);">
           <div>
-            <div style="font-size:11px;font-weight:800;opacity:0.8;">PLOSIVE CONSONANT LAB</div>
-            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">파열음·파찰음 3중 대립 연습 (ㄱ/ㄲ/ㅋ · ㄷ/ㄸ/ㅌ · ㅂ/ㅃ/ㅍ · ㅈ/ㅉ/ㅊ)</div>
+            <div style="font-size:11px;font-weight:800;opacity:0.8;">CONSONANT PRACTICE</div>
+            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">비슷한 자음 발음 연습 (가/까/카 · 다/따/타 · 바/빠/파 · 자/짜/차)</div>
           </div>
           <button class="play-main-btn" id="openConsLabTop">${t().wkOpenCons}</button>
         </div>
-        ${hgList.map(m => {
-          const cnt = m.sections ? m.sections.reduce((a, s) => a + s.items.length, 0) : m.items.length;
+        ${phaseMeta.map(pm => {
+          const items = pm.ids.map(id => hgList.find(x => x.id === id)).filter(Boolean);
+          if (!items.length) return "";
           return `
-          <div class="lesson-row live" data-open-hg="${m.id}">
-            <div>
-              <div class="lesson-num">Foundation · ${esc(m.num)}</div>
-              <div class="lesson-title">${esc(L(m.title))}</div>
-              <div class="lesson-sub">${esc(L(m.sub))}</div>
+            <div class="section-title" style="margin-top:18px;">
+              <h2 style="font-size:15px;">${esc(L(pm.lbl))}</h2>
             </div>
-            <span class="pill green">${cnt} · ${t().open}</span>
-          </div>
-        `; }).join("")}
+            ${items.map(m => {
+              const cnt = m.sections ? m.sections.reduce((a, s) => a + s.items.length, 0) : m.items.length;
+              return `
+                <div class="lesson-row live" data-open-hg="${m.id}">
+                  <div>
+                    <div class="lesson-num">Pronunciation · ${esc(m.num)}</div>
+                    <div class="lesson-title">${esc(L(m.title))}</div>
+                    <div class="lesson-sub">${esc(L(m.sub))}</div>
+                  </div>
+                  <span class="pill green">${cnt} · ${t().open}</span>
+                </div>
+              `;
+            }).join("")}
+          `;
+        }).join("")}
       `;
       document.getElementById("openAiCoachTop").onclick = () => { window.location.href = "vowels/index.html"; };
       const consTop = document.getElementById("openConsLabTop");
@@ -1491,6 +1507,47 @@
   const BASIC_CHO = CHO_LIST.filter(c => !["ㄲ", "ㄸ", "ㅃ", "ㅆ", "ㅉ"].includes(c.ch));
   const BASIC_JUNG = JUNG_LIST.filter(v => ["ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅐ", "ㅔ", "ㅑ", "ㅕ", "ㅛ", "ㅠ"].includes(v.ch));
 
+  // Hybrid Way C: Automatic L1-specific tip card injected inside regular pronunciation & curriculum lessons
+  function getL1TipFor(targetId) {
+    const l1 = state.weaknessL1 || "ru";
+    const map = (window.GAGA_L1_TIPS && window.GAGA_L1_TIPS[l1]) || null;
+    return map ? map[targetId] || null : null;
+  }
+
+  function renderL1TipCardHtml(targetId) {
+    const info = getL1TipFor(targetId);
+    if (!info) return "";
+    const l1Code = (state.weaknessL1 || "ru").toUpperCase();
+    const badgeLbl = { ru: `Совет (${l1Code})`, uk: `Порада (${l1Code})`, en: `${l1Code} Tip`, ko: `${l1Code} 언어권 주의 팁` }[state.lang] || `${l1Code} Tip`;
+    const clinicLbl = { ru: "Открыть тренировку →", uk: "Відкрити тренування →", en: "Practice Weakness →", ko: "약점 공략 바로가기 →" }[state.lang] || "Practice →";
+    const labLbl = info.labUrl && info.labUrl.includes("vowels") ? t().hgAiBtn : t().wkOpenCons;
+    return `
+      <div class="l1-tip-card">
+        <div class="l1-tip-head">
+          <span class="l1-tip-badge">${esc(badgeLbl)}</span>
+          <div class="l1-tip-actions">
+            ${info.labUrl ? `<button class="mini-btn" data-l1-lab="${esc(info.labUrl)}">${esc(labLbl)}</button>` : ""}
+            ${info.clinicId ? `<button class="mini-btn active" data-l1-clinic="${esc(info.clinicId)}">${esc(clinicLbl)}</button>` : ""}
+          </div>
+        </div>
+        <div class="l1-tip-text">${esc(L(info.tip))}</div>
+      </div>
+    `;
+  }
+
+  function bindL1TipCard(root) {
+    root.querySelectorAll("[data-l1-clinic]").forEach(btn => {
+      btn.onclick = () => {
+        state.wkQuizState = {};
+        state.subView = { type: "weaknessUnit", l1: state.weaknessL1 || "ru", unitId: btn.dataset.l1Clinic };
+        render();
+      };
+    });
+    root.querySelectorAll("[data-l1-lab]").forEach(btn => {
+      btn.onclick = () => { window.location.href = btn.dataset.l1Lab; };
+    });
+  }
+
   function renderHangulLesson(root, hgId) {
     const mod = (window.GAGA_HANGUL || []).find(x => x.id === hgId);
     if (!mod) return;
@@ -1500,6 +1557,7 @@
         <h2>${esc(L(mod.title))}</h2>
         <span class="pill green">${esc(mod.num)}</span>
       </div>
+      ${renderL1TipCardHtml(mod.id)}
       ${mod.intro ? `<div class="grammar-box" style="font-size:13.5px;">${esc(L(mod.intro))}</div>` : ""}
       ${mod.aiCoachUrl ? `
         <div class="ai-banner">
@@ -1518,6 +1576,7 @@
 
     const aiBtn = document.getElementById("hgAiCoachBtn");
     if (aiBtn) aiBtn.onclick = () => { window.location.href = mod.aiCoachUrl; };
+    bindL1TipCard(root);
     root.querySelectorAll("[data-hgtab]").forEach(btn => {
       btn.onclick = () => {
         state.hgTab = btn.dataset.hgtab;
@@ -2144,6 +2203,7 @@
 
     root.innerHTML = `
       <div class="section-title"><h2>${esc(L(lesson.title))}</h2></div>
+      ${renderL1TipCardHtml(lesson.id)}
       <div class="tabs">
         <button class="tab-btn ${state.lessonTab === "words" ? "active" : ""}" data-ltab="words">${t().wordsTab} (${lesson.words.length})</button>
         <button class="tab-btn ${state.lessonTab === "grammar" ? "active" : ""}" data-ltab="grammar">${t().grammarTab} (${lesson.grammar.length})</button>
@@ -2153,6 +2213,7 @@
       </div>
       <div id="lessonBody"></div>
     `;
+    bindL1TipCard(root);
     root.querySelectorAll("[data-ltab]").forEach(btn => {
       btn.onclick = () => {
         state.lessonTab = btn.dataset.ltab;

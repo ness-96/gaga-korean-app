@@ -2552,3 +2552,26 @@ body {
   .wk-banner-right { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
   .wk-diag-grid { grid-template-columns: 1fr; }
 }
+
+/* Hybrid Way C: Automatic L1-specific Tip Card inside regular lessons */
+.l1-tip-card {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(108, 71, 255, 0.08), rgba(16, 185, 129, 0.06));
+  border: 1px solid rgba(108, 71, 255, 0.24);
+}
+[data-theme="dark"] .l1-tip-card {
+  background: linear-gradient(135deg, rgba(169, 142, 230, 0.14), rgba(69, 196, 147, 0.08));
+  border-color: rgba(169, 142, 230, 0.28);
+}
+.l1-tip-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+}
+.l1-tip-badge {
+  font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+  background: var(--primary); color: #fff;
+}
+.l1-tip-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.l1-tip-text { font-size: 13px; line-height: 1.55; color: var(--text); font-weight: 500; }
