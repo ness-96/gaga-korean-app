@@ -905,7 +905,7 @@
         <div class="ai-banner" style="margin-top:10px;background:linear-gradient(135deg,#2a1d59,#6c47ff);">
           <div>
             <div style="font-size:11px;font-weight:800;opacity:0.8;">PLOSIVE CONSONANT LAB</div>
-            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">파열음 3중 대립 연습 (ㄱ/ㄲ/ㅋ · ㄷ/ㄸ/ㅌ · ㅂ/ㅃ/ㅍ · VOT · 피치 · 입 모양)</div>
+            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">파열음·파찰음 3중 대립 연습 (ㄱ/ㄲ/ㅋ · ㄷ/ㄸ/ㅌ · ㅂ/ㅃ/ㅍ · ㅈ/ㅉ/ㅊ)</div>
           </div>
           <button class="play-main-btn" id="openConsLabTop">${t().wkOpenCons}</button>
         </div>

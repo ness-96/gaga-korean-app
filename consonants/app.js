@@ -133,8 +133,8 @@
       legend: { lax: "Lax (mid VOT · low pitch)", tense: "Tense (short VOT · high pitch)", asp: "Aspirated (long VOT · high pitch)", ruWarn: "Voiced [g/d/b] transfer zone" }
     },
     ko: {
-      pageTitle: "파열음 발음 연습 (VOT · 피치)",
-      introTitle: "한국어 파열음 3중 대립 연습 (기식성 VOT · 피치 · 입 모양)",
+      pageTitle: "파열음·파찰음 발음 연습 (VOT · 피치)",
+      introTitle: "한국어 파열음·파찰음 3중 대립 연습 (기식성 VOT · 피치 · 입 모양)",
       introDesc: "한국어 파열음(가/까/카)은 파열 후 숨이 나오는 시간(VOT, 가로축)과 뒤 모음의 음높이(상대 피치, 세로축) 두 가지로 구별됩니다. 왼쪽 아래 빨간 구역은 러시아어식 유성음 [g/d/b] 습관이 나올 때 경고로 표시됩니다.",
       artCardTitle: "입 모양 개구도 · 혀 위치 · 숨 세기",
       chartCardTitle: "파열음 발음 분포도 (VOT × 상대 피치)",
@@ -224,6 +224,23 @@
         en: "Both lips press tightly shut to block airflow, then burst open into the vowel.",
         ko: "위·아래 두 입술을 완전히 닫아 공기를 막았다가 터뜨리며 입을 벌립니다."
       }
+    },
+    {
+      id: "palatal",
+      label: "ㅈ · ㅉ · ㅊ",
+      place: "palatal",
+      isAffricate: true,
+      syls: [
+        { type: "lax", ch: "자", ipa: "[tɕa]", word: "잠", wordIpa: "[tɕam]" },
+        { type: "tense", ch: "짜", ipa: "[t͈ɕa]", word: "짬", wordIpa: "[t͈ɕam]" },
+        { type: "asp", ch: "차", ipa: "[tɕʰa]", word: "참", wordIpa: "[tɕʰam]" }
+      ],
+      placeDesc: {
+        ru: "Передняя спинка языка (혓날) прижимается к твёрдому нёбу (경구개) и раскрывается с трением.",
+        uk: "Передня спинка язика (혓날) притискається до твердого піднебіння (경구개) й розкривається з тертям.",
+        en: "The tongue blade presses against the hard palate (alveolo-palatal) and releases with brief friction.",
+        ko: "혓날(앞쪽 혀등)을 윗잇몸 뒤 딱딱한 입천장(경구개)에 붙였다가 마찰을 일으키며 뗍니다."
+      }
     }
   ];
 
@@ -242,12 +259,18 @@
     }
   };
 
-  // Target zones in (VOT ms, Relative Semitone)
-  const ZONES = {
+  // Target zones in (VOT ms, Relative Semitone) — slightly longer release/frication for affricates (ㅈ/ㅉ/ㅊ)
+  const STOP_ZONES = {
     lax: { votMin: 35, votMax: 85, stMin: -4.5, stMax: -0.2, color: "#248a63", fill: "rgba(36, 138, 99, 0.14)" },
     tense: { votMin: 5, votMax: 28, stMin: 0.8, stMax: 5.5, color: "#d97706", fill: "rgba(217, 119, 6, 0.15)" },
     asp: { votMin: 65, votMax: 125, stMin: 0.8, stMax: 6.0, color: "#7c5cbf", fill: "rgba(124, 92, 191, 0.16)" }
   };
+  const AFFR_ZONES = {
+    lax: { votMin: 48, votMax: 98, stMin: -4.5, stMax: -0.2, color: "#248a63", fill: "rgba(36, 138, 99, 0.14)" },
+    tense: { votMin: 18, votMax: 48, stMin: 0.8, stMax: 5.5, color: "#d97706", fill: "rgba(217, 119, 6, 0.15)" },
+    asp: { votMin: 78, votMax: 135, stMin: 0.8, stMax: 6.0, color: "#7c5cbf", fill: "rgba(124, 92, 191, 0.16)" }
+  };
+  function curZones() { return curSeries().isAffricate ? AFFR_ZONES : STOP_ZONES; }
 
   const state = {
     lang: saved.lang || "ru",
@@ -334,6 +357,17 @@
         contactHighlight = `
           <circle cx="118" cy="193" r="6.5" fill="#e5484d" opacity="0.92"/>
           <circle cx="118" cy="193" r="12.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-dasharray="3 2.5"/>
+        `;
+      }
+    } else if (place === "palatal") {
+      // ㅈ/ㅉ/ㅊ: tongue blade rises cleanly against the hard palate at (154, 198)
+      const bladeY = ph === 0 ? 199 : 218;
+      tongueLine = `M 108 ${ty - 4} C 126 ${bladeY + 12}, 144 ${bladeY - 4}, 166 ${bladeY} C 204 ${bladeY + 10}, 248 ${ty + 4}, 266 ${ty + 26}`;
+      tongueArea = `${tongueLine} L 258 ${ty + 34} C 216 ${ty + 18}, 156 ${ty + 18}, 118 ${ty + 14} Z`;
+      if (ph === 0) {
+        contactHighlight = `
+          <circle cx="154" cy="198" r="6.5" fill="#e5484d" opacity="0.92"/>
+          <circle cx="154" cy="198" r="12.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-dasharray="3 2.5"/>
         `;
       }
     } else {
@@ -585,8 +619,9 @@
 
     // 3 Target Ellipses
     const ser = curSeries();
+    const Z = curZones();
     ser.syls.forEach((s) => {
-      const z = ZONES[s.type];
+      const z = Z[s.type];
       const cx = xOf((z.votMin + z.votMax) / 2);
       const cy = yOf((z.stMin + z.stMax) / 2);
       const rx = (xOf(z.votMax) - xOf(z.votMin)) / 2;
@@ -626,7 +661,7 @@
     ser.syls.forEach((s) => {
       const p = state.points[s.type];
       if (!p) return;
-      const z = ZONES[s.type];
+      const z = Z[s.type];
       const x = xOf(p.vot), y = yOf(p.st);
       ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2);
       ctx.fillStyle = z.color; ctx.fill();
@@ -922,7 +957,7 @@
 
   function evaluateFeedback(type, vot, st) {
     const t = T();
-    const z = ZONES[type];
+    const z = curZones()[type];
     const inVot = vot >= z.votMin && vot <= z.votMax;
     const inSt = st >= z.stMin && st <= z.stMax;
     if (inVot && inSt) return { kind: "ok", msg: t.fb.ok };
