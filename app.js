@@ -1255,6 +1255,7 @@
         state.wkStep = 0;
         state.wkDetailOpen = false;
         state.wkQIdx = 0;
+        if (card.dataset.openWk === "ru_p1") state.wkDiagPlace = "velar";
         state.subView = { type: "weaknessUnit", l1: activeL1.id, unitId: card.dataset.openWk };
         render();
       };
@@ -1733,8 +1734,19 @@
     const correctCount = quizzes.filter((q, i) => qState[i] === q.ans).length;
     const allAnswered = quizzes.length > 0 && answeredCount === quizzes.length;
 
+    const splitSpeakItems = (raw) => String(raw || "")
+      .split(/[,/·]/)
+      .map(s => s.replace(/[×○]/g, "").trim())
+      .filter(s => s && /[가-힣]/.test(s));
+    const renderAudioPills = (items) => {
+      const list = (items || []).filter(s => s && /[가-힣]/.test(s));
+      if (!list.length) return "";
+      return `<div class="wk-audio-pills">${list.map(w => `<button type="button" class="wk-audio-pill" data-wk-say="${esc(w)}">▶ ${esc(w)}</button>`).join("")}</div>`;
+    };
+
     let stepBody = "";
     if (step === 0) {
+      const wDone = qState.warmup !== undefined;
       stepBody = `
         <div class="card wk-section-card wk-step-card">
           <div class="wk-step-title">${t().wkStep1}</div>
@@ -1747,7 +1759,6 @@
               <div class="wk-quiz-opts">
                 ${(u.warmup.opts || []).map((opt, oi) => {
                   const wp = qState.warmup;
-                  const wDone = wp !== undefined;
                   let cls = "";
                   if (wDone) {
                     if (oi === u.warmup.ans) cls = "ok";
@@ -1756,7 +1767,8 @@
                   return `<button class="wk-opt-btn ${cls}" data-wk-wopt="${oi}" ${wDone ? "disabled" : ""}>${esc(opt)}</button>`;
                 }).join("")}
               </div>
-              ${qState.warmup !== undefined ? `
+              ${wDone ? renderAudioPills(u.warmup.opts) : ""}
+              ${wDone ? `
                 <div class="wk-quiz-exp ${qState.warmup === u.warmup.ans ? "ok" : "no"}" style="margin-top:12px;">
                   <div>${esc(L(u.warmup.aha))}</div>
                 </div>
@@ -1765,13 +1777,14 @@
           ` : `<p style="font-size:14px;color:var(--text-muted);">${esc(L(u.summary))}</p>`}
           <div class="wk-step-nav">
             <span></span>
-            ${qState.warmup !== undefined || !u.warmup
+            ${wDone || !u.warmup
               ? `<button class="btn primary" id="wkStepNextBtn">${t().next}</button>`
               : `<button class="btn" id="wkStepNextBtn">${skipLbl}</button>`}
           </div>
         </div>
       `;
     } else if (step === 1) {
+      const diagItems = splitSpeakItems(u.diagnosis.speak || u.diagnosis.rightKo);
       stepBody = `
         <div class="card wk-section-card wk-step-card">
           <div class="wk-step-title">${t().wkStep2}</div>
@@ -1788,6 +1801,7 @@
                 <button class="mini-btn" id="wkDiagSpeakBtn" aria-label="Listen">▶</button>
               </div>
               <div class="wk-diag-ko">${esc(u.diagnosis.rightKo)}</div>
+              ${diagItems.length > 1 ? renderAudioPills(diagItems) : ""}
               <div class="wk-diag-note">${esc(L(u.diagnosis.rightNote))}</div>
             </div>
           </div>
@@ -1811,20 +1825,24 @@
         <div class="card wk-section-card wk-step-card">
           <div class="wk-step-title">${t().wkStep3}</div>
           <div class="wk-pairs-list">
-            ${(u.pairs || []).map((p, pi) => `
-              <div class="wk-pair-row clickable" data-wk-speak="${pi}">
-                <div class="wk-pair-main">
-                  <div class="wk-pair-top">
-                    <span class="wk-pair-tag">${esc(p.tag)}</span>
-                    <span class="wk-pair-left">${esc(p.left)}</span>
-                    <span class="wk-pair-arr">→</span>
-                    <span class="wk-pair-right">${esc(p.right)}</span>
+            ${(u.pairs || []).map((p, pi) => {
+              const pItems = splitSpeakItems(p.speak || `${p.left}, ${p.right}`);
+              return `
+                <div class="wk-pair-row clickable" data-wk-speak="${pi}">
+                  <div class="wk-pair-main">
+                    <div class="wk-pair-top">
+                      <span class="wk-pair-tag">${esc(p.tag)}</span>
+                      <span class="wk-pair-left">${esc(p.left)}</span>
+                      <span class="wk-pair-arr">→</span>
+                      <span class="wk-pair-right">${esc(p.right)}</span>
+                    </div>
+                    <div class="wk-pair-tr">${esc(L(p.tr))}</div>
+                    ${pItems.length > 1 ? renderAudioPills(pItems) : ""}
                   </div>
-                  <div class="wk-pair-tr">${esc(L(p.tr))}</div>
+                  <span class="mini-btn">▶</span>
                 </div>
-                <span class="mini-btn">▶</span>
-              </div>
-            `).join("")}
+              `;
+            }).join("")}
           </div>
           <div class="wk-step-nav">
             <button class="btn" id="wkStepPrevBtn">${prevLbl}</button>
@@ -1856,6 +1874,7 @@
                   return `<button class="wk-opt-btn ${cls}" data-wk-qi="${qi}" data-wk-oi="${oi}" ${isQAnswered ? "disabled" : ""}>${esc(opt)}</button>`;
                 }).join("")}
               </div>
+              ${isQAnswered ? renderAudioPills(curQ.opts) : ""}
               ${isQAnswered ? `
                 <div class="wk-quiz-exp ${picked === curQ.ans ? "ok" : "no"}">
                   <strong>${picked === curQ.ans ? t().correctMsg : t().wrongSrs}</strong>
@@ -1947,6 +1966,13 @@
       if (u.id === "ru_p1") bindPlosiveDiag(wkSlot, refreshWkDiag);
       if (u.id === "ru_p2") bindVowelDiag(wkSlot, refreshWkDiag);
     }
+
+    root.querySelectorAll("[data-wk-say]").forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        speakText(btn.dataset.wkSay);
+      };
+    });
 
     root.querySelectorAll("[data-wk-speak]").forEach(row => {
       row.onclick = () => {

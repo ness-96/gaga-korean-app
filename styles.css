@@ -2646,6 +2646,13 @@ body {
   min-height: 44px; display: flex; align-items: center;
 }
 .wk-dw-phase-row { min-height: 44px; }
+.wk-audio-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.wk-audio-pill {
+  padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(108, 71, 255, 0.32);
+  background: var(--surface); color: var(--primary); font-family: var(--font-ko);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.wk-audio-pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 .wk-dw-syl {
   padding: 5px 10px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); font-family: var(--font-ko);
