@@ -430,25 +430,25 @@
     const vfColor = type === "lax" ? "#248a63" : (type === "tense" ? "#d97706" : "#7c5cbf");
     const vfText = type === "lax" ? "LOW" : (type === "tense" ? "TENSE · HIGH" : "OPEN · HIGH");
 
-    // ==================== REFINED FRONT MOUTH VIEW SVG (3D ANATOMICAL PROPORTIONS) ====================
+    // ==================== REFINED FRONT MOUTH VIEW SVG (SLIM LIPS & NATURAL PROPORTIONS) ====================
     const isShut = (place === "bilabial" && ph === 0);
     const isNarrow = (place === "palatal" && ph === 0);
     const isRelease = (ph === 1);
-    const mw = isNarrow ? 44 : (isShut ? 40 : (isRelease ? 40 : 39)); // realistic mouth width relative to jaw
-    const openH = isShut ? 0 : (isNarrow ? 8 : (isRelease ? 26 : 14));
-    const cy = 136;
-    const lipFill = isDark ? "rgba(232, 134, 148, 0.24)" : "rgba(232, 134, 148, 0.22)";
-    const lipHi = isDark ? "rgba(255, 255, 255, 0.14)" : "rgba(255, 255, 255, 0.58)";
+    const mw = isNarrow ? 36 : (isShut ? 34 : (isRelease ? 34 : 33)); // slim, natural mouth width
+    const openH = isShut ? 0 : (isNarrow ? 6 : (isRelease ? 22 : 12));
+    const cy = 134;
+    const lipFill = isDark ? "rgba(232, 134, 148, 0.22)" : "rgba(225, 135, 148, 0.19)";
+    const lipHi = isDark ? "rgba(255, 255, 255, 0.12)" : "rgba(255, 255, 255, 0.52)";
     const cavityFill = isDark ? "#241b2b" : "#3b232c";
     const toothFill = "#ffffff";
-    const chinDrop = isShut ? -4 : (isRelease ? 8 : 1);
-    const jawY = 148 + Math.round(chinDrop * 0.4); // jaw corners right at mouth/lower-lip level
-    const chinY = 208 + chinDrop;
+    const chinDrop = isShut ? -2 : (isRelease ? 6 : 0);
+    const jawY = 136 + Math.round(chinDrop * 0.3);
+    const chinY = 186 + chinDrop; // balanced chin height (52px below mouth, proportional to nose-to-mouth)
 
     const tenseMarks = (type === "tense") ? `
-      <g stroke="#d97706" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85">
-        <path d="M ${120 - mw - 11} ${cy - 6} Q ${120 - mw - 6} ${cy}, ${120 - mw - 11} ${cy + 6}"/>
-        <path d="M ${120 + mw + 11} ${cy - 6} Q ${120 + mw + 6} ${cy}, ${120 + mw + 11} ${cy + 6}"/>
+      <g stroke="#d97706" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.85">
+        <path d="M ${120 - mw - 9} ${cy - 5} Q ${120 - mw - 5} ${cy}, ${120 - mw - 9} ${cy + 5}"/>
+        <path d="M ${120 + mw + 9} ${cy - 5} Q ${120 + mw + 5} ${cy}, ${120 + mw + 9} ${cy + 5}"/>
       </g>
     ` : "";
 
@@ -457,24 +457,24 @@
       if (type === "asp") {
         frontAir = `
           <g fill="none" stroke="#e5484d" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M 98 180 Q 120 190, 142 180" stroke-width="2.5" opacity="0.85"/>
-            <path d="M 88 193 Q 120 206, 152 193" stroke-width="2.1" stroke-dasharray="5 4" opacity="0.7"/>
-            <path d="M 120 166 L 120 206" stroke-width="2.7"/>
-            <path d="M 114 198 L 120 207 L 126 198" stroke-width="2.7"/>
+            <path d="M 100 172 Q 120 181, 140 172" stroke-width="2.2" opacity="0.85"/>
+            <path d="M 90 184 Q 120 196, 150 184" stroke-width="1.9" stroke-dasharray="4 4" opacity="0.7"/>
+            <path d="M 120 160 L 120 198" stroke-width="2.4"/>
+            <path d="M 114 191 L 120 199 L 126 191" stroke-width="2.4"/>
           </g>
         `;
       } else if (type === "lax") {
         frontAir = `
-          <g fill="none" stroke="#248a63" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3.5">
-            <path d="M 120 168 L 120 194" stroke-width="2.3"/>
-            <path d="M 114 187 L 120 195 L 126 187" stroke-width="2.3" stroke-dasharray="none"/>
+          <g fill="none" stroke="#248a63" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3">
+            <path d="M 120 162 L 120 186" stroke-width="2.1"/>
+            <path d="M 115 180 L 120 187 L 125 180" stroke-width="2.1" stroke-dasharray="none"/>
           </g>
         `;
       } else {
         frontAir = `
           <g fill="none" stroke="#d97706" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M 120 168 L 120 182" stroke-width="2.3"/>
-            <path d="M 115 176 L 120 183 L 125 176" stroke-width="2.3"/>
+            <path d="M 120 162 L 120 174" stroke-width="2.1"/>
+            <path d="M 116 169 L 120 175 L 124 169" stroke-width="2.1"/>
           </g>
         `;
       }
@@ -482,126 +482,127 @@
 
     let mouthGroup = "";
     if (isShut) {
+      // Slim, refined closed lips (6px upper, 7px lower)
       mouthGroup = `
-        <path d="M ${120 - mw} ${cy} C ${120 - 26} ${cy - 8}, ${120 - 14} ${cy - 13}, ${120 - 7} ${cy - 10} C ${120 - 2} ${cy - 8}, 120 ${cy - 7}, 120 ${cy - 7} C 120 ${cy - 7}, ${120 + 2} ${cy - 8}, ${120 + 7} ${cy - 10} C ${120 + 14} ${cy - 13}, ${120 + 26} ${cy - 8}, ${120 + mw} ${cy} C ${120 + 18} ${cy + 2}, ${120 - 18} ${cy + 2}, ${120 - mw} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M ${120 - mw} ${cy} C ${120 - 18} ${cy + 2}, ${120 + 18} ${cy + 2}, ${120 + mw} ${cy} C ${120 + 27} ${cy + 13}, ${120 + 14} ${cy + 16}, 120 ${cy + 16} C ${120 - 14} ${cy + 16}, ${120 - 27} ${cy + 13}, ${120 - mw} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M 108 ${cy + 8} Q 120 ${cy + 11}, 132 ${cy + 8}" fill="none" stroke="${lipHi}" stroke-width="2" stroke-linecap="round"/>
-        <path d="M ${120 - mw + 2} ${cy} Q 120 ${cy + 1.5}, ${120 + mw - 2} ${cy}" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M ${120 - mw} ${cy} C ${120 - 20} ${cy - 4}, ${120 - 11} ${cy - 7}, ${120 - 5} ${cy - 6} C ${120 - 2} ${cy - 5}, 120 ${cy - 4.2}, 120 ${cy - 4.2} C 120 ${cy - 4.2}, ${120 + 2} ${cy - 5}, ${120 + 5} ${cy - 6} C ${120 + 11} ${cy - 7}, ${120 + 20} ${cy - 4}, ${120 + mw} ${cy} C ${120 + 14} ${cy + 1.2}, ${120 - 14} ${cy + 1.2}, ${120 - mw} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M ${120 - mw} ${cy} C ${120 - 14} ${cy + 1.2}, ${120 + 14} ${cy + 1.2}, ${120 + mw} ${cy} C ${120 + 20} ${cy + 7.5}, ${120 + 10} ${cy + 8.5}, 120 ${cy + 8.5} C ${120 - 10} ${cy + 8.5}, ${120 - 20} ${cy + 7.5}, ${120 - mw} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 110 ${cy + 4.5} Q 120 ${cy + 6}, 130 ${cy + 4.5}" fill="none" stroke="${lipHi}" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M ${120 - mw + 2} ${cy} Q 120 ${cy + 1}, ${120 + mw - 2} ${cy}" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linecap="round"/>
       `;
     } else {
-      const topIn = cy - openH * 0.45;
-      const botIn = cy + openH * 0.55;
-      const toothH = Math.min(10, Math.max(4.5, openH * 0.42));
+      const topIn = cy - openH * 0.44;
+      const botIn = cy + openH * 0.56;
+      const toothH = Math.min(8.5, Math.max(4, openH * 0.4));
 
       const upperTeeth = `
-        <path d="M ${120 - 25} ${topIn + 1} Q 120 ${topIn - 1}, ${120 + 25} ${topIn + 1} L ${120 + 22} ${topIn + toothH} Q 120 ${topIn + toothH + 1.5}, ${120 - 22} ${topIn + toothH} Z" fill="${toothFill}" stroke="${lineCol}" stroke-width="1.1"/>
-        <g stroke="${lineCol}" stroke-width="0.8" opacity="0.42">
-          <line x1="120" y1="${topIn + 1}" x2="120" y2="${topIn + toothH + 1}"/>
-          <line x1="110" y1="${topIn + 1}" x2="110" y2="${topIn + toothH}"/>
-          <line x1="130" y1="${topIn + 1}" x2="130" y2="${topIn + toothH}"/>
+        <path d="M ${120 - 21} ${topIn + 0.8} Q 120 ${topIn - 0.8}, ${120 + 21} ${topIn + 0.8} L ${120 + 19} ${topIn + toothH} Q 120 ${topIn + toothH + 1.2}, ${120 - 19} ${topIn + toothH} Z" fill="${toothFill}" stroke="${lineCol}" stroke-width="0.95"/>
+        <g stroke="${lineCol}" stroke-width="0.7" opacity="0.4">
+          <line x1="120" y1="${topIn + 0.8}" x2="120" y2="${topIn + toothH + 0.8}"/>
+          <line x1="112" y1="${topIn + 0.8}" x2="112" y2="${topIn + toothH}"/>
+          <line x1="128" y1="${topIn + 0.8}" x2="128" y2="${topIn + toothH}"/>
         </g>
       `;
-      const lowerTeeth = (openH >= 8) ? `
-        <path d="M ${120 - 19} ${botIn - 1} Q 120 ${botIn + 1}, ${120 + 19} ${botIn - 1} L ${120 + 17} ${botIn - 4.5} Q 120 ${botIn - 5.5}, ${120 - 17} ${botIn - 4.5} Z" fill="${toothFill}" stroke="${lineCol}" stroke-width="0.95" opacity="0.9"/>
+      const lowerTeeth = (openH >= 7) ? `
+        <path d="M ${120 - 16} ${botIn - 0.8} Q 120 ${botIn + 0.8}, ${120 + 16} ${botIn - 0.8} L ${120 + 14} ${botIn - 3.8} Q 120 ${botIn - 4.6}, ${120 - 14} ${botIn - 3.8} Z" fill="${toothFill}" stroke="${lineCol}" stroke-width="0.85" opacity="0.88"/>
       ` : "";
 
       let innerTongue = "";
       if (place === "alveolar" && ph === 0) {
         innerTongue = `
-          <path d="M 98 ${botIn - 2} C 104 ${topIn + 6}, 136 ${topIn + 6}, 142 ${botIn - 2} Z" fill="#ef8a94" stroke="#b94c5b" stroke-width="1.4"/>
-          <path d="M 108 ${topIn + 8} Q 120 ${topIn + 5}, 132 ${topIn + 8}" fill="none" stroke="#e5484d" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 102 ${botIn - 1.5} C 107 ${topIn + 5}, 133 ${topIn + 5}, 138 ${botIn - 1.5} Z" fill="#ef8a94" stroke="#b94c5b" stroke-width="1.2"/>
+          <path d="M 110 ${topIn + 6.5} Q 120 ${topIn + 4}, 130 ${topIn + 6.5}" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-linecap="round"/>
         `;
       } else if (place === "velar" && ph === 0) {
         innerTongue = `
-          <ellipse cx="120" cy="${cy + 2}" rx="19" ry="${Math.max(4.5, openH * 0.35)}" fill="#d97580" stroke="#9e3e4c" stroke-width="1.2"/>
-          <path d="M 109 ${cy - 1} Q 120 ${cy - 5}, 131 ${cy - 1}" fill="none" stroke="#e5484d" stroke-width="1.8" stroke-dasharray="3 2" stroke-linecap="round"/>
+          <ellipse cx="120" cy="${cy + 1.5}" rx="16" ry="${Math.max(4, openH * 0.34)}" fill="#d97580" stroke="#9e3e4c" stroke-width="1"/>
+          <path d="M 111 ${cy - 1} Q 120 ${cy - 4}, 129 ${cy - 1}" fill="none" stroke="#e5484d" stroke-width="1.6" stroke-dasharray="2.5 2" stroke-linecap="round"/>
         `;
       } else if (place === "palatal" && ph === 0) {
-        innerTongue = `<path d="M 100 ${botIn - 1} Q 120 ${topIn + 5}, 140 ${botIn - 1} Z" fill="#ef8a94" opacity="0.9"/>`;
+        innerTongue = `<path d="M 104 ${botIn - 1} Q 120 ${topIn + 4}, 136 ${botIn - 1} Z" fill="#ef8a94" opacity="0.88"/>`;
       } else {
         innerTongue = `
-          <path d="M 97 ${botIn} C 104 ${botIn - 11}, 136 ${botIn - 11}, 143 ${botIn} Z" fill="#ef8a94" stroke="#b94c5b" stroke-width="1.2"/>
+          <path d="M 101 ${botIn} C 107 ${botIn - 9}, 133 ${botIn - 9}, 139 ${botIn} Z" fill="#ef8a94" stroke="#b94c5b" stroke-width="1.1"/>
         `;
       }
 
       mouthGroup = `
-        <path d="M ${120 - mw + 2} ${cy} C ${120 - 20} ${topIn - 2}, ${120 + 20} ${topIn - 2}, ${120 + mw - 2} ${cy} C ${120 + 20} ${botIn + 3}, ${120 - 20} ${botIn + 3}, ${120 - mw + 2} ${cy} Z" fill="${cavityFill}"/>
+        <path d="M ${120 - mw + 2} ${cy} C ${120 - 16} ${topIn - 1.5}, ${120 + 16} ${topIn - 1.5}, ${120 + mw - 2} ${cy} C ${120 + 16} ${botIn + 2}, ${120 - 16} ${botIn + 2}, ${120 - mw + 2} ${cy} Z" fill="${cavityFill}"/>
         ${innerTongue}
         ${upperTeeth}
         ${lowerTeeth}
-        <path d="M ${120 - mw} ${cy} C ${120 - 26} ${topIn - 7}, ${120 - 14} ${topIn - 13}, ${120 - 7} ${topIn - 10} C ${120 - 2} ${topIn - 8}, 120 ${topIn - 7}, 120 ${topIn - 7} C 120 ${topIn - 7}, ${120 + 2} ${topIn - 8}, ${120 + 7} ${topIn - 10} C ${120 + 14} ${topIn - 13}, ${120 + 26} ${topIn - 7}, ${120 + mw} ${cy} C ${120 + 20} ${topIn}, ${120 - 20} ${topIn}, ${120 - mw} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M ${120 - mw} ${cy} C ${120 - 20} ${botIn}, ${120 + 20} ${botIn}, ${120 + mw} ${cy} C ${120 + 28} ${botIn + 12}, ${120 + 14} ${botIn + 16}, 120 ${botIn + 16} C ${120 - 14} ${botIn + 16}, ${120 - 28} ${botIn + 12}, ${120 - mw} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
-        <path d="M 108 ${botIn + 8} Q 120 ${botIn + 11}, 132 ${botIn + 8}" fill="none" stroke="${lipHi}" stroke-width="2" stroke-linecap="round"/>
+        <!-- Slim Upper Lip -->
+        <path d="M ${120 - mw} ${cy} C ${120 - 20} ${topIn - 3.5}, ${120 - 11} ${topIn - 7}, ${120 - 5} ${topIn - 5.5} C ${120 - 2} ${topIn - 4.5}, 120 ${topIn - 3.8}, 120 ${topIn - 3.8} C 120 ${topIn - 3.8}, ${120 + 2} ${topIn - 4.5}, ${120 + 5} ${topIn - 5.5} C ${120 + 11} ${topIn - 7}, ${120 + 20} ${topIn - 3.5}, ${120 + mw} ${cy} C ${120 + 16} ${topIn}, ${120 - 16} ${topIn}, ${120 - mw} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Slim Lower Lip -->
+        <path d="M ${120 - mw} ${cy} C ${120 - 16} ${botIn}, ${120 + 16} ${botIn}, ${120 + mw} ${cy} C ${120 + 21} ${botIn + 7}, ${120 + 10} ${botIn + 8.5}, 120 ${botIn + 8.5} C ${120 - 10} ${botIn + 8.5}, ${120 - 21} ${botIn + 7}, ${120 - mw} ${cy} Z" fill="${lipFill}" stroke="${lineCol}" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M 110 ${botIn + 4.5} Q 120 ${botIn + 6}, 130 ${botIn + 4.5}" fill="none" stroke="${lipHi}" stroke-width="1.5" stroke-linecap="round"/>
       `;
     }
 
-    const skinShade = isDark ? "rgba(180, 170, 210, 0.11)" : "rgba(105, 88, 80, 0.085)";
-    const neckShade = isDark ? "rgba(180, 170, 210, 0.18)" : "rgba(90, 75, 68, 0.14)";
-    const underShadow = isDark ? "rgba(0, 0, 0, 0.25)" : "rgba(60, 48, 42, 0.10)";
+    const skinShade = isDark ? "rgba(180, 170, 210, 0.10)" : "rgba(105, 88, 80, 0.07)";
+    const neckShade = isDark ? "rgba(180, 170, 210, 0.16)" : "rgba(90, 75, 68, 0.12)";
+    const underShadow = isDark ? "rgba(0, 0, 0, 0.22)" : "rgba(60, 48, 42, 0.09)";
 
     const frontSvg = `
-      <svg class="tract-svg" viewBox="0 0 240 264" style="max-height:265px;" xmlns="http://www.w3.org/2000/svg">
+      <svg class="tract-svg" viewBox="0 0 240 250" style="max-height:260px;" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="faceSideGrad" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stop-color="${skinShade}"/>
-            <stop offset="26%" stop-color="rgba(0,0,0,0)"/>
-            <stop offset="74%" stop-color="rgba(0,0,0,0)"/>
+            <stop offset="28%" stop-color="rgba(0,0,0,0)"/>
+            <stop offset="72%" stop-color="rgba(0,0,0,0)"/>
             <stop offset="100%" stop-color="${skinShade}"/>
           </linearGradient>
           <linearGradient id="neckShadowGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="${neckShade}"/>
-            <stop offset="60%" stop-color="${skinShade}"/>
+            <stop offset="65%" stop-color="${skinShade}"/>
             <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
           </linearGradient>
         </defs>
-        <rect x="0" y="0" width="240" height="264" rx="14" fill="${bgCol}" />
+        <rect x="0" y="0" width="240" height="250" rx="14" fill="${bgCol}" />
 
-        <!-- Realistic Wide Neck under Jaw Corners -->
-        <path d="M 56 ${jawY + 10} C 58 192, 58 216, 54 236 L 186 236 C 182 216, 182 192, 184 ${jawY + 10} Z" fill="url(#neckShadowGrad)"/>
-        <g fill="none" stroke="${lineCol}" stroke-width="2" stroke-linecap="round" opacity="0.52">
-          <path d="M 57 ${jawY + 12} C 58 194, 58 214, 54 234"/>
-          <path d="M 183 ${jawY + 12} C 182 194, 182 214, 186 234"/>
+        <!-- Naturally Proportioned Neck -->
+        <path d="M 80 ${jawY + 26} C 82 184, 82 204, 78 222 L 162 222 C 158 204, 158 184, 160 ${jawY + 26} Z" fill="url(#neckShadowGrad)"/>
+        <g fill="none" stroke="${lineCol}" stroke-width="1.9" stroke-linecap="round" opacity="0.48">
+          <path d="M 81 ${jawY + 28} C 82 186, 82 204, 79 220"/>
+          <path d="M 159 ${jawY + 28} C 158 186, 158 204, 161 220"/>
         </g>
 
-        <!-- Ears framing upper cheeks (matching reference proportions) -->
-        <g fill="${skinShade}" stroke="${lineCol}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.62">
-          <path d="M 33 24 C 20 26, 18 54, 26 76 C 30 88, 36 94, 42 90"/>
-          <path d="M 207 24 C 220 26, 222 54, 214 76 C 210 88, 204 94, 198 90"/>
-          <path d="M 28 42 C 25 54, 28 68, 34 74" fill="none" stroke-width="1.4" opacity="0.7"/>
-          <path d="M 212 42 C 215 54, 212 68, 206 74" fill="none" stroke-width="1.4" opacity="0.7"/>
+        <!-- Proportional Subtle Ears -->
+        <g fill="${skinShade}" stroke="${lineCol}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.56">
+          <path d="M 48 34 C 38 36, 37 58, 43 76 C 46 84, 50 88, 54 85"/>
+          <path d="M 192 34 C 202 36, 203 58, 197 76 C 194 84, 190 88, 186 85"/>
         </g>
 
-        <!-- 3D Lower Face Silhouette: Wide Cheek -> Crisp Jaw Angle (x=46/194) -> Diagonal V-Taper -> Sculpted Chin -->
-        <path d="M 33 18 C 36 62, 40 108, 46 ${jawY} C 64 ${jawY + 26}, 92 ${chinY - 6}, 108 ${chinY} C 116 ${chinY + 2.5}, 124 ${chinY + 2.5}, 132 ${chinY} C 148 ${chinY - 6}, 176 ${jawY + 26}, 194 ${jawY} C 200 108, 204 62, 207 18 Z" fill="url(#faceSideGrad)"/>
-        <!-- Subtle under-nose & under-lip 3D cast shadows -->
-        <ellipse cx="120" cy="100" rx="18" ry="5" fill="${underShadow}"/>
-        <ellipse cx="120" cy="${cy + openH * 0.55 + 22}" rx="18" ry="4.5" fill="${underShadow}"/>
+        <!-- Soft, Natural Oval-V Lower Face (NO harsh right angle, balanced small chin!) -->
+        <path d="M 48 24 C 49 62, 52 104, 58 ${jawY} C 65 ${jawY + 22}, 88 ${chinY - 6}, 108 ${chinY} C 116 ${chinY + 2}, 124 ${chinY + 2}, 132 ${chinY} C 152 ${chinY - 6}, 175 ${jawY + 22}, 182 ${jawY} C 188 104, 191 62, 192 24 Z" fill="url(#faceSideGrad)"/>
+        <!-- Soft 3D cast shadows under nose & lower lip -->
+        <ellipse cx="120" cy="102" rx="15" ry="4" fill="${underShadow}"/>
+        <ellipse cx="120" cy="${cy + openH * 0.56 + 14}" rx="14" ry="3.5" fill="${underShadow}"/>
 
         <g fill="none" stroke="${lineCol}" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Main sculpted jawline (exact angular jaw corner + diagonal taper to chin) -->
-          <path d="M 33 18 C 36 62, 40 108, 46 ${jawY} C 64 ${jawY + 26}, 92 ${chinY - 6}, 108 ${chinY} C 116 ${chinY + 2.5}, 124 ${chinY + 2.5}, 132 ${chinY} C 148 ${chinY - 6}, 176 ${jawY + 26}, 194 ${jawY} C 200 108, 204 62, 207 18" stroke-width="2.5" opacity="0.78"/>
-          <!-- Sculpted Nose (bridge, wings, tip, nostrils) -->
-          <path d="M 109 22 C 108 46, 105 64, 99 74" stroke-width="1.8" opacity="0.45"/>
-          <path d="M 131 22 C 132 46, 135 64, 141 74" stroke-width="1.8" opacity="0.45"/>
-          <path d="M 98 73 C 89 77, 89 89, 98 92" stroke-width="2.2" opacity="0.72"/>
-          <path d="M 142 73 C 151 77, 151 89, 142 92" stroke-width="2.2" opacity="0.72"/>
-          <path d="M 102 91 C 108 96, 114 98, 120 98 C 126 98, 132 96, 138 91" stroke-width="2.4" opacity="0.82"/>
-          <path d="M 103 90 Q 108 87, 113 91" stroke-width="2" opacity="0.72"/>
-          <path d="M 137 90 Q 132 87, 127 91" stroke-width="2" opacity="0.72"/>
-          <!-- Philtrum subtle groove -->
-          <path d="M 114 102 C 114 109, 113 114, 111 118" stroke-width="1.4" opacity="0.34"/>
-          <path d="M 126 102 C 126 109, 127 114, 129 118" stroke-width="1.4" opacity="0.34"/>
-          <!-- Mentolabial fold -->
-          <path d="M 106 ${cy + openH * 0.55 + 22} Q 120 ${cy + openH * 0.55 + 25}, 134 ${cy + openH * 0.55 + 22}" stroke-width="1.5" opacity="0.4"/>
+          <!-- Smooth natural jawline -->
+          <path d="M 48 24 C 49 62, 52 104, 58 ${jawY} C 65 ${jawY + 22}, 88 ${chinY - 6}, 108 ${chinY} C 116 ${chinY + 2}, 124 ${chinY + 2}, 132 ${chinY} C 152 ${chinY - 6}, 175 ${jawY + 22}, 182 ${jawY} C 188 104, 191 62, 192 24" stroke-width="2.2" opacity="0.72"/>
+          <!-- Refined Nose -->
+          <path d="M 110 28 C 109 50, 106 68, 101 77" stroke-width="1.6" opacity="0.4"/>
+          <path d="M 130 28 C 131 50, 134 68, 139 77" stroke-width="1.6" opacity="0.4"/>
+          <path d="M 100 76 C 93 80, 93 90, 100 93" stroke-width="2" opacity="0.68"/>
+          <path d="M 140 76 C 147 80, 147 90, 140 93" stroke-width="2" opacity="0.68"/>
+          <path d="M 104 92 C 109 97, 115 99, 120 99 C 125 99, 131 97, 136 92" stroke-width="2.2" opacity="0.78"/>
+          <path d="M 105 91 Q 109 89, 113 92" stroke-width="1.7" opacity="0.68"/>
+          <path d="M 135 91 Q 131 89, 127 92" stroke-width="1.7" opacity="0.68"/>
+          <!-- Subtle philtrum -->
+          <path d="M 115 104 C 115 110, 114 114, 112 117" stroke-width="1.2" opacity="0.32"/>
+          <path d="M 125 104 C 125 110, 126 114, 128 117" stroke-width="1.2" opacity="0.32"/>
+          <!-- Soft chin crease -->
+          <path d="M 108 ${cy + openH * 0.56 + 15} Q 120 ${cy + openH * 0.56 + 18}, 132 ${cy + openH * 0.56 + 15}" stroke-width="1.4" opacity="0.35"/>
         </g>
 
-        <!-- Sculpted Mouth -->
+        <!-- Slim Sculpted Mouth -->
         ${mouthGroup}
         ${tenseMarks}
         ${frontAir}
 
         <!-- Status caption -->
-        <text x="120" y="254" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isShut ? '#e5484d' : '#7c5cbf'}">${isShut ? "LIPS CLOSED (입술 폐쇄)" : isRelease ? "OPEN · RELEASE (파열)" : isNarrow ? "NARROW (좁힘)" : "SLIGHTLY OPEN"}</text>
+        <text x="120" y="240" text-anchor="middle" font-size="11.5" font-weight="800" fill="${isShut ? '#e5484d' : '#7c5cbf'}">${isShut ? "LIPS CLOSED (입술 폐쇄)" : isRelease ? "OPEN · RELEASE (파열)" : isNarrow ? "NARROW (좁힘)" : "SLIGHTLY OPEN"}</text>
       </svg>
     `;
 
