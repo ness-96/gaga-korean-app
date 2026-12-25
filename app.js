@@ -3754,7 +3754,7 @@
     rd_simcheong_p3: "images/books/rd_simcheong_p3.jpg",
     rd_sejong_p1: "images/books/rd_sejong_p1.jpg",
     rd_sejong_p2: "images/books/rd_sejong_p2.jpg",
-    rd_sejong_p3: "images/books/rd_sejong_p3.jpg",
+    rd_sejong_p3: "images/books/rd_sejong_p3.jpg?v=68",
     rd_jeong_p1: "images/books/rd_jeong_p1.jpg",
     rd_jeong_p2: "images/books/rd_jeong_p2.jpg",
     rd_jeong_p3: "images/books/rd_jeong_p3.jpg"
