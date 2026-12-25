@@ -463,14 +463,11 @@
 
     let mouthOverlay = "";
     if (isShut) {
-      // Clearly visible slim closed upper & lower lips + red pressed contact seal
+      // Delicate, slim closed upper & lower lips + crisp red contact seal
       mouthOverlay = `
-        <!-- Upper lip (slim, closed) -->
-        <path d="M ${mx - mw} ${my} C ${mx - 24} ${my - 6}, ${mx - 13} ${my - 11}, ${mx - 6} ${my - 9} Q ${mx} ${my - 6}, ${mx + 6} ${my - 9} C ${mx + 13} ${my - 11}, ${mx + 24} ${my - 6}, ${mx + mw} ${my} Q ${mx} ${my + 2}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
-        <!-- Lower lip (slim, closed) -->
-        <path d="M ${mx - mw} ${my} Q ${mx} ${my + 2}, ${mx + mw} ${my} C ${mx + 26} ${my + 13}, ${mx + 12} ${my + 15}, ${mx} ${my + 15} C ${mx - 12} ${my + 15}, ${mx - 26} ${my + 13}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
-        <!-- Pressed bilabial contact seal -->
-        <path d="M ${mx - mw + 2} ${my} Q ${mx} ${my + 2}, ${mx + mw - 2} ${my}" fill="none" stroke="#e5484d" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${my - 3}, ${mx - 12} ${my - 6}, ${mx - 5} ${my - 5} Q ${mx} ${my - 3.2}, ${mx + 5} ${my - 5} C ${mx + 12} ${my - 6}, ${mx + 24} ${my - 3}, ${mx + mw} ${my} Q ${mx} ${my + 1.5}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M ${mx - mw} ${my} Q ${mx} ${my + 1.5}, ${mx + mw} ${my} C ${mx + 24} ${my + 7}, ${mx + 11} ${my + 8.5}, ${mx} ${my + 8.5} C ${mx - 11} ${my + 8.5}, ${mx - 24} ${my + 7}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M ${mx - mw + 2} ${my} Q ${mx} ${my + 1.2}, ${mx + mw - 2} ${my}" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linecap="round"/>
       `;
     } else {
       const topY = my - openH * 0.42;
@@ -482,7 +479,7 @@
       if (place === "alveolar" && ph === 0) {
         clippedInterior = `
           <path d="M ${mx - 28} ${botY + 4} C ${mx - 20} ${topY + 8}, ${mx + 20} ${topY + 8}, ${mx + 28} ${botY + 4} Z" fill="#f08f9b"/>
-          <path d="M ${mx - 16} ${topY + 10} Q ${mx} ${topY + 6}, ${mx + 16} ${topY + 10}" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M ${mx - 16} ${topY + 10} Q ${mx} ${topY + 6}, ${mx + 16} ${topY + 10}" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linecap="round"/>
         `;
       } else if (place === "velar" && ph === 0) {
         clippedInterior = `
@@ -510,10 +507,10 @@
           ${clippedInterior}
           <rect x="${mx - 31}" y="${topY - 2}" width="62" height="${toothH + 2}" rx="3" fill="#ffffff"/>
         </g>
-        <!-- Clearly visible slim Upper Lip -->
-        <path d="M ${mx - mw} ${my} C ${mx - 24} ${topY - 6}, ${mx - 13} ${topY - 11}, ${mx - 6} ${topY - 9} Q ${mx} ${topY - 6}, ${mx + 6} ${topY - 9} C ${mx + 13} ${topY - 11}, ${mx + 24} ${topY - 6}, ${mx + mw} ${my} Q ${mx} ${topY - 1}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
-        <!-- Clearly visible slim Lower Lip -->
-        <path d="M ${mx - mw} ${my} Q ${mx} ${botY + 1}, ${mx + mw} ${my} C ${mx + 26} ${botY + 13}, ${mx + 12} ${botY + 15}, ${mx} ${botY + 15} C ${mx - 12} ${botY + 15}, ${mx - 26} ${botY + 13}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Delicate slim Upper Lip -->
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${topY - 3}, ${mx - 12} ${topY - 6}, ${mx - 5} ${topY - 5} Q ${mx} ${topY - 3.2}, ${mx + 5} ${topY - 5} C ${mx + 12} ${topY - 6}, ${mx + 24} ${topY - 3}, ${mx + mw} ${my} Q ${mx} ${topY - 1}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- Delicate slim Lower Lip -->
+        <path d="M ${mx - mw} ${my} Q ${mx} ${botY + 1}, ${mx + mw} ${my} C ${mx + 24} ${botY + 7}, ${mx + 11} ${botY + 8.5}, ${mx} ${botY + 8.5} C ${mx - 11} ${botY + 8.5}, ${mx - 24} ${botY + 7}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5" stroke-linejoin="round"/>
       `;
     }
 
