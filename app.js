@@ -10,7 +10,7 @@
   };
   const UI = {
     ru: {
-      navHome: "Главная", navCourses: "Курсы", navMedia: "Чтение", navCulture: "Культура", navReview: "Повтор",
+      navHome: "Главная", navCourses: "Курсы", navWeakness: "Клиника", navMedia: "Чтение", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, культуры и 6-го уровня по стандарту NIKL.",
       dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение и культура",
       open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", grammarTab: "Грамматика", fcTab: "Карточки", practiceTab: "Практика (5)", readingTab: "Чтение",
@@ -59,7 +59,7 @@
       wkNextUnit: "Следующий модуль →", wkOpenVowel: "Открыть тренажёр гласных →", wkOpenCons: "Открыть тренажёр смычных (VOT · Тон) →", wkUnitDone: "Модуль пройден!"
     },
     uk: {
-      navHome: "Головна", navCourses: "Курси", navMedia: "Читання", navCulture: "Культура", navReview: "Повтор",
+      navHome: "Головна", navCourses: "Курси", navWeakness: "Клініка", navMedia: "Читання", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейська крок за кроком", heroDesc: "Від фонетики з AI до міфів, культури та 6-го рівня за стандартом NIKL.",
       dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання та культура",
       open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", grammarTab: "Граматика", fcTab: "Картки", practiceTab: "Практика (5)", readingTab: "Читання",
@@ -108,7 +108,7 @@
       wkNextUnit: "Наступний модуль →", wkOpenVowel: "Відкрити тренажер голосних →", wkOpenCons: "Відкрити тренажер проривних (VOT · Тон) →", wkUnitDone: "Модуль пройдено!"
     },
     en: {
-      navHome: "Home", navCourses: "Courses", navMedia: "Reading", navCulture: "Culture", navReview: "Review",
+      navHome: "Home", navCourses: "Courses", navWeakness: "Clinic", navMedia: "Reading", navCulture: "Culture", navReview: "Review",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Master Korean, Step by Step", heroDesc: "From AI pronunciation coaching to Korean myths, culture, and NIKL Levels 1–6.",
       dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reading & Culture",
       open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", grammarTab: "Grammar", fcTab: "Flashcards", practiceTab: "Practice (5)", readingTab: "Reading",
@@ -157,7 +157,7 @@
       wkNextUnit: "Next Clinic Unit →", wkOpenVowel: "Open Vowel Practice Lab →", wkOpenCons: "Open Plosive Consonant Lab (VOT · Pitch) →", wkUnitDone: "Clinic Unit Completed!"
     },
     ko: {
-      navHome: "홈", navCourses: "커리큘럼", navMedia: "읽기", navCulture: "문화", navReview: "SRS 복습",
+      navHome: "홈", navCourses: "커리큘럼", navWeakness: "약점 공략", navMedia: "읽기", navCulture: "문화", navReview: "SRS 복습",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "기초 발음부터 고급·문화까지", heroDesc: "국립국어원 1~6급 표준 자체 커리큘럼 + 신화·민담·문화 읽기 올인원.",
       dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "읽기 · 한국 문화",
       open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", grammarTab: "문법", fcTab: "플래시카드", practiceTab: "연습 5종", readingTab: "읽기 과제",
@@ -865,7 +865,8 @@
     const wkHomeBtn = document.getElementById("openWeaknessHomeBtn");
     if (wkHomeBtn) {
       wkHomeBtn.onclick = () => {
-        state.subView = { type: "weakness" };
+        state.nav = "weakness";
+        state.subView = null;
         render();
       };
     }
@@ -1089,7 +1090,8 @@
     const wkCoursesBtn = document.getElementById("openWeaknessCoursesBtn");
     if (wkCoursesBtn) {
       wkCoursesBtn.onclick = () => {
-        state.subView = { type: "weakness" };
+        state.nav = "weakness";
+        state.subView = null;
         render();
       };
     }
@@ -1165,6 +1167,13 @@
       ? ["beginner", "intermediate", "advanced"]
       : [state.weaknessTier];
 
+    const labCopy = {
+      ru: { head: "Тренажёры произношения с микрофоном", vTitle: "Тренажёр гласных", vSub: "어 · 오 · 으 · 우 — проверьте форму рта и свой голос", cTitle: "Тренажёр согласных", cSub: "가 · 까 · 카 — проверьте выдох, высоту голоса и рот" },
+      uk: { head: "Тренажери вимови з мікрофоном", vTitle: "Тренажер голосних", vSub: "어 · 오 · 으 · 우 — перевірте форму рота й свій голос", cTitle: "Тренажер приголосних", cSub: "가 · 까 · 카 — перевірте видих, висоту голосу та рот" },
+      en: { head: "Live Microphone Pronunciation Labs", vTitle: "Vowel Practice Lab", vSub: "어 · 오 · 으 · 우 — check your mouth shape & voice", cTitle: "Consonant Practice Lab", cSub: "가 · 까 · 카 — check breath strength, pitch & mouth" },
+      ko: { head: "마이크로 바로 확인하는 발음 연습실", vTitle: "모음 발음 연습실", vSub: "어 · 오 · 으 · 우 — 입 모양과 내 발음 위치 확인", cTitle: "자음 발음 연습실", cSub: "가 · 까 · 카 — 숨 세기·목소리 높이·입 모양 확인" }
+    }[state.lang] || { head: "발음 연습실", vTitle: "모음 발음 연습실", vSub: "어 · 오 · 으 · 우", cTitle: "자음 발음 연습실", cSub: "가 · 까 · 카" };
+
     root.innerHTML = `
       <div class="wk-hero">
         <div class="wk-hero-top">
@@ -1180,6 +1189,28 @@
               <span>${L(r.name)}</span>
             </button>
           `).join("")}
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:14px;">
+        <h2>${esc(labCopy.head)}</h2>
+      </div>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card clickable" id="wkHubVowelLabBtn" style="padding:14px 16px;">
+          <div class="stage-card-head" style="margin-bottom:4px;">
+            <span class="pill green">어 · 오 · 으 · 우</span>
+            <span style="font-size:12px;font-weight:800;color:var(--primary);">→</span>
+          </div>
+          <h3 style="font-family:var(--font-ko);font-size:15.5px;margin:4px 0;">${esc(labCopy.vTitle)}</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0;">${esc(labCopy.vSub)}</p>
+        </div>
+        <div class="card clickable" id="wkHubConsLabBtn" style="padding:14px 16px;">
+          <div class="stage-card-head" style="margin-bottom:4px;">
+            <span class="pill">가 · 까 · 카</span>
+            <span style="font-size:12px;font-weight:800;color:var(--primary);">→</span>
+          </div>
+          <h3 style="font-family:var(--font-ko);font-size:15.5px;margin:4px 0;">${esc(labCopy.cTitle)}</h3>
+          <p style="font-size:12.5px;color:var(--text-muted);margin:0;">${esc(labCopy.cSub)}</p>
         </div>
       </div>
 
@@ -1244,6 +1275,10 @@
       `}
     `;
 
+    const vLabBtn = document.getElementById("wkHubVowelLabBtn");
+    if (vLabBtn) vLabBtn.onclick = () => { window.location.href = "vowels/index.html"; };
+    const cLabBtn = document.getElementById("wkHubConsLabBtn");
+    if (cLabBtn) cLabBtn.onclick = () => { window.location.href = "consonants/index.html"; };
     root.querySelectorAll("[data-wk-l1]").forEach(btn => {
       btn.onclick = () => { state.weaknessL1 = btn.dataset.wkL1; render(); };
     });
@@ -4410,6 +4445,7 @@
 
     if (state.nav === "home") renderHome(root);
     else if (state.nav === "courses") renderCoursesOverview(root);
+    else if (state.nav === "weakness") renderWeaknessClinic(root);
     else if (state.nav === "media") renderMediaList(root);
     else if (state.nav === "culture") { state.nav = "media"; state.mediaFilter = "culture"; renderMediaList(root); }
     else if (state.nav === "review") renderReview(root);
@@ -4437,7 +4473,8 @@
     } else if (state.subView && state.subView.type === "hangul") {
       state.subView = { type: "stage", id: "foundation" };
     } else if (state.subView && state.subView.type === "weaknessUnit") {
-      state.subView = { type: "weakness" };
+      state.nav = "weakness";
+      state.subView = null;
     } else {
       state.subView = null;
     }
