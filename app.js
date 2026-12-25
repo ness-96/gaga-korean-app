@@ -277,7 +277,10 @@
     wkQuizState: {},
     wkStep: 0,
     wkDetailOpen: false,
-    wkQIdx: 0
+    wkQIdx: 0,
+    wkDiagPlace: "bilabial", // velar | alveolar | bilabial | palatal
+    wkDiagType: "lax", // lax | tense | asp
+    wkDiagPhase: 0 // 0=shut/block, 1=release
   };
 
   function saveStore() {
@@ -1266,6 +1269,177 @@
     });
   }
 
+  // Interactive Side Cross-Section + Front Mouth View widget (shared with consonants/ lab) for P-1 Step 2 (핵심 원리)
+  function renderPlosiveDiagHtml() {
+    const place = state.wkDiagPlace || "bilabial";
+    const type = state.wkDiagType || "lax";
+    const ph = state.wkDiagPhase || 0;
+    const isDark = state.theme === "dark";
+    const lineCol = isDark ? "#e2deee" : "#3a3a3e";
+    const mutedCol = isDark ? "#9f99b3" : "#7c778a";
+    const bgCol = isDark ? "#1a1824" : "#ffffff";
+    const tongueFill = isDark ? "rgba(239, 138, 148, 0.16)" : "rgba(239, 138, 148, 0.13)";
+    const lipFillCol = isDark ? "rgba(235, 138, 152, 0.58)" : "rgba(238, 142, 156, 0.52)";
+    const cavFillCol = isDark ? "#0d0a12" : "#3a222b";
+
+    const places = [
+      { id: "bilabial", lbl: "ㅂ · ㅃ · ㅍ", syls: ["바", "빠", "파"] },
+      { id: "alveolar", lbl: "ㄷ · ㄸ · ㅌ", syls: ["다", "따", "타"] },
+      { id: "velar", lbl: "ㄱ · ㄲ · ㅋ", syls: ["가", "까", "카"] },
+      { id: "palatal", lbl: "ㅈ · ㅉ · ㅊ", syls: ["자", "짜", "차"] }
+    ];
+    const curP = places.find(p => p.id === place) || places[0];
+    const typeList = [
+      { id: "lax", ch: curP.syls[0], lbl: { ru: "Мягко", uk: "М'яко", en: "Soft", ko: "부드럽게" }[state.lang] || "Soft" },
+      { id: "tense", ch: curP.syls[1], lbl: { ru: "Твёрдо", uk: "Твердо", en: "Tight", ko: "단단하게" }[state.lang] || "Tight" },
+      { id: "asp", ch: curP.syls[2], lbl: { ru: "Сильный выдох", uk: "Сильний видих", en: "Strong breath", ko: "센 숨" }[state.lang] || "Strong" }
+    ];
+    const lb = {
+      ru: { alv: "Дёсны", velum: "Задн. нёбо", tongue: "Язык", side: "Вид сбоку (язык)", front: "Вид спереди (губы)", p0: "1. Закрыть", p1: "2. Выпустить воздух", anim: "▶ Движение", fShut: "Губы плотно сомкнуты", fRel: "Губы открываются", fAlv: "Кончик языка за зубами", fPal: "Узкая щель между зубами", fVel: "Язык поднят в глубине" },
+      uk: { alv: "Ясна", velum: "Задн. піднебіння", tongue: "Язик", side: "Вигляд збоку (язик)", front: "Вигляд спереду (губи)", p0: "1. Закрити", p1: "2. Випустити повітря", anim: "▶ Рух", fShut: "Губи щільно зімкнуті", fRel: "Губи відкриваються", fAlv: "Кінчик язика за зубами", fPal: "Вузька щілина між зубами", fVel: "Язик піднятий у глибині" },
+      en: { alv: "Upper Gum", velum: "Back Roof", tongue: "Tongue", side: "Side View (Tongue)", front: "Front View (Lips)", p0: "1. Block Air", p1: "2. Release Breath", anim: "▶ Motion", fShut: "Both lips tightly closed", fRel: "Lips open to release", fAlv: "Tongue tip behind teeth", fPal: "Narrow gap between teeth", fVel: "Back of tongue raised" },
+      ko: { alv: "윗잇몸", velum: "입천장 뒤", tongue: "혀", side: "측면 단면도 (혀 위치)", front: "정면 입 모양 (입술 변화)", p0: "1. 막기", p1: "2. 터뜨리기", anim: "▶ 움직임 보기", fShut: "두 입술이 꽉 닫힘", fRel: "입술이 열리며 숨 터짐", fAlv: "혀끝이 윗니 뒤에 닿음", fPal: "치아 사이가 좁혀짐", fVel: "입 안쪽에서 혀 뒤가 올라감" }
+    }[state.lang] || { alv: "윗잇몸", velum: "입천장 뒤", tongue: "혀", side: "측면", front: "정면", p0: "1. 막기", p1: "2. 터뜨리기", anim: "▶ 움직임", fShut: "두 입술 닫힘", fRel: "입술 열림", fAlv: "혀끝 닿음", fPal: "좁혀짐", fVel: "혀 뒤 올라감" };
+
+    const isShut = (place === "bilabial" && ph === 0);
+    const isNarrow = (place === "palatal" && ph === 0);
+    const isRelease = (ph === 1);
+    const jawDy = isShut ? -16 : (ph === 1 ? 4 : -4);
+    const ty = 246 + jawDy;
+
+    let tongueLine = "", tongueArea = "", contactHighlight = "";
+    if (place === "velar") {
+      const peakY = ph === 0 ? 201 : 222;
+      tongueLine = `M 108 ${ty} C 138 ${ty + 2}, 168 ${peakY + 18}, 210 ${peakY} C 238 ${peakY - 4}, 256 ${peakY + 28}, 266 ${ty + 26}`;
+      tongueArea = `${tongueLine} L 258 ${ty + 34} C 216 ${ty + 18}, 156 ${ty + 18}, 118 ${ty + 14} Z`;
+      if (ph === 0) contactHighlight = `<circle cx="210" cy="200" r="6.5" fill="#e5484d" opacity="0.92"/><circle cx="210" cy="200" r="12.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-dasharray="3 2.5"/>`;
+    } else if (place === "alveolar") {
+      const tipY = ph === 0 ? 194 : 218;
+      tongueLine = `M 114 ${tipY} C 132 ${tipY + 4}, 154 ${ty - 10}, 204 ${ty - 8} C 240 ${ty - 8}, 256 ${ty + 10}, 266 ${ty + 26}`;
+      tongueArea = `${tongueLine} L 258 ${ty + 34} C 216 ${ty + 18}, 156 ${ty + 18}, 118 ${ty + 14} Z`;
+      if (ph === 0) contactHighlight = `<circle cx="118" cy="193" r="6.5" fill="#e5484d" opacity="0.92"/><circle cx="118" cy="193" r="12.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-dasharray="3 2.5"/>`;
+    } else if (place === "palatal") {
+      const bladeY = ph === 0 ? 199 : 218;
+      tongueLine = `M 108 ${ty - 4} C 126 ${bladeY + 12}, 144 ${bladeY - 4}, 166 ${bladeY} C 204 ${bladeY + 10}, 248 ${ty + 4}, 266 ${ty + 26}`;
+      tongueArea = `${tongueLine} L 258 ${ty + 34} C 216 ${ty + 18}, 156 ${ty + 18}, 118 ${ty + 14} Z`;
+      if (ph === 0) contactHighlight = `<circle cx="154" cy="198" r="6.5" fill="#e5484d" opacity="0.92"/><circle cx="154" cy="198" r="12.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-dasharray="3 2.5"/>`;
+    } else {
+      tongueLine = `M 108 ${ty} C 144 ${ty - 2}, 186 ${ty - 14}, 220 ${ty - 10} C 244 ${ty - 6}, 258 ${ty + 10}, 266 ${ty + 26}`;
+      tongueArea = `${tongueLine} L 258 ${ty + 34} C 216 ${ty + 18}, 156 ${ty + 18}, 118 ${ty + 14} Z`;
+      if (ph === 0) contactHighlight = `<circle cx="72" cy="200" r="6.5" fill="#e5484d" opacity="0.92"/><circle cx="72" cy="200" r="12.5" fill="none" stroke="#e5484d" stroke-width="2" stroke-dasharray="3 2.5"/>`;
+    }
+
+    let airflowSvg = "";
+    if (isRelease) {
+      if (type === "asp") {
+        airflowSvg = `<g fill="none" stroke="#e5484d" stroke-linecap="round" stroke-linejoin="round"><path d="M 266 246 C 248 218, 232 200, 210 200 C 168 200, 122 214, 14 256" stroke-width="4.2"/><path d="M 24 240 L 12 257 L 32 260" stroke-width="4.2"/></g>`;
+      } else if (type === "lax") {
+        airflowSvg = `<g fill="none" stroke="#248a63" stroke-linecap="round" stroke-linejoin="round"><path d="M 266 246 C 248 220, 232 202, 210 202 C 170 202, 128 216, 48 242" stroke-width="3.2" stroke-dasharray="7 4"/><path d="M 59 229 L 46 243 L 64 246" stroke-width="3.2"/></g>`;
+      } else {
+        airflowSvg = `<g fill="none" stroke="#d97706" stroke-linecap="round" stroke-linejoin="round"><path d="M 262 246 C 246 222, 230 204, 210 204 C 174 204, 140 212, 92 226" stroke-width="2.8"/><path d="M 103 216 L 90 227 L 106 230" stroke-width="2.8"/></g>`;
+      }
+    }
+
+    const mx = 205, my = 404;
+    const mw = isNarrow ? 45 : (isShut ? 43 : (isRelease ? 44 : 43));
+    const openH = isShut ? 0 : (isNarrow ? 11 : (isRelease ? 32 : 18));
+    let mouthOverlay = "";
+    if (isShut) {
+      mouthOverlay = `
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${my - 3}, ${mx - 12} ${my - 6}, ${mx - 5} ${my - 5} Q ${mx} ${my - 3.2}, ${mx + 5} ${my - 5} C ${mx + 12} ${my - 6}, ${mx + 24} ${my - 3}, ${mx + mw} ${my} Q ${mx} ${my + 1.5}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M ${mx - mw} ${my} Q ${mx} ${my + 1.5}, ${mx + mw} ${my} C ${mx + 24} ${my + 7}, ${mx + 11} ${my + 8.5}, ${mx} ${my + 8.5} C ${mx - 11} ${my + 8.5}, ${mx - 24} ${my + 7}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M ${mx - mw + 2} ${my} Q ${mx} ${my + 1.2}, ${mx + mw - 2} ${my}" fill="none" stroke="#e5484d" stroke-width="2.6" stroke-linecap="round"/>
+      `;
+    } else {
+      const topY = my - openH * 0.42;
+      const botY = my + openH * 0.58;
+      const toothH = Math.min(11, Math.max(5, openH * 0.36));
+      const cavPath = `M ${mx - mw + 3} ${my} Q ${mx} ${topY - 1}, ${mx + mw - 3} ${my} Q ${mx} ${botY + 1}, ${mx - mw + 3} ${my} Z`;
+      const clipInt = (place === "alveolar" && ph === 0)
+        ? `<path d="M ${mx - 28} ${botY + 4} C ${mx - 20} ${topY + 8}, ${mx + 20} ${topY + 8}, ${mx + 28} ${botY + 4} Z" fill="#f08f9b"/><path d="M ${mx - 16} ${topY + 10} Q ${mx} ${topY + 6}, ${mx + 16} ${topY + 10}" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linecap="round"/>`
+        : (place === "velar" && ph === 0)
+        ? `<ellipse cx="${mx}" cy="${my + 3}" rx="23" ry="${Math.max(5.5, openH * 0.35)}" fill="#d97580"/>`
+        : (place === "palatal" && ph === 0)
+        ? `<path d="M ${mx - 25} ${botY + 2} Q ${mx} ${topY + 6.5}, ${mx + 25} ${botY + 2} Z" fill="#f08f9b"/>`
+        : `<path d="M ${mx - 28} ${botY + 4} C ${mx - 18} ${botY - 11}, ${mx + 18} ${botY - 11}, ${mx + 28} ${botY + 4} Z" fill="#f08f9b"/>`;
+      mouthOverlay = `
+        <defs><clipPath id="wkMouthClip"><path d="${cavPath}"/></clipPath></defs>
+        <path d="${cavPath}" fill="${cavFillCol}"/>
+        <g clip-path="url(#wkMouthClip)">${clipInt}<rect x="${mx - 31}" y="${topY - 2}" width="62" height="${toothH + 2}" rx="3" fill="#ffffff"/></g>
+        <path d="M ${mx - mw} ${my} C ${mx - 24} ${topY - 3}, ${mx - 12} ${topY - 6}, ${mx - 5} ${topY - 5} Q ${mx} ${topY - 3.2}, ${mx + 5} ${topY - 5} C ${mx + 12} ${topY - 6}, ${mx + 24} ${topY - 3}, ${mx + mw} ${my} Q ${mx} ${topY - 1}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M ${mx - mw} ${my} Q ${mx} ${botY + 1}, ${mx + mw} ${my} C ${mx + 24} ${botY + 7}, ${mx + 11} ${botY + 8.5}, ${mx} ${botY + 8.5} C ${mx - 11} ${botY + 8.5}, ${mx - 24} ${botY + 7}, ${mx - mw} ${my} Z" fill="${lipFillCol}" stroke="${lineCol}" stroke-width="1.5" stroke-linejoin="round"/>
+      `;
+    }
+    const frontCaption = isShut ? lb.fShut : isRelease ? lb.fRel : (place === "alveolar" ? lb.fAlv : place === "palatal" ? lb.fPal : lb.fVel);
+
+    return `
+      <div class="wk-diag-widget">
+        <div class="wk-dw-controls">
+          <div class="wk-dw-row">
+            ${places.map(p => `<button class="wk-dw-chip ${p.id === place ? "active" : ""}" data-dw-place="${p.id}">${p.lbl}</button>`).join("")}
+          </div>
+          <div class="wk-dw-row">
+            ${typeList.map(tp => `<button class="wk-dw-syl ${tp.id === type ? "active" : ""}" data-dw-type="${tp.id}" data-dw-say="${tp.ch}"><strong>${tp.ch}</strong> <span>${esc(tp.lbl)}</span></button>`).join("")}
+          </div>
+          <div class="wk-dw-row" style="justify-content:space-between;">
+            <div style="display:flex;gap:5px;">
+              <button class="wk-dw-chip ${ph === 0 ? "active" : ""}" data-dw-ph="0">${esc(lb.p0)}</button>
+              <button class="wk-dw-chip ${ph === 1 ? "active" : ""}" data-dw-ph="1">${esc(lb.p1)}</button>
+            </div>
+            <button class="mini-btn active" id="wkDwAnimBtn">${esc(lb.anim)}</button>
+          </div>
+        </div>
+        <div class="wk-dw-grid">
+          <div class="wk-dw-pane">
+            <div class="wk-dw-lbl">${esc(lb.side)}</div>
+            <svg class="wk-dw-svg" viewBox="0 10 320 315" preserveAspectRatio="xMidYMid meet">
+              <rect x="0" y="10" width="320" height="315" rx="14" fill="${bgCol}" />
+              <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 102 24 C 92 52, 82 72, 84 88 C 86 99, 78 110, 62 128 C 48 144, 42 152, 50 160 C 57 166, 70 165, 76 172 C 80 177, 74 184, 67 190 C 63 194, 70 199, 80 200 C 87 201, 91 204, 92 208"/>
+                <path d="M 65 161 C 72 159, 80 161, 84 166" stroke-width="2.4"/>
+                <path d="M 94 148 C 104 152, 104 166, 90 170" stroke-width="2.2"/>
+                <path d="M 92 208 C 89 216, 94 221, 100 221 C 106 221, 107 215, 105 208 C 103 200, 110 192, 122 192 C 134 192, 146 202, 174 202 C 198 202, 218 199, 234 206 C 246 211, 254 220, 258 232"/>
+              </g>
+              ${isShut ? `
+                <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 106 232 C 104 222, 95 222, 91 228 C 87 224, 84 205, 72 200 C 64 204, 65 214, 76 220 C 83 224, 79 238, 79 252 C 78 268, 96 276, 124 274 C 166 270, 214 266, 244 272 C 254 274, 260 280, 264 288"/>
+                  <path d="M 106 232 C 109 246, 120 252, 148 252 C 188 252, 230 252, 260 268" stroke-width="2.6"/>
+                </g>
+              ` : `
+                <g transform="translate(0, ${jawDy})" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 106 244 C 104 234, 95 234, 91 242 C 87 250, 86 254, 77 259 C 69 264, 70 270, 78 275 C 85 279, 80 288, 79 296 C 78 309, 96 315, 124 312 C 166 308, 214 302, 244 307 C 254 309, 260 315, 264 322"/>
+                  <path d="M 106 244 C 109 260, 120 268, 148 268 C 188 268, 230 268, 260 284" stroke-width="2.6"/>
+                </g>
+              `}
+              <path d="${tongueArea}" fill="${tongueFill}" stroke="none"/>
+              <path d="${tongueLine}" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              ${contactHighlight}
+              ${airflowSvg}
+              <text x="110" y="182" font-size="10.5" font-weight="700" fill="${mutedCol}">${esc(lb.alv)}</text>
+              <text x="196" y="188" font-size="10.5" font-weight="700" fill="${mutedCol}">${esc(lb.velum)}</text>
+              <text x="166" y="${262 + Math.round(jawDy * 0.6)}" font-size="11" font-weight="800" fill="#c94f5d">${esc(lb.tongue)}</text>
+            </svg>
+          </div>
+          <div class="wk-dw-pane">
+            <div class="wk-dw-lbl">${esc(lb.front)}</div>
+            <svg class="wk-dw-svg" viewBox="52 322 306 244" preserveAspectRatio="xMidYMid meet">
+              <rect x="52" y="322" width="306" height="244" rx="14" fill="${bgCol}" />
+              <g fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 74 335 C 78 355, 84 378, 95 395 C 102 405, 114 416, 130 430 C 147 445, 166 460, 186 471 C 197 477, 213 477, 224 471 C 244 460, 263 445, 280 430 C 296 416, 308 405, 315 395 C 326 378, 332 355, 336 335"/>
+                <path d="M 114 418 C 116 446, 114 478, 106 502 C 102 513, 98 520, 94 526" stroke-width="2.8"/>
+                <path d="M 296 418 C 294 446, 296 478, 304 502 C 308 513, 312 520, 316 526" stroke-width="2.8"/>
+                <path d="M 192 360 Q 197 357, 201 362" stroke-width="2.8"/>
+                <path d="M 218 360 Q 213 357, 209 362" stroke-width="2.8"/>
+              </g>
+              ${mouthOverlay}
+              <text x="205" y="553" text-anchor="middle" font-size="14" font-weight="800" fill="${isShut ? '#e5484d' : '#7c5cbf'}">${esc(frontCaption)}</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderWeaknessUnit(root, l1Id, unitId) {
     const reg = getWeaknessRegistry();
     const l1 = reg.find(r => r.id === l1Id) || reg[0];
@@ -1360,6 +1534,8 @@
 
           <button class="wk-detail-toggle" id="wkDetailToggleBtn">${detailBtnLbl}</button>
           ${state.wkDetailOpen ? `<div class="wk-detail-drawer"><p class="wk-why-text">${esc(L(u.why))}</p></div>` : ""}
+
+          ${u.id === "ru_p1" ? renderPlosiveDiagHtml() : ""}
 
           ${u.linkVowelLab ? `<div style="margin-top:12px;"><button class="btn primary" id="wkOpenVowelBtn">${t().wkOpenVowel}</button></div>` : ""}
           ${u.id === "ru_p1" ? `<div style="margin-top:12px;"><button class="btn primary" id="wkOpenConsBtn">${t().wkOpenCons}</button></div>` : ""}
@@ -1494,6 +1670,31 @@
 
     const consBtn = document.getElementById("wkOpenConsBtn");
     if (consBtn) consBtn.onclick = () => { window.location.href = "consonants/index.html"; };
+
+    root.querySelectorAll("[data-dw-place]").forEach(b => {
+      b.onclick = () => { state.wkDiagPlace = b.dataset.dwPlace; render(); };
+    });
+    root.querySelectorAll("[data-dw-type]").forEach(b => {
+      b.onclick = () => {
+        state.wkDiagType = b.dataset.dwType;
+        if (b.dataset.dwSay) speakText(b.dataset.dwSay);
+        render();
+      };
+    });
+    root.querySelectorAll("[data-dw-ph]").forEach(b => {
+      b.onclick = () => { state.wkDiagPhase = Number(b.dataset.dwPh); render(); };
+    });
+    const dwAnim = document.getElementById("wkDwAnimBtn");
+    if (dwAnim) {
+      dwAnim.onclick = () => {
+        state.wkDiagPhase = 0;
+        render();
+        setTimeout(() => {
+          state.wkDiagPhase = 1;
+          render();
+        }, 650);
+      };
+    }
 
     root.querySelectorAll("[data-wk-speak]").forEach(row => {
       row.onclick = () => {

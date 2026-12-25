@@ -2620,3 +2620,35 @@ body {
 .wk-q-progress-fill {
   height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease;
 }
+
+/* Embedded Side + Front Plosive Articulation Diagram inside P-1 Step 2 */
+.wk-diag-widget {
+  margin-top: 14px; padding: 12px; border-radius: 14px;
+  background: var(--surface-soft); border: 1px solid var(--border);
+}
+.wk-dw-controls { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+.wk-dw-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.wk-dw-chip {
+  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-muted);
+  font-family: var(--font-ko); font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.wk-dw-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.wk-dw-syl {
+  padding: 5px 10px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-family: var(--font-ko);
+  font-size: 12.5px; cursor: pointer; display: inline-flex; gap: 5px; align-items: center;
+}
+.wk-dw-syl.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.wk-dw-syl span { font-size: 11px; opacity: 0.8; }
+.wk-dw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wk-dw-pane { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.wk-dw-lbl { font-size: 11px; font-weight: 800; color: var(--text-muted); }
+.wk-dw-svg {
+  width: 100%; height: 210px; display: block;
+  border-radius: 12px; border: 1px solid var(--border);
+}
+@media (max-width: 520px) {
+  .wk-dw-grid { grid-template-columns: 1fr; }
+  .wk-dw-svg { height: 220px; }
+}
