@@ -2715,14 +2715,32 @@ body {
 .media-view-btn.active { background: var(--primary); color: #fff; }
 .media-carousel-wrap { position: relative; }
 .media-carousel-track {
-  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 4px 2px 12px; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+  display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 12px calc(50% - 130px) 18px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
 }
-.media-carousel-track > .book-cover-card {
-  flex: 0 0 240px; scroll-snap-align: start;
-}
+.media-carousel-track::-webkit-scrollbar { display: none; }
+.media-carousel-track > .book-cover-card,
 .media-carousel-track > .card {
-  flex: 0 0 270px; scroll-snap-align: start;
+  flex: 0 0 260px; scroll-snap-align: center;
+  transform: scale(0.89); opacity: 0.46; filter: brightness(0.68);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, filter 0.28s ease, box-shadow 0.28s ease;
+}
+.media-carousel-track > .book-cover-card.is-center,
+.media-carousel-track > .card.is-center {
+  transform: scale(1); opacity: 1; filter: brightness(1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+@media (max-width: 520px) {
+  .media-carousel-track {
+    padding: 10px calc(50% - 118px) 16px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  }
+  .media-carousel-track > .book-cover-card,
+  .media-carousel-track > .card { flex: 0 0 236px; }
 }
 .media-carousel-nav {
   display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 6px;
