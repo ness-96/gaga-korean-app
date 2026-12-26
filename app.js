@@ -4059,6 +4059,13 @@
     rd_jeong_p2: "images/books/rd_jeong_p2.jpg",
     rd_jeong_p3: "images/books/rd_jeong_p3.jpg"
   };
+  const CULTURE_ART = {
+    cul_01: "images/culture/cul_01.jpg",
+    cul_02: "images/culture/cul_02.jpg",
+    cul_04: "images/culture/cul_04.jpg",
+    cul_05: "images/culture/cul_05.jpg",
+    cul_06: "images/culture/cul_06.jpg"
+  };
 
   function getBookPageArt(bookId, pageIdx) {
     const specific = BOOK_PAGE_ART[`${bookId}_p${pageIdx + 1}`];
@@ -4128,16 +4135,22 @@
       ${wrapList(mythBooks.map(renderBookCard).join(""), "book-shelf-grid", "carMyths")}
     ` : "";
 
-    const culCardsInner = cultureGuides.map(c => `
-      <div class="card clickable" data-open-cul="${c.id}">
-        <div class="stage-card-head">
-          <span class="pill green">${esc(L(c.tag))}</span>
-          <span class="pill">${esc(c.level)}</span>
+    const culCardsInner = cultureGuides.map(c => {
+      const cArt = CULTURE_ART[c.id] || "";
+      return `
+      <div class="card clickable cul-shelf-card" data-open-cul="${c.id}">
+        ${cArt ? `<div class="cul-card-thumb"><img src="${cArt}" alt="${esc(c.titleKo || L(c.title))}" loading="lazy" /></div>` : ""}
+        <div class="cul-card-body">
+          <div class="stage-card-head">
+            <span class="pill green">${esc(L(c.tag))}</span>
+            <span class="pill">${esc(c.level)}</span>
+          </div>
+          <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(L(c.title))}</h3>
+          <p style="font-size:13px;color:var(--text-muted);margin:0;">${esc(L(c.summary))}</p>
         </div>
-        <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(L(c.title))}</h3>
-        <p style="font-size:13px;color:var(--text-muted);">${esc(L(c.summary))}</p>
       </div>
-    `).join("");
+    `;
+    }).join("");
 
     const cultureHtml = (mf === "all" || mf === "culture") ? `
       ${mf === "all" ? `<div class="section-title" style="margin-top:22px;"><h2>${t().cultureTitle}</h2><span class="pill green">${cultureBooks.length + cultureGuides.length}</span></div>` : ""}
@@ -4675,6 +4688,7 @@
             <span>${esc(L(c.title))}</span>
             <span>${esc(c.level)}</span>
           </div>
+          ${CULTURE_ART[c.id] ? `<div class="book-page-art"><img src="${CULTURE_ART[c.id]}" alt="${esc(c.titleKo || L(c.title))}" /></div>` : ""}
           <div class="book-flow-ko" id="syncLines">
             ${paraLineGroups.map(grp => `
               <p class="cul-body-p">
@@ -4738,6 +4752,12 @@
         tokEl.onclick = (e) => {
           e.stopPropagation();
           showWordPopover(tokEl, tokEl.dataset.tok, { id: c.id, glossary: {} }, e.clientX, e.clientY);
+        };
+      });
+      root.querySelectorAll(".book-page-art img").forEach(img => {
+        img.onclick = (e) => {
+          e.stopPropagation();
+          openImgLightbox(img.src, c.titleKo || L(c.title));
         };
       });
       root.querySelectorAll("[data-cul-speak]").forEach(b => { b.onclick = () => speakText(b.dataset.culSpeak); });
