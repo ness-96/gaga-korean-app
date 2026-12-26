@@ -283,7 +283,10 @@
     wkDiagPhase: 0, // 0=shut/block, 1=release
     hgVowelDiag: "ㅏ", // ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ
     mediaViewMode: "grid", // grid | carousel
-    dlgRoleMask: "none" // none | A | B
+    dlgRoleMask: "none", // none | A | B
+    culQuizMode: false,
+    culQuizAns: {},
+    culTextPeek: false
   };
 
   function saveStore() {
@@ -483,6 +486,13 @@
       const qList = Array.isArray(item.quiz) ? item.quiz : (item.quiz ? [item.quiz] : []);
       const ansCnt = qList.filter((_, i) => state.mediaQuizAns && state.mediaQuizAns[i] !== undefined).length;
       return ansCnt > 0 && ansCnt < qList.length;
+    }
+    if (state.subView.type === "cultureItem") {
+      const c = (window.GAGA_CULTURE || []).find(x => x.id === state.subView.id);
+      if (!c) return false;
+      const qList = Array.isArray(c.quizzes) && c.quizzes.length ? c.quizzes : (c.quiz ? [c.quiz] : []);
+      const ansCnt = qList.filter((_, i) => state.culQuizAns && state.culQuizAns[i] !== undefined).length;
+      return state.culQuizMode && ansCnt > 0 && ansCnt < qList.length;
     }
     if (state.subView.type === "lesson") {
       if (state.lessonTab === "practice" && (state.pIdx > 0 || Object.keys(state.pState || {}).length > 0)) return true;
@@ -4172,7 +4182,13 @@
       };
     });
     root.querySelectorAll("[data-open-cul]").forEach(el => {
-      el.onclick = () => { state.subView = { type: "cultureItem", id: el.dataset.openCul }; render(); };
+      el.onclick = () => {
+        state.culQuizMode = false;
+        state.culQuizAns = {};
+        state.culTextPeek = false;
+        state.subView = { type: "cultureItem", id: el.dataset.openCul };
+        render();
+      };
     });
   }
 
@@ -4527,10 +4543,112 @@
       if (!c) return;
       const koParas = String((c.body && c.body.ko) || "").split(/\n\n+/).filter(Boolean);
       const trParas = String(L(c.body) || "").split(/\n\n+/).filter(Boolean);
+      const qList = Array.isArray(c.quizzes) && c.quizzes.length ? c.quizzes : (c.quiz ? [c.quiz] : []);
+      const cp = {
+        ru: { backList: "← К списку", startQuiz: "Пройти тест (3) →", backRead: "← Вернуться к тексту", peekOpen: "Скрыть текст ▲", peekClosed: "Подсмотреть текст ▼", retry: "Пройти заново" },
+        uk: { backList: "← До списку", startQuiz: "Пройти тест (3) →", backRead: "← Повернутися до тексту", peekOpen: "Сховати текст ▲", peekClosed: "Переглянути текст ▼", retry: "Пройти знову" },
+        en: { backList: "← Back to List", startQuiz: "Take Quiz (3) →", backRead: "← Back to Reading", peekOpen: "Hide Text ▲", peekClosed: "Peek at Text ▼", retry: "Try Again" },
+        ko: { backList: "← 목록으로 돌아가기", startQuiz: "퀴즈 풀기 (3문항) →", backRead: "← 본문으로 돌아가기", peekOpen: "본문 접기 ▲", peekClosed: "본문 다시 보기 ▼", retry: "다시 풀기" }
+      }[state.lang] || { backList: "← 목록으로", startQuiz: "퀴즈 풀기 →", backRead: "← 본문", peekOpen: "접기 ▲", peekClosed: "본문 보기 ▼", retry: "다시 풀기" };
+
+      const scrollLbTop = () => {
+        const lbBody = document.getElementById("readingLightboxBody");
+        if (lbBody && lbBody.contains(root)) lbBody.scrollTo({ top: 0, behavior: "smooth" });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      if (state.culQuizMode) {
+        const ansMap = state.culQuizAns || {};
+        const answeredCnt = qList.filter((_, qi) => ansMap[qi] !== undefined).length;
+        const correctCnt = qList.filter((qItem, qi) => ansMap[qi] === qItem.answer).length;
+        const allDone = answeredCnt === qList.length;
+
+        root.innerHTML = `
+          <div class="section-title" style="margin-top:0;">
+            <h2>${esc(c.titleKo || L(c.title))}</h2>
+            <span class="pill">${answeredCnt} / ${qList.length}</span>
+          </div>
+
+          <button type="button" class="wk-detail-toggle" id="culPeekBtn" style="margin-bottom:12px;">
+            ${esc(state.culTextPeek ? cp.peekOpen : cp.peekClosed)}
+          </button>
+          ${state.culTextPeek ? `
+            <div class="media-peek-drawer">
+              ${koParas.map(p => `<div class="media-peek-ko" style="margin-bottom:8px;">${p.split(/(\s+)/).map(part => !part.trim() ? part : `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`).join("")}</div>`).join("")}
+            </div>
+          ` : ""}
+
+          ${qList.map((qItem, qi) => {
+            const picked = ansMap[qi];
+            const isAns = picked !== undefined;
+            return `
+              <div class="quiz-box" style="margin-top:10px;">
+                <div style="font-size:14.5px;font-weight:800;margin-bottom:8px;">Q${qi + 1}. ${esc(L(qItem.q))}</div>
+                ${(qItem.options || []).map((o, oi) => {
+                  let cls = "";
+                  if (isAns) {
+                    if (oi === qItem.answer) cls = "ok";
+                    else if (oi === picked) cls = "bad";
+                  }
+                  return `<button class="quiz-opt ${cls}" data-cqi="${qi}" data-coi="${oi}" ${isAns ? "disabled" : ""}>${esc(o)}</button>`;
+                }).join("")}
+              </div>
+            `;
+          }).join("")}
+
+          <div class="wk-step-nav" style="margin-top:16px;">
+            <button type="button" class="btn" id="culBackReadBtn">${esc(cp.backRead)}</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              ${allDone ? `<button type="button" class="btn" id="culRetryBtn">${esc(cp.retry)}</button>` : ""}
+              <button type="button" class="btn primary" id="culBackListBtn">${esc(cp.backList)}</button>
+            </div>
+          </div>
+        `;
+
+        const peekBtn = document.getElementById("culPeekBtn");
+        if (peekBtn) peekBtn.onclick = () => { state.culTextPeek = !state.culTextPeek; renderCulture(root); };
+        const backReadBtn = document.getElementById("culBackReadBtn");
+        if (backReadBtn) backReadBtn.onclick = () => { state.culQuizMode = false; renderCulture(root); scrollLbTop(); };
+        const retryBtn = document.getElementById("culRetryBtn");
+        if (retryBtn) retryBtn.onclick = () => { state.culQuizAns = {}; renderCulture(root); scrollLbTop(); };
+        const backListBtn = document.getElementById("culBackListBtn");
+        if (backListBtn) backListBtn.onclick = () => { stopAudio(); closeReadingLightbox(); state.subView = null; render(); };
+        root.querySelectorAll(".tok").forEach(tokEl => {
+          tokEl.onclick = (e) => {
+            e.stopPropagation();
+            showWordPopover(tokEl, tokEl.dataset.tok, { id: c.id, glossary: {} }, e.clientX, e.clientY);
+          };
+        });
+        root.querySelectorAll("[data-cqi]").forEach(btn => {
+          btn.onclick = () => {
+            const qi = Number(btn.dataset.cqi);
+            const oi = Number(btn.dataset.coi);
+            if (!state.culQuizAns) state.culQuizAns = {};
+            if (state.culQuizAns[qi] !== undefined) return;
+            state.culQuizAns[qi] = oi;
+            const ok = qList[qi] && oi === qList[qi].answer;
+            if (ok) showToast(t().correctMsg);
+            const nowDone = qList.every((_, i) => state.culQuizAns[i] !== undefined);
+            renderCulture(root);
+            if (nowDone) {
+              const okCnt = qList.filter((qq, i) => state.culQuizAns[i] === qq.answer).length;
+              showCompleteModal({
+                unitTitle: c.titleKo || L(c.title),
+                scoreText: `${okCnt} / ${qList.length}`,
+                onList: () => { stopAudio(); closeReadingLightbox(); state.subView = null; render(); },
+                onReview: () => { state.culQuizAns = {}; renderCulture(root); scrollLbTop(); }
+              });
+            }
+          };
+        });
+        return;
+      }
+
+      // Lossless sentence splitting (never drops quoted sentences like '몇 살이에요?'라는...)
       const koLines = [];
       const paraLineGroups = koParas.map(para => {
-        const sents = para.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [para];
-        return sents.map(s => s.trim()).filter(Boolean).map(ko => {
+        const sents = para.split(/(?<=[.!?]['"”’)]*)\s+/).map(s => s.trim()).filter(Boolean);
+        return sents.map(ko => {
           const idx = koLines.length;
           koLines.push({ ko });
           return { idx, ko };
@@ -4581,10 +4699,9 @@
           </div>
         </article>
 
-        <div class="quiz-box" style="margin-top:14px;">
-          <div style="font-weight:800;margin-bottom:6px;">${t().quizTitle} (OX)</div>
-          <div style="font-size:14px;font-weight:700;margin-bottom:8px;">${esc(L(c.quiz.q))}</div>
-          ${c.quiz.options.map((o, i) => `<button class="quiz-opt" data-cq="${i}">${esc(o)}</button>`).join("")}
+        <div class="wk-step-nav" style="margin-top:16px;">
+          <button type="button" class="btn" id="culBackListBtn">${esc(cp.backList)}</button>
+          <button type="button" class="btn primary" id="culStartQuizBtn">${esc(cp.startQuiz)}</button>
         </div>
       `;
 
@@ -4597,6 +4714,18 @@
       if (trBtn) trBtn.onclick = () => {
         state.showTrans = !state.showTrans;
         renderCulture(root);
+      };
+      const backListBtn = document.getElementById("culBackListBtn");
+      if (backListBtn) backListBtn.onclick = () => {
+        stopAudio(); closeReadingLightbox(); state.subView = null; render();
+      };
+      const startQuizBtn = document.getElementById("culStartQuizBtn");
+      if (startQuizBtn) startQuizBtn.onclick = () => {
+        stopAudio();
+        state.culQuizMode = true;
+        state.culTextPeek = false;
+        renderCulture(root);
+        scrollLbTop();
       };
       root.querySelectorAll("[data-jump-line]").forEach(btn => {
         btn.onclick = (e) => {
@@ -4612,26 +4741,6 @@
         };
       });
       root.querySelectorAll("[data-cul-speak]").forEach(b => { b.onclick = () => speakText(b.dataset.culSpeak); });
-      root.querySelectorAll("[data-cq]").forEach(b => {
-        b.onclick = () => {
-          const allBtns = root.querySelectorAll("[data-cq]");
-          const ok = Number(b.dataset.cq) === c.quiz.answer;
-          allBtns.forEach(x => {
-            x.disabled = true;
-            if (Number(x.dataset.cq) === c.quiz.answer) x.classList.add("ok");
-          });
-          if (!ok) b.classList.add("bad");
-          else showToast(t().correctMsg);
-          setTimeout(() => {
-            showCompleteModal({
-              unitTitle: c.titleKo || L(c.title),
-              scoreText: ok ? "1 / 1" : "0 / 1",
-              onList: () => { stopAudio(); state.subView = null; render(); },
-              onReview: () => { renderCulture(root); }
-            });
-          }, 350);
-        };
-      });
       return;
     }
 
@@ -4651,7 +4760,13 @@
       </div>
     `;
     root.querySelectorAll("[data-open-cul]").forEach(el => {
-      el.onclick = () => { state.subView = { type: "cultureItem", id: el.dataset.openCul }; render(); };
+      el.onclick = () => {
+        state.culQuizMode = false;
+        state.culQuizAns = {};
+        state.culTextPeek = false;
+        state.subView = { type: "cultureItem", id: el.dataset.openCul };
+        render();
+      };
     });
   }
 
@@ -5025,7 +5140,14 @@
       if (state.subView.type === "stage") { renderStageDetail(root, state.subView.id); return; }
       if (state.subView.type === "substage") { renderSubStageDetail(root, state.subView.id, state.subView.sub); return; }
       if (state.subView.type === "hangul") { renderHangulLesson(root, state.subView.id); return; }
-      if (state.subView.type === "lesson") { renderLesson(root, state.subView.id); return; }
+      if (state.subView.type === "cultureItem") {
+      const c = (window.GAGA_CULTURE || []).find(x => x.id === state.subView.id);
+      if (!c) return false;
+      const qList = Array.isArray(c.quizzes) && c.quizzes.length ? c.quizzes : (c.quiz ? [c.quiz] : []);
+      const ansCnt = qList.filter((_, i) => state.culQuizAns && state.culQuizAns[i] !== undefined).length;
+      return state.culQuizMode && ansCnt > 0 && ansCnt < qList.length;
+    }
+    if (state.subView.type === "lesson") { renderLesson(root, state.subView.id); return; }
     }
 
     if (state.nav === "home") renderHome(root);
