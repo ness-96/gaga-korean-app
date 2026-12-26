@@ -329,8 +329,15 @@
   function T() { return I18N[state.lang] || I18N.ru; }
   function curSeries() { return SERIES[state.seriesIdx]; }
   function curSyl() { return curSeries().syls[state.sylIdx]; }
-  function curText(s) { return state.wordMode ? s.word : s.ch; }
-  function curIpa(s) { return state.wordMode ? s.wordIpa : s.ipa; }
+  const FLAGS = {
+    ru: `<svg class="flag-svg" viewBox="0 0 36 24"><rect width="36" height="24" rx="2" fill="#FFFFFF"/><rect y="8" width="36" height="8" fill="#0039A6"/><rect y="16" width="36" height="8" fill="#D52B1E"/><rect x="0.5" y="0.5" width="35" height="23" rx="1.8" fill="none" stroke="rgba(0,0,0,0.14)"/></svg>`,
+    uk: `<svg class="flag-svg" viewBox="0 0 36 24"><rect width="36" height="12" fill="#0057B7"/><rect y="12" width="36" height="12" fill="#FFD700"/><rect x="0.5" y="0.5" width="35" height="23" rx="1.8" fill="none" stroke="rgba(0,0,0,0.12)"/></svg>`,
+    en: `<svg class="flag-svg" viewBox="0 0 36 24"><rect width="36" height="24" fill="#FFFFFF"/><g fill="#B22234"><rect y="0" width="36" height="1.85"/><rect y="3.7" width="36" height="1.85"/><rect y="7.4" width="36" height="1.85"/><rect y="11.1" width="36" height="1.85"/><rect y="14.8" width="36" height="1.85"/><rect y="18.5" width="36" height="1.85"/><rect y="22.15" width="36" height="1.85"/></g><rect width="15.2" height="12.95" fill="#3C3B6E"/><g fill="#FFFFFF"><circle cx="2.5" cy="2.2" r="0.65"/><circle cx="5.5" cy="2.2" r="0.65"/><circle cx="8.5" cy="2.2" r="0.65"/><circle cx="11.5" cy="2.2" r="0.65"/><circle cx="4" cy="4.3" r="0.65"/><circle cx="7" cy="4.3" r="0.65"/><circle cx="10" cy="4.3" r="0.65"/><circle cx="13" cy="4.3" r="0.65"/><circle cx="2.5" cy="6.4" r="0.65"/><circle cx="5.5" cy="6.4" r="0.65"/><circle cx="8.5" cy="6.4" r="0.65"/><circle cx="11.5" cy="6.4" r="0.65"/><circle cx="4" cy="8.5" r="0.65"/><circle cx="7" cy="8.5" r="0.65"/><circle cx="10" cy="8.5" r="0.65"/><circle cx="13" cy="8.5" r="0.65"/><circle cx="2.5" cy="10.6" r="0.65"/><circle cx="5.5" cy="10.6" r="0.65"/><circle cx="8.5" cy="10.6" r="0.65"/><circle cx="11.5" cy="10.6" r="0.65"/></g><rect x="0.5" y="0.5" width="35" height="23" rx="1.8" fill="none" stroke="rgba(0,0,0,0.12)"/></svg>`,
+    ko: `<svg class="flag-svg" viewBox="0 0 36 24"><rect width="36" height="24" fill="#FFFFFF"/><g transform="translate(18 12) rotate(33.7)"><circle cx="0" cy="0" r="5.4" fill="#CD2E3A"/><path d="M-5.4 0 A5.4 5.4 0 0 0 5.4 0 Z" fill="#0047A0"/><circle cx="-2.7" cy="0" r="2.7" fill="#CD2E3A"/><circle cx="2.7" cy="0" r="2.7" fill="#0047A0"/></g><g fill="#111111"><g transform="translate(8.4 6.2) rotate(-56.3)"><rect x="-3.4" y="-2.2" width="6.8" height="1.1"/><rect x="-3.4" y="-0.55" width="6.8" height="1.1"/><rect x="-3.4" y="1.1" width="6.8" height="1.1"/></g><g transform="translate(27.6 17.8) rotate(-56.3)"><rect x="-3.4" y="-2.2" width="3.0" height="1.1"/><rect x="0.4" y="-2.2" width="3.0" height="1.1"/><rect x="-3.4" y="-0.55" width="3.0" height="1.1"/><rect x="0.4" y="-0.55" width="3.0" height="1.1"/><rect x="-3.4" y="1.1" width="3.0" height="1.1"/><rect x="0.4" y="1.1" width="3.0" height="1.1"/></g><g transform="translate(27.6 6.2) rotate(56.3)"><rect x="-3.4" y="-2.2" width="3.0" height="1.1"/><rect x="0.4" y="-2.2" width="3.0" height="1.1"/><rect x="-3.4" y="-0.55" width="6.8" height="1.1"/><rect x="-3.4" y="1.1" width="3.0" height="1.1"/><rect x="0.4" y="1.1" width="3.0" height="1.1"/></g><g transform="translate(8.4 17.8) rotate(56.3)"><rect x="-3.4" y="-2.2" width="6.8" height="1.1"/><rect x="-3.4" y="-0.55" width="3.0" height="1.1"/><rect x="0.4" y="-0.55" width="3.0" height="1.1"/><rect x="-3.4" y="1.1" width="6.8" height="1.1"/></g></g><rect x="0.5" y="0.5" width="35" height="23" rx="1.8" fill="none" stroke="rgba(0,0,0,0.16)"/></svg>`
+  };
+
+  function curText(s) { return s.ch; }
+  function curIpa(s) { return s.ipa; }
 
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
@@ -626,7 +633,11 @@
     document.getElementById("gAspL").textContent = t.gAspL;
     document.getElementById("gAspR").textContent = t.gAspR;
     document.getElementById("calBadge").textContent = state.f0Ref ? t.calSet(state.f0Ref) : t.calAuto;
-    document.getElementById("langSel").value = state.lang;
+    const langBtn = document.getElementById("langBtn");
+    if (langBtn) langBtn.innerHTML = `${FLAGS[state.lang] || ""}<span>${state.lang.toUpperCase()}</span>`;
+    document.querySelectorAll(".flag-slot").forEach(el => {
+      el.innerHTML = FLAGS[el.dataset.flag] || "";
+    });
 
     // Series chips
     document.getElementById("seriesChips").innerHTML = SERIES.map((s, i) =>
@@ -639,14 +650,6 @@
         renderUI();
       };
     });
-
-    // Mode chips (syllables vs real words)
-    document.getElementById("wordModeChips").innerHTML = `
-      <button class="chip ${!state.wordMode ? "active" : ""}" id="modeSylBtn">${t.modeSyl}</button>
-      <button class="chip ${state.wordMode ? "active" : ""}" id="modeWordBtn">${t.modeWord}</button>
-    `;
-    document.getElementById("modeSylBtn").onclick = () => { state.wordMode = false; renderUI(); };
-    document.getElementById("modeWordBtn").onclick = () => { state.wordMode = true; renderUI(); };
 
     // Syllable 3-way picker
     document.getElementById("sylPicker").innerHTML = ser.syls.map((s, i) => `
@@ -1242,10 +1245,26 @@
     state.theme = state.theme === "dark" ? "light" : "dark";
     applyTheme();
   };
-  document.getElementById("langSel").onchange = (e) => {
-    state.lang = e.target.value;
-    renderUI();
-  };
+  const langBtnEl = document.getElementById("langBtn");
+  const langMenuEl = document.getElementById("langMenu");
+  if (langBtnEl && langMenuEl) {
+    langBtnEl.onclick = (e) => { e.stopPropagation(); langMenuEl.classList.toggle("hidden"); };
+    langMenuEl.querySelectorAll("[data-lang]").forEach(btn => {
+      btn.onclick = () => {
+        state.lang = btn.dataset.lang;
+        try {
+          const cur = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+          cur.lang = state.lang;
+          localStorage.setItem(STORE_KEY, JSON.stringify(cur));
+        } catch (_) {}
+        langMenuEl.classList.add("hidden");
+        renderUI();
+      };
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".lang-wrap")) langMenuEl.classList.add("hidden");
+    });
+  }
   document.getElementById("listenBtn").onclick = () => speak(curText(curSyl()));
   document.getElementById("animPhaseBtn").onclick = () => {
     if (state.animTimer) clearTimeout(state.animTimer);
