@@ -3957,37 +3957,13 @@
       btn.onclick = () => { state.mediaViewMode = btn.dataset.mview; renderMediaList(root); };
     });
     root.querySelectorAll("[data-car-prev]").forEach(btn => {
-      btn.onclick = () => { const tr = document.getElementById(btn.dataset.carPrev); if (tr) tr.scrollBy({ left: -276, behavior: "smooth" }); };
+      btn.onclick = () => { const tr = document.getElementById(btn.dataset.carPrev); if (tr) tr.scrollBy({ left: -260, behavior: "smooth" }); };
     });
     root.querySelectorAll("[data-car-next]").forEach(btn => {
-      btn.onclick = () => { const tr = document.getElementById(btn.dataset.carNext); if (tr) tr.scrollBy({ left: 276, behavior: "smooth" }); };
-    });
-    root.querySelectorAll(".media-carousel-track").forEach(track => {
-      const cards = Array.from(track.children);
-      if (!cards.length) return;
-      const syncCenter = () => {
-        const mid = track.scrollLeft + track.clientWidth / 2;
-        let best = cards[0], bestDist = Infinity;
-        for (const c of cards) {
-          const cMid = c.offsetLeft + c.offsetWidth / 2;
-          const d = Math.abs(cMid - mid);
-          if (d < bestDist) { bestDist = d; best = c; }
-        }
-        cards.forEach(c => c.classList.toggle("is-center", c === best));
-      };
-      let rafId = 0;
-      track.addEventListener("scroll", () => {
-        if (rafId) return;
-        rafId = requestAnimationFrame(() => { rafId = 0; syncCenter(); });
-      }, { passive: true });
-      requestAnimationFrame(syncCenter);
+      btn.onclick = () => { const tr = document.getElementById(btn.dataset.carNext); if (tr) tr.scrollBy({ left: 260, behavior: "smooth" }); };
     });
     root.querySelectorAll("[data-open-media]").forEach(el => {
       el.onclick = () => {
-        if (vm === "carousel" && !el.classList.contains("is-center")) {
-          el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-          return;
-        }
         state.mediaPage = 0;
         state.mediaQuizAns = {};
         state.mediaTextPeek = false;
@@ -3996,14 +3972,7 @@
       };
     });
     root.querySelectorAll("[data-open-cul]").forEach(el => {
-      el.onclick = () => {
-        if (vm === "carousel" && !el.classList.contains("is-center")) {
-          el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-          return;
-        }
-        state.subView = { type: "cultureItem", id: el.dataset.openCul };
-        render();
-      };
+      el.onclick = () => { state.subView = { type: "cultureItem", id: el.dataset.openCul }; render(); };
     });
   }
 
