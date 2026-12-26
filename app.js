@@ -4525,35 +4525,92 @@
     if (state.subView && state.subView.type === "cultureItem") {
       const c = window.GAGA_CULTURE.find(x => x.id === state.subView.id);
       if (!c) return;
+      const koParas = String((c.body && c.body.ko) || "").split(/\n\n+/).filter(Boolean);
+      const trParas = String(L(c.body) || "").split(/\n\n+/).filter(Boolean);
+      const koLines = [];
+      const paraLineGroups = koParas.map(para => {
+        const sents = para.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [para];
+        return sents.map(s => s.trim()).filter(Boolean).map(ko => {
+          const idx = koLines.length;
+          koLines.push({ ko });
+          return { idx, ko };
+        });
+      });
+      const culPlayItem = { id: `cul_${c.id}`, lines: koLines };
+
       root.innerHTML = `
-        <div class="card">
-          <div class="stage-card-head">
-            <span class="pill green">${esc(L(c.tag))}</span>
-            <span class="pill">${esc(c.level)}</span>
+        <div class="section-title" style="margin-top:0;">
+          <h2>${esc(c.titleKo || L(c.title))}</h2>
+          <span class="pill green">${esc(L(c.tag))} · ${esc(c.level)}</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">${t().clickHint}</p>
+
+        <div class="player-bar player-bar-book">
+          <div class="player-controls">
+            <button class="play-main-btn" id="culSyncPlayBtn">${state.playingMediaId === culPlayItem.id ? t().stop : t().playAll}</button>
           </div>
-          <h2 style="font-family:var(--font-ko);margin:8px 0 10px;">${esc(L(c.title))}</h2>
-          ${String(L(c.body) || "").split(/\n\n+/).map(para => `<p class="cul-body-p">${esc(para)}</p>`).join("")}
+          ${state.lang !== "ko" ? `<button class="mini-btn ${state.showTrans ? "active" : ""}" id="culToggleTrBtn">${t().toggleTr}</button>` : ""}
         </div>
 
-        <div class="section-title"><h2>${t().keywords}</h2></div>
-        <div class="grid-3">
-          ${c.keywords.map(k => `
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-family:var(--font-ko);font-size:16px;">${esc(k.word)}</strong>
-                <button class="mini-btn" data-cul-speak="${esc(k.word)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
-              </div>
-              <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">${esc(L(k.meaning))}</div>
+        <article class="book-single-sheet">
+          <div class="book-running-head">
+            <span>${esc(L(c.title))}</span>
+            <span>${esc(c.level)}</span>
+          </div>
+          <div class="book-flow-ko" id="syncLines">
+            ${paraLineGroups.map(grp => `
+              <p class="cul-body-p">
+                ${grp.map(({ idx, ko }) => {
+                  const tokens = ko.split(/(\s+)/).map(part => !part.trim() ? part : `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`).join("");
+                  return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
+                }).join("")}
+              </p>
+            `).join("")}
+          </div>
+          ${state.lang !== "ko" && state.showTrans ? `
+            <div class="book-tr-drawer">
+              <div class="book-footnotes-title">${t().toggleTr}</div>
+              <div class="book-flow-tr">${trParas.map(p => `<p style="margin:0 0 8px;">${esc(p)}</p>`).join("")}</div>
             </div>
-          `).join("")}
-        </div>
+          ` : ""}
+          <div class="book-footnotes">
+            <div class="book-footnotes-title">${t().keywords}</div>
+            <div class="book-fn-chips">
+              ${(c.keywords || []).map(k => `<button type="button" class="book-fn-chip clickable" data-cul-speak="${esc(k.word)}" style="cursor:pointer;border:1px solid var(--border);background:var(--surface);"><strong>${esc(k.word)}</strong> ${esc(L(k.meaning))} ▶</button>`).join("")}
+            </div>
+          </div>
+        </article>
 
-        <div class="quiz-box">
-          <div style="font-weight:800;margin-bottom:6px;"> OX Quiz</div>
-          <div style="font-size:14px;font-weight:700;">${esc(L(c.quiz.q))}</div>
+        <div class="quiz-box" style="margin-top:14px;">
+          <div style="font-weight:800;margin-bottom:6px;">${t().quizTitle} (OX)</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:8px;">${esc(L(c.quiz.q))}</div>
           ${c.quiz.options.map((o, i) => `<button class="quiz-opt" data-cq="${i}">${esc(o)}</button>`).join("")}
         </div>
       `;
+
+      const syncBtn = document.getElementById("culSyncPlayBtn");
+      if (syncBtn) syncBtn.onclick = () => {
+        if (state.playingMediaId === culPlayItem.id) { stopAudio(); updateSyncHighlights(); }
+        else playSyncFrom(culPlayItem, 0);
+      };
+      const trBtn = document.getElementById("culToggleTrBtn");
+      if (trBtn) trBtn.onclick = () => {
+        state.showTrans = !state.showTrans;
+        renderCulture(root);
+      };
+      root.querySelectorAll("[data-jump-line]").forEach(btn => {
+        btn.onclick = (e) => {
+          if (e.target.closest(".tok") && btn.classList.contains("p-sent")) return;
+          e.stopPropagation();
+          playSyncFrom(culPlayItem, Number(btn.dataset.jumpLine));
+        };
+      });
+      root.querySelectorAll(".tok").forEach(tokEl => {
+        tokEl.onclick = (e) => {
+          e.stopPropagation();
+          showWordPopover(tokEl, tokEl.dataset.tok, { id: c.id, glossary: {} }, e.clientX, e.clientY);
+        };
+      });
       root.querySelectorAll("[data-cul-speak]").forEach(b => { b.onclick = () => speakText(b.dataset.culSpeak); });
       root.querySelectorAll("[data-cq]").forEach(b => {
         b.onclick = () => {
@@ -4567,7 +4624,7 @@
           else showToast(t().correctMsg);
           setTimeout(() => {
             showCompleteModal({
-              unitTitle: L(c.title),
+              unitTitle: c.titleKo || L(c.title),
               scoreText: ok ? "1 / 1" : "0 / 1",
               onList: () => { stopAudio(); state.subView = null; render(); },
               onReview: () => { renderCulture(root); }
