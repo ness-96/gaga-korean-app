@@ -4062,9 +4062,15 @@
   const CULTURE_ART = {
     cul_01: "images/culture/cul_01.jpg",
     cul_02: "images/culture/cul_02.jpg",
+    cul_03: "images/culture/cul_03.jpg",
     cul_04: "images/culture/cul_04.jpg",
     cul_05: "images/culture/cul_05.jpg",
-    cul_06: "images/culture/cul_06.jpg"
+    cul_06: "images/culture/cul_06.jpg",
+    cul_07: "images/culture/cul_07.jpg",
+    cul_08: "images/culture/cul_08.jpg",
+    cul_09: "images/culture/cul_09.jpg",
+    cul_10: "images/culture/cul_10.jpg",
+    cul_11: "images/culture/cul_11.jpg"
   };
 
   function getBookPageArt(bookId, pageIdx) {
