@@ -1,4 +1,4 @@
-// Gaga Korean v1.0 — Advanced 2 Reading Expansion (6-line editorial/academic passages + 3 questions/lesson)
+// Gaga Korean v1.0 — Advanced 2 Reading Expansion (12-line editorial/academic passages + 3 questions/lesson)
 (function () {
   const EXT = {
     a2_l1: {
@@ -17,10 +17,22 @@
           en: "Complex cross-border challenges—including the climate crisis, infectious diseases, and cyber security threats—can no longer be handled by any single nation alone."
         },
         {
+          ko: "초연결 시대에 한 지역에서 발생한 안보 불안이나 식량 공급 차질은 순식간에 전 세계 시장과 시민의 일상으로 파급되기 때문입니다.",
+          ru: "В эпоху глобальной взаимосвязанности нестабильность или перебои с продовольствием в одном регионе мгновенно отражаются на мировых рынках и повседневной жизни граждан.",
+          uk: "В епоху глобальної взаємопов'язаності нестабільність чи перебої з продовольством в одному регіоні миттєво позначаються на світових ринках і повсякденному житті громадян.",
+          en: "In a hyper-connected era, security instability or food supply disruptions in one region ripple almost instantly across global markets and citizens' daily lives."
+        },
+        {
           ko: "지정학적 긴장과 강대국 간의 패권 경쟁이 심화되는 상황일수록, 각국의 주권과 영토를 존중하는 다자간 외교의 가치가 더욱 부각됩니다.",
           ru: "Чем сильнее обостряются геополитическая напряжённость и борьба держав за гегемонию, тем ярче проявляется ценность многосторонней дипломатии, уважающей суверенитет и территорию каждой страны.",
           uk: "Чим сильніше загострюються геополітична напруженість і боротьба держав за гегемонію, тим виразніше постає цінність багатосторонньої дипломатії, що поважає суверенітет і територію кожної країни.",
           en: "The more geopolitical tensions and great-power rivalry intensify, the more clearly the value of multilateral diplomacy respecting every nation's sovereignty and territory stands out."
+        },
+        {
+          ko: "힘의 논리가 앞서는 일방주의가 확산되면 중소국의 발언권이 위축되고, 규범에 기반한 국제 질서 자체가 뿌리째 흔들릴 수 있습니다.",
+          ru: "Когда усиливается односторонний подход, опирающийся на право силы, голос малых и средних государств слабеет, а сам международный порядок на основе правил оказывается под угрозой.",
+          uk: "Коли посилюється односторонній підхід, що спирається на право сили, голос малих і середніх держав слабшає, а сам міжнародний порядок на основі правил опиняється під загрозою.",
+          en: "When unilateralism driven by sheer power spreads, the voice of smaller and mid-sized nations diminishes and the rules-based international order itself can be shaken to its core."
         },
         {
           ko: "국제 사회는 정상회담과 외교 특사 파견, 국제기구의 중재를 통해 지역 분쟁을 평화적으로 관리하고 공동의 결의안을 도출하려 노력하고 있습니다.",
@@ -29,16 +41,40 @@
           en: "Through summits, special envoys, and mediation by international organizations, the global community strives to manage regional disputes peacefully and adopt joint resolutions."
         },
         {
+          ko: "아울러 공식 외교 채널을 보완하는 의회 교류와 지방정부 협력, 학계 및 시민사회의 공공 외교는 국가 간 오해를 줄이는 완충 장치로 기능합니다.",
+          ru: "Кроме того, парламентские обмены, сотрудничество регионов и общественная дипломатия учёных и гражданского общества дополняют официальные каналы и служат буфером, снижающим недопонимание между странами.",
+          uk: "Крім того, парламентські обміни, співпраця регіонів і публічна дипломатія науковців та громадянського суспільства доповнюють офіційні канали й слугують буфером, що зменшує непорозуміння між країнами.",
+          en: "In addition, parliamentary exchanges, local-government partnerships, and public diplomacy by scholars and civil society complement official channels as a buffer that reduces misunderstandings."
+        },
+        {
           ko: "그러나 국제 조약이나 기후 협약이 선언적 문구에 머무르지 않으려면, 각국 의회의 신속한 비준과 투명한 이행 점검이 반드시 뒤따라야 합니다.",
           ru: "Однако чтобы международные договоры и климатические пакты не остались пустыми декларациями, за ними должны следовать быстрая ратификация в парламентах и прозрачный контроль исполнения.",
           uk: "Проте щоб міжнародні договори й кліматичні пакти не залишилися порожніми деклараціями, за ними мають слідувати швидка ратифікація в парламентах і прозорий контроль виконання.",
           en: "Yet for international treaties and climate pacts to move beyond symbolic rhetoric, prompt parliamentary ratification and transparent compliance monitoring must follow."
         },
         {
+          ko: "약속을 이행하지 않더라도 실질적인 책임이 따르지 않는 구조에서는 국가 간 불신이 쌓이고, 다자 협력체 전체의 실효성이 약화되기 쉽습니다.",
+          ru: "В системе, где невыполнение обязательств не влечёт реальной ответственности, быстро копится взаимное недоверие, а эффективность многосторонних институтов падает.",
+          uk: "У системі, де невиконання зобов'язань не тягне за собою реальної відповідальності, швидко накопичується взаємна недовіра, а ефективність багатосторонніх інститутів падає.",
+          en: "In a framework where failing to honor commitments carries no tangible accountability, mutual distrust accumulates and the effectiveness of multilateral bodies erodes."
+        },
+        {
           ko: "또한 이해관계의 충돌이 있더라도 이념과 체제를 막론하고 난민 보호와 인도주의적 지원만큼은 최우선 원칙으로 지켜져야 합니다.",
           ru: "Кроме того, даже при столкновении интересов защита беженцев и гуманитарная помощь должны оставаться безусловным приоритетом независимо от идеологии и политического строя.",
           uk: "Крім того, навіть за зіткнення інтересів захист біженців і гуманітарна допомога мають залишатися безумовним пріоритетом незалежно від ідеології та політичного устрою.",
           en: "Moreover, even amid clashing interests, refugee protection and humanitarian aid must be upheld as top priorities regardless of ideology or political system."
+        },
+        {
+          ko: "개발도상국을 향한 공적개발원조와 기술 이전 역시 단순한 시혜가 아니라, 전 지구적 격차를 완화해 장기적 안정을 다지는 전략적 투자로 바라보아야 합니다.",
+          ru: "Официальную помощь развитию и передачу технологий развивающимся странам также следует рассматривать не как благотворительность, а как стратегическую инвестицию в сокращение разрыва и долгосрочную стабильность.",
+          uk: "Офіційну допомогу розвитку та передачу технологій країнам, що розвиваються, також слід розглядати не як благодійність, а як стратегічну інвестицію у скорочення розриву й довгострокову стабільність.",
+          en: "Official development assistance and technology transfer to developing nations should likewise be viewed not as charity, but as strategic investments that narrow global gaps and build lasting stability."
+        },
+        {
+          ko: "나아가 인공지능 규범과 우주·해양 자원 관리처럼 새롭게 대두되는 의제에서도 배타적 독점이 아닌 개방적 협의 틀을 조기에 마련할 필요가 있습니다.",
+          ru: "Более того, по новым вопросам — таким как нормы в сфере ИИ и управление ресурсами космоса и океанов — важно заранее выстроить открытые рамки диалога вместо монополизации.",
+          uk: "Ба більше, щодо нових питань — таких як норми у сфері ШІ та управління ресурсами космосу й океанів — важливо заздалегідь вибудувати відкриті рамки діалогу замість монополізації.",
+          en: "Furthermore, on emerging agendas such as AI governance and space or ocean resource management, open consultative frameworks must be built early rather than allowing exclusive monopolies."
         },
         {
           ko: "결국 신뢰에 입각한 연대 외교만이 불확실한 국제 질서 속에서 지속 가능한 평화와 공동 번영을 이끌어 내는 가장 현실적인 해법입니다.",
@@ -109,10 +145,22 @@
           en: "The global economy is undergoing an unprecedented transition as supply chain realignment, rising protectionism, and shifting tariff policies among major economies converge."
         },
         {
+          ko: "과거 수십 년간 세계화를 지탱해 온 효율성 중심의 국제 분업 체계는 이제 경제 안보와 회복력을 우선시하는 방향으로 빠르게 재설계되고 있습니다.",
+          ru: "Международное разделение труда, десятилетиями опиравшееся на эффективность глобализации, теперь стремительно перестраивается с приоритетом на экономическую безопасность и устойчивость.",
+          uk: "Міжнародний поділ праці, що десятиліттями спирався на ефективність глобалізації, тепер стрімко перебудовується з пріоритетом на економічну безпеку та стійкість.",
+          en: "The efficiency-driven international division of labor that sustained globalization for decades is now being rapidly redesigned around economic security and resilience."
+        },
+        {
           ko: "고금리 기조와 환율 변동성 확대, 원자재 가격 급등은 수출입 기업의 채산성을 압박하며 경기 침체 우려를 키우는 요인으로 작용합니다.",
           ru: "Высокие процентные ставки, рост волатильности валютных курсов и скачок цен на сырьё давят на рентабельность экспортно-импортных компаний и усиливают опасения рецессии.",
           uk: "Високі відсоткові ставки, зростання волатильності валютних курсів і стрибок цін на сировину тиснуть на рентабельність експортно-імпортних компаній та посилюють побоювання рецесії.",
           en: "High interest rates, heightened exchange rate volatility, and surging raw material prices squeeze trade margins and fuel concerns over an economic recession."
+        },
+        {
+          ko: "특히 자본 여력이 부족한 중소기업은 물류비 상승과 금융 조달 비용 부담이 겹치면서 해외 시장 진출에 더욱 큰 장벽을 마주하고 있습니다.",
+          ru: "Особенно остро это ощущает малый и средний бизнес с ограниченным капиталом: рост логистических расходов и стоимости кредитов создаёт серьёзные барьеры для выхода на зарубежные рынки.",
+          uk: "Особливо гостро це відчуває малий і середній бізнес з обмеженим капіталом: зростання логістичних витрат і вартості кредитів створює серйозні бар'єри для виходу на закордонні ринки.",
+          en: "Small and mid-sized firms with limited capital buffers face even steeper barriers to overseas expansion as rising logistics expenses compound higher financing costs."
         },
         {
           ko: "그럼에도 불구하고 첨단 반도체와 친환경 산업의 수출 호조에 힘입어 무역 수지를 흑자로 전환한 국가들은 위기 속에서도 돌파구를 찾고 있습니다.",
@@ -121,16 +169,40 @@
           en: "Nevertheless, nations that turned their trade balances to surplus buoyed by strong exports in advanced semiconductors and green industries are finding breakthroughs even amid turmoil."
         },
         {
+          ko: "더 나아가 디지털 서비스와 콘텐츠, 바이오 헬스케어 같은 무형 자산 기반 산업이 새로운 외화 획득원으로 자리매김하며 수출 구조의 외연을 넓히고 있습니다.",
+          ru: "Кроме того, отрасли на основе нематериальных активов — цифровые сервисы, контент и биомедицина — становятся новыми источниками валютной выручки, расширяя структуру экспорта.",
+          uk: "Крім того, галузі на основі нематеріальних активів — цифрові сервіси, контент і біомедицина — стають новими джерелами валютної виручки, розширюючи структуру експорту.",
+          en: "Moreover, intangible-asset industries such as digital services, cultural content, and bio-healthcare are emerging as new engines of foreign-exchange earnings, broadening the export base."
+        },
+        {
           ko: "외부 충격에 흔들리지 않으려면 특정 교역국에 과도하게 의존하는 구조에서 벗어나 수출 품목과 시장을 다변화하는 전략이 필수적입니다.",
           ru: "Чтобы не поддаваться внешним шокам, необходимо отказаться от чрезмерной зависимости от одного торгового партнёра и диверсифицировать экспортные товары и рынки.",
           uk: "Щоб не піддаватися зовнішнім шокам, необхідно відмовитися від надмірної залежності від одного торговельного партнера та диверсифікувати експортні товари й ринки.",
           en: "To withstand external shocks, economies must move away from overdependence on a single trading partner and diversify both export items and target markets."
         },
         {
+          ko: "동시에 핵심 광물과 부품의 조달 경로를 복수화하고 전략 비축 체계를 고도화해야 예기치 못한 공급망 경색에도 산업 가동을 유지할 수 있습니다.",
+          ru: "Одновременно следует диверсифицировать маршруты закупки критически важного сырья и компонентов и укрепить систему стратегических резервов, чтобы производство не остановилось при сбоях поставок.",
+          uk: "Водночас слід диверсифікувати маршрути закупівлі критично важливої сировини та компонентів і зміцнити систему стратегічних резервів, щоб виробництво не зупинилося за збоїв постачання.",
+          en: "At the same time, diversifying sourcing channels for critical minerals and components and upgrading strategic reserves are vital to keep industries running during unexpected supply bottlenecks."
+        },
+        {
           ko: "아울러 꾸준한 연구 개발 투자로 고부가가치 산업의 경쟁력을 높이고, 불합리한 규제를 합리화하여 민간의 자본과 혁신을 이끌어 내야 합니다.",
           ru: "Вместе с тем следует повышать конкурентоспособность отраслей с высокой добавленной стоимостью за счёт инвестиций в R&D и оптимизировать избыточное регулирование ради притока частного капитала и инноваций.",
           uk: "Водночас слід підвищувати конкурентоспроможність галузей із високою доданою вартістю завдяки інвестиціям у R&D та оптимізувати надмірне регулювання заради припливу приватного капіталу й інновацій.",
           en: "At the same time, sustained R&D investment must elevate competitiveness in high-value-added sectors, while rationalizing outdated regulations unlocks private capital and innovation."
+        },
+        {
+          ko: "또한 해외 탄소 국경세와 환경·사회·지배구조 기준이 새로운 무역 장벽으로 부상하는 만큼, 기업 차원의 선제적 대응 역량 확보도 더 이상 미룰 수 없습니다.",
+          ru: "Кроме того, поскольку зарубежные углеродные сборы и стандарты ESG превращаются в новые торговые барьеры, компаниям нельзя откладывать формирование упреждающих возможностей адаптации.",
+          uk: "Крім того, оскільки закордонні вуглецеві збори та стандарти ESG перетворюються на нові торговельні бар'єри, компаніям не можна відкладати формування випереджальних можливостей адаптації.",
+          en: "Furthermore, as foreign carbon border adjustments and ESG standards emerge as new trade barriers, building proactive corporate compliance capabilities can no longer be postponed."
+        },
+        {
+          ko: "대외 무역의 성과가 내수 소비와 양질의 일자리 창출로 선순환할 때 비로소 국가 경제의 기초 체력이 단단해집니다.",
+          ru: "Лишь тогда, когда успехи внешней торговли запускают благотворный цикл внутреннего спроса и создания качественных рабочих мест, укрепляется фундамент национальной экономики.",
+          uk: "Лише тоді, коли успіхи зовнішньої торгівлі запускають доброчинний цикл внутрішнього попиту й створення якісних робочих місць, зміцнюється фундамент національної економіки.",
+          en: "Only when external trade gains feed into a virtuous cycle of domestic demand and quality job creation do the fundamentals of a national economy grow truly solid."
         },
         {
           ko: "궁극적으로 통상 마찰을 줄이는 유연한 경제 외교와 성장의 성과를 고루 나누는 정책이 병행될 때 양극화를 완화하고 지속 성장을 이룰 수 있습니다.",
@@ -201,10 +273,22 @@
           en: "Philosophy is not a catalog of abstract, obscure theories, but a process of deep contemplation that questions taken-for-granted notions to probe the essence of issues."
         },
         {
+          ko: "정답을 서둘러 요구하는 효율 중심 사회일수록, '왜 그러한가'를 되묻는 철학적 물음은 사유의 폭을 넓히는 소중한 나침반이 됩니다.",
+          ru: "Чем сильнее общество, ориентированное на эффективность, требует быстрых ответов, тем ценнее становится философский вопрос «почему?», расширяющий горизонты мышления.",
+          uk: "Чим сильніше суспільство, орієнтоване на ефективність, вимагає швидких відповідей, тим ціннішим стає філософське запитання «чому?», що розширює горизонти мислення.",
+          en: "In an efficiency-driven society that demands quick answers, the philosophical question of 'why' serves as a vital compass that widens the scope of thought."
+        },
+        {
           ko: "바쁜 일상 속에서 잠시 멈추어 자신의 자아를 성찰할 때, 우리는 외부의 기준이 아닌 스스로의 자유의지로 삶의 방향을 설정할 수 있습니다.",
           ru: "Останавливаясь в суете будней для саморефлексии, мы обретаем способность определять направление жизни собственной свободной волей, а не по чужим меркам.",
           uk: "Зупиняючись у метушні буднів для саморефлексії, ми здобуваємо здатність визначати напрямок життя власною вільною волею, а не за чужими мірками.",
           en: "When we pause amid busy routines to reflect on our inner self, we can chart our life's direction through free will rather than external standards."
+        },
+        {
+          ko: "타인의 시선과 유행에 무비판적으로 휩쓸려 살다 보면 겉으로는 분주할지라도 정작 자신이 무엇을 욕망하는지조차 잃어버리기 쉽습니다.",
+          ru: "Если бездумно плыть по течению чужих взглядов и моды, можно быть внешне занятым, но утратить понимание того, чего ты действительно хочешь.",
+          uk: "Якщо бездумно плисти за течією чужих поглядів і моди, можна бути зовні зайнятим, але втратити розуміння того, чого ти насправді прагнеш.",
+          en: "When one drifts uncritically with others' expectations and passing trends, one may appear busy on the surface yet easily lose sight of one's own true desires."
         },
         {
           ko: "같은 시련과 딜레마를 마주하더라도 그것을 좌절로 끝낼지 성숙의 계기로 삼을지는 결국 우리가 어떤 태도로 해석하기 나름입니다.",
@@ -213,16 +297,40 @@
           en: "Even when facing the same trials and dilemmas, whether they end in defeat or become catalysts for maturity depends on how we choose to interpret them."
         },
         {
+          ko: "고통이나 상실의 경험조차 외면하지 않고 정면으로 응시할 때, 인간은 삶의 유한성을 깨닫고 현재의 순간에 더 깊은 의미를 부여하게 됩니다.",
+          ru: "Не отворачиваясь даже от боли и утрат, а глядя им в лицо, человек осознаёт конечность жизни и наполняет настоящий момент более глубоким смыслом.",
+          uk: "Не відвертаючись навіть від болю й втрат, а дивлячись їм в обличчя, людина усвідомлює скінченність життя та наповнює теперішню мить глибшим сенсом.",
+          en: "When we confront even pain and loss head-on rather than looking away, we come to grasp life's finitude and imbue the present moment with deeper meaning."
+        },
+        {
           ko: "냉정한 이성과 축적된 통찰은 감정에 치우친 판단을 경계하게 하며, 사실 확인과 신중한 가치 판단을 구분하도록 이끌어 줍니다.",
           ru: "Холодный разум и накопленная проницательность предостерегают от эмоциональных суждений и учат отличать проверку фактов от взвешенной ценностной оценки.",
           uk: "Холодний розум і накопичена проникливість застерігають від емоційних суджень і вчать відрізняти перевірку фактів від виваженої ціннісної оцінки.",
           en: "Calm reason and accumulated insight guard against emotionally skewed decisions and guide us to distinguish fact-checking from careful value judgments."
         },
         {
+          ko: "더욱이 정보 과잉과 확증적 여론이 넘쳐나는 시대에는 자극적인 구호에 흔들리지 않고 논거의 타당성을 따져 묻는 비판적 문해력이 필수적입니다.",
+          ru: "Тем более в эпоху переизбытка информации и поляризованных мнений необходима критическая грамотность, позволяющая проверять обоснованность доводов и не поддаваться громким лозунгам.",
+          uk: "Тим паче в епоху надлишку інформації та поляризованих думок необхідна критична грамотність, що дозволяє перевіряти обґрунтованість аргументів і не піддаватися гучним гаслам.",
+          en: "Moreover, in an age of information overload and echo chambers, critical literacy that tests the soundness of arguments rather than yielding to provocative slogans is indispensable."
+        },
+        {
           ko: "더 나아가 다양한 문화와 이념이 교차하는 다원 사회에서는 내 관점만이 절대적이라는 오만을 내려놓고 타인의 다름을 포용하는 윤리가 요구됩니다.",
           ru: "Более того, в плюралистическом обществе, где пересекаются разные культуры и идеи, требуется этика инклюзивности, отбрасывающая высокомерие собственной абсолютной правоты.",
           uk: "Ба більше, у плюралістичному суспільстві, де перетинаються різні культури й ідеї, потрібна етика інклюзивності, що відкидає зарозумілість власної абсолютної правоти.",
           en: "Furthermore, in a pluralistic society where diverse cultures and ideologies intersect, we need an ethic that sets aside arrogance about one's own view and embraces difference."
+        },
+        {
+          ko: "진정한 대화는 상대를 굴복시켜 내 생각을 주입하는 승부가 아니라, 서로의 지평을 마주 대하며 더 나은 합의점을 찾아가는 공동의 탐구입니다.",
+          ru: "Подлинный диалог — это не состязание ради победы и навязывания своей точки зрения, а совместный поиск лучшего согласия на пересечении разных горизонтов.",
+          uk: "Справжній діалог — це не змагання заради перемоги й нав'язування своєї точки зору, а спільний пошук кращої згоди на перетині різних горизонтів.",
+          en: "Genuine dialogue is not a contest to defeat the other side and impose one's view, but a shared inquiry that brings differing horizons together in search of wiser common ground."
+        },
+        {
+          ko: "이처럼 끊임없는 자기 성찰과 타자에 대한 환대가 균형을 이룰 때, 개인의 자유는 방종이 아닌 책임 있는 자율성으로 승화됩니다.",
+          ru: "Когда постоянное самопознание и открытость к другому находятся в равновесии, личная свобода возвышается не до вседозволенности, а до ответственной автономии.",
+          uk: "Коли постійне самопізнання та відкритість до іншого перебувають у рівновазі, особиста свобода підноситься не до вседозволеності, а до відповідальної автономії.",
+          en: "When continual self-reflection and hospitality toward others remain in balance, individual freedom is elevated from mere license into responsible autonomy."
         },
         {
           ko: "보편적 인간 존엄을 지키면서도 서로의 차이를 존중할 때, 비로소 깊이 있는 개인의 실존과 건강한 공동체의 공존이 함께 완성됩니다.",
@@ -293,10 +401,22 @@
           en: "To process vast amounts of information quickly, the human brain takes mental shortcuts, yet in doing so it easily falls prey to unconscious cognitive biases."
         },
         {
+          ko: "이른바 휴리스틱이라 불리는 직관적 추론은 일상적인 의사 결정의 에너지를 아껴 주는 장점이 있지만, 복잡한 사안에서는 치명적인 판단 착오를 낳기도 합니다.",
+          ru: "Интуитивные эвристики экономят умственные силы в повседневных решениях, однако в сложных ситуациях нередко приводят к серьёзным ошибкам суждения.",
+          uk: "Інтуїтивні евристики заощаджують розумові сили в повсякденних рішеннях, однак у складних ситуаціях нерідко призводять до серйозних помилок судження.",
+          en: "Intuitive heuristics save mental energy in routine decisions, yet in complex situations they frequently produce serious errors in judgment."
+        },
+        {
           ko: "대표적인 예인 확증 편향은 자신의 기존 믿음에 부합하는 근거만 선택적으로 수용하고, 반대의 사실은 외면하게 만드는 심리적 경향입니다.",
           ru: "Характерный пример — предвзятость подтверждения: психологическая склонность избирательно принимать лишь доводы в пользу прежних убеждений и игнорировать обратные факты.",
           uk: "Характерний приклад — упередження підтвердження: психологічна схильність вибірково приймати лише докази на користь попередніх переконань та ігнорувати протилежні факти.",
           en: "A classic example is confirmation bias, a psychological tendency to selectively accept evidence matching existing beliefs while disregarding contradictory facts."
+        },
+        {
+          ko: "여기에 소셜 미디어의 맞춤형 추천 알고리즘까지 더해지면, 개인은 자신의 신념만 메아리처럼 되돌아오는 폐쇄적 정보 공간에 갇히기 쉽습니다.",
+          ru: "Когда к этому добавляются алгоритмы персональных рекомендаций в соцсетях, человек легко оказывается в замкнутом информационном пространстве, где эхом звучат лишь его собственные взгляды.",
+          uk: "Коли до цього додаються алгоритми персональних рекомендацій у соцмережах, людина легко опиняється в замкненому інформаційному просторі, де луною звучать лише її власні погляди.",
+          en: "When personalized social-media recommendation algorithms compound this tendency, individuals easily become trapped in closed information spaces echoing only their own views."
         },
         {
           ko: "여기에 집단의 분위기에 휩쓸려 다수의 의견에 무비판적으로 동조하거나, 특정 대상을 고정관념으로 재단하는 오류도 일상에서 자주 나타납니다.",
@@ -305,16 +425,40 @@
           en: "Added to this in daily life are uncritically conforming to majority opinion under group pressure and judging others through rigid stereotypes."
         },
         {
+          ko: "실제로 조직 내 이견이 자유롭게 제기되지 못하면 집단 사고가 굳어져, 명백한 위험 신호조차 사전에 포착하지 못하는 우를 범하게 됩니다.",
+          ru: "На практике, если в коллективе невозможно свободно высказывать иное мнение, закрепляется групповое мышление, из-за которого не замечают даже очевидные сигналы риска.",
+          uk: "На практиці, якщо в колективі неможливо вільно висловлювати іншу думку, закріплюється групове мислення, через яке не помічають навіть очевидні сигнали ризику.",
+          en: "In practice, when dissenting views cannot be voiced freely within an organization, groupthink hardens and causes teams to miss even unmistakable warning signs."
+        },
+        {
           ko: "또한 자신의 실수나 비판을 마주했을 때 과도한 방어기제가 작동하면, 현실을 객관적으로 돌아보지 못하고 성장의 기회를 놓치게 됩니다.",
           ru: "Кроме того, если при столкновении с ошибками или критикой срабатывает чрезмерный защитный механизм, человек теряет способность трезво оценить реальность и упускает шанс на рост.",
           uk: "Крім того, якщо під час зіткнення з помилками чи критикою спрацьовує надмірний захисний механізм, людина втрачає здатність тверезо оцінити реальність і втрачає шанс на зростання.",
           en: "Moreover, when excessive defense mechanisms kick in upon facing mistakes or criticism, people fail to view reality objectively and miss opportunities to grow."
         },
         {
+          ko: "책임을 회피하거나 합리화에 매달리는 습관이 반복되면 당장의 불편함은 피할 수 있을지 몰라도, 장기적으로는 문제 해결 역량이 점차 퇴보합니다.",
+          ru: "Привычка уходить от ответственности и прибегать к самооправданиям может избавить от сиюминутного дискомфорта, но в долгосрочной перспективе ослабляет способность решать проблемы.",
+          uk: "Звичка уникати відповідальності та вдаватися до самовиправдань може позбавити миттєвого дискомфорту, але в довгостроковій перспективі послаблює здатність розв'язувати проблеми.",
+          en: "Repeatedly avoiding responsibility or clinging to rationalizations may spare immediate discomfort, yet over the long run it steadily erodes problem-solving capacity."
+        },
+        {
           ko: "따라서 내 판단이 틀릴 수 있다는 가능성을 열어 두고 타인의 시각에 귀 기울이는 공감 능력이야말로 성숙한 인지의 출발점입니다.",
           ru: "Поэтому готовность допустить собственную ошибку и эмпатия, позволяющая прислушаться к чужому взгляду, служат отправной точкой зрелого мышления.",
           uk: "Тому готовність припустити власну помилку та емпатія, що дозволяє прислухатися до чужого погляду, слугують відправною точкою зрілого мислення.",
           en: "Therefore, staying open to the possibility of being wrong and exercising the empathy to listen to others' perspectives form the starting point of mature cognition."
+        },
+        {
+          ko: "자신의 사고 과정을 한 걸음 떨어져 관찰하는 메타인지 훈련을 꾸준히 실천하면, 충동적 반응을 가라앉히고 보다 균형 잡힌 선택을 내릴 수 있습니다.",
+          ru: "Регулярная практика метапознания — умения наблюдать за ходом собственных мыслей со стороны — помогает сдерживать импульсивные реакции и принимать более взвешенные решения.",
+          uk: "Регулярна практика метапізнання — уміння спостерігати за ходом власних думок збоку — допомагає стримувати імпульсивні реакції та ухвалювати виваженіші рішення.",
+          en: "Consistently practicing metacognition—stepping back to observe one's own thought processes—helps calm impulsive reactions and leads to more balanced choices."
+        },
+        {
+          ko: "나아가 심리적 안전감이 보장된 관계 속에서 솔직한 피드백을 주고받는 경험은 좌절 후 다시 일어설 수 있는 정서적 지지대가 되어 줍니다.",
+          ru: "Более того, опыт честной обратной связи в отношениях, где царит психологическая безопасность, становится эмоциональной опорой, помогающей подняться после неудач.",
+          uk: "Ба більше, досвід чесного зворотного зв'язку у стосунках, де панує психологічна безпека, стає емоційною опорою, що допомагає піднятися після невдач.",
+          en: "Furthermore, exchanging candid feedback within psychologically safe relationships provides an emotional anchor that helps us rise again after setbacks."
         },
         {
           ko: "실패를 자존감의 붕괴가 아닌 배움의 자료로 전환할 때 내적 동기 부여가 살아나고, 역경을 딛고 일어서는 회복탄력성도 한층 단단해집니다.",
@@ -385,10 +529,22 @@
           en: "The rule of law is the foundation of a democratic society, holding that state power must be exercised strictly pursuant to the constitution and lawful statutes rather than arbitrary will."
         },
         {
+          ko: "입법·행정·사법 간의 권력 분립과 상호 견제는 어느 한 기관이 권한을 독점하지 못하도록 막아 주는 핵심적인 제도적 안전장치입니다.",
+          ru: "Разделение властей между законодательной, исполнительной и судебной ветвями и их взаимные сдержки служат ключевой институциональной гарантией против монополизации власти.",
+          uk: "Поділ влади між законодавчою, виконавчою та судовою гілками й їхні взаємні стримування слугують ключовою інституційною гарантією проти монополізації влади.",
+          en: "The separation of powers and mutual checks among the legislative, executive, and judicial branches serve as the core institutional safeguard against any single body monopolizing authority."
+        },
+        {
           ko: "아무리 정의로운 목적을 내세우더라도 정해진 절차를 무시한 채 권한을 남용한다면, 시민의 기본권과 자유는 순식간에 위협받게 됩니다.",
           ru: "Какой бы благородной целью ни прикрывалось злоупотребление полномочиями в обход установленных процедур, основные права и свободы граждан мгновенно оказываются под угрозой.",
           uk: "Якою б благородною метою не прикривалося зловживання повноваженнями в обхід установлених процедур, основні права й свободи громадян миттєво опиняються під загрозою.",
           en: "No matter how noble the stated goal, abusing authority while bypassing due process immediately puts citizens' fundamental rights and freedoms at risk."
+        },
+        {
+          ko: "역사적으로 적법 절차를 생략한 편의적 통치는 언제나 비판 세력의 입을 막고 공권력의 오남용을 정당화하는 통로로 변질되어 왔습니다.",
+          ru: "Исторически управление по принципу удобства в обход законных процедур неизменно превращалось в способ заставить замолчать критиков и оправдать произвол власти.",
+          uk: "Історично управління за принципом зручності в обхід законних процедур незмінно перетворювалося на спосіб змусити замовкнути критиків і виправдати свавілля влади.",
+          en: "Historically, governance by expedience that bypasses due process has invariably devolved into a channel for silencing critics and justifying state overreach."
         },
         {
           ko: "사법 제도가 국민의 신뢰를 얻기 위해서는 판결의 결과만큼이나 수사·심리 과정 전반의 투명성과 절차적 공정성이 철저히 보장되어야 합니다.",
@@ -397,16 +553,40 @@
           en: "For the justice system to earn public trust, transparency and procedural fairness throughout investigation and trial must be guaranteed just as rigorously as the verdict itself."
         },
         {
+          ko: "무죄 추정의 원칙과 충분한 변호인 조력권이 현장에서 충실히 지켜질 때 비로소 국가 형벌권 행사의 정당성이 확립됩니다.",
+          ru: "Лишь когда на практике неукоснительно соблюдаются презумпция невиновности и право на полноценную защиту адвоката, утверждается легитимность государственного правосудия.",
+          uk: "Лише коли на практиці неухильно дотримуються презумпція невинуватості та право на повноцінний захист адвоката, утверджується легітимність державного правосуддя.",
+          en: "Only when the presumption of innocence and the right to adequate legal counsel are faithfully upheld in practice is the legitimacy of state penal authority established."
+        },
+        {
           ko: "특히 사회적 약자나 소수자가 부당한 침해를 당했을 때, 경제적 여건에 구애받지 않고 신속한 법적 구제를 받을 수 있는 접근성이 핵심입니다.",
           ru: "Особенно важно, чтобы уязвимые группы и меньшинства при нарушении их прав имели доступ к быстрой правовой защите независимо от своего материального положения.",
           uk: "Особливо важливо, щоб вразливі групи та меншини в разі порушення їхніх прав мали доступ до швидкого правового захисту незалежно від свого матеріального становища.",
           en: "In particular, when vulnerable groups or minorities suffer unjust harm, access to prompt legal redress regardless of financial means is essential."
         },
         {
+          ko: "이를 위해 국선 변호 제도와 법률 구조 서비스의 내실을 다지고, 복잡한 행정·소송 절차를 누구나 이해하기 쉽게 정비하는 노력이 요구됩니다.",
+          ru: "Для этого необходимо укреплять систему государственных защитников и бесплатной юридической помощи, а также делать сложные административные и судебные процедуры понятными каждому.",
+          uk: "Для цього необхідно зміцнювати систему державних захисників і безоплатної правничої допомоги, а також робити складні адміністративні й судові процедури зрозумілими кожному.",
+          en: "To that end, strengthening public-defender systems and legal aid services while making complex administrative and court procedures intelligible to everyone is essential."
+        },
+        {
           ko: "오늘날에는 전통적인 신체와 표현의 자유를 넘어, 디지털 환경에서의 개인정보 보호와 알고리즘 차별 금지까지 인권의 영역이 넓어지고 있습니다.",
           ru: "Сегодня сфера прав человека расширяется далеко за пределы традиционной свободы личности и слова, охватывая защиту персональных данных и запрет алгоритмической дискриминации.",
           uk: "Сьогодні сфера прав людини розширюється далеко за межі традиційної свободи особистості й слова, охоплюючи захист персональних даних і заборону алгоритмічної дискримінації.",
           en: "Today, the scope of human rights is expanding beyond traditional bodily and expressive freedoms to include personal data protection and bans on algorithmic discrimination."
+        },
+        {
+          ko: "기술 발전의 속도를 제도가 뒤늦게 따라가는 공백기에는 새로운 형태의 권리 침해가 발생할 수 있으므로, 선제적인 입법 논의와 윤리 기준 마련이 시급합니다.",
+          ru: "В периоды, когда законодательство отстаёт от темпов развития технологий, могут возникать новые формы нарушения прав, поэтому срочно нужны упреждающее законотворчество и этические стандарты.",
+          uk: "У періоди, коли законодавство відстає від темпів розвитку технологій, можуть виникати нові форми порушення прав, тому терміново потрібні випереджальна законотворчість та етичні стандарти.",
+          en: "During gaps where regulation lags behind technological change, new forms of rights violations can emerge, making proactive legislation and ethical standards urgent."
+        },
+        {
+          ko: "무엇보다 제도의 문구만으로는 권리가 저절로 실현되지 않기에, 깨어 있는 시민의 감시와 언론의 자유로운 비판 기능이 건강한 법치주의를 지탱합니다.",
+          ru: "Прежде всего, сами по себе нормы закона не гарантируют права автоматически — здоровое верховенство права поддерживается бдительным гражданским контролем и свободной критикой прессы.",
+          uk: "Насамперед самі собою норми закону не гарантують права автоматично — здорове верховенство права підтримується пильним громадянським контролем і вільною критикою преси.",
+          en: "Above all, because written statutes alone do not automatically realize rights, vigilant civic oversight and a free press capable of open criticism sustain a healthy rule of law."
         },
         {
           ko: "법은 강자의 도구가 아니라 모든 시민의 존엄을 지키는 최후의 울타리일 때 비로소 살아 있는 정의로 기능할 수 있습니다.",
@@ -477,10 +657,22 @@
           en: "Manifesting in heatwaves, extreme downpours, and rising sea levels, the climate crisis is no longer a distant warning, but a present disaster shaking our ecosystems and economy."
         },
         {
+          ko: "이상 기후로 인한 농작물 흉작과 산불, 생물 다양성 감소는 식량 안보와 공중 보건까지 위협하며 사회적 비용을 기하급수적으로 키우고 있습니다.",
+          ru: "Неурожаи, лесные пожары и утрата биоразнообразия из-за аномального климата угрожают продовольственной безопасности и здравоохранению, многократно увеличивая социальные издержки.",
+          uk: "Неурожаї, лісові пожежі та втрата біорізноманіття через аномальний клімат загрожують продовольчій безпеці й охороні здоров'я, багаторазово збільшуючи соціальні витрати.",
+          en: "Crop failures, wildfires, and biodiversity loss driven by extreme weather now threaten food security and public health, multiplying social costs exponentially."
+        },
+        {
           ko: "화석 연료 중심의 성장 방식을 고수한 채 온실가스 배출을 과감히 줄이지 않고서는, 미래 세대가 누려야 할 지속가능성을 결코 보장할 수 없습니다.",
           ru: "Придерживаясь модели роста на ископаемом топливе и не сокращая решительно выбросы парниковых газов, невозможно гарантировать устойчивость для будущих поколений.",
           uk: "Дотримуючись моделі зростання на викопному паливі й не скорочуючи рішуче викиди парникових газів, неможливо гарантувати сталість для майбутніх поколінь.",
           en: "Without breaking from fossil-fuel-driven growth and sharply cutting greenhouse gas emissions, the sustainability future generations deserve can never be secured."
+        },
+        {
+          ko: "특히 산업화 과정에서 누적된 탄소 배출의 역사적 책임과 기후 피해의 불균형을 고려할 때, 국제 사회의 공동 대응은 선택이 아닌 의무입니다.",
+          ru: "Особенно с учётом исторической ответственности за накопленные выбросы и неравномерности климатического ущерба совместные действия мирового сообщества являются не выбором, а обязанностью.",
+          uk: "Особливо з огляду на історичну відповідальність за накопичені викиди та нерівномірність кліматичних збитків спільні дії світової спільноти є не вибором, а обов'язком.",
+          en: "Especially given the historical responsibility for cumulative emissions and the uneven burden of climate damage, coordinated global action is an obligation rather than an option."
         },
         {
           ko: "이에 각국 정부와 기업은 2050년 탄소 중립을 목표로 재생에너지 비중을 높이고, 생산부터 소비까지 자원을 되살리는 순환 경제로의 전환을 서두르고 있습니다.",
@@ -489,16 +681,40 @@
           en: "Accordingly, governments and firms aiming for 2050 carbon neutrality are expanding renewable energy and accelerating the transition to a circular economy that recycles resources."
         },
         {
+          ko: "이와 함께 수소 환원 제철과 차세대 배터리, 탄소 포집·저장 기술 같은 녹색 혁신은 탈탄소 시대의 새로운 성장 동력으로 주목받고 있습니다.",
+          ru: "Наряду с этим зелёные инновации — водородная металлургия, батареи нового поколения и технологии улавливания углерода — привлекают внимание как новые драйверы роста в эпоху декарбонизации.",
+          uk: "Поряд із цим зелені інновації — воднева металургія, батареї нового покоління та технології вловлювання вуглецю — привертають увагу як нові рушії зростання в епоху декарбонізації.",
+          en: "Alongside this, green innovations—including hydrogen-based steelmaking, next-generation batteries, and carbon capture and storage—are drawing attention as new growth engines for a low-carbon era."
+        },
+        {
           ko: "물론 친환경 설비 투자에 따른 단기적 비용 부담과 기존 에너지 산업 종사자의 일자리 변화라는 현실적 난제도 분명 존재합니다.",
           ru: "Разумеется, существуют и реальные трудности: краткосрочные затраты на экологичное оборудование и изменение занятости работников традиционной энергетики.",
           uk: "Звісно, існують і реальні труднощі: короткострокові витрати на екологічне обладнання та зміна зайнятості працівників традиційної енергетики.",
           en: "Of course, real hurdles remain, including short-term costs for green infrastructure investment and job shifts for workers in traditional energy sectors."
         },
         {
+          ko: "에너지 가격 상승이 저소득층의 생계 부담으로 직결되거나 일부 지역의 산업 기반이 급격히 위축될 경우, 전환 정책 자체에 대한 사회적 반발이 커질 수 있습니다.",
+          ru: "Если рост цен на энергию ударит по малообеспеченным семьям или ослабит промышленную базу отдельных регионов, общественное сопротивление самой политике перехода может резко возрасти.",
+          uk: "Якщо зростання цін на енергію вдарить по малозабезпечених родинах або послабить промислову базу окремих регіонів, суспільний опір самій політиці переходу може різко зрости.",
+          en: "If rising energy prices fall directly on low-income households or abruptly erode regional industrial bases, public backlash against the transition itself can intensify."
+        },
+        {
           ko: "그렇기 때문에 환경 정책은 감축 목표만 내세울 것이 아니라, 취약 지역과 노동자를 함께 지원하는 정의로운 전환의 관점에서 설계되어야 합니다.",
           ru: "Именно поэтому климатическая политика должна не просто задавать цели сокращения выбросов, а строиться на принципе справедливого перехода с поддержкой уязвимых регионов и работников.",
           uk: "Саме тому кліматична політика має не просто ставити цілі скорочення викидів, а будуватися на принципі справедливого переходу з підтримкою вразливих регіонів і працівників.",
           en: "That is why environmental policy must go beyond emission targets and be designed around a just transition that supports vulnerable regions and displaced workers."
+        },
+        {
+          ko: "녹색 금융을 통해 전환 자금을 안정적으로 조달하고, 겉만 친환경으로 포장하는 그린워싱을 엄격히 감시하는 제도적 투명성도 뒷받침되어야 합니다.",
+          ru: "Это должно подкрепляться устойчивым привлечением средств через зелёные финансы и строгим контролем прозрачности, пресекающим гринвошинг — показную экологичность.",
+          uk: "Це має підкріплюватися стабільним залученням коштів через зелені фінанси та суворим контролем прозорості, що припиняє грінвошинг — удавану екологічність.",
+          en: "This must also be backed by stable funding through green finance and strict institutional transparency that curbs greenwashing."
+        },
+        {
+          ko: "시민 개개인 역시 에너지 절약과 다회용기 사용, 합리적 소비 선택을 통해 시장의 변화를 이끌어 내는 능동적 주체로 참여할 수 있습니다.",
+          ru: "Каждый гражданин также способен стать активным участником перемен на рынке через экономию энергии, отказ от одноразовых вещей и осознанное потребление.",
+          uk: "Кожен громадянин також здатен стати активним учасником змін на ринку через заощадження енергії, відмову від одноразових речей та усвідомлене споживання.",
+          en: "Individual citizens, too, can participate as active agents driving market change through energy conservation, reusable goods, and mindful consumption."
         },
         {
           ko: "제도의 혁신과 산업의 책임, 그리고 일상의 작은 실천이 맞물릴 때 비로소 생태계와 인류가 공존하는 녹색 미래가 현실이 됩니다.",
@@ -569,10 +785,22 @@
           en: "As generative AI and precision robotics dramatically boost productivity across manufacturing, logistics, and office work, the labor market landscape is being fundamentally reshaped."
         },
         {
+          ko: "과거 산업혁명이 육체노동의 상당 부분을 기계로 대체했다면, 오늘날의 디지털 전환은 분석과 문서 작성 같은 지식노동의 영역까지 빠르게 파고들고 있습니다.",
+          ru: "Если прежние промышленные революции заменили машинами значительную часть физического труда, то нынешняя цифровая трансформация стремительно проникает и в сферу интеллектуального труда.",
+          uk: "Якщо попередні промислові революції замінили машинами значну частину фізичної праці, то нинішня цифрова трансформація стрімко проникає й у сферу інтелектуальної праці.",
+          en: "Whereas earlier industrial revolutions mechanized much of manual labor, today's digital transformation is rapidly reaching into knowledge work such as analysis and drafting."
+        },
+        {
           ko: "정형화된 반복 업무가 빠르게 자동화되면서 일부 기존 직무는 축소되는 반면, 데이터를 해석하고 기술을 설계하는 새로운 영역은 확대되고 있습니다.",
           ru: "По мере быстрой автоматизации рутинных операций часть прежних должностей сокращается, тогда как новые направления анализа данных и проектирования технологий расширяются.",
           uk: "У міру швидкої автоматизації рутинних операцій частина попередніх посад скорочується, тоді як нові напрями аналізу даних і проєктування технологій розширюються.",
           en: "While rapid automation of routine tasks shrinks certain traditional roles, new fields focused on data interpretation and technology design are expanding."
+        },
+        {
+          ko: "동시에 플랫폼 기반의 유연 근무와 원격 협업이 확산되면서, 전통적인 정규직 고용 형태를 넘어 다양한 일하는 방식이 보편화되는 추세입니다.",
+          ru: "Одновременно с распространением платформенной занятости и удалённой работы привычной нормой становятся гибкие форматы труда, выходящие за рамки классического штатного найма.",
+          uk: "Водночас із поширенням платформної зайнятості та віддаленої роботи звичною нормою стають гнучкі формати праці, що виходять за межі класичного штатного найму.",
+          en: "At the same time, the spread of platform-based flexible work and remote collaboration is normalizing diverse work arrangements beyond traditional full-time employment."
         },
         {
           ko: "이 변화의 핵심은 인간과 기계의 제로섬 경쟁이 아니라, 각자의 강점을 결합해 더 큰 가치를 만드는 지능형 협업 구조를 구축하는 데 있습니다.",
@@ -581,16 +809,40 @@
           en: "The core of this shift lies not in zero-sum competition between humans and machines, but in building intelligent collaboration that combines each side's strengths."
         },
         {
+          ko: "예컨대 의료 현장에서 인공지능이 방대한 영상 자료를 신속히 판독해 주면, 의사는 환자의 맥락을 살피고 최종 치료 방향을 결정하는 데 더 집중할 수 있습니다.",
+          ru: "Например, когда в медицине ИИ быстро анализирует большие массивы снимков, врач может сосредоточиться на особенностях пациента и выборе оптимальной стратегии лечения.",
+          uk: "Наприклад, коли в медицині ШІ швидко аналізує великі масиви знімків, лікар може зосередитися на особливостях пацієнта та виборі оптимальної стратегії лікування.",
+          en: "In healthcare, for example, when AI rapidly screens massive imaging datasets, physicians can devote greater attention to each patient's context and final treatment decisions."
+        },
+        {
           ko: "기술이 계산과 탐색의 부담을 덜어 줄수록, 인간에게는 복합적 문제 해결력과 창의적 기획, 타인의 감정을 헤아리는 공감 역량이 더욱 요구됩니다.",
           ru: "Чем больше технологии берут на себя вычисления и поиск, тем выше спрос на человеческую способность решать комплексные задачи, мыслить творчески и проявлять эмпатию.",
           uk: "Що більше технології беруть на себе обчислення й пошук, то вищий попит на людську здатність розв'язувати комплексні завдання, мислити творчо та виявляти емпатію.",
           en: "The more technology shoulders calculation and search, the more humans are called upon for complex problem-solving, creative planning, and empathetic judgment."
         },
         {
+          ko: "더불어 자동화 시스템이 내놓는 결과물의 윤리적 타당성과 편향 여부를 검증하고 최종 책임을 지는 역할 역시 오직 인간만이 수행할 수 있습니다.",
+          ru: "Более того, проверять этичность и отсутствие предвзятости в выводах автоматизированных систем и нести за них окончательную ответственность способен только человек.",
+          uk: "Ба більше, перевіряти етичність і відсутність упередженості у висновках автоматизованих систем та нести за них остаточну відповідальність здатна лише людина.",
+          en: "Moreover, auditing automated outputs for ethical soundness and bias—and bearing ultimate accountability—remains a responsibility that only humans can fulfill."
+        },
+        {
           ko: "하지만 기술 전환의 혜택이 소수에게만 집중되지 않으려면, 생애 전 주기에 걸친 체계적인 직무 재교육과 탄탄한 사회안전망 확충이 시급합니다.",
           ru: "Однако чтобы плоды технологического перехода не сосредоточились в руках меньшинства, срочно нужны системная переквалификация на протяжении всей жизни и надёжная система соцзащиты.",
           uk: "Проте щоб плоди технологічного переходу не зосередилися в руках меншості, терміново потрібні системна перекваліфікація впродовж усього життя та надійна система соцзахисту.",
           en: "Yet to prevent the gains of technological transition from concentrating among a few, systematic lifelong reskilling and a stronger social safety net are urgently needed."
+        },
+        {
+          ko: "플랫폼 종사자와 프리랜서처럼 기존 노동법의 사각지대에 놓이기 쉬운 인력을 포용하도록 고용 보험과 권익 보호 제도를 정비하는 과제도 중요합니다.",
+          ru: "Не менее важно обновить страхование занятости и нормы защиты прав, чтобы охватить работников платформ и фрилансеров, часто остающихся вне рамок традиционного трудового права.",
+          uk: "Не менш важливо оновити страхування зайнятості та норми захисту прав, щоб охопити працівників платформ і фрилансерів, які часто залишаються поза межами традиційного трудового права.",
+          en: "Updating unemployment insurance and labor protections to include platform workers and freelancers—who easily fall through traditional legal cracks—is equally important."
+        },
+        {
+          ko: "또한 알고리즘에 의한 과도한 업무 감시와 속도 경쟁을 방지하고, 노동자의 자율성과 휴식권을 보장하는 일터 규범을 노사가 함께 모색해야 합니다.",
+          ru: "Кроме того, работникам и работодателям следует совместно выработать нормы, предотвращающие чрезмерный алгоритмический контроль и гарантирующие автономию и право на отдых.",
+          uk: "Крім того, працівникам і роботодавцям слід спільно виробити норми, що запобігають надмірному алгоритмічному контролю та гарантують автономію й право на відпочинок.",
+          en: "In addition, labor and management must work together to establish workplace norms that prevent excessive algorithmic surveillance and safeguard worker autonomy and rest."
         },
         {
           ko: "결국 첨단 기술이 노동을 대체하는 위협이 아니라 인간의 존엄과 삶의 질을 높이는 도구가 되도록 이끄는 것은 우리 사회의 정책적 선택에 달려 있습니다.",
@@ -661,10 +913,22 @@
           en: "Modern Korean history is recognized as a remarkable case of achieving both industrialization and democratization within a short span after colonial rule and wartime devastation."
         },
         {
+          ko: "서구 사회가 수 세기에 걸쳐 단계적으로 겪어 온 근대화 과제를 불과 반세기 만에 압축적으로 헤쳐 나갔다는 점에서 세계사적으로도 드문 궤적을 보여 줍니다.",
+          ru: "В том, что задачи модернизации, на которые у западных стран ушли столетия, были пройдены в сжатые сроки всего за полвека, проявилась редкая для мировой истории траектория.",
+          uk: "У тому, що завдання модернізації, на які в західних країн пішли століття, були пройдені в стислі терміни всього за пів століття, проявилася рідкісна для світової історії траєкторія.",
+          en: "Compressed into barely half a century, Korea's navigation of modernization tasks that unfolded over centuries in the West represents a rare trajectory in world history."
+        },
+        {
           ko: "일제 강점기 삼일운동에서 드러난 평화적 독립 의지는 훗날 주권 국가를 세우고 시민 의식을 계승하는 정신적 토대가 되었습니다.",
           ru: "Мирное стремление к независимости, проявленное в Движении 1 марта в колониальный период, стало духовной основой для создания суверенного государства и гражданского самосознания.",
           uk: "Мирне прагнення до незалежності, проявлене в Русі 1 березня в колоніальний період, стало духовною основою для створення суверенної держави та громадянської самосвідомості.",
           en: "The peaceful resolve for independence shown in the March 1st Movement during colonial rule became the spiritual bedrock for founding a sovereign state and nurturing civic consciousness."
+        },
+        {
+          ko: "비록 해방 이후 남북 분단과 한국전쟁이라는 비극이 국토를 갈라놓았지만, 폐허 속에서도 다시 일어서려는 공동체의 의지는 꺾이지 않았습니다.",
+          ru: "Хотя после освобождения разделение полуострова и Корейская война принесли тяжелейшую трагедию, воля народа возродиться из руин осталась несломленной.",
+          uk: "Хоча після визволення поділ півострова та Корейська війна принесли тяжку трагедію, воля народу відродитися з руїн залишилася незламною.",
+          en: "Although national division and the Korean War brought profound tragedy after liberation, the community's determination to rise from the ruins never broke."
         },
         {
           ko: "전후 빈곤을 극복하는 과정에서 노동자와 기술자의 헌신, 그리고 높은 교육열이 결합하며 유례없는 압축 경제 성장이 이루어졌습니다.",
@@ -673,16 +937,40 @@
           en: "In overcoming postwar poverty, the dedication of workers and engineers combined with a deep commitment to education to produce unprecedented rapid economic growth."
         },
         {
+          ko: "경공업에서 출발해 중화학 공업과 첨단 정보통신 산업으로 이어진 구조 고도화는 한국을 원조를 받던 나라에서 국제 사회에 기여하는 선진 경제국으로 탈바꿈시켰습니다.",
+          ru: "Структурная модернизация — от лёгкой промышленности к тяжёлой, химической и передовым ИТ — превратила Корею из получателя помощи в развитую экономику, вносящую вклад в мир.",
+          uk: "Структурна модернізація — від легкої промисловості до важкої, хімічної та передових ІТ — перетворила Корею з отримувача допомоги на розвинену економіку, що робить внесок у світ.",
+          en: "Structural upgrading from light manufacturing to heavy industry and cutting-edge ICT transformed Korea from an aid recipient into an advanced economy contributing to the global community."
+        },
+        {
           ko: "그러나 경제적 번영만으로는 충분하지 않았기에, 시민들은 권위주의에 맞서 자유와 기본권을 요구하며 1987년 6월 항쟁 같은 결정적 분수령을 만들어 냈습니다.",
           ru: "Однако одного экономического достатка было недостаточно: граждане выступили против авторитаризма за свободу и права, создав переломные вехи вроде Июньского движения 1987 года.",
           uk: "Проте самого економічного достатку було замало: громадяни виступили проти авторитаризму за свободу й права, створивши переломні віхи на кшталт Червневого руху 1987 року.",
           en: "Yet economic prosperity alone was not enough; citizens stood against authoritarianism to demand freedom and basic rights, creating watershed moments such as the June 1987 Struggle."
         },
         {
+          ko: "대통령 직선제 개헌과 지방자치제의 부활은 제도적 민주주의를 공고히 했고, 언론과 결사의 자유가 점차 일상 속 권리로 뿌리내리는 계기가 되었습니다.",
+          ru: "Возвращение прямых президентских выборов и местного самоуправления укрепило институциональную демократию, позволив свободе слова и собраний постепенно стать нормой повседневной жизни.",
+          uk: "Повернення прямих президентських виборів і місцевого самоврядування зміцнило інституційну демократію, дозволивши свободі слова та зібрань поступово стати нормою повсякденного життя.",
+          en: "The restoration of direct presidential elections and local self-governance consolidated institutional democracy, allowing freedoms of the press and association to take root in daily life."
+        },
+        {
           ko: "오늘날의 평화로운 정권 교체와 성숙한 시민 사회에 이르기까지, 이름 없는 수많은 이들의 용기와 연대가 보이지 않는 밑거름이 되었습니다.",
           ru: "На долгом пути к мирной смене власти и зрелому гражданскому обществу сегодняшнего дня невидимым фундаментом стали мужество и солидарность множества безымянных людей.",
           uk: "На довгому шляху до мирної зміни влади та зрілого громадянського суспільства сьогодення невидимим фундаментом стали мужність і солідарність безлічі безіменних людей.",
           en: "Up to the point of today's peaceful transfers of power and mature civil society, the courage and solidarity of countless unnamed individuals served as an unseen foundation."
+        },
+        {
+          ko: "반면 고속 성장의 이면에 누적된 지역 불균형과 세대 간 인식 차, 치열한 경쟁 문화는 오늘날 한국 사회가 풀어야 할 묵직한 숙제로 남아 있습니다.",
+          ru: "В то же время региональный дисбаланс, разрыв поколений и жёсткая культура конкуренции, накопившиеся на оборотной стороне быстрого роста, остаются серьёзными вызовами для сегодняшней Кореи.",
+          uk: "Водночас регіональний дисбаланс, розрив поколінь і жорстка культура конкуренції, що накопичилися на зворотному боці швидкого зростання, залишаються серйозними викликами для сучасної Кореї.",
+          en: "Conversely, regional imbalances, generational divides, and an intense culture of competition accumulated alongside rapid growth remain weighty challenges for Korean society today."
+        },
+        {
+          ko: "역사는 단순히 지나간 사건의 기록이 아니라, 현재의 갈등을 진단하고 앞으로의 공동체 방향을 가늠하는 살아 있는 거울입니다.",
+          ru: "История — это не просто хроника минувших событий, а живое зеркало, помогающее осмыслить нынешние противоречия и наметить путь для общества в будущем.",
+          uk: "Історія — це не просто хроніка минулих подій, а живе дзеркало, що допомагає осмислити нинішні суперечності й накреслити шлях для суспільства в майбутньому.",
+          en: "History is not merely a record of bygone events, but a living mirror through which we diagnose present tensions and discern the community's future direction."
         },
         {
           ko: "과거의 성취를 자랑하는 데 그치지 않고 그 과정에서 남긴 갈등과 그림자까지 정직하게 성찰할 때, 한국 사회는 더 단단한 미래로 나아갈 수 있습니다.",
@@ -753,10 +1041,22 @@
           en: "Four-character idioms and advanced figurative expressions are prized linguistic assets of Korean, condensing centuries of human experience and lessons into concise metaphors."
         },
         {
+          ko: "고전 문헌과 역사적 일화에서 비롯된 이 표현들은 시대가 바뀌어도 변치 않는 인간 심리와 사회의 이치를 날카롭게 포착하고 있습니다.",
+          ru: "Восходя к классическим текстам и историческим преданиям, эти выражения тонко отражают законы человеческой психологии и общества, не теряющие силы сквозь века.",
+          uk: "Походячи з класичних текстів та історичних переказів, ці вислови тонко відображають закони людської психології й суспільства, що не втрачають сили крізь віки.",
+          en: "Originating in classical texts and historical anecdotes, these expressions sharply capture enduring patterns of human psychology and social life across eras."
+        },
+        {
           ko: "신문 사설이나 토론 방송에서 이러한 표현은 매일 등장하다시피 하며, 긴 문장으로도 다 담기 어려운 정서와 논점을 한순간에 선명하게 드러냅니다.",
           ru: "В газетных передовицах и дискуссионных передачах они встречаются буквально каждый день, мгновенно и ярко передавая смысл и эмоцию, которые трудно уместить в длинной фразе.",
           uk: "У газетних передовицях і дискусійних передачах вони трапляються буквально щодня, миттєво і яскраво передаючи сенс та емоцію, які важко вмістити в довгій фразі.",
           en: "Appearing almost daily in newspaper editorials and debate programs, these expressions vividly illuminate nuances and arguments that even long sentences struggle to capture."
+        },
+        {
+          ko: "짧은 네 글자만으로도 화자와 청자가 공유하는 문화적 배경이 환기되기 때문에, 논의의 핵심에 빠르게 도달하는 강력한 소통 효과가 발휘됩니다.",
+          ru: "Всего четыре слога пробуждают общий культурный контекст говорящего и слушателя, создавая мощный коммуникативный эффект и сразу выводя к сути разговора.",
+          uk: "Лише чотири склади пробуджують спільний культурний контекст мовця і слухача, створюючи потужний комунікативний ефект і одразу виводячи до суті розмови.",
+          en: "Because just four syllables evoke a shared cultural backdrop between speaker and listener, they create a powerful communicative effect that gets straight to the heart of a discussion."
         },
         {
           ko: "예컨대 하나의 선택으로 두 가지 성과를 거두는 '일석이조'나, 미리 대비해 화를 막는 '유비무환'은 현대의 전략적 사고와도 정확히 맞닿아 있습니다.",
@@ -765,16 +1065,40 @@
           en: "For instance, 'ilseok-ijo' (achieving two gains with one action) and 'yubi-muhwan' (preparedness prevents calamity) align directly with modern strategic thinking."
         },
         {
+          ko: "반면 눈앞의 작은 이익에 매몰되어 큰 그림을 놓치는 상황을 경계하는 '소탐대실'이나, 본말이 뒤바뀐 현실을 꼬집는 '주객전도'는 비판적 논평에서 자주 쓰입니다.",
+          ru: "В то же время «сотхам-дэсиль» (погнавшись за малым, потерять большое) и «чугэк-чондо» (поменять местами главное и второстепенное) часто используются в критических комментариях.",
+          uk: "Водночас «сотхам-десіль» (погнавшись за малим, втратити велике) і «чуґек-чондо» (поміняти місцями головне й другорядне) часто вживаються в критичних коментарях.",
+          en: "Conversely, 'sotam-daesil' (losing something large while chasing a trivial gain) and 'jugaek-jeondo' (inverting primary and secondary priorities) appear frequently in critical commentary."
+        },
+        {
           ko: "특히 갈등이 깊어질 때 상대방의 처지에서 생각해 보는 '역지사지'의 태도는 세대와 진영을 넘어 건설적인 대화를 여는 열쇠가 됩니다.",
           ru: "Особенно ценна при обострении конфликтов позиция «ёкчи-саджи» (поставить себя на место другого), открывающая конструктивный диалог поверх поколений и лагерей.",
           uk: "Особливо цінною при загостренні конфліктів є позиція «йокчі-саджі» (поставити себе на місце іншого), що відкриває конструктивний діалог понад поколіннями й таборами.",
           en: "In particular, the attitude of 'yeokji-saji' (putting oneself in another's shoes) becomes a key that opens constructive dialogue across generations and divides when conflict deepens."
         },
         {
+          ko: "이처럼 성어 속에는 공동체가 오랜 시간 추구해 온 절제와 배려, 신중함 같은 윤리적 가치관이 자연스럽게 녹아들어 있습니다.",
+          ru: "Таким образом, в идиомах естественно воплощены этические ценности, к которым общество стремилось веками: сдержанность, чуткость и осмотрительность.",
+          uk: "Таким чином, в ідіомах природно втілені етичні цінності, яких суспільство прагнуло століттями: стриманість, чуйність і обачність.",
+          en: "In this way, ethical values cherished by the community over centuries—restraint, consideration, and prudence—are naturally woven into these idioms."
+        },
+        {
           ko: "또한 예기치 못한 위기 앞에서 '눈앞이 캄캄하다'처럼 신체 감각을 빌린 관용 표현을 활용하면, 화자의 절박한 심리를 훨씬 생생하게 전할 수 있습니다.",
           ru: "А используя телесные метафоры вроде «в глазах потемнело» перед лицом внезапного кризиса, говорящий способен куда живее передать своё отчаяние и растерянность.",
           uk: "А використовуючи тілесні метафори на кшталт «в очах потемніло» перед обличчям раптової кризи, мовець здатен значно живіше передати свій відчай і розгубленість.",
           en: "Likewise, using idioms rooted in physical sensation—such as 'one's vision going dark' in a sudden crisis—conveys the speaker's urgent distress far more vividly."
+        },
+        {
+          ko: "다만 지나치게 현학적인 어휘를 남발하거나 문맥과 어긋나게 사용하면 오히려 글의 자연스러움을 해치고 청자의 공감을 떨어뜨릴 수 있습니다.",
+          ru: "Однако чрезмерное нагромождение книжных оборотов или их неуместное употребление, напротив, нарушает естественность речи и ослабляет отклик аудитории.",
+          uk: "Проте надмірне нагромадження книжних зворотів або їх недоречне вживання, навпаки, порушує природність мовлення й послаблює відгук аудиторії.",
+          en: "However, overusing overly pedantic expressions or applying them out of context can undermine naturalness and weaken the listener's engagement."
+        },
+        {
+          ko: "따라서 고급 학습자는 각 표현이 쓰이는 어조와 격식의 높낮이를 세심하게 구분하고, 실제 기사나 강연 속에서 살아 있는 용례를 익히는 것이 바람직합니다.",
+          ru: "Поэтому изучающим язык на высоком уровне стоит внимательно различать тон и регистр таких выражений и осваивать их по живым примерам из статей и лекций.",
+          uk: "Тому тим, хто вивчає мову на високому рівні, варто уважно розрізняти тон і регістр таких висловів та опановувати їх за живими прикладами зі статей і лекцій.",
+          en: "Accordingly, advanced learners do well to distinguish the tone and formality of each expression and study living usage in real articles and lectures."
         },
         {
           ko: "단순히 사전적 뜻만 암기하기보다 유래와 맥락을 이해하고 적재적소에 구사할 때, 비로소 고급 한국어의 품격과 설득력이 완성됩니다.",
@@ -845,10 +1169,22 @@
           en: "Credible academic papers and presentations begin by pinpointing limitations in prior research and formulating a clear, testable research question and hypothesis."
         },
         {
+          ko: "서론 단계에서 문제 제기의 학문적 필요성과 연구 범위를 또렷하게 규정해 두어야, 독자와 청중이 전체 논지의 흐름을 흔들림 없이 따라갈 수 있습니다.",
+          ru: "Если уже во введении чётко обозначить научную актуальность проблемы и границы исследования, читатели и слушатели смогут без труда следить за ходом всей аргументации.",
+          uk: "Якщо вже у вступі чітко окреслити наукову актуальність проблеми та межі дослідження, читачі й слухачі зможуть без зусиль стежити за ходом усієї аргументації.",
+          en: "Defining the scholarly necessity of the problem and the scope of inquiry clearly in the introduction enables readers and audiences to follow the entire argument without losing track."
+        },
+        {
           ko: "이어서 자료 수집과 실험 설계, 변수 통제에 이르는 연구 방법론을 투명하게 공개해야 다른 연구자도 결과의 타당성을 재현하고 검증할 수 있습니다.",
           ru: "Затем необходимо прозрачно раскрыть методологию — от сбора данных и дизайна эксперимента до контроля переменных, чтобы другие учёные могли воспроизвести и проверить валидность выводов.",
           uk: "Далі необхідно прозоро розкрити методологію — від збору даних і дизайну експерименту до контролю змінних, щоб інші науковці могли відтворити й перевірити валідність висновків.",
           en: "Next, researchers must transparently disclose their methodology—from data collection and experimental design to variable control—so peers can replicate and verify the validity of the findings."
+        },
+        {
+          ko: "이 과정에서 연구 윤리 심의를 준수하고 인용 출처를 정확히 표기하는 것은 학문 공동체의 신뢰를 지키는 가장 기본적인 원칙입니다.",
+          ru: "Соблюдение норм исследовательской этики и точное указание источников цитирования на этом этапе составляют базовый принцип, на котором держится доверие научного сообщества.",
+          uk: "Дотримання норм дослідницької етики та точне зазначення джерел цитування на цьому етапі становлять базовий принцип, на якому тримається довіра наукової спільноти.",
+          en: "Adhering to research ethics review and citing sources accurately throughout this stage represent the most fundamental principles upholding trust within the scholarly community."
         },
         {
           ko: "실증 분석 단계에서는 개인의 직관이나 단정적 표현을 배제하고, 객관적 근거에 기초하여 '무엇이 어떠한 경향을 보이는 것으로 나타났다'는 식으로 서술합니다.",
@@ -857,16 +1193,40 @@
           en: "During empirical analysis, personal intuition and dogmatic phrasing are avoided; instead, findings are reported on objective grounds using formal constructions such as 'it was shown that...'."
         },
         {
+          ko: "또한 통계적 유의성과 실질적 효과 크기를 구분해 제시하고, 상관관계를 인과관계로 성급히 비약하지 않도록 논리적 엄밀성을 유지해야 합니다.",
+          ru: "Кроме того, важно различать статистическую значимость и практическую величину эффекта, сохраняя логическую строгость и не подменяя корреляцию причинно-следственной связью.",
+          uk: "Крім того, важливо розрізняти статистичну значущість і практичну величину ефекту, зберігаючи логічну строгість і не підміняючи кореляцію причиново-наслідковим зв'язком.",
+          en: "Moreover, researchers must distinguish statistical significance from practical effect size and maintain logical rigor so as not to leap prematurely from correlation to causation."
+        },
+        {
           ko: "데이터를 해석하여 핵심 결론을 도출할 때는 가설과 일치하는 결과뿐 아니라 예상 밖의 예외와 표본의 한계까지 정직하게 논의하는 자세가 필수적입니다.",
           ru: "Интерпретируя данные и выводя ключевые итоги, необходимо честно обсуждать не только факты в пользу гипотезы, но и неожиданные исключения, а также ограничения выборки.",
           uk: "Інтерпретуючи дані та виводячи ключові підсумки, необхідно чесно обговорювати не лише факти на користь гіпотези, а й несподівані винятки, а також обмеження вибірки.",
           en: "When interpreting data to derive key conclusions, researchers must honestly discuss not only results supporting the hypothesis, but also unexpected exceptions and sample limitations."
         },
         {
+          ko: "예상과 다른 결과라도 그 원인을 심층적으로 분석해 제시하면 연구의 신뢰도가 오히려 높아지며, 기존 이론을 수정·보완하는 귀중한 단서가 됩니다.",
+          ru: "Даже если результаты расходятся с ожиданиями, глубокий анализ их причин лишь повышает доверие к работе и даёт ценные зацепки для уточнения существующих теорий.",
+          uk: "Навіть якщо результати розходяться з очікуваннями, глибокий аналіз їхніх причин лише підвищує довіру до роботи й дає цінні підказки для уточнення наявних теорій.",
+          en: "Even when results diverge from expectations, analyzing their underlying causes in depth actually strengthens credibility and yields valuable clues for refining existing theory."
+        },
+        {
           ko: "학술 발표 현장에서는 복잡한 통계를 시각 자료로 명료하게 요약하고, 질의응답을 통해 비판을 열린 마음으로 수용할 때 논리의 완성도가 높아집니다.",
           ru: "На самом научном выступлении наглядная визуализация сложной статистики и открытое принятие критики во время сессии вопросов и ответов заметно усиливают убедительность аргументации.",
           uk: "На самому науковому виступі наочна візуалізація складної статистики та відкрите сприйняття критики під час сесії запитань і відповідей помітно підсилюють переконливість аргументації.",
           en: "In a live academic talk, summarizing complex statistics with clear visuals and welcoming critique openly during Q&A elevate the rigor of the argument."
+        },
+        {
+          ko: "주어진 발표 시간을 효율적으로 배분해 핵심 주장과 근거를 강조하고, 비전공자도 요지를 파악할 수 있는 명쾌한 구두 표현을 구사하는 역량 역시 중요합니다.",
+          ru: "Не менее важно грамотно распределить отведённое время, выделив главные тезисы и доводы, а также излагать мысль достаточно ясно, чтобы суть поняли и слушатели из смежных областей.",
+          uk: "Не менш важливо грамотно розподілити відведений час, виокремивши головні тези й аргументи, а також викладати думку досить ясно, щоб суть зрозуміли й слухачі із суміжних галузей.",
+          en: "Managing allotted speaking time effectively to highlight core claims and evidence—while using lucid oral delivery accessible even to non-specialists—is equally important."
+        },
+        {
+          ko: "이처럼 탄탄한 구조와 정직한 검증, 건설적인 학술 토론이 어우러질 때 비로소 개별 연구자의 탐구는 공동의 지적 자산으로 축적됩니다.",
+          ru: "Именно когда прочная структура, честная проверка и конструктивная научная дискуссия соединяются воедино, поиск отдельного учёного становится общим интеллектуальным достоянием.",
+          uk: "Саме коли міцна структура, чесна перевірка та конструктивна наукова дискусія поєднуються воєдино, пошук окремого науковця стає спільним інтелектуальним надбанням.",
+          en: "When sound structure, honest verification, and constructive scholarly debate come together, an individual researcher's inquiry accumulates into shared intellectual capital."
         },
         {
           ko: "결국 연구 결과가 학문과 정책 현장에 던지는 시사점을 설득력 있게 제시하고 후속 연구의 방향을 열어 줄 때, 한 편의 연구는 살아 있는 지식으로 이어집니다.",

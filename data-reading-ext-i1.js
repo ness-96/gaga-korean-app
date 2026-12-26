@@ -1,4 +1,4 @@
-// Gaga Korean v1.0 — Intermediate 1 Reading Upgrade (12 lessons x 6 lines x 3 questions)
+// Gaga Korean v1.0 — Intermediate 1 Reading Upgrade (12 lessons x 12 lines x 3 questions)
 (function () {
   const EXT = {
     i1_l1: {
@@ -23,10 +23,22 @@
           en: "At first both the streets and the language felt unfamiliar, so I was a bit nervous every time I went out."
         },
         {
+          ko: "지하철 노선이 워낙 복잡해서 환승할 때마다 안내 표지판을 한참 들여다보곤 했어요.",
+          ru: "Схема метро была такой сложной, что при каждой пересадке я подолгу разглядывал указатели.",
+          uk: "Схема метро була такою складною, що під час кожної пересадки я подовгу розглядав покажчики.",
+          en: "The subway lines were so complex that I used to stare at the direction signs for a long time whenever I transferred."
+        },
+        {
           ko: "특히 빠른 생활 속도와 식사 예절 같은 문화 차이 때문에 당황하기도 했어요.",
           ru: "Особенно я порой терялся из-за культурной разницы, такой как быстрый ритм жизни и этикет за столом.",
           uk: "Особливо я часом губився через культурну різницю, як-от швидкий ритм життя та етикет за столом.",
           en: "In particular, I was sometimes flustered by cultural differences such as the fast pace of life and table manners."
+        },
+        {
+          ko: "식당에서 반찬을 여러 사람과 함께 나누어 먹는 모습도 처음에는 무척 신기하게 느껴졌어요.",
+          ru: "Даже то, как в ресторанах все вместе делят закуски панчхан, поначалу казалось мне очень необычным.",
+          uk: "Навіть те, як у ресторанах усі разом ділять закуски панчхан, спочатку здавалося мені дуже незвичним.",
+          en: "Even seeing people share side dishes together at restaurants felt very surprising to me at first."
         },
         {
           ko: "하지만 시간이 지나면서 한국의 대중교통과 생활 방식이 점점 익숙해졌어요.",
@@ -35,16 +47,40 @@
           en: "However, as time passed, Korean public transit and daily routines gradually became familiar."
         },
         {
+          ko: "스마트폰 앱으로 버스 도착 시간을 확인하고, 배달 서비스로 필요한 물건을 간편하게 주문할 줄도 알게 되었어요.",
+          ru: "Я научился проверять время прибытия автобуса в приложении и удобно заказывать нужные вещи с доставкой.",
+          uk: "Я навчився перевіряти час прибуття автобуса в застосунку й зручно замовляти потрібні речі з доставкою.",
+          en: "I also learned how to check bus arrival times on a smartphone app and conveniently order necessities through delivery services."
+        },
+        {
+          ko: "무엇보다 한국어 학원에서 만난 친구들과 주말마다 서울 곳곳을 구경하며 좋은 추억을 많이 쌓았어요.",
+          ru: "А главное, вместе с друзьями из языковой школы я каждые выходные осматривал разные уголки Сеула и накопил много тёплых воспоминаний.",
+          uk: "А головне, разом із друзями з мовної школи я щовихідних оглядав різні куточки Сеула й назбирав багато теплих спогадів.",
+          en: "Above all, I built many great memories exploring different corners of Seoul every weekend with friends I met at Korean language school."
+        },
+        {
           ko: "이제는 동네 단골 카페도 생기고 한국 생활에 꽤 잘 적응했어요.",
           ru: "Теперь у меня появилось любимое кафе в районе, и я довольно хорошо адаптировался к жизни в Корее.",
           uk: "Тепер у мене з'явилося улюблене кафе в районі, і я доволі добре адаптувався до життя в Кореї.",
           en: "Now I even have a regular neighborhood cafe and have adapted quite well to life in Korea."
         },
         {
+          ko: "카페 사장님과 날씨 이야기를 짧게 나눌 만큼 한국어로 대화하는 자신감도 생겼어요.",
+          ru: "У меня даже появилась уверенность в корейском — я могу коротко поболтать с владельцем кафе о погоде.",
+          uk: "У мене навіть з'явилася впевненість у корейській — я можу коротко потеревенити з власником кафе про погоду.",
+          en: "I have even gained enough confidence speaking Korean to chat briefly about the weather with the cafe owner."
+        },
+        {
           ko: "가끔 고향 가족과 음식이 그립지만, 문화 차이를 이해할수록 이곳 생활이 즐거워지고 있어요.",
           ru: "Иногда я скучаю по семье и еде с родины, но чем лучше понимаю культурную разницу, тем приятнее становится жизнь здесь.",
           uk: "Інколи я сумую за сім'єю та їжею з батьківщини, але що краще розумію культурну різницю, то приємнішим стає життя тут.",
           en: "Sometimes I miss my hometown family and food, yet the more I understand cultural differences, the more enjoyable life here is becoming."
+        },
+        {
+          ko: "앞으로 남은 기간 동안에도 새로운 경험을 두려워하지 않고 서울에서의 하루하루를 소중히 보내고 싶어요.",
+          ru: "В оставшееся время я хочу не бояться нового опыта и ценить каждый день, проведённый в Сеуле.",
+          uk: "У решту часу я хочу не боятися нового досвіду й цінувати кожен день, проведений у Сеулі.",
+          en: "For the rest of my time here, I want to embrace new experiences without fear and cherish each day in Seoul."
         }
       ],
       questions: [
@@ -97,10 +133,22 @@
           en: "Because people are busy these days, they often communicate only through text messages."
         },
         {
+          ko: "메신저로 연락하면 시간과 장소에 상관없이 빠르게 소식을 전할 수 있어서 무척 편리해요.",
+          ru: "Общаться в мессенджере очень удобно, ведь можно быстро передать новости независимо от времени и места.",
+          uk: "Спілкуватися в месенджері дуже зручно, адже можна швидко передати новини незалежно від часу й місця.",
+          en: "Messaging apps are very convenient because you can share updates quickly regardless of time or place."
+        },
+        {
           ko: "하지만 글자만으로는 표정과 말투를 알 수 없어서 서로 오해하기 마련이에요.",
           ru: "Но по одному тексту не видно выражения лица и тона, поэтому неизбежно возникают недоразумения.",
           uk: "Але за самим лише текстом не видно виразу обличчя й тону, тому неминуче виникають непорозуміння.",
           en: "However, since facial expressions and tone cannot be seen in text alone, misunderstandings are bound to happen."
+        },
+        {
+          ko: "장난으로 보낸 말도 받는 사람의 기분에 따라 차갑거나 날카롭게 들릴 수 있어요.",
+          ru: "Даже шутливая фраза может показаться холодной или резкой в зависимости от настроения получателя.",
+          uk: "Навіть жартівлива фраза може здатися холодною чи різкою залежно від настрою отримувача.",
+          en: "Even a remark sent as a joke can sound cold or sharp depending on the recipient's mood."
         },
         {
           ko: "저도 얼마 전에 짧은 답장 때문에 가까운 친구를 잠시 오해한 적이 있어요.",
@@ -109,16 +157,40 @@
           en: "I also briefly misunderstood a close friend recently because of a short reply."
         },
         {
+          ko: "친구가 바빠서 서둘러 답했을 뿐인데, 저는 저에게 화가 난 줄 알고 며칠 동안 속상해했어요.",
+          ru: "Друг просто торопился, потому что был занят, а я решил, что он на меня обиделся, и несколько дней расстраивался.",
+          uk: "Друг просто поспішав, бо був зайнятий, а я подумав, що він на мене образився, і кілька днів засмучувався.",
+          en: "My friend had simply replied in a hurry because they were busy, yet I thought they were angry at me and felt upset for several days."
+        },
+        {
+          ko: "혼자서 넘겨짚고 고민하다 보니 오히려 사이가 더 어색해지는 느낌이 들었어요.",
+          ru: "Чем больше я додумывал и переживал в одиночку, тем более неловкими становились наши отношения.",
+          uk: "Що більше я додумував і хвилювався наодинці, то більш ніяковими ставали наші стосунки.",
+          en: "As I kept guessing and worrying on my own, things actually started feeling even more awkward between us."
+        },
+        {
           ko: "저는 갈등이 생기면 먼저 상대방의 이야기를 끝까지 듣는 편이에요.",
           ru: "Когда возникает конфликт, я обычно стараюсь сначала выслушать собеседника до конца.",
           uk: "Коли виникає конфлікт, я зазвичай намагаюся спершу вислухати співрозмовника до кінця.",
           en: "When a conflict arises, I tend to listen to the other person's side completely first."
         },
         {
+          ko: "그래서 용기를 내어 친구에게 전화를 걸고 주말에 잠깐 얼굴을 보자고 제안했어요.",
+          ru: "Поэтому я набрался смелости, позвонил другу и предложил ненадолго увидеться на выходных.",
+          uk: "Тому я набрався сміливості, зателефонував другу й запропонував ненадовго побачитися на вихідних.",
+          en: "So I gathered my courage, called my friend, and suggested meeting briefly over the weekend."
+        },
+        {
           ko: "그때도 직접 만나서 서로의 입장에 공감하고 솔직하게 소통하니 금방 화해할 수 있었어요.",
           ru: "И в тот раз мы встретились лично, посочувствовали друг другу и искренне поговорили, поэтому быстро помирились.",
           uk: "І того разу ми зустрілися особисто, поспівчували одне одному й щиро поговорили, тому швидко помирилися.",
           en: "That time too, we met in person, empathized with each other's perspective, and talked honestly, so we reconciled quickly."
+        },
+        {
+          ko: "그 일을 계기로 중요한 이야기일수록 문자보다는 목소리를 듣거나 얼굴을 보고 나누는 것이 낫다는 걸 깨달았어요.",
+          ru: "После этого случая я понял, что чем важнее разговор, тем лучше услышать голос или поговорить лично, а не писать сообщения.",
+          uk: "Після того випадку я зрозумів, що чим важливіша розмова, тим краще почути голос або поговорити особисто, а не писати повідомлення.",
+          en: "Through that experience, I realized that the more important a conversation is, the better it is to hear each other's voices or talk face to face rather than text."
         },
         {
           ko: "작은 말 한마디라도 상대를 배려하는 마음을 담으면 좋은 대인관계를 오래 지킬 수 있어요.",
@@ -183,6 +255,18 @@
           en: "In the past, I used to put off tedious homework and important tasks until right before the deadline."
         },
         {
+          ko: "결국 밤을 새우며 급하게 처리하다 보니 실수도 잦고 다음 날 하루 종일 피곤했어요.",
+          ru: "В итоге приходилось не спать всю ночь и делать всё в спешке, из-за чего я часто ошибался и весь следующий день чувствовал усталость.",
+          uk: "Зрештою доводилося не спати всю ніч і робити все поспіхом, через що я часто помилявся й увесь наступний день почувався втомленим.",
+          en: "As a result, pulling all-nighters to finish in a rush led to frequent mistakes and left me exhausted all the next day."
+        },
+        {
+          ko: "매번 다음에는 미리 해야겠다고 다짐했지만 며칠만 지나면 다시 원래 습관으로 돌아가곤 했어요.",
+          ru: "Каждый раз я обещал себе сделать всё заранее, но через несколько дней снова возвращался к прежней привычке.",
+          uk: "Щоразу я обіцяв собі зробити все заздалегідь, але за кілька днів знову повертався до колишньої звички.",
+          en: "Every time I resolved to start early next time, yet after just a few days I would slip back into my old habit."
+        },
+        {
           ko: "이런 나쁜 습관을 고치고 싶어서 꼼꼼한 친구에게 조언을 구했어요.",
           ru: "Желая исправить эту вредную привычку, я попросил совета у своего аккуратного и внимательного друга.",
           uk: "Бажаючи виправити цю шкідливу звичку, я попросив поради у свого ретельного друга.",
@@ -195,10 +279,34 @@
           en: "My friend advised me not to set huge goals at first, and instead write a plan every morning after drinking a glass of water."
         },
         {
+          ko: "부담이 적어야 포기하지 않고 매일 이어 갈 수 있다는 친구의 말이 크게 와닿았어요.",
+          ru: "Меня глубоко тронули слова друга о том, что только при небольшой нагрузке можно не сдаться и продолжать каждый день.",
+          uk: "Мене глибоко зачепили слова друга про те, що лише за невеликого навантаження можна не здатися й продовжувати щодня.",
+          en: "My friend's point that the burden has to be light enough to keep going every day without quitting really resonated with me."
+        },
+        {
           ko: "요즘은 할 일을 꼼꼼하게 세 가지만 적어 두고 하루에 10분이라도 먼저 시작해요.",
           ru: "Теперь я аккуратно записываю всего три дела и начинаю хотя бы с десяти минут в день.",
           uk: "Тепер я ретельно записую лише три справи й починаю бодай із десяти хвилин на день.",
           en: "These days I carefully write down just three tasks and start for at least ten minutes a day."
+        },
+        {
+          ko: "신기하게도 막상 책상에 앉아 10분만 집중하면 탄력이 붙어서 생각보다 오래 하게 돼요.",
+          ru: "Удивительно, но стоит лишь сесть за стол и сосредоточиться на 10 минут, как появляется ритм, и я занимаюсь дольше, чем ожидал.",
+          uk: "Дивовижно, але варто лише сісти за стіл і зосередитися на 10 хвилин, як з'являється ритм, і я займаюся довше, ніж очікував.",
+          en: "Surprisingly, once I actually sit at my desk and focus for ten minutes, I build momentum and end up working longer than expected."
+        },
+        {
+          ko: "할 일을 하나씩 지워 나갈 때마다 느끼는 성취감 덕분에 스스로에 대한 믿음도 커졌어요.",
+          ru: "Благодаря чувству удовлетворения от каждого вычеркнутого дела выросла и моя вера в себя.",
+          uk: "Завдяки відчуттю задоволення від кожної викресленої справи зросла й моя віра в себе.",
+          en: "Thanks to the sense of accomplishment I feel whenever I cross off each task, my confidence in myself has grown too."
+        },
+        {
+          ko: "이제는 마감 전에 여유 있게 결과를 점검할 시간까지 생겨서 마음의 부담이 훨씬 줄었어요.",
+          ru: "Теперь у меня даже остаётся время спокойно проверить результат до дедлайна, и психологическое давление стало намного меньше.",
+          uk: "Тепер у мене навіть залишається час спокійно перевірити результат до дедлайну, і психологічний тиск став набагато меншим.",
+          en: "Now I even have time to review my work calmly before the deadline, so my mental stress has dropped greatly."
         },
         {
           ko: "나쁜 습관은 하루아침에 고치기 어렵지만, 작은 실천을 반복하면 좋은 습관이 자연스럽게 자리 잡아요.",
@@ -257,10 +365,22 @@
           en: "The busier modern people are, the more they need a regular routine in order to protect their stamina."
         },
         {
+          ko: "일과 공부에 쫓기다 보면 건강 관리를 뒤로 미루기 쉽지만, 몸이 지치면 어떤 일도 오래 하기 어려워요.",
+          ru: "В спешке между работой и учёбой легко отложить заботу о здоровье, но когда тело истощено, трудно долго заниматься любым делом.",
+          uk: "У поспіху між роботою й навчанням легко відкласти турботу про здоров'я, але коли тіло виснажене, важко довго займатися будь-якою справою.",
+          en: "When pressed by work and study, it is easy to put off caring for your health, but once your body is worn out, it is hard to sustain anything."
+        },
+        {
           ko: "첫째, 매일 비슷한 시간에 자고 일어나는 규칙적인 수면이 건강의 기본이에요.",
           ru: "Во-первых, основа здоровья — регулярный сон, когда вы ложитесь и встаёте примерно в одно и то же время.",
           uk: "По-перше, основа здоров'я — регулярний сон, коли ви лягаєте й прокидаєтеся приблизно в один і той самий час.",
           en: "First, regular sleep—going to bed and waking up around the same time daily—is the foundation of health."
+        },
+        {
+          ko: "잠들기 한 시간 전에 스마트폰 화면을 멀리하면 훨씬 깊고 편안하게 잠들 수 있어요.",
+          ru: "Если убрать экран смартфона за час до сна, можно заснуть гораздо глубже и спокойнее.",
+          uk: "Якщо прибрати екран смартфона за годину до сну, можна заснути набагато глибше й спокійніше.",
+          en: "Putting away your smartphone screen an hour before bed helps you fall asleep much more deeply and comfortably."
         },
         {
           ko: "둘째, 패스트푸드를 줄이고 채소와 단백질을 고루 챙기는 균형 잡힌 식습관이 중요해요.",
@@ -269,16 +389,40 @@
           en: "Second, balanced eating habits—cutting down on fast food and getting vegetables and protein—are important."
         },
         {
+          ko: "아침을 거르지 않고 가볍게라도 챙겨 먹으면 오전에 집중력이 높아지고 과식도 예방할 수 있어요.",
+          ru: "Если не пропускать завтрак и хотя бы слегка перекусывать, утром повышается концентрация и легче избежать переедания.",
+          uk: "Якщо не пропускати сніданок і бодай трохи перекушувати, уранці зростає концентрація й легше уникнути переїдання.",
+          en: "Not skipping breakfast and eating even a light meal boosts morning concentration and helps prevent overeating."
+        },
+        {
+          ko: "하루에 물을 충분히 마시는 것도 피로를 줄이고 신진대사를 돕는 좋은 습관이에요.",
+          ru: "Пить достаточно воды в течение дня — тоже отличная привычка, которая снижает усталость и поддерживает обмен веществ.",
+          uk: "Пити достатньо води протягом дня — теж чудова звичка, яка зменшує втому й підтримує обмін речовин.",
+          en: "Drinking enough water throughout the day is also a good habit that reduces fatigue and supports metabolism."
+        },
+        {
           ko: "셋째, 하루에 30분이라도 가볍게 걷거나 달리기를 하면 체력을 기르는 데 큰 도움이 돼요.",
           ru: "В-третьих, даже 30 минут лёгкой прогулки или бега в день очень помогают укрепить выносливость.",
           uk: "По-третє, навіть 30 хвилин легкої прогулянки чи бігу на день дуже допомагають зміцнити витривалість.",
           en: "Third, walking lightly or jogging for even 30 minutes a day helps build stamina greatly."
         },
         {
+          ko: "따로 운동할 시간이 부족하다면 엘리베이터 대신 계단을 이용하거나 한 정거장 일찍 내려 걸어 보세요.",
+          ru: "Если не хватает времени на отдельные тренировки, пользуйтесь лестницей вместо лифта или выходите на одну остановку раньше, чтобы пройтись пешком.",
+          uk: "Якщо бракує часу на окремі тренування, користуйтеся сходами замість ліфта або виходьте на одну зупинку раніше, щоб пройтися пішки.",
+          en: "If you lack time for separate workouts, try taking the stairs instead of the elevator or getting off one stop early to walk."
+        },
+        {
           ko: "또한 스트레스가 쌓였을 때는 음악을 듣거나 노래방에서 노래하며 스트레스를 푸는 것이 좋아요.",
           ru: "Кроме того, когда накапливается стресс, полезно снимать его, слушая музыку или поя в караоке.",
           uk: "Крім того, коли накопичується стрес, корисно знімати його, слухаючи музику або співаючи в караоке.",
           en: "Also, when stress builds up, it is good to relieve it by listening to music or singing at karaoke."
+        },
+        {
+          ko: "몸의 건강만큼 마음의 휴식도 중요하므로 주말에는 잠시 일을 잊고 좋아하는 취미를 즐겨 보세요.",
+          ru: "Отдых для души не менее важен, чем физическое здоровье, поэтому на выходных попробуйте ненадолго забыть о делах и заняться любимым хобби.",
+          uk: "Відпочинок для душі не менш важливий, ніж фізичне здоров'я, тому на вихідних спробуйте ненадовго забути про справи й зайнятися улюбленим хобі.",
+          en: "Mental rest is just as important as physical health, so on weekends try forgetting about work for a while and enjoying a favorite hobby."
         },
         {
           ko: "건강을 지키기 위해서 오늘부터 나에게 맞는 작은 습관을 하나씩 실천해 보세요.",
@@ -337,16 +481,40 @@
           en: "As prices rise, more and more people are trying to manage their living expenses efficiently."
         },
         {
+          ko: "저도 예전에는 월말만 되면 통장 잔고가 바닥나서 어디에 돈을 썼는지 궁금할 때가 많았어요.",
+          ru: "Раньше у меня самого к концу месяца на счёте почти ничего не оставалось, и я часто удивлялся, куда ушли деньги.",
+          uk: "Раніше в мене самого наприкінці місяця на рахунку майже нічого не залишалося, і я часто дивувався, куди поділися гроші.",
+          en: "In the past, my bank balance would run low at the end of every month, and I often wondered where my money had gone."
+        },
+        {
+          ko: "그래서 스마트폰 가계부 앱에 매일 지출을 기록하기 시작했더니 불필요한 소비가 한눈에 보였어요.",
+          ru: "Поэтому я начал ежедневно записывать расходы в приложении для учёта бюджета, и лишние траты сразу стали очевидны.",
+          uk: "Тому я почав щодня записувати витрати в застосунку для обліку бюджету, і зайві витрати одразу стали очевидними.",
+          en: "So I started logging my daily expenses in a smartphone budget app, and unnecessary spending became obvious at a glance."
+        },
+        {
           ko: "충동구매를 줄이려면 물건을 바로 사지 말고 꼭 필요한지 하루만 더 생각해 보세요.",
           ru: "Чтобы сократить импульсивные покупки, не покупайте вещь сразу, а подумайте ещё один день, действительно ли она нужна.",
           uk: "Щоб зменшити імпульсивні покупки, не купуйте річ одразу, а подумайте ще один день, чи справді вона потрібна.",
           en: "To reduce impulse buying, do not buy an item right away; think for one more day about whether you truly need it."
         },
         {
+          ko: "장바구니에 담아 두었다가 다음 날 다시 보면 의외로 사지 않아도 되는 물건이 꽤 많아요.",
+          ru: "Если отложить вещь в корзину и посмотреть на неё на следующий день, удивительно часто оказывается, что она совсем не нужна.",
+          uk: "Якщо відкласти річ у кошик і подивитися на неї наступного дня, напрочуд часто виявляється, що вона зовсім не потрібна.",
+          en: "If you leave items in your shopping cart and check again the next day, surprisingly many of them turn out to be unnecessary."
+        },
+        {
           ko: "저는 요즘 자주 외식하는 대신에 집에서 간단한 요리를 만들어 먹어요.",
           ru: "В последнее время вместо того чтобы часто есть в кафе, я готовлю дома простые блюда.",
           uk: "Останнім часом замість того щоб часто їсти в кафе, я готую вдома прості страви.",
           en: "Lately, instead of eating out often, I cook simple meals at home."
+        },
+        {
+          ko: "주말에 미리 장을 봐 두고 일주일 치 식단을 대략 정해 두면 식재료가 버려지는 일도 줄어들어요.",
+          ru: "Если закупать продукты на выходных и примерно планировать меню на неделю, продуктов выбрасывается намного меньше.",
+          uk: "Якщо закуповувати продукти на вихідних і приблизно планувати меню на тиждень, продуктів викидається набагато менше.",
+          en: "Shopping on weekends and roughly planning a week's menu also reduces the amount of groceries that go to waste."
         },
         {
           ko: "또 매일 카페 커피를 사는 대신에 텀블러를 들고 다니면 한 달에 꽤 많은 돈을 절약할 수 있어요.",
@@ -361,10 +529,22 @@
           en: "When buying something, I carefully compare value for money and make sure to use student ID or card discounts."
         },
         {
+          ko: "자주 쓰지 않는 구독 서비스는 과감히 해지하고, 책은 도서관에서 빌려 보는 습관도 들였어요.",
+          ru: "Я решительно отменил подписки, которыми редко пользовался, и привык брать книги в библиотеке.",
+          uk: "Я рішуче скасував підписки, якими рідко користувався, і звик брати книжки в бібліотеці.",
+          en: "I boldly canceled subscription services I rarely used and got into the habit of borrowing books from the library."
+        },
+        {
           ko: "이렇게 아낀 돈으로 매달 월급의 30퍼센트를 꾸준히 저축하니 미래가 훨씬 든든해졌어요.",
           ru: "Благодаря такой экономии я стабильно откладываю 30 процентов зарплаты каждый месяц, и чувствую себя увереннее в будущем.",
           uk: "Завдяки такій економії я стабільно відкладаю 30 відсотків зарплати щомісяця й почуваюся впевненіше щодо майбутнього.",
           en: "Consistently saving 30 percent of my salary each month with the money saved this way makes me feel much more secure about the future."
+        },
+        {
+          ko: "무조건 아끼기만 하기보다 필요한 곳에 알뜰하게 쓰는 합리적인 소비가 생활의 만족도를 높여 줘요.",
+          ru: "Разумное потребление — не слепая экономия на всём, а бережные траты на действительно нужное — заметно повышает качество жизни.",
+          uk: "Розумне споживання — не сліпа економія на всьому, а ощадливі витрати на справді потрібне — помітно підвищує задоволення від життя.",
+          en: "Rather than blindly cutting every expense, smart spending—using money wisely where it truly matters—raises overall satisfaction with life."
         }
       ],
       questions: [
@@ -417,6 +597,12 @@
           en: "The neighborhood I live in has many amenities like marts and clinics nearby, so living here is very convenient."
         },
         {
+          ko: "단지 안에 작은 공원과 산책로도 잘 가꾸어져 있어서 저녁마다 가볍게 걷기 좋아요.",
+          ru: "На территории жилого комплекса ухоженный небольшой парк и прогулочные дорожки, поэтому по вечерам приятно прогуляться.",
+          uk: "На території житлового комплексу доглянутий невеликий парк і прогулянкові доріжки, тому вечорами приємно прогулятися.",
+          en: "Inside the complex, a small park and walking paths are also well maintained, making it nice for an evening stroll."
+        },
+        {
           ko: "다만 아파트에서는 여러 가족이 함께 살기 때문에 서로 기본 예절을 지키도록 해야 해요.",
           ru: "Однако в многоквартирном доме живёт много семей, поэтому нужно стараться соблюдать базовые правила вежливости.",
           uk: "Проте в багатоквартирному будинку живе багато сімей, тому потрібно намагатися дотримуватися базових правил ввічливості.",
@@ -435,16 +621,46 @@
           en: "In particular, make sure to peel the label off plastic bottles and rinse them clean before throwing them away."
         },
         {
+          ko: "음식물 쓰레기와 일반 쓰레기도 전용 봉투에 따로 담아 버려야 환경과 단지 청결을 지킬 수 있어요.",
+          ru: "Пищевые и обычные отходы тоже нужно выбрасывать отдельно в специальные пакеты, чтобы сохранять чистоту комплекса и природу.",
+          uk: "Харчові та звичайні відходи теж потрібно викидати окремо у спеціальні пакети, щоб зберігати чистоту комплексу й довкілля.",
+          en: "Food waste and general trash must also be placed separately in designated bags to protect the environment and keep the complex clean."
+        },
+        {
           ko: "또한 밤늦은 시간에는 청소기나 세탁기 소음이 나지 않도록 조심하는 것이 좋아요.",
           ru: "Также поздно вечером стоит быть внимательным, чтобы не создавать шум от пылесоса или стиральной машины.",
           uk: "Також пізно ввечері варто бути уважним, щоб не створювати шум від пилососа чи пральної машини.",
           en: "Also, late at night it is good to be careful not to cause noise from vacuum cleaners or washing machines."
         },
         {
+          ko: "집 안에서 걸을 때도 뒤꿈치 소리가 아래층에 울리지 않도록 실내화를 신는 집이 많아요.",
+          ru: "Во многих семьях дома носят тапочки, чтобы шаги не отдавались шумом у соседей снизу.",
+          uk: "У багатьох родинах удома носять капці, щоб кроки не відлунювали шумом у сусідів знизу.",
+          en: "Many households also wear indoor slippers when walking at home so that footsteps do not echo to the floor below."
+        },
+        {
+          ko: "공용 복도나 계단에 자전거와 택배 상자를 오래 두지 않는 것도 안전을 위한 중요한 약속이에요.",
+          ru: "Не оставлять надолго велосипеды и коробки в общем коридоре или на лестнице — тоже важное правило безопасности.",
+          uk: "Не залишати надовго велосипеди й коробки в спільному коридорі чи на сходах — теж важливе правило безпеки.",
+          en: "Not leaving bicycles or delivery boxes in shared hallways and stairwells for long is also an important agreement for safety."
+        },
+        {
           ko: "엘리베이터에서 이웃을 만나면 먼저 밝게 인사하도록 하면 동네 분위기가 훨씬 따뜻해져요.",
           ru: "Если первым приветливо здороваться с соседями в лифте, атмосфера в доме становится намного теплее.",
           uk: "Якщо першим привітно вітатися із сусідами в ліфті, атмосфера в будинку стає набагато теплішою.",
           en: "Making sure to greet neighbors brightly first in the elevator makes the neighborhood atmosphere much warmer."
+        },
+        {
+          ko: "얼마 전에는 옆집 이웃과 명절 음식을 나누어 먹으면서 서로 더 가까워졌어요.",
+          ru: "Недавно мы с соседями по этажу угостили друг друга праздничными блюдами и стали общаться ещё теплее.",
+          uk: "Нещодавно ми із сусідами по поверху пригостили одне одного святковими стравами й стали спілкуватися ще тепліше.",
+          en: "Not long ago, I shared holiday food with my next-door neighbors and we grew even closer."
+        },
+        {
+          ko: "조금씩 양보하고 배려하는 마음이 모일 때 비로소 모두가 편안하고 쾌적한 아파트 생활을 누릴 수 있어요.",
+          ru: "Лишь когда каждый проявляет немного уступчивости и заботы, все жильцы могут наслаждаться спокойной и уютной жизнью в доме.",
+          uk: "Лише коли кожен виявляє трохи поступливості й турботи, усі мешканці можуть насолоджуватися спокійним і затишним життям у будинку.",
+          en: "Only when everyone shows a little compromise and consideration can we all enjoy comfortable and pleasant apartment living."
         }
       ],
       questions: [
@@ -497,10 +713,22 @@
           en: "Recently, Korean content such as K-pop, dramas, and films has gained huge popularity worldwide."
         },
         {
+          ko: "예전에는 아시아 지역을 중심으로 주목받았지만, 이제는 유럽과 미주에서도 한국 작품을 쉽게 찾아볼 수 있어요.",
+          ru: "Раньше интерес был сосредоточен в основном в Азии, но теперь корейские произведения легко встретить и в Европе, и в Америке.",
+          uk: "Раніше інтерес був зосереджений переважно в Азії, але тепер корейські твори легко знайти і в Європі, і в Америці.",
+          en: "In the past it drew attention mainly in Asia, but now Korean works can easily be found across Europe and the Americas as well."
+        },
+        {
           ko: "SNS가 빠르게 정보를 퍼뜨리면서 대중문화가 패션과 음식 트렌드에도 큰 영향을 주고 있어요.",
           ru: "Поскольку соцсети быстро распространяют информацию, поп-культура сильно влияет и на тренды в моде и еде.",
           uk: "Оскільки соцмережі швидко поширюють інформацію, попкультура сильно впливає й на тренди в моді та їжі.",
           en: "As social media spreads information rapidly, pop culture is also having a major influence on fashion and food trends."
+        },
+        {
+          ko: "드라마 속 주인공이 먹던 분식이나 입었던 옷이 며칠 만에 해외에서도 유행하는 모습을 자주 볼 수 있어요.",
+          ru: "Нередко можно увидеть, как уличная еда или одежда героев дорамы уже через несколько дней становятся трендом за рубежом.",
+          uk: "Нерідко можна побачити, як вулична їжа чи одяг героїв дорами вже за кілька днів стають трендом за кордоном.",
+          en: "You can often see street snacks eaten or outfits worn by drama characters become trendy overseas within just a few days."
         },
         {
           ko: "이러한 콘텐츠 덕분에 한국어와 한국 문화에 관심을 갖고 공부를 시작하는 사람이 많아졌어요.",
@@ -509,16 +737,40 @@
           en: "Thanks to this content, many people have become interested in Korean language and culture and started studying."
         },
         {
+          ko: "저 역시 처음에는 노래 가사의 뜻을 직접 이해하고 싶어서 한국어를 배우기 시작했어요.",
+          ru: "Я сам поначалу начал учить корейский, потому что хотел самостоятельно понимать смысл текстов песен.",
+          uk: "Я сам спочатку почав учити корейську, бо хотів самостійно розуміти зміст текстів пісень.",
+          en: "I myself also started learning Korean at first because I wanted to understand song lyrics on my own."
+        },
+        {
           ko: "드라마를 보면 교과서에는 잘 나오지 않는 자연스러운 일상 표현을 쉽게 접할 수 있어요.",
           ru: "Смотря дорамы, можно легко услышать живые повседневные выражения, которые редко встречаются в учебниках.",
           uk: "Дивлячись дорами, можна легко почути живі повсякденні вислови, які рідко трапляються в підручниках.",
           en: "Watching dramas makes it easy to encounter natural everyday expressions that rarely appear in textbooks."
         },
         {
+          ko: "인물들의 표정과 상황을 함께 보며 대사를 듣기 때문에 어떤 분위기에서 쓰는 말인지도 직관적으로 알게 돼요.",
+          ru: "Поскольку реплики слышны вместе с мимикой и контекстом героев, интуитивно понимаешь, в какой обстановке уместны те или иные слова.",
+          uk: "Оскільки репліки чутно разом із мімікою та контекстом героїв, інтуїтивно розумієш, у якій обстановці доречні ті чи інші слова.",
+          en: "Because you hear the lines alongside the characters' expressions and situations, you intuitively grasp the tone in which expressions are used."
+        },
+        {
           ko: "특히 좋아하는 장면을 한국어 자막과 함께 세 번 따라 말하면 발음과 회화 실력이 크게 늘어요.",
           ru: "Особенно если повторить любимую сцену три раза с корейскими субтитрами, заметно улучшатся произношение и разговорная речь.",
           uk: "Особливо якщо повторити улюблену сцену тричі з корейськими субтитрами, помітно покращаться вимова й розмовне мовлення.",
           en: "In particular, shadowing a favorite scene three times with Korean subtitles greatly improves pronunciation and speaking."
+        },
+        {
+          ko: "또한 예능 프로그램이나 브이로그를 통해 한국 사람들의 실제 생활 방식과 유행어도 자연스럽게 배울 수 있어요.",
+          ru: "Кроме того, через развлекательные шоу и влоги можно естественно узнать о реальном образе жизни корейцев и современных словечках.",
+          uk: "Крім того, через розважальні шоу та влоги можна природно дізнатися про реальний спосіб життя корейців і сучасні слівця.",
+          en: "In addition, through variety shows and vlogs you can naturally pick up Korean people's real lifestyles and trending expressions."
+        },
+        {
+          ko: "물론 새로 들은 표현을 노트에 짧게 정리해 두고 직접 써 봐야 온전히 내 것이 돼요.",
+          ru: "Конечно, чтобы новые выражения действительно усвоились, стоит коротко записывать их в тетрадь и пробовать использовать самому.",
+          uk: "Звісно, щоб нові вислови справді засвоїлися, варто коротко записувати їх у зошит і пробувати вживати самому.",
+          en: "Of course, you should jot down newly heard expressions in a notebook and try using them yourself so they truly become yours."
         },
         {
           ko: "미디어 콘텐츠를 즐기면서 공부하면 지루하지 않게 오래 실력을 키울 수 있어요.",
@@ -583,10 +835,28 @@
           en: "Since there are many visitors in autumn, we booked our train tickets and hanok stay two weeks in advance."
         },
         {
+          ko: "출발하기 전날 밤에는 가볼 만한 맛집과 사진 명소를 지도에 표시해 두었어요.",
+          ru: "Вечером накануне отъезда мы отметили на карте интересные рестораны и красивые места для фотографий.",
+          uk: "Увечері напередодні від'їзду ми позначили на карті цікаві ресторани й гарні місця для фотографій.",
+          en: "The night before leaving, we marked noteworthy restaurants and photo spots on the map."
+        },
+        {
+          ko: "토요일 아침 일찍 KTX를 타고 내려가니 두 시간도 안 되어 전주역에 도착했어요.",
+          ru: "Мы сели на ранний субботний поезд KTX и меньше чем за два часа прибыли на станцию Чонджу.",
+          uk: "Ми сіли на ранній суботній потяг KTX і менш ніж за дві години прибули на станцію Чонджу.",
+          en: "Taking an early KTX on Saturday morning, we arrived at Jeonju Station in less than two hours."
+        },
+        {
           ko: "마을에 도착해 한복을 입고 조용한 골목을 걸으니 기와지붕과 단풍이 어우러진 풍경이 정말 아름다웠어요.",
           ru: "Приехав в деревню, мы надели ханбок и прогулялись по тихим улочкам — пейзаж с черепичными крышами и осенней листвой был потрясающим.",
           uk: "Приїхавши в село, ми вдягли ханбок і прогулялися тихими вуличками — краєвид із черепичними дахами та осіннім листям був неймовірним.",
           en: "Arriving in the village, we wore hanbok and walked the quiet alleys; the scenery of tiled roofs and autumn foliage was truly beautiful."
+        },
+        {
+          ko: "골목 곳곳에 자리한 아담한 전통 찻집에 들러 따뜻한 대추차를 마시며 잠시 쉬어 가기도 했어요.",
+          ru: "Мы также заглянули в уютную традиционную чайную в одном из переулков и немного отдохнули за чашкой тёплого чая из ююбы.",
+          uk: "Ми також завітали до затишної традиційної чайної в одному з провулків і трохи перепочили за чашкою теплого чаю з ююби.",
+          en: "We also stopped by a cozy traditional teahouse tucked in an alley and took a short break over warm jujube tea."
         },
         {
           ko: "점심에는 전주의 대표 음식인 비빔밥을 먹고, 시장에서 지역 특산물도 구경했어요.",
@@ -599,6 +869,24 @@
           ru: "Как раз на площади проходил фестиваль традиционной музыки, так что мы с удовольствием посмотрели и выступление.",
           uk: "Якраз на площі відбувався фестиваль традиційної музики, тож ми із задоволенням подивилися й виступ.",
           en: "A traditional music festival happened to be taking place in the square, so we enjoyed watching the performance too."
+        },
+        {
+          ko: "해가 진 뒤에는 은은한 조명이 켜진 한옥 거리를 걸으며 낮과는 또 다른 고즈넉한 매력을 느꼈어요.",
+          ru: "После заката мы прошлись по улице домов ханок с мягкой подсветкой и ощутили совсем иное, спокойное очарование, не похожее на дневное.",
+          uk: "Після заходу сонця ми пройшлися вулицею будинків ханок із м'яким підсвічуванням і відчули зовсім іншу, спокійну чарівність, не схожу на денну.",
+          en: "After sunset, we walked along the softly lit hanok streets and felt a tranquil charm quite different from the daytime."
+        },
+        {
+          ko: "밤에는 따뜻한 온돌방에 누워 도란도란 이야기를 나누다가 깊은 잠에 들었어요.",
+          ru: "Ночью мы легли в тёплой комнате с полом ондоль, тихо поболтали и крепко уснули.",
+          uk: "Уночі ми лягли в теплій кімнаті з підлогою ондоль, тихо погомоніли й міцно заснули.",
+          en: "At night we lay in a warm ondol room, chatted quietly, and fell into a deep sleep."
+        },
+        {
+          ko: "다음 날 아침에는 한지 공예 체험을 하고 가족들에게 줄 작은 기념품도 챙겼어요.",
+          ru: "На следующее утро мы попробовали мастер-класс по традиционной бумаге ханджи и купили небольшие сувениры для семьи.",
+          uk: "Наступного ранку ми спробували майстер-клас із традиційного паперу ханджі й купили невеличкі сувеніри для родини.",
+          en: "The next morning we tried a hanji paper craft workshop and picked up small souvenirs for our families."
         },
         {
           ko: "미리 일정을 세워 놓은 덕분에 짧은 1박 2일 동안 알차게 여행할 수 있었어요.",
@@ -657,10 +945,22 @@
           en: "When studying a foreign language, many people try to memorize too many words all at once."
         },
         {
+          ko: "처음에는 의욕이 넘쳐서 밤늦게까지 단어장을 붙잡고 있지만, 며칠 지나면 대부분 잊어버리기 쉬워요.",
+          ru: "Поначалу энтузиазм бьёт ключом и люди сидят над словарём до глубокой ночи, но через несколько дней почти всё легко забывается.",
+          uk: "Спочатку ентузіазму хоч відбавляй і люди сидять над словником до пізньої ночі, але за кілька днів майже все легко забувається.",
+          en: "At first people are full of motivation and study vocabulary lists late into the night, yet after a few days most of it is easily forgotten."
+        },
+        {
           ko: "하지만 하루에 100개를 몰아서 외우는 것보다 매일 10개씩 꾸준히 복습하는 편이 훨씬 효과적이에요.",
           ru: "Но повторять по 10 слов каждый день намного эффективнее, чем зазубривать 100 за один день.",
           uk: "Але повторювати по 10 слів щодня набагато ефективніше, ніж зазубрювати 100 за один день.",
           en: "However, reviewing 10 words steadily every day is far more effective than cramming 100 in a single day."
+        },
+        {
+          ko: "짧은 시간이라도 일정한 간격을 두고 반복해서 보면 뇌가 그 정보를 중요한 지식으로 기억하게 돼요.",
+          ru: "Если повторять материал даже понемногу, но через равные промежутки, мозг начинает сохранять его как важную информацию.",
+          uk: "Якщо повторювати матеріал навіть потроху, але через рівні проміжки, мозок починає зберігати його як важливу інформацію.",
+          en: "Even for a short time, reviewing at regular intervals signals the brain to store that information as important knowledge."
         },
         {
           ko: "공부할 때는 스마트폰을 잠시 멀리 두고 조용한 곳에서 25분씩 집중하는 것이 좋아요.",
@@ -669,16 +969,40 @@
           en: "While studying, it is good to put your smartphone aside for a bit and concentrate for 25 minutes in a quiet place."
         },
         {
+          ko: "25분 공부한 뒤에는 5분 정도 스트레칭을 하며 머리를 식혀야 다음 집중 시간에도 효율이 떨어지지 않아요.",
+          ru: "После 25 минут занятий стоит 5 минут потянуться и дать голове отдохнуть, чтобы в следующем цикле концентрация не падала.",
+          uk: "Після 25 хвилин занять варто 5 хвилин потягнутися й дати голові перепочити, щоб у наступному циклі концентрація не падала.",
+          en: "After 25 minutes of study, stretching for about 5 minutes to clear your mind keeps your efficiency high in the next session."
+        },
+        {
           ko: "눈으로만 읽기보다 소리 내어 읽고 직접 문장을 만들어 볼수록 기억에 오래 남아요.",
           ru: "Чем чаще читаешь вслух и сам составляешь предложения, а не просто смотришь глазами, тем дольше всё остаётся в памяти.",
           uk: "Що частіше читаєш уголос і сам складаєш речення, а не просто дивишся очима, то довше все залишається в пам'яті.",
           en: "Rather than just reading silently, the more you read aloud and make your own sentences, the longer it stays in memory."
         },
         {
+          ko: "새로 배운 단어로 그날 있었던 일을 서너 줄의 짧은 일기로 써 보는 것도 아주 좋은 연습이에요.",
+          ru: "Отличной практикой также будет написать короткий дневник из трёх-четырёх строк о событиях дня, используя новые слова.",
+          uk: "Чудовою практикою також буде написати короткий щоденник із трьох-чотирьох рядків про події дня, використовуючи нові слова.",
+          en: "Writing a short three- or four-line diary entry about your day using newly learned words is also great practice."
+        },
+        {
           ko: "특히 잠자리에 들기 전에 그날 배운 표현을 5분만 복습하면 다음 날에도 쉽게 떠올라요.",
           ru: "Особенно если перед сном повторить изученные за день выражения всего 5 минут, на следующий день они легко вспоминаются.",
           uk: "Особливо якщо перед сном повторити вивчені за день вислови лише 5 хвилин, наступного дня вони легко пригадуються.",
           en: "In particular, reviewing the day's expressions for just 5 minutes before bed makes them easy to recall the next day."
+        },
+        {
+          ko: "주말에는 한 주 동안 헷갈렸던 문법과 어휘만 따로 모아 오답 노트를 정리하면 약점을 빠르게 보완할 수 있어요.",
+          ru: "А если на выходных собрать в отдельную тетрадь только те грамматические темы и слова, в которых вы путались за неделю, можно быстро закрыть слабые места.",
+          uk: "А якщо на вихідних зібрати в окремий зошит лише ті граматичні теми й слова, у яких ви плуталися протягом тижня, можна швидко закрити слабкі місця.",
+          en: "On weekends, gathering only the grammar and vocabulary that confused you during the week into a review notebook helps you fix weak points quickly."
+        },
+        {
+          ko: "무엇보다 언어는 책 속에만 두지 말고 언어 교환 친구나 선생님과 실제 대화 속에서 자주 써 보는 것이 중요해요.",
+          ru: "Главное — не оставлять язык только на страницах учебника, а почаще использовать его в живом общении с друзьями по языковому обмену или преподавателем.",
+          uk: "Головне — не залишати мову лише на сторінках підручника, а частіше використовувати її в живому спілкуванні з друзями з мовного обміну чи викладачем.",
+          en: "Above all, rather than leaving a language inside textbooks, it is important to use it often in real conversations with language-exchange friends or teachers."
         },
         {
           ko: "실수를 두려워하지 않고 자꾸 말해 볼수록 한국어 실력과 자신감이 함께 자라게 돼요.",
@@ -743,10 +1067,22 @@
           en: "Fortunately a passerby caught me so I was fine, but after that day I learned safety and emergency procedures in advance."
         },
         {
+          ko: "낯선 나라에서 지낼 때는 평소에 비상 연락망을 정리해 두는 것만으로도 큰 안심이 돼요.",
+          ru: "Когда живёшь в чужой стране, даже просто заранее записанные экстренные контакты дают большое спокойствие.",
+          uk: "Коли живеш у чужій країні, навіть просто заздалегідь записані екстрені контакти дають великий спокій.",
+          en: "When living in an unfamiliar country, simply organizing emergency contacts beforehand brings great peace of mind."
+        },
+        {
           ko: "한국에서는 범죄나 분실 사고가 생겼을 때 112에, 화재나 응급 환자가 발생했을 때는 119에 신고해요.",
           ru: "В Корее при преступлении или краже звонят по номеру 112, а при пожаре или экстренной медицинской ситуации — 119.",
           uk: "У Кореї в разі злочину чи втрати дзвонять за номером 112, а в разі пожежі чи екстреної медичної ситуації — 119.",
           en: "In Korea, you report crimes or lost-item incidents to 112, and fires or medical emergencies to 119."
+        },
+        {
+          ko: "신고할 때는 지금 있는 곳의 도로명 주소나 주변에 보이는 큰 건물 이름을 정확히 알려 주는 것이 중요해요.",
+          ru: "При звонке важно точно назвать адрес улицы или заметное крупное здание поблизости.",
+          uk: "Під час дзвінка важливо точно назвати адресу вулиці або помітну велику будівлю поблизу.",
+          en: "When reporting, it is important to give the exact street address where you are or the name of a prominent nearby building."
         },
         {
           ko: "두 번호 모두 외국어 통역 서비스가 지원되므로 한국어가 서툴러도 당황하지 말고 침착하게 연락하면 돼요.",
@@ -755,10 +1091,34 @@
           en: "Both numbers support foreign-language interpretation, so even if your Korean is not fluent, do not panic and call calmly."
         },
         {
+          ko: "또한 간단한 생활 상담이나 관광 안내가 필요할 때는 외국인 종합 안내 센터인 1345나 1330을 이용할 수 있어요.",
+          ru: "А если нужна бытовая консультация или туристическая справка, можно обратиться в центры поддержки иностранцев по номерам 1345 или 1330.",
+          uk: "А якщо потрібна побутова консультація чи туристична довідка, можна звернутися до центрів підтримки іноземців за номерами 1345 або 1330.",
+          en: "Also, when you need everyday consultations or travel guidance, you can use the foreigner information lines 1345 or 1330."
+        },
+        {
           ko: "지하철이나 길에서 지갑을 잃어버렸을 때는 경찰청 분실물 포털에서 습득물을 검색해 볼 수 있어요.",
           ru: "Если вы потеряли кошелёк в метро или на улице, найденные вещи можно поискать на портале находок полиции.",
           uk: "Якщо ви загубили гаманець у метро чи на вулиці, знайдені речі можна пошукати на порталі знахідок поліції.",
           en: "If you lose your wallet on the subway or street, you can search for found items on the police lost-and-found portal."
+        },
+        {
+          ko: "지하철에 물건을 두고 내렸다면 열차 번호와 내린 시각을 기억해 두었다가 역무실에 바로 문의하면 찾기가 훨씬 쉬워요.",
+          ru: "Если вы забыли вещь в вагоне метро, запомните номер поезда и время выхода и сразу обратитесь в службу станции — так найти её намного проще.",
+          uk: "Якщо ви забули річ у вагоні метро, запам'ятайте номер потяга й час виходу та одразу зверніться до служби станції — так знайти її набагато простіше.",
+          en: "If you leave an item on a subway train, remembering the train number and the time you got off and asking the station office right away makes it much easier to recover."
+        },
+        {
+          ko: "만약 신용카드를 함께 분실했다면 다른 사람이 쓰지 못하도록 즉시 카드사에 분실 신고를 해야 해요.",
+          ru: "Если вместе с кошельком пропала банковская карта, нужно немедленно сообщить в банк о потере, чтобы ею никто не воспользовался.",
+          uk: "Якщо разом із гаманцем зникла банківська картка, потрібно негайно повідомити банк про втрату, щоб нею ніхто не скористався.",
+          en: "If you also lost a credit card, you must immediately report it lost to the card company so no one else can use it."
+        },
+        {
+          ko: "여권이나 외국인등록증은 만약을 대비해 사진으로 찍어 두거나 사본을 따로 보관해 두는 습관이 좋아요.",
+          ru: "На всякий случай полезно сфотографировать паспорт и карту регистрации иностранца или хранить их копии отдельно.",
+          uk: "Про всяк випадок корисно сфотографувати паспорт і картку реєстрації іноземця або зберігати їхні копії окремо.",
+          en: "Just in case, it is a good habit to take photos of your passport and residence card or keep copies stored separately."
         },
         {
           ko: "예기치 못한 사고가 나더라도 기본 번호와 절차를 알고 있으면 훨씬 침착하게 대처할 수 있어요.",
@@ -817,10 +1177,22 @@
           en: "Starting this month I began commuting to a new company, so I arrive at the office before 9 a.m. every morning."
         },
         {
+          ko: "아직 신입사원이라 모든 것이 낯설지만, 자리에 앉자마자 이메일과 오늘 일정을 꼼꼼히 확인하며 하루를 시작해요.",
+          ru: "Я ещё новичок, и многое непривычно, но, сев за стол, я начинаю день с внимательной проверки почты и расписания.",
+          uk: "Я ще новачок, і багато чого незвично, але, сівши за стіл, я починаю день з уважної перевірки пошти й розкладу.",
+          en: "I am still a new employee so everything feels unfamiliar, yet as soon as I sit down I start the day by carefully checking my email and schedule."
+        },
+        {
           ko: "오전 10시에는 모든 팀원이 팀 회의에 참석해서 그날의 업무 계획을 함께 나눠요.",
           ru: "В 10 утра все члены команды присутствуют на командном совещании и обсуждают план работы на день.",
           uk: "О 10-й ранку всі члени команди присутні на командній нараді й обговорюють план роботи на день.",
           en: "At 10 a.m. all team members attend the team meeting and share the work plan for the day."
+        },
+        {
+          ko: "회의 시간에 선배들이 주고받는 전문 용어를 놓치지 않으려고 늘 수첩을 펼쳐 놓고 메모해요.",
+          ru: "Чтобы не упустить профессиональные термины, которыми обмениваются старшие коллеги на совещании, я всегда держу блокнот открытым и делаю заметки.",
+          uk: "Щоб не проґавити професійні терміни, якими обмінюються старші колеги на нараді, я завжди тримаю блокнот відкритим і роблю нотатки.",
+          en: "So I do not miss the work terms senior colleagues exchange during meetings, I always keep my notebook open and take notes."
         },
         {
           ko: "우리 팀 동료들은 업무를 친절하게 알려 줄 뿐만 아니라 점심시간에도 먼저 말을 걸어 줘요.",
@@ -829,10 +1201,22 @@
           en: "My teammates not only explain tasks kindly, but also strike up conversations with me first at lunchtime."
         },
         {
+          ko: "덕분에 입사 첫 주의 긴장이 금세 풀리고 회사 분위기에 빠르게 녹아들 수 있었어요.",
+          ru: "Благодаря этому напряжение первой недели быстро прошло, и я смог легко влиться в атмосферу компании.",
+          uk: "Завдяки цьому напруга першого тижня швидко минула, і я зміг легко влитися в атмосферу компанії.",
+          en: "Thanks to them, my first-week nerves eased quickly and I was able to blend into the company atmosphere."
+        },
+        {
           ko: "직장 생활에서는 일을 성실하게 처리할 뿐만 아니라 정확한 어휘를 쓰는 것도 중요해요.",
           ru: "В офисной жизни важно не только добросовестно выполнять работу, но и точно выбирать слова.",
           uk: "В офісному житті важливо не лише сумлінно виконувати роботу, а й точно добирати слова.",
           en: "In office life, it is important not only to handle work diligently, but also to use accurate vocabulary."
+        },
+        {
+          ko: "비슷해 보이는 한자어라도 상황에 따라 미묘한 뉘앙스 차이가 있어서 보고서나 이메일을 쓸 때 주의해야 해요.",
+          ru: "Даже у похожих по смыслу слов китайского происхождения есть тонкие оттенки значения в зависимости от контекста, поэтому при написании отчётов и писем нужна внимательность.",
+          uk: "Навіть у схожих за змістом слів китайського походження є тонкі відтінки значення залежно від контексту, тому під час написання звітів і листів потрібна уважність.",
+          en: "Even Sino-Korean words that look similar have subtle differences in nuance depending on the situation, so you must be careful when writing reports or emails."
         },
         {
           ko: "예를 들어 회의나 결혼식처럼 자리에 함께할 때는 '참석하다'를 쓰는 것이 자연스러워요.",
@@ -845,6 +1229,18 @@
           ru: "А если вы активно участвуете в корпоративном марафоне или конкурсе презентаций, нужно использовать 참가하다.",
           uk: "Натомість якщо ви активно берете участь у корпоративному марафоні чи конкурсі презентацій, слід уживати 참가하다.",
           en: "On the other hand, when actively participating in a company marathon or speech contest, you should use 참가하다."
+        },
+        {
+          ko: "저도 어제 팀장님께 보낼 메일에 두 단어를 헷갈릴 뻔했지만, 미리 확인한 덕분에 자연스럽게 고쳐 썼어요.",
+          ru: "Вчера в письме руководителю я сам чуть не перепутал эти два слова, но, проверив заранее, смог исправить фразу на естественную.",
+          uk: "Учора в листі керівникові я сам ледь не переплутав ці два слова, але, перевіривши заздалегідь, зміг виправити фразу на природну.",
+          en: "Yesterday I almost mixed up the two words in an email to my team leader, but checking beforehand helped me fix it naturally."
+        },
+        {
+          ko: "앞으로도 작은 표현 하나까지 신경 쓰며 신뢰받는 직장인으로 성장하고 싶어요.",
+          ru: "И дальше я хочу уделять внимание даже мелочам в речи и вырасти в сотрудника, которому доверяют.",
+          uk: "І надалі я хочу приділяти увагу навіть дрібницям у мовленні та вирости у працівника, якому довіряють.",
+          en: "Going forward, I want to pay attention to even the smallest expressions and grow into a trustworthy professional."
         }
       ],
       questions: [
@@ -897,6 +1293,12 @@
           en: "As Korea's major traditional holidays, Seollal and Chuseok are meaningful days when families living far apart gather in one place."
         },
         {
+          ko: "명절 연휴가 다가오면 고향으로 내려가려는 사람들로 기차역과 고속도로가 무척 붐벼요.",
+          ru: "С приближением праздничных выходных вокзалы и скоростные трассы становятся очень оживлёнными из-за людей, едущих на родину.",
+          uk: "Із наближенням святкових вихідних вокзали та швидкісні траси стають дуже жвавими через людей, які їдуть на батьківщину.",
+          en: "As the holiday break approaches, train stations and expressways become very crowded with people heading to their hometowns."
+        },
+        {
           ko: "음력 1월 1일인 설날 아침에는 곱게 한복을 입고 어른들께 세배를 드려요.",
           ru: "Утром на Соллаль, в первый день первого лунного месяца, надевают нарядный ханбок и делают старшим новогодний поклон сэбэ.",
           uk: "Уранці на Соллаль, у перший день першого місячного місяця, вдягають ошатний ханбок і роблять старшим новорічний уклін себе.",
@@ -909,16 +1311,46 @@
           en: "After receiving the bow, elders offer warm blessings wishing for health and happiness in the new year."
         },
         {
+          ko: "아이들은 덕담과 함께 세뱃돈을 받으며 환하게 웃고 새해 계획을 이야기하곤 해요.",
+          ru: "Дети вместе с пожеланиями получают праздничные деньги сэбэттон, радостно улыбаются и делятся планами на новый год.",
+          uk: "Діти разом із побажаннями отримують святкові гроші себеттон, радісно усміхаються й діляться планами на новий рік.",
+          en: "Children receive New Year's pocket money along with the blessings, smiling brightly and talking about their plans for the year."
+        },
+        {
           ko: "그리고 새해의 복을 빌기 위해 하얀 가래떡으로 끓인 떡국을 함께 나누어 먹어요.",
           ru: "А чтобы призвать удачу в новом году, все вместе едят суп ттоккук из белых рисовых колбасок карэтток.",
           uk: "А щоб закликати удачу в новому році, усі разом їдять суп ттоккук із білих рисових коржів каретток.",
           en: "And to wish for good fortune in the new year, everyone shares tteokguk, a soup made with white rice cakes."
         },
         {
+          ko: "식사 후에는 친척들과 거실에 둘러앉아 윷놀이나 제기차기 같은 전통 놀이를 하며 웃음꽃을 피워요.",
+          ru: "После еды родственники собираются в гостиной, играют в традиционные игры вроде юннори или чегичхаги и весело смеются.",
+          uk: "Після їжі родичі збираються у вітальні, грають у традиційні ігри на кшталт юннорі чи чегічхагі та весело сміються.",
+          en: "After the meal, relatives gather in the living room and share plenty of laughs playing traditional games like yunnori or jegichagi."
+        },
+        {
           ko: "음력 8월 15일인 추석에는 가을 수확에 감사하며 온 가족이 모여 반달 모양의 송편을 빚어요.",
           ru: "На Чхусок, 15-го числа восьмого лунного месяца, благодарят за осенний урожай, и вся семья лепит рисовые пирожки сонпхён в форме полумесяца.",
           uk: "На Чхусок, 15-го числа восьмого місячного місяця, дякують за осінній урожай, і вся сім'я ліпить рисові пиріжки сонпхьон у формі півмісяця.",
           en: "On Chuseok, the 15th day of the eighth lunar month, people give thanks for the autumn harvest and gather as a family to shape half-moon songpyeon."
+        },
+        {
+          ko: "그해 새로 수확한 햇곡식과 햇과일로 정성껏 차례상을 준비해 조상님께 감사의 마음을 전해요.",
+          ru: "Из свежего зерна и фруктов нового урожая с душой накрывают поминальный стол чхаре, выражая благодарность предкам.",
+          uk: "Зі свіжого зерна та фруктів нового врожаю з душею накривають поминальний стіл чхаре, висловлюючи вдячність предкам.",
+          en: "With newly harvested grain and fruit from that year, families carefully prepare an ancestral table to express gratitude to their ancestors."
+        },
+        {
+          ko: "저녁이 되어 하늘에 환한 보름달이 떠오르면 가족들은 달을 바라보며 각자의 소원을 빌어요.",
+          ru: "А когда вечером на небе восходит яркая полная луна, члены семьи смотрят на неё и загадывают свои желания.",
+          uk: "А коли ввечері на небі сходить яскравий повний місяць, члени родини дивляться на нього й загадують свої бажання.",
+          en: "When the bright full moon rises in the evening sky, family members look up at the moon and make their own wishes."
+        },
+        {
+          ko: "요즘에는 명절 연휴에 가족과 여행을 떠나거나 간소하게 지내는 가정도 점점 늘고 있어요.",
+          ru: "В наши дни всё больше семей отправляются на праздничных выходных в поездку или отмечают праздник скромнее.",
+          uk: "У наш час дедалі більше сімей вирушають на святкових вихідних у подорож або відзначають свято скромніше.",
+          en: "These days, more and more families are also traveling together during the holiday break or celebrating more simply."
         },
         {
           ko: "시대가 변해도 명절은 가족의 정을 확인하고 전통 풍습을 이어 가는 소중한 시간으로 남아 있어요.",

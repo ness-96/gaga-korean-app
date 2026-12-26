@@ -1,4 +1,4 @@
-// Gaga Korean v1.0 — Intermediate 2 Reading Upgrade (12 lessons x 6 lines x 3 questions)
+// Gaga Korean v1.0 — Intermediate 2 Reading Upgrade (12 lessons x 12 lines x 3 questions)
 (function () {
   const EXT = {
     i2_l1: {
@@ -23,10 +23,22 @@
           en: "Before applying, it is good to calmly check whether your aptitude and strengths match the role well."
         },
         {
+          ko: "또한 회사의 최근 사업 방향과 인재상을 미리 조사해 두면 자신이 왜 이 조직에 필요한지 설득력 있게 말할 수 있어요.",
+          ru: "Кроме того, если заранее изучить последние направления работы компании и её требования к кандидатам, вы сможете убедительно объяснить, почему нужны именно этой организации.",
+          uk: "Крім того, якщо заздалегідь вивчити останні напрями роботи компанії та її вимоги до кандидатів, ви зможете переконливо пояснити, чому потрібні саме цій організації.",
+          en: "In addition, researching the company's recent business direction and ideal candidate profile in advance helps you persuasively explain why you are needed in the organization."
+        },
+        {
           ko: "면접에서는 추상적인 포부만 말하기보다 그동안 쌓아 온 경력이나 인턴 실무 경험을 구체적인 사례로 설명해야 해요.",
           ru: "На собеседовании лучше не ограничиваться общими словами о планах, а подкреплять накопленный опыт работы или стажировки конкретными примерами.",
           uk: "На співбесіді краще не обмежуватися загальними словами про плани, а підкріплювати набутий досвід роботи чи стажування конкретними прикладами.",
           en: "In an interview, rather than stating only abstract ambitions, you should explain your work career or internship experience with concrete examples."
+        },
+        {
+          ko: "어떤 문제가 생겼을 때 자신이 맡은 역할과 해결 과정을 단계별로 정리해 두면 답변에 논리성이 생겨요.",
+          ru: "Если заранее разложить по этапам свою роль и процесс решения возникшей проблемы, ваши ответы станут гораздо логичнее.",
+          uk: "Якщо заздалегідь розкласти по етапах свою роль і процес вирішення певної проблеми, ваші відповіді стануть набагато логічнішими.",
+          en: "Organizing your role and the step-by-step process you used to solve a problem adds strong logic to your answers."
         },
         {
           ko: "특히 예상 질문을 미리 정리하고 소리 내어 연습하면 긴장한 상황에서도 침착하게 답할 수 있어요.",
@@ -35,10 +47,34 @@
           en: "In particular, organizing expected questions in advance and practicing aloud helps you answer calmly even when nervous."
         },
         {
+          ko: "연습할 때는 휴대전화로 자신의 모습을 녹화해 말투나 시선 처리, 불필요한 습관이 없는지 확인해 보는 것도 큰 도움이 돼요.",
+          ru: "Во время репетиций также очень помогает записать себя на телефон, чтобы проверить интонацию, направление взгляда и лишние привычки.",
+          uk: "Під час репетицій також дуже допомагає записати себе на телефон, щоб перевірити інтонацію, напрямок погляду та зайві звички.",
+          en: "When practicing, recording yourself on your phone to check your tone, eye movement, and unnecessary habits is also very helpful."
+        },
+        {
+          ko: "면접 당일에는 여유 있게 도착해 호흡을 가다듬고, 단정한 복장과 바른 자세로 첫인상을 깔끔하게 만드는 것이 좋아요.",
+          ru: "В день собеседования лучше прийти с запасом времени, чтобы успокоить дыхание и произвести аккуратное первое впечатление опрятной одеждой и ровной осанкой.",
+          uk: "У день співбесіди краще прийти із запасом часу, щоб заспокоїти дихання та справити охайне перше враження стриманим одягом і рівною поставою.",
+          en: "On the day of the interview, it is best to arrive early to steady your breathing and make a clean first impression with neat attire and upright posture."
+        },
+        {
           ko: "면접관의 눈을 자연스럽게 바라보며 진솔한 태도로 이야기하면 훨씬 신뢰감 있는 인상을 남길 수 있어요.",
           ru: "Если естественно смотреть интервьюеру в глаза и говорить искренне, вы произведёте гораздо более надёжное впечатление.",
           uk: "Якщо природно дивитися інтерв'юеру в очі й говорити щиро, ви справите набагато надійніше враження.",
           en: "Making natural eye contact with the interviewer and speaking sincerely leaves a much more trustworthy impression."
+        },
+        {
+          ko: "만약 예상치 못한 어려운 질문을 받더라도 당황해서 얼버무리기보다 잠시 생각할 시간을 정중히 요청하는 편이 나아요.",
+          ru: "Даже если попадётся неожиданный сложный вопрос, лучше вежливо попросить секунду на раздумье, чем растеряться и говорить невнятно.",
+          uk: "Навіть якщо трапиться несподіване складне запитання, краще ввічливо попросити секунду на роздуми, ніж розгубитися й говорити невиразно.",
+          en: "Even if you receive an unexpected difficult question, it is better to politely ask for a moment to think rather than panicking and mumbling."
+        },
+        {
+          ko: "마지막으로 질문할 기회가 주어졌을 때 직무나 팀 문화에 대해 깊이 있는 질문을 건네면 입사 의지가 뚜렷하게 전해져요.",
+          ru: "А когда в конце вам предложат задать вопросы, содержательный вопрос о задачах или культуре команды ясно покажет вашу мотивацию.",
+          uk: "А коли наприкінці вам запропонують поставити запитання, змістовне запитання про завдання чи культуру команди чітко покаже вашу мотивацію.",
+          en: "Finally, when given the chance to ask questions, asking a thoughtful question about the role or team culture clearly conveys your eagerness to join."
         },
         {
           ko: "설령 한 번 불합격하더라도 부족했던 점을 보완해 다시 도전하면 결국 좋은 결과로 이어질 거예요.",
@@ -109,16 +145,46 @@
           en: "Meetings happen often at work, yet due to poor preparation they frequently drag on unnecessarily."
         },
         {
+          ko: "핵심 주제 없이 이야기가 옆길로 새다 보면 정작 중요한 결론을 내리지 못한 채 회의가 끝나기 쉬워요.",
+          ru: "Когда разговор уходит в сторону без чёткой темы, встреча легко заканчивается без действительно важных решений.",
+          uk: "Коли розмова відхиляється вбік без чіткої теми, нарада легко закінчується без справді важливих рішень.",
+          en: "When the conversation wanders off topic without a clear focus, meetings easily end without reaching any important conclusions."
+        },
+        {
           ko: "효율적인 회의를 진행하려면 시작 전에 안건과 목표를 모든 참석자에게 미리 공유하는 것이 좋아요.",
           ru: "Чтобы провести эффективное совещание, лучше заранее разослать повестку и цели всем участникам.",
           uk: "Щоб провести ефективну нараду, краще заздалегідь розіслати порядок денний і цілі всім учасникам.",
           en: "To run an efficient meeting, it is best to share the agenda and goals with all participants beforehand."
         },
         {
+          ko: "참석자들도 관련 자료를 미리 읽고 자신의 의견을 간단히 정리해 와야 불필요한 설명 시간을 줄일 수 있어요.",
+          ru: "Участникам тоже стоит заранее ознакомиться с материалами и кратко подготовить свою позицию, чтобы не тратить время на лишние пояснения.",
+          uk: "Учасникам теж варто заздалегідь ознайомитися з матеріалами й коротко підготувати свою позицію, щоб не витрачати час на зайві пояснення.",
+          en: "Participants should also read the relevant materials in advance and briefly organize their thoughts to cut down on unnecessary explanation time."
+        },
+        {
+          ko: "회의를 이끄는 진행자는 안건마다 배정된 시간을 관리하며 논의가 한 사람에게만 치우치지 않도록 조절해야 해요.",
+          ru: "Ведущий встречи должен следить за временем по каждому пункту и не допускать, чтобы обсуждение сводилось к монологу одного человека.",
+          uk: "Ведучий наради має стежити за часом щодо кожного пункту й не допускати, щоб обговорення зводилося до монологу однієї людини.",
+          en: "The meeting facilitator should manage the time allotted to each agenda item and make sure the discussion is not dominated by a single person."
+        },
+        {
           ko: "논의 과정에서는 새로운 방안을 자유롭게 제안하되 서로의 입장을 경청하며 조건을 협상해야 해요.",
           ru: "В ходе обсуждения важно свободно предлагать новые идеи, но при этом внимательно выслушивать позиции других и согласовывать условия.",
           uk: "Під час обговорення важливо вільно пропонувати нові ідеї, але водночас уважно вислуховувати позиції інших і узгоджувати умови.",
           en: "During discussions, people should freely propose new ideas while listening to each other's positions and negotiating terms."
+        },
+        {
+          ko: "의견이 충돌할 때는 감정적으로 맞서기보다 객관적인 수치와 근거를 바탕으로 절충안을 찾는 태도가 바람직해요.",
+          ru: "При столкновении мнений вместо эмоциональных споров лучше искать компромисс, опираясь на объективные цифры и аргументы.",
+          uk: "У разі зіткнення думок замість емоційних суперечок краще шукати компроміс, спираючись на об'єктивні цифри й аргументи.",
+          en: "When opinions clash, rather than reacting emotionally, it is desirable to find a compromise based on objective figures and evidence."
+        },
+        {
+          ko: "좋은 협상은 어느 한쪽만 일방적으로 양보하는 것이 아니라 양측 모두가 수용할 수 있는 균형점을 찾는 과정이에요.",
+          ru: "Хорошие переговоры — это не односторонние уступки, а поиск точки равновесия, приемлемой для обеих сторон.",
+          uk: "Хороші переговори — це не односторонні поступки, а пошук точки рівноваги, прийнятної для обох сторін.",
+          en: "Good negotiation is not about one side making unilateral concessions, but about finding a balanced point acceptable to both sides."
         },
         {
           ko: "일정이 갑자기 바뀌는 바람에 혼선이 생길 때도 있으므로 관련 부서와 수시로 조율하는 태도가 필요해요.",
@@ -131,6 +197,12 @@
           ru: "После окончания встречи нужно оформить протокол и чётко определить ответственных и дедлайны — тогда решения будут реально выполняться.",
           uk: "Після завершення наради потрібно оформити протокол і чітко визначити відповідальних та дедлайни — тоді рішення реально виконуватимуться.",
           en: "After the meeting ends, writing minutes and clearly setting owners and deadlines increases execution."
+        },
+        {
+          ko: "결정된 사항을 메일이나 메신저로 바로 공유해 두면 회의에 참석하지 못한 동료들도 업무 흐름을 정확히 파악할 수 있어요.",
+          ru: "Если сразу разослать принятые решения по почте или в мессенджере, даже отсутствовавшие коллеги смогут точно понять ход работы.",
+          uk: "Якщо одразу розіслати ухвалені рішення поштою чи в месенджері, навіть відсутні колеги зможуть точно зрозуміти перебіг роботи.",
+          en: "Sharing finalized decisions immediately via email or messenger allows even colleagues who missed the meeting to follow the workflow accurately."
         },
         {
           ko: "이처럼 체계적인 준비와 투명한 합의가 뒷받침될 때 팀 전체의 업무 성과도 크게 올라가요.",
@@ -201,16 +273,34 @@
           en: "Whenever we open our smartphones, we easily encounter other people's glamorous trips and success stories every day."
         },
         {
+          ko: "출퇴근길이나 잠들기 전에 무심코 화면을 내리다 보면 어느새 남들의 삶이 마냥 부럽게 느껴지곤 해요.",
+          ru: "Машинально пролистывая ленту по дороге на работу или перед сном, мы незаметно начинаем завидовать чужой жизни.",
+          uk: "Машинально гортаючи стрічку дорогою на роботу чи перед сном, ми непомітно починаємо заздрити чужому життю.",
+          en: "As we mindlessly scroll through feeds during commutes or before bed, we often find ourselves simply envying other people's lives."
+        },
+        {
           ko: "하지만 SNS에는 대부분 사람들의 가장 빛나는 순간만 골라 올라온다는 점을 잊기 쉬워요.",
           ru: "Однако легко забыть, что в соцсетях люди обычно выкладывают лишь тщательно отобранные лучшие моменты.",
           uk: "Однак легко забути, що в соцмережах люди зазвичай викладають лише ретельно відібрані найкращі моменти.",
           en: "However, it is easy to forget that people mostly post only their most polished, brightest moments on social media."
         },
         {
+          ko: "사진 한 장 뒤에는 보이지 않는 고민과 시행착오가 숨어 있는데도 우리는 겉모습만 보고 판단하기 쉬워요.",
+          ru: "Хотя за одной фотографией скрываются невидимые переживания и неудачи, мы склонны судить лишь по внешней картинке.",
+          uk: "Хоча за однією фотографією ховаються невидимі переживання й невдачі, ми схильні судити лише за зовнішньою картинкою.",
+          en: "Even though unseen worries and trial and error lie behind a single photo, we tend to judge solely by surface appearances."
+        },
+        {
           ko: "그 모습을 자신의 평범한 일상과 자꾸 비교하다 보면 괜히 불안해지고 자존감이 낮아지기 십상이에요.",
           ru: "Если постоянно сравнивать эти кадры со своими обычными буднями, легко почувствовать тревогу и потерять самооценку.",
           uk: "Якщо постійно порівнювати ці кадри зі своїми звичайними буднями, легко відчути тривогу й втратити самооцінку.",
           en: "If you keep comparing those images with your ordinary daily life, you are prone to feeling anxious and losing self-esteem."
+        },
+        {
+          ko: "심지어 좋아요 숫자나 댓글 반응에 일희일비하면서 타인의 시선에 지나치게 신경 쓰게 되기도 해요.",
+          ru: "Более того, люди начинают остро реагировать на число лайков и комментариев, уделяя чрезмерное внимание чужому мнению.",
+          uk: "Ба більше, люди починають гостро реагувати на кількість лайків і коментарів, приділяючи надмірну увагу чужій думці.",
+          en: "People may even swing between joy and gloom over likes and comments, becoming overly preoccupied with how others see them."
         },
         {
           ko: "이런 상태가 오래 이어지면 스트레스와 무기력감이 쌓여 마음의 번아웃으로 번질 수도 있어요.",
@@ -223,6 +313,24 @@
           ru: "Чтобы восстановить душевное равновесие, стоит сократить время в соцсетях и учиться сравнивать себя сегодняшнего с собой вчерашним.",
           uk: "Щоб відновити душевну рівновагу, варто скоротити час у соцмережах і вчитися порівнювати себе сьогоднішнього із собою вчорашнім.",
           en: "To recover mental well-being, we need to cut down daily social media time and practice comparing today's self with yesterday's self."
+        },
+        {
+          ko: "불필요한 알림을 끄고 볼 때마다 마음이 불편해지는 계정은 과감히 정리하는 것도 좋은 방법이에요.",
+          ru: "Также полезно отключить лишние уведомления и решительно отписаться от аккаунтов, после просмотра которых на душе становится неспокойно.",
+          uk: "Також корисно вимкнути зайві сповіщення та рішуче відписатися від акаунтів, після перегляду яких на душі стає неспокійно.",
+          en: "Turning off unnecessary notifications and boldly unfollowing accounts that leave you feeling uneasy is also a good method."
+        },
+        {
+          ko: "대신 독서나 산책, 운동처럼 화면 밖에서 온전히 나에게 집중할 수 있는 취미를 늘려 가는 것이 도움이 돼요.",
+          ru: "Вместо этого полезно развивать хобби вне экрана — чтение, прогулки или спорт, которые позволяют полностью сосредоточиться на себе.",
+          uk: "Натомість корисно розвивати хобі поза екраном — читання, прогулянки чи спорт, які дають змогу повністю зосередитися на собі.",
+          en: "Instead, it helps to expand offline hobbies such as reading, walking, or exercising where you can focus wholly on yourself."
+        },
+        {
+          ko: "남들과 속도가 조금 다르더라도 각자의 삶의 방향과 리듬이 다르다는 사실을 인정하면 마음이 훨씬 편안해져요.",
+          ru: "Когда принимаешь, что даже при разном темпе у каждого свой жизненный путь и ритм, на душе становится гораздо спокойнее.",
+          uk: "Коли приймаєш, що навіть за різного темпу в кожного свій життєвий шлях і ритм, на душі стає набагато спокійніше.",
+          en: "Accepting that everyone has their own direction and rhythm in life, even if your pace differs from others, brings much greater peace of mind."
         },
         {
           ko: "작은 성취에도 스스로를 칭찬하고 충분한 휴식을 취하면 건강한 자신감을 지킬 수 있어요.",
@@ -299,10 +407,34 @@
           en: "Recently, there has been a steady upward trend in single-person households as people become independent from parents for work or study."
         },
         {
+          ko: "결혼 시기가 늦어지고 개인의 자유와 사생활을 중시하는 분위기가 확산된 것도 큰 영향을 미쳤어요.",
+          ru: "Большое влияние оказали также более поздний возраст вступления в брак и растущая ценность личной свободы и приватности.",
+          uk: "Великий вплив мали також пізніший вік одруження та зростання цінності особистої свободи й приватності.",
+          en: "Later marriage ages and a growing emphasis on personal freedom and privacy have also had a major impact."
+        },
+        {
           ko: "이에 따라 식당에서 혼자 식사하는 혼밥 문화가 자연스러워졌고 소포장 식품과 소형 가전 시장도 빠르게 커지고 있어요.",
           ru: "Вместе с этим стала привычной культура питания в одиночку «хонбап», а рынок продуктов в малой упаковке и компактной техники быстро растёт.",
           uk: "Разом із цим стала звичною культура харчування наодинці «хонбап», а ринок продуктів у малому пакуванні та компактної техніки швидко зростає.",
           en: "Accordingly, solo dining ('honbap') has become natural, and the markets for small-pack foods and compact appliances are growing rapidly."
+        },
+        {
+          ko: "편의점에서는 1인용 간편식과 손질된 과일이 인기를 끌고, 영화관이나 노래방에서도 혼자 즐기는 사람을 쉽게 볼 수 있어요.",
+          ru: "В круглосуточных магазинах популярны готовые блюда на одного и нарезанные фрукты, а в кинотеатрах и караоке всё чаще можно увидеть одиночных посетителей.",
+          uk: "У цілодобових магазинах популярні готові страви на одного та нарізані фрукти, а в кінотеатрах і караоке дедалі частіше можна побачити поодиноких відвідувачів.",
+          en: "Single-serving ready meals and pre-cut fruit are popular at convenience stores, and solo visitors are commonly seen at movie theaters and karaoke rooms."
+        },
+        {
+          ko: "혼자 살면 자신의 생활 리듬에 맞춰 시간과 공간을 자유롭게 활용할 수 있다는 큰 장점이 있어요.",
+          ru: "У жизни в одиночку есть большое преимущество: можно свободно распоряжаться временем и пространством в собственном ритме.",
+          uk: "Життя наодинці має велику перевагу: можна вільно розпоряджатися часом і простором у власному ритмі.",
+          en: "Living alone offers the major advantage of freely using your time and space according to your own rhythm."
+        },
+        {
+          ko: "반면에 주거비와 생활비를 혼자 감당해야 하고, 갑자기 아플 때 도움을 청하기 어렵다는 현실적인 고민도 따라요.",
+          ru: "С другой стороны, возникают и практические трудности: приходится в одиночку оплачивать жильё и быт, а при внезапной болезни непросто попросить о помощи.",
+          uk: "З іншого боку, виникають і практичні труднощі: доводиться самотужки оплачувати житло та побут, а в разі раптової хвороби непросто попросити про допомогу.",
+          en: "On the other hand, practical concerns follow, such as bearing housing and living costs alone and finding it hard to ask for help when suddenly ill."
         },
         {
           ko: "또한 혼자 살면서 느끼는 외로움을 달래기 위해 반려동물을 가족처럼 돌보는 사람들도 많아졌어요.",
@@ -311,10 +443,22 @@
           en: "In addition, more people are caring for companion animals like family to ease the loneliness of living alone."
         },
         {
+          ko: "지역 사회에서도 1인 가구의 안전과 정서적 안정을 돕기 위해 공유 주방이나 취미 모임 같은 지원 프로그램을 늘리고 있어요.",
+          ru: "Местные сообщества также расширяют программы поддержки — например, общие кухни и клубы по интересам — ради безопасности и эмоционального благополучия одиноких жителей.",
+          uk: "Місцеві громади також розширюють програми підтримки — наприклад, спільні кухні та клуби за інтересами — заради безпеки й емоційного добробуту самотніх мешканців.",
+          en: "Local communities are also expanding support programs such as shared kitchens and hobby clubs to assist single-person households with safety and emotional stability."
+        },
+        {
           ko: "세대에 따라 가족의 의미와 이상적인 주거 형태를 바라보는 가치관에도 뚜렷한 차이가 나타나요.",
           ru: "В зависимости от поколения заметно различаются и взгляды на смысл семьи и идеальный формат жилья.",
           uk: "Залежно від покоління помітно різняться й погляди на сенс сім'ї та ідеальний формат житла.",
           en: "Clear differences in values regarding the meaning of family and ideal living arrangements also appear across generations."
+        },
+        {
+          ko: "이제 가족은 반드시 혈연으로만 묶이는 개념이 아니라 서로 의지하고 연대하는 관계로 점차 넓어지고 있어요.",
+          ru: "Сегодня понятие семьи постепенно расширяется: это уже не только кровное родство, но и отношения взаимной поддержки и солидарности.",
+          uk: "Сьогодні поняття сім'ї поступово розширюється: це вже не лише кровна спорідненість, а й стосунки взаємної підтримки та солідарності.",
+          en: "Today, family is gradually expanding beyond strict blood ties into relationships where people lean on and support one another."
         },
         {
           ko: "앞으로는 다양한 가구 형태가 서로 존중받으며 각자의 방식대로 행복한 삶을 꾸려 가는 사회가 중요해질 거예요.",
@@ -385,6 +529,12 @@
           en: "Recently, extreme weather such as heat waves and heavy rain has become more frequent worldwide, making climate change increasingly serious."
         },
         {
+          ko: "기온이 빠르게 오르면 생태계가 위협받을 뿐만 아니라 농산물 수확량 감소와 식량 가격 상승으로 이어지기도 해요.",
+          ru: "Быстрый рост температур не только угрожает экосистемам, но и приводит к снижению урожая и росту цен на продукты.",
+          uk: "Швидке зростання температур не лише загрожує екосистемам, а й призводить до зниження врожаю та зростання цін на продукти.",
+          en: "Rapidly rising temperatures not only threaten ecosystems, but also lead to lower crop yields and higher food prices."
+        },
+        {
           ko: "미래 세대를 위해 지금 당장 우리 모두 일상 속 작은 습관을 바꾸지 않으면 안 돼요.",
           ru: "Ради будущих поколений мы все должны уже сейчас менять свои повседневные привычки.",
           uk: "Заради майбутніх поколінь ми всі маємо вже зараз змінювати свої повсякденні звички.",
@@ -397,16 +547,46 @@
           en: "The easiest action to start with is using a personal reusable cup and shopping bag instead of disposable items."
         },
         {
+          ko: "배달 음식을 주문할 때도 필요 없는 일회용 수저를 받지 않는 선택을 하면 플라스틱 쓰레기를 꽤 줄일 수 있어요.",
+          ru: "Даже при заказе доставки еды отказ от лишних одноразовых приборов позволяет заметно сократить количество пластиковых отходов.",
+          uk: "Навіть під час замовлення доставки їжі відмова від зайвих одноразових приборів дає змогу помітно скоротити кількість пластикових відходів.",
+          en: "Even when ordering food delivery, choosing not to receive unnecessary disposable utensils can noticeably cut plastic waste."
+        },
+        {
           ko: "가정에서는 쓰레기를 버릴 때 라벨을 떼고 깨끗이 씻어 올바르게 재활용하는 습관이 중요해요.",
           ru: "Дома важно выработать привычку правильно сортировать отходы на переработку: снимать этикетки и тщательно ополаскивать упаковку.",
           uk: "Вдома важливо виробити звичку правильно сортувати відходи на переробку: знімати етикетки та ретельно обполіскувати упаковку.",
           en: "At home, it is important to make a habit of recycling properly by removing labels and rinsing containers clean."
         },
         {
+          ko: "사용하지 않는 전자 제품의 플러그를 뽑아 두고 실내 적정 온도를 유지하는 것만으로도 전기 에너지를 절약할 수 있어요.",
+          ru: "Уже одно то, что мы вынимаем из розетки неиспользуемые приборы и поддерживаем умеренную температуру в комнате, помогает экономить электроэнергию.",
+          uk: "Уже саме те, що ми виймаємо з розетки невикористовувані прилади та підтримуємо помірну температуру в кімнаті, допомагає заощаджувати електроенергію.",
+          en: "Simply unplugging unused electronics and maintaining a moderate indoor temperature can save electrical energy."
+        },
+        {
           ko: "가까운 거리는 걷거나 대중교통을 이용하면 자동차에서 나오는 탄소 배출량을 크게 줄일 수 있어요.",
           ru: "Если на короткие расстояния ходить пешком или ездить на общественном транспорте, можно значительно сократить выбросы углерода от автомобилей.",
           uk: "Якщо на короткі відстані ходити пішки або їздити громадським транспортом, можна значно скоротити викиди вуглецю від автомобілів.",
           en: "Walking short distances or using public transit can greatly reduce carbon emissions from cars."
+        },
+        {
+          ko: "식생활에서도 제철 지역 농산물을 고르고 먹을 만큼만 조리해 음식물 쓰레기를 줄이는 노력이 필요해요.",
+          ru: "В питании тоже важно выбирать сезонные местные продукты и готовить ровно столько, сколько съешь, чтобы уменьшать пищевые отходы.",
+          uk: "У харчуванні теж важливо обирати сезонні місцеві продукти й готувати рівно стільки, скільки з'їси, щоб зменшувати харчові відходи.",
+          en: "In our diet as well, choosing seasonal local produce and cooking only what we will eat helps reduce food waste."
+        },
+        {
+          ko: "더불어 오래된 물건을 바로 버리기보다 중고 거래나 수선을 통해 다시 쓰는 순환 소비 문화도 주목받고 있어요.",
+          ru: "Кроме того, всё больше внимания привлекает культура осознанного потребления — ремонт вещей и покупка б/у вместо того, чтобы сразу всё выбрасывать.",
+          uk: "Крім того, дедалі більше уваги привертає культура свідомого споживання — ремонт речей і купівля вживаного замість того, щоб одразу все викидати.",
+          en: "Moreover, circular consumption—repairing or reselling old items secondhand instead of throwing them away immediately—is gaining attention."
+        },
+        {
+          ko: "환경 보호는 거창한 구호가 아니라 매일의 선택 속에서 꾸준히 이어 나가는 생활 태도에서 시작돼요.",
+          ru: "Защита окружающей среды начинается не с громких лозунгов, а с повседневного отношения к жизни, которое проявляется в каждом нашем выборе.",
+          uk: "Захист довкілля починається не з гучних гасел, а з повсякденного ставлення до життя, яке проявляється в кожному нашому виборі.",
+          en: "Protecting the environment starts not with grand slogans, but with a steady everyday attitude reflected in our daily choices."
         },
         {
           ko: "한 사람의 노력은 작아 보일지라도 많은 시민이 함께 참여하면 자연환경을 충분히 보호할 수 있어요.",
@@ -483,6 +663,12 @@
           en: "Simple repetitive tasks are increasingly automated, and language translation or summarizing materials can now be done in seconds."
         },
         {
+          ko: "이제는 방대한 지식을 머릿속에 모두 암기하는 능력보다 필요한 정보를 찾아내고 연결하는 힘이 더 중요해졌어요.",
+          ru: "Теперь важнее не запоминать наизусть огромные объёмы фактов, а уметь находить нужную информацию и связывать её воедино.",
+          uk: "Тепер важливіше не завчати напам'ять величезні обсяги фактів, а вміти знаходити потрібну інформацію та пов'язувати її докупи.",
+          en: "Now, finding and connecting necessary information matters more than memorizing vast amounts of knowledge by heart."
+        },
+        {
           ko: "이처럼 새로운 기술이 일상화되면 필요한 역량의 기준도 자연히 바뀌게 마련이에요.",
           ru: "Когда новые технологии становятся частью повседневности, требования к необходимым навыкам неизбежно меняются.",
           uk: "Коли нові технології стають частиною повсякденності, вимоги до необхідних навичок неминуче змінюються.",
@@ -495,10 +681,40 @@
           en: "If you utilize AI tools wisely, you can efficiently do personalized studying tailored to your level even on your own."
         },
         {
+          ko: "예를 들어 외국어로 쓴 글의 어색한 표현을 바로 점검받거나, 이해가 안 되는 개념을 쉬운 예시로 다시 설명해 달라고 요청할 수 있어요.",
+          ru: "Например, можно сразу проверить неестественные выражения в тексте на иностранном языке или попросить объяснить сложную тему на простых примерах.",
+          uk: "Наприклад, можна одразу перевірити неприродні вислови в тексті іноземною мовою або попросити пояснити складну тему на простих прикладах.",
+          en: "For example, you can immediately check awkward phrasing in a foreign-language draft or ask for a difficult concept to be explained with simpler examples."
+        },
+        {
+          ko: "하지만 모든 과제를 AI에게 대신 맡겨 버리면 정작 스스로 사고하고 문제를 해결하는 근육은 약해질 수밖에 없어요.",
+          ru: "Но если переложить на ИИ все задания, способность самостоятельно мыслить и решать задачи неизбежно ослабнет.",
+          uk: "Але якщо перекласти на ШІ всі завдання, здатність самостійно мислити й розв'язувати задачі неминуче ослабне.",
+          en: "However, if you hand over every task to AI, your own ability to think independently and solve problems is bound to weaken."
+        },
+        {
           ko: "다만 인공지능이 내놓은 답을 무조건 믿기보다는 사실 여부를 확인하고 비판적으로 검토하는 태도가 필요해요.",
           ru: "Однако вместо того чтобы слепо верить ответам ИИ, важно проверять факты и относиться к информации критически.",
           uk: "Однак замість того щоб сліпо вірити відповідям ШІ, важливо перевіряти факти й ставитися до інформації критично.",
           en: "Still, rather than blindly trusting AI's answers, we need the habit of verifying facts and reviewing them critically."
+        },
+        {
+          ko: "때로는 그럴듯해 보이지만 실제로는 틀린 정보가 섞여 있을 수 있으므로 믿을 만한 출처와 비교해 보는 습관이 필수예요.",
+          ru: "Поскольку среди правдоподобных ответов иногда встречаются ошибки, обязательно нужно сверяться с надёжными источниками.",
+          uk: "Оскільки серед правдоподібних відповідей інколи трапляються помилки, обов'язково потрібно звірятися з надійними джерелами.",
+          en: "Because plausible-sounding answers can sometimes contain errors, comparing them against reliable sources is essential."
+        },
+        {
+          ko: "또한 인공지능을 다루는 과정에서 개인정보 보호와 저작권 같은 윤리적인 기준도 함께 고민해야 해요.",
+          ru: "Кроме того, работая с искусственным интеллектом, важно учитывать этические нормы — такие как защита личных данных и авторское право.",
+          uk: "Крім того, працюючи зі штучним інтелектом, важливо враховувати етичні норми — такі як захист особистих даних і авторське право.",
+          en: "Moreover, while using AI, we must also consider ethical standards such as privacy protection and copyright."
+        },
+        {
+          ko: "기술이 아무리 발전해도 사람 사이의 깊은 공감 능력과 협업 태도는 쉽게 대체되기 어려운 가치예요.",
+          ru: "Как бы далеко ни шагнули технологии, глубокое сопереживание между людьми и умение сотрудничать остаются ценностями, которые трудно заменить.",
+          uk: "Хай як далеко підуть технології, глибоке співпереживання між людьми та вміння співпрацювати залишаються цінностями, які важко замінити.",
+          en: "No matter how far technology advances, deep human empathy and collaborative teamwork remain values that are hard to replace."
         },
         {
           ko: "결국 AI 시대에 가장 중요한 힘은 도구에만 의존하지 않고 스스로 질문하며 창의적으로 생각하는 능력이에요.",
@@ -569,16 +785,34 @@
           en: "Online shopping has become part of modern daily life because you can conveniently buy goods anytime and anywhere."
         },
         {
+          ko: "여러 쇼핑몰의 가격을 한눈에 비교할 수 있을 뿐만 아니라 새벽 배송처럼 빠른 서비스도 널리 자리 잡았어요.",
+          ru: "Можно не только сразу сравнить цены в разных магазинах, но и воспользоваться быстрыми сервисами вроде ночной доставки к утру.",
+          uk: "Можна не лише одразу порівняти ціни в різних магазинах, а й скористатися швидкими сервісами на кшталт нічної доставки до ранку.",
+          en: "Not only can you compare prices across multiple stores at a glance, but fast services like dawn delivery have also become widespread."
+        },
+        {
           ko: "하지만 화면으로만 보고 주문하기 때문에 실제로 받았을 때 사이즈나 색상이 기대와 다를 때도 있어요.",
           ru: "Однако, поскольку заказ делается по фото на экране, при получении размер или цвет иногда отличаются от ожиданий.",
           uk: "Однак, оскільки замовлення робиться за фото на екрані, при отриманні розмір або колір інколи відрізняються від очікувань.",
           en: "However, since you order by looking only at a screen, the size or color can differ from expectations when it arrives."
         },
         {
+          ko: "그래서 구매하기 전에 상세 치수표와 다른 구매자들이 올린 실물 후기를 꼼꼼히 살펴보는 것이 안전해요.",
+          ru: "Поэтому перед покупкой безопаснее внимательно изучить подробную таблицу размеров и реальные отзывы других покупателей.",
+          uk: "Тому перед покупкою безпечніше уважно вивчити докладну таблицю розмірів і реальні відгуки інших покупців.",
+          en: "Therefore, before buying, it is safer to carefully check the detailed size chart and real-photo reviews left by other buyers."
+        },
+        {
           ko: "한국에서는 소비자의 권리를 보호하기 위해 제품 포장을 훼손하지 않는 한 보통 7일 이내에 교환이나 환불이 가능해요.",
           ru: "В Корее для защиты прав потребителей товар обычно можно обменять или вернуть в течение 7 дней, пока упаковка не повреждена.",
           uk: "У Кореї для захисту прав споживачів товар зазвичай можна обміняти або повернути протягом 7 днів, поки упаковка не пошкоджена.",
           en: "In Korea, to protect consumer rights, exchanges or refunds are usually possible within 7 days as long as the packaging is not damaged."
+        },
+        {
+          ko: "다만 맞춤 제작 상품이나 이미 개봉해 가치가 크게 떨어진 식품·화장품 등은 청약 철회가 제한될 수 있어요.",
+          ru: "Однако для товаров, изготовленных на заказ, а также вскрытых продуктов питания или косметики право на возврат может быть ограничено.",
+          uk: "Проте для товарів, виготовлених на замовлення, а також розкритих продуктів харчування чи косметики право на повернення може бути обмежене.",
+          en: "However, order cancellation may be restricted for custom-made items or opened food and cosmetics whose value drops significantly."
         },
         {
           ko: "만약 제품 자체에 하자가 있거나 광고 내용과 다르다면 판매자가 반품 배송비를 부담하는 것이 원칙이에요.",
@@ -593,10 +827,28 @@
           en: "On the other hand, if you return an item simply because you changed your mind, the consumer pays shipping, so check the policy carefully before buying."
         },
         {
+          ko: "또한 지나치게 저렴한 가격을 내세워 현금 입금만 유도하는 사이트는 사기일 가능성이 있으므로 주의해야 해요.",
+          ru: "Также следует остерегаться сайтов с подозрительно низкими ценами, которые требуют оплату только прямым банковским переводом — это может быть мошенничеством.",
+          uk: "Також слід остерігатися сайтів із підозріло низькими цінами, які вимагають оплату лише прямим банківським переказом — це може бути шахрайством.",
+          en: "In addition, you should be cautious of sites that advertise suspiciously low prices and push only direct cash transfers, as they may be scams."
+        },
+        {
           ko: "또한 문제가 생겼을 때를 대비해 결제 영수증이나 주문 내역을 일정 기간 보관해 두는 습관이 좋아요.",
           ru: "Также на случай спорной ситуации полезно некоторое время хранить чек об оплате или историю заказа.",
           uk: "Також на випадок спірної ситуації корисно певний час зберігати чек про оплату або історію замовлення.",
           en: "It is also a good habit to keep your payment receipt or order record for a while in case a problem arises."
+        },
+        {
+          ko: "판매자와 원만히 해결되지 않을 때는 한국소비자원 같은 공신력 있는 기관에 상담이나 피해 구제를 신청할 수 있어요.",
+          ru: "Если спор не удаётся уладить с продавцом мирно, можно обратиться за консультацией или защитой прав в официальный орган, например в Корейское агентство по защите прав потребителей.",
+          uk: "Якщо спір не вдається владнати з продавцем мирно, можна звернутися по консультацію чи захист прав до офіційної установи, наприклад до Корейського агентства захисту прав споживачів.",
+          en: "When a dispute cannot be resolved smoothly with the seller, you can apply for counseling or redress through an official body like the Korea Consumer Agency."
+        },
+        {
+          ko: "현명한 소비자는 자신의 권리를 정확히 알고 합리적인 기준에 따라 계획적으로 쇼핑해요.",
+          ru: "Разумный потребитель точно знает свои права и совершает покупки обдуманно, опираясь на рациональные критерии.",
+          uk: "Розумний споживач точно знає свої права й робить покупки обдумано, спираючись на раціональні критерії.",
+          en: "A smart consumer clearly knows their rights and shops thoughtfully according to rational standards."
         }
       ],
       questions: [
@@ -667,10 +919,28 @@
           en: "If everyone acts only for their own convenience, public order is bound to break down and serious accidents will happen."
         },
         {
+          ko: "특히 매일 수많은 차량과 사람이 오가는 도로에서는 잠깐의 방심이 돌이킬 수 없는 피해로 이어질 수 있어요.",
+          ru: "Особенно на дорогах, где ежедневно движутся тысячи машин и пешеходов, минутная беспечность может обернуться непоправимой бедой.",
+          uk: "Особливо на дорогах, де щодня рухаються тисячі машин і пішоходів, хвилинна необачність може обернутися непоправною бідою.",
+          en: "Especially on roads with countless vehicles and people moving every day, a brief lapse in attention can lead to irreversible harm."
+        },
+        {
           ko: "운전자는 교통 법규에 따라 제한 속도를 지키고 횡단보도 앞에서는 반드시 일시 정지해야 해요.",
           ru: "Водители обязаны согласно правилам дорожного движения соблюдать скоростной режим и обязательно останавливаться перед пешеходным переходом.",
           uk: "Водії зобов'язані згідно з правилами дорожнього руху дотримуватися швидкісного режиму й обов'язково зупинятися перед пішохідним переходом.",
           en: "Drivers must obey speed limits according to traffic laws and always stop in front of crosswalks."
+        },
+        {
+          ko: "어린이 보호 구역이나 주택가 골목길에서는 언제든 사람이 튀어나올 수 있으므로 더욱 서행하며 주변을 살펴야 해요.",
+          ru: "В школьных зонах и узких жилых переулках человек может появиться внезапно, поэтому нужно ехать ещё медленнее и внимательно смотреть по сторонам.",
+          uk: "У шкільних зонах і вузьких житлових провулках людина може з'явитися раптово, тому потрібно їхати ще повільніше й уважно дивитися навколо.",
+          en: "In school zones and narrow residential alleys, someone can step out at any moment, so drivers must slow down further and watch their surroundings."
+        },
+        {
+          ko: "최근 이용자가 크게 늘어난 자전거와 전동 킥보드 역시 안전모를 착용하고 지정된 통로를 이용하는 것이 원칙이에요.",
+          ru: "Пользователи велосипедов и электросамокатов, число которых сильно выросло в последнее время, также обязаны надевать шлем и ездить по выделенным дорожкам.",
+          uk: "Користувачі велосипедів і електросамокатів, кількість яких помітно зросла останнім часом, також зобов'язані надягати шолом і їздити виділеними доріжками.",
+          en: "Riders of bicycles and electric scooters, whose numbers have grown rapidly, must also wear helmets and use designated lanes."
         },
         {
           ko: "보행자 역시 신호등을 확인하고 길을 건널 때 스마트폰 화면을 보지 않도록 주의해야 해요.",
@@ -679,10 +949,28 @@
           en: "Pedestrians must also check traffic signals and be careful not to look at smartphone screens while crossing the street."
         },
         {
+          ko: "이어폰을 낀 채 큰 소리로 음악을 들으면 다가오는 차량의 경적이나 위험 신호를 제때 듣지 못할 수 있어요.",
+          ru: "Если идти в наушниках с громкой музыкой, можно не услышать вовремя сигнал приближающейся машины или предупреждение об опасности.",
+          uk: "Якщо йти в навушниках із гучною музикою, можна не почути вчасно сигнал автомобіля, що наближається, або попередження про небезпеку.",
+          en: "Listening to loud music through earphones can prevent you from hearing an approaching vehicle's horn or warning signals in time."
+        },
+        {
+          ko: "불법 주차로 시야를 가리거나 인도를 막는 행동도 노약자와 어린이의 안전한 이동을 방해하는 주요 원인이 돼요.",
+          ru: "Незаконная парковка, перекрывающая обзор или тротуар, также часто мешает безопасному передвижению пожилых людей и детей.",
+          uk: "Незаконне паркування, що перекриває огляд або тротуар, також часто заважає безпечному пересуванню літніх людей і дітей.",
+          en: "Illegal parking that blocks visibility or sidewalks is also a major obstacle to the safe movement of the elderly and children."
+        },
+        {
           ko: "이처럼 작은 규범이라도 스스로 준수하며 자신의 행동에 책임을 지는 태도가 성숙한 시민 의식이에요.",
           ru: "Именно самостоятельное соблюдение даже небольших норм и ответственность за свои поступки составляют зрелое гражданское сознание.",
           uk: "Саме самостійне дотримання навіть невеликих норм і відповідальність за свої вчинки становлять зрілу громадянську свідомість.",
           en: "Voluntarily complying with even small norms and taking responsibility for one's actions is what mature civic awareness is."
+        },
+        {
+          ko: "누군가가 지켜보고 있어서가 아니라 우리 모두의 생명을 지킨다는 마음으로 규칙을 실천하는 것이 중요해요.",
+          ru: "Важно соблюдать правила не потому, что за вами кто-то наблюдает, а с пониманием того, что они берегут жизнь каждого из нас.",
+          uk: "Важливо дотримуватися правил не тому, що за вами хтось спостерігає, а з розумінням того, що вони бережуть життя кожного з нас.",
+          en: "It is important to follow rules not because someone is watching, but with the mindset that they protect all of our lives."
         },
         {
           ko: "모두가 서로를 배려하며 약속을 지킬 때 비로소 안심하고 걸을 수 있는 안전한 거리가 만들어져요.",
@@ -753,10 +1041,22 @@
           en: "Daehangno around Hyehwa Station in Seoul is the hub of Korean performing arts, packed with small theaters and galleries."
         },
         {
+          ko: "골목마다 개성 넘치는 공연 포스터가 붙어 있어 거리를 걷기만 해도 활기찬 예술 분위기가 물씬 느껴져요.",
+          ru: "В каждом переулке расклеены яркие театральные афиши, поэтому живая атмосфера искусства чувствуется уже во время простой прогулки.",
+          uk: "У кожному провулку розклеєні яскраві театральні афіші, тому жива атмосфера мистецтва відчувається вже під час звичайної прогулянки.",
+          en: "Distinctive performance posters line every alley, so simply walking down the street lets you feel the vibrant artistic atmosphere."
+        },
+        {
           ko: "이곳에서는 매일 코미디부터 진지한 드라마까지 다양한 장르의 연극과 뮤지컬 공연이 무대에 올라요.",
           ru: "Каждый день здесь ставят спектакли и мюзиклы самых разных жанров — от комедий до серьёзных драм.",
           uk: "Щодня тут ставлять вистави та мюзикли найрізноманітніших жанрів — від комедій до серйозних драм.",
           en: "Every day, plays and musical performances of various genres, from comedy to serious drama, are staged here."
+        },
+        {
+          ko: "신인 연출가와 배우들이 참신한 실험작을 선보이는 무대가 많아 한국 연극계의 든든한 토대 역할을 하고 있어요.",
+          ru: "Здесь немало площадок, где молодые режиссёры и актёры показывают смелые экспериментальные постановки, что служит прочной основой для корейского театра.",
+          uk: "Тут чимало майданчиків, де молоді режисери й актори показують сміливі експериментальні постановки, що слугує міцною основою для корейського театру.",
+          en: "Because many stages feature fresh experimental works by emerging directors and actors, Daehangno serves as a solid foundation for Korean theater."
         },
         {
           ko: "소극장은 무대와 객석의 거리가 매우 가까워서 배우들의 생생한 표정과 호흡을 바로 앞에서 느낄 수 있어요.",
@@ -765,16 +1065,40 @@
           en: "Because the stage and seats are very close in small theaters, you can feel the actors' vivid expressions and breathing right in front of you."
         },
         {
+          ko: "어떤 작품에서는 배우가 관객에게 직접 말을 걸거나 참여를 유도해 영화와는 전혀 다른 현장감을 선사해요.",
+          ru: "В некоторых спектаклях актёры напрямую обращаются к зрителям или вовлекают их в действие, даря эффект присутствия, совсем не похожий на кино.",
+          uk: "У деяких виставах актори безпосередньо звертаються до глядачів або залучають їх до дії, даруючи ефект присутності, зовсім не схожий на кіно.",
+          en: "In some productions, actors speak directly to the audience or invite participation, offering a live immersion completely different from film."
+        },
+        {
+          ko: "게다가 대형 공연장에 비해 티켓 가격이 합리적인 편이라 학생이나 직장인도 부담 없이 문화생활을 즐길 수 있어요.",
+          ru: "К тому же билеты здесь обычно доступнее, чем в крупных залах, поэтому студенты и офисные работники могут легко приобщаться к искусству.",
+          uk: "До того ж квитки тут зазвичай доступніші, ніж у великих залах, тому студенти та офісні працівники можуть легко долучатися до мистецтва.",
+          en: "Moreover, ticket prices are relatively affordable compared to large venues, allowing students and office workers to enjoy culture without burden."
+        },
+        {
           ko: "공연이 끝난 뒤에는 인근 미술관에서 열리는 전시회도 함께 둘러보면 하루가 더욱 풍성해져요.",
           ru: "Если после спектакля заглянуть ещё и на выставку в соседнем художественном музее, день станет ещё насыщеннее.",
           uk: "Якщо після вистави зазирнути ще й на виставку в сусідньому художньому музеї, день стане ще насиченішим.",
           en: "After the performance, visiting an exhibition at a nearby art museum makes the day even richer."
         },
         {
+          ko: "근처 마로니에 공원에서는 거리 음악가들의 버스킹이 자주 열려 공연 전후로 잠시 쉬어 가기에도 좋아요.",
+          ru: "В соседнем парке Маронье часто выступают уличные музыканты, поэтому там приятно немного отдохнуть до или после спектакля.",
+          uk: "У сусідньому парку Мароньє часто виступають вуличні музиканти, тому там приємно трохи перепочити до або після вистави.",
+          en: "In nearby Marronnier Park, street musicians frequently busk, making it a great spot to relax before or after a show."
+        },
+        {
           ko: "감동적인 작품을 제대로 즐기려면 공연 시작 전에 휴대전화 전원을 끄는 등 기본적인 관람 예절을 지켜야 해요.",
           ru: "Чтобы в полной мере насладиться трогательной постановкой, нужно соблюдать базовый этикет зрителя — например, выключить телефон до начала.",
           uk: "Щоб повною мірою насолодитися зворушливою постановкою, потрібно дотримуватися базового етикету глядача — наприклад, вимкнути телефон до початку.",
           en: "To fully enjoy a moving work, you should follow basic audience etiquette, such as turning off your mobile phone before the show begins."
+        },
+        {
+          ko: "또한 지각하지 않도록 여유 있게 입장하고 공연 중에는 불필요한 대화나 사진 촬영을 삼가는 배려가 필요해요.",
+          ru: "Также важно приходить заранее, чтобы не опаздывать, и воздерживаться от лишних разговоров и фотосъёмки во время действия.",
+          uk: "Також важливо приходити заздалегідь, щоб не запізнюватися, та утримуватися від зайвих розмов і фотографування під час вистави.",
+          en: "It is also considerate to arrive early to avoid being late and to refrain from unnecessary talking or taking photos during the performance."
         },
         {
           ko: "한국의 살아 있는 예술 문화를 직접 체험하고 싶다면 주말에 대학로에 꼭 한 번 가 볼 만해요.",
@@ -851,10 +1175,34 @@
           en: "At that time, many people had no chance to learn difficult Chinese characters, making it hard to express their thoughts in writing."
         },
         {
+          ko: "억울한 일을 당하거나 멀리 있는 가족에게 안부를 전하고 싶어도 글을 몰라 답답해하는 백성이 적지 않았어요.",
+          ru: "Немало людей страдали от невозможности написать жалобу при несправедливости или просто передать весточку родным вдалеке.",
+          uk: "Чимало людей потерпали від неможливості написати скаргу за несправедливості або просто передати звістку рідним здалеку.",
+          en: "Many commoners felt frustrated when they suffered injustice or wanted to send news to distant family because they could not write."
+        },
+        {
+          ko: "세종대왕은 이러한 백성들의 고충을 안타깝게 여겨 우리말 소리에 꼭 맞는 새로운 문자를 만들고자 하셨어요.",
+          ru: "Король Седжон искренне сочувствовал этим трудностям и стремился создать новую письменность, идеально подходящую для звуков корейской речи.",
+          uk: "Король Седжон щиро співчував цим труднощам і прагнув створити нову писемність, яка ідеально підходила б для звуків корейського мовлення.",
+          en: "Feeling deep compassion for the people's hardship, King Sejong sought to create a new script perfectly suited to the sounds of Korean."
+        },
+        {
           ko: "한글은 사람의 발음 기관과 하늘·땅·사람의 모양을 본떠 만들어져 매우 과학적이고 체계적이에요.",
           ru: "Хангыль построен на форме органов речи человека и образах неба, земли и человека, поэтому он удивительно научен и систематичен.",
           uk: "Хангиль побудований на формі органів мовлення людини та образах неба, землі й людини, тому він напрочуд науковий і систематичний.",
           en: "Hangul was designed after the shapes of human speech organs as well as heaven, earth, and humanity, making it highly scientific and systematic."
+        },
+        {
+          ko: "자음과 모음을 조합하는 원리가 단순하고 명확해서 외국인도 기본 원리만 익히면 짧은 시간 안에 글자를 읽을 수 있어요.",
+          ru: "Принцип сочетания согласных и гласных настолько прост и логичен, что даже иностранцы, поняв основу, за короткое время начинают читать.",
+          uk: "Принцип поєднання приголосних і голосних настільки простий і логічний, що навіть іноземці, зрозумівши основу, за короткий час починають читати.",
+          en: "Because the principle of combining consonants and vowels is simple and clear, even foreigners can read Hangul in a short time once they learn the basics."
+        },
+        {
+          ko: "창제 당시 일부 학자들의 반대도 있었지만, 1446년에 반포된 뒤 한글은 점차 백성들의 삶 속으로 널리 퍼져 나갔어요.",
+          ru: "Хотя при создании часть учёных выступала против, после официального обнародования в 1446 году хангыль постепенно вошёл в жизнь всего народа.",
+          uk: "Хоча під час створення частина вчених виступала проти, після офіційного оприлюднення у 1446 році хангиль поступово увійшов у життя всього народу.",
+          en: "Although some scholars opposed it at first, after its promulgation in 1446, Hangul gradually spread widely into people's everyday lives."
         },
         {
           ko: "이러한 독창성과 역사적 가치를 인정받아 한글 창제 원리를 담은 훈민정음 해례본은 세계기록유산에 등재되었어요.",
@@ -867,6 +1215,18 @@
           ru: "На протяжении сотен лет хангыль хранил мысли и литературу корейцев, дойдя до нас как бесценное культурное наследие.",
           uk: "Протягом сотень років хангиль зберігав думки й літературу корейців, дійшовши до нас як безцінна культурна спадщина.",
           en: "For hundreds of years, Hangul has carried Korean thought and literature, continuing down to today as precious cultural heritage."
+        },
+        {
+          ko: "디지털 시대에도 한글은 적은 수의 글쇠로 빠르게 입력할 수 있어 컴퓨터와 스마트폰 환경에 매우 잘 어울리는 문자로 평가받아요.",
+          ru: "Даже в цифровую эпоху хангыль ценят за то, что его можно быстро вводить с помощью небольшого числа клавиш на компьютерах и смартфонах.",
+          uk: "Навіть у цифрову епоху хангиль цінують за те, що його можна швидко вводити за допомогою невеликої кількості клавіш на комп'ютерах і смартфонах.",
+          en: "Even in the digital era, Hangul is praised as a script well suited to computers and smartphones because it can be typed rapidly with few keys."
+        },
+        {
+          ko: "한국에서는 매년 10월 9일을 한글날로 지정해 한글의 우수성과 창제 정신을 기리고 있어요.",
+          ru: "В Корее ежегодно 9 октября отмечают День хангыля, отдавая дань его совершенству и гуманистическому замыслу создания.",
+          uk: "У Кореї щороку 9 жовтня відзначають День хангиля, вшановуючи його досконалість і гуманістичний задум створення.",
+          en: "In Korea, October 9 is celebrated every year as Hangul Day to honor the excellence of Hangul and the spirit behind its creation."
         },
         {
           ko: "오늘날에도 우리는 아름다운 한글을 올바르게 사용하고 다음 세대까지 잘 보존해야 할 책임이 있어요.",
@@ -937,10 +1297,22 @@
           en: "Korean has many interesting idioms that use body-related words such as feet, hands, and eyes."
         },
         {
+          ko: "관용어는 낱말 하나하나의 원래 뜻이 아니라 두 개 이상의 단어가 합쳐져 만들어 내는 새로운 비유적 의미로 쓰여요.",
+          ru: "Идиомы используются не в буквальном значении отдельных слов, а в новом переносном смысле, который рождается из их сочетания.",
+          uk: "Ідіоми вживаються не в буквальному значенні окремих слів, а в новому переносному сенсі, який народжується з їхнього поєднання.",
+          en: "Idioms are used not with the literal meaning of each word, but with a new figurative meaning created when words combine."
+        },
+        {
           ko: "예를 들어 '발이 넓다'는 신발이 크다는 뜻이 아니라 아는 사람이 많고 인맥이 넓다는 의미를 담고 있어요.",
           ru: "Например, выражение «발이 넓다» («широкие ноги») означает не большой размер обуви, а то, что у человека много знакомых и широкие связи.",
           uk: "Наприклад, вислів «발이 넓다» («широкі ноги») означає не великий розмір взуття, а те, що в людини багато знайомих і широкі зв'язки.",
           en: "For example, '발이 넓다' does not mean having big feet; it means knowing many people and having a wide network."
+        },
+        {
+          ko: "반대로 어떤 일을 하려고 여기저기 부지런히 뛰어다닐 때는 '발에 땀이 나다'라고 생생하게 표현하기도 해요.",
+          ru: "А когда человек без устали бегает по разным делам, об этом образно говорят «발에 땀이 나다» («ноги вспотели»).",
+          uk: "А коли людина без утоми бігає в різних справах, про це образно кажуть «발에 땀이 나다» («ноги спітніли»).",
+          en: "Conversely, when someone runs around busily trying to get something done, people vividly say '발에 땀이 나다'."
         },
         {
           ko: "또 음식을 아주 넉넉하게 준비하거나 씀씀이가 큰 사람을 보고 '손이 크다'라고 표현해요.",
@@ -949,16 +1321,40 @@
           en: "Also, someone who prepares generous portions of food or spends generously is described as '손이 크다'."
         },
         {
+          ko: "이와 달리 어떤 일을 마무리하거나 관계에서 손을 떼고 그만둘 때는 '손을 씻다'라는 표현을 사용해요.",
+          ru: "Напротив, когда человек окончательно прекращает какое-то дело или выходит из него, используют выражение «손을 씻다» («умыть руки»).",
+          uk: "Натомість коли людина остаточно припиняє якусь справу або виходить із неї, вживають вислів «손을 씻다» («умити руки»).",
+          en: "In contrast, when someone completely quits an activity or washes their hands of a matter, they use the expression '손을 씻다'."
+        },
+        {
           ko: "물건이나 사람을 고르는 기준이 유난히 까다로운 경우에는 '눈이 높다'라는 관용어를 자주 써요.",
           ru: "Когда у человека особенно высокие и строгие требования при выборе вещей или людей, часто употребляют идиому «눈이 높다» («высокие глаза»).",
           uk: "Коли в людини особливо високі й суворі вимоги при виборі речей чи людей, часто вживають ідіому «눈이 높다» («високі очі»).",
           en: "When someone has unusually picky standards for choosing things or people, people often use the idiom '눈이 높다'."
         },
         {
+          ko: "또한 다른 사람의 비밀을 끝까지 잘 지켜 주는 믿음직한 사람에게는 '입이 무겁다'라고 칭찬해요.",
+          ru: "А надёжного человека, который умеет крепко хранить чужие секреты, хвалят словами «입이 무겁다» («тяжёлый рот»).",
+          uk: "А надійну людину, яка вміє міцно берегти чужі таємниці, хвалять словами «입이 무겁다» («важкий рот»).",
+          en: "Moreover, a trustworthy person who keeps other people's secrets well is praised as '입이 무겁다'."
+        },
+        {
+          ko: "이 밖에도 남의 말에 쉽게 흔들리는 성격을 '귀가 얇다'라고 하는데, 일상 대화와 드라마에서도 자주 들을 수 있어요.",
+          ru: "Кроме того, о человеке, легко поддающемся чужому влиянию, говорят «귀가 얇다» («тонкие уши»), и эту фразу часто слышно в обычной речи и дорамах.",
+          uk: "Крім того, про людину, яка легко піддається чужому впливу, кажуть «귀가 얇다» («тонкі вуха»), і цю фразу часто чути в буденному мовленні та дорамах.",
+          en: "In addition, someone easily swayed by others' words is called '귀가 얇다', an expression often heard in daily conversation and dramas."
+        },
+        {
           ko: "처음에는 비유적인 뜻이 낯설게 느껴질 수 있지만 '시작이 반이다'라는 속담처럼 하나씩 익히다 보면 금세 익숙해져요.",
           ru: "Поначалу переносные значения могут казаться непривычными, но, как гласит пословица «начало — половина дела», если учить их понемногу, быстро привыкнешь.",
           uk: "Спочатку переносні значення можуть здаватися незвичними, але, як каже прислів'я «початок — половина справи», якщо вчити їх потроху, швидко звикнеш.",
           en: "At first the figurative meanings may feel unfamiliar, but just like the proverb 'well begun is half done', if you keep learning them one by one you soon get used to them."
+        },
+        {
+          ko: "단순히 뜻만 외우기보다 짧은 예문이나 재미있는 상황과 함께 기억해 두면 실제 대화에서 훨씬 쉽게 떠올릴 수 있어요.",
+          ru: "Если запоминать их не просто по словарному значению, а вместе с короткими примерами или забавными ситуациями, в живом разговоре они вспоминаются гораздо легче.",
+          uk: "Якщо запам'ятовувати їх не просто за словниковим значенням, а разом із короткими прикладами чи кумедними ситуаціями, у живій розмові вони пригадуються набагато легше.",
+          en: "Rather than merely memorizing definitions, remembering them with short example sentences or fun situations makes them much easier to recall in real conversation."
         },
         {
           ko: "대화 속에서 이런 관용어를 자연스럽게 활용하면 한국어 표현력이 훨씬 풍부하고 생동감 있게 느껴져요.",
@@ -1029,16 +1425,40 @@
           en: "For intermediate Korean learners, the habit of reading one short news article each day greatly helps build reading comprehension."
         },
         {
+          ko: "뉴스에는 시사 어휘와 격식 있는 문어체 표현이 고루 담겨 있어 한국 사회의 최신 흐름까지 함께 이해할 수 있어요.",
+          ru: "В новостях собраны актуальная лексика и книжные выражения, благодаря чему можно одновременно понимать и последние тенденции корейского общества.",
+          uk: "У новинах зібрані актуальна лексика та книжні вислови, завдяки чому можна водночас розуміти й останні тенденції корейського суспільства.",
+          en: "News articles contain current-affairs vocabulary and formal written expressions, letting you understand the latest trends in Korean society at the same time."
+        },
+        {
           ko: "기사를 읽을 때는 모든 단어를 사전에 찾기보다 먼저 제목과 첫 문단에서 핵심 사실을 파악하는 것이 좋아요.",
           ru: "Читая статью, лучше не искать сразу каждое слово в словаре, а сначала выделить главный факт в заголовке и первом абзаце.",
           uk: "Читаючи статтю, краще не шукати одразу кожне слово в словнику, а спочатку виділити головний факт у заголовку й першому абзаці.",
           en: "When reading an article, rather than looking up every word right away, it is best to grasp the core fact from the headline and first paragraph."
         },
         {
+          ko: "한국어 신문 기사 제목은 조사가 생략되거나 한자어로 압축된 경우가 많으므로 앞뒤 문맥을 보며 뜻을 짐작해 보세요.",
+          ru: "В заголовках корейских новостей часто опускаются частицы и используются сжатые слова китайского происхождения, поэтому пробуйте угадывать смысл по контексту.",
+          uk: "У заголовках корейських новин часто опускаються частки й використовуються стислі слова китайського походження, тому пробуйте здогадуватися про зміст із контексту.",
+          en: "Korean newspaper headlines often omit particles or compress ideas into Sino-Korean words, so try inferring the meaning from surrounding context."
+        },
+        {
           ko: "이어서 본문에서 어떤 사건이 왜 일어났는지 원인과 결과를 연결하며 흐름을 정리해 보세요.",
           ru: "Затем в основном тексте проследите, почему произошло событие, связывая причины и последствия.",
           uk: "Потім в основному тексті простежте, чому сталася подія, пов'язуючи причини та наслідки.",
           en: "Next, organize the flow of the body text by connecting the causes and results of why an event happened."
+        },
+        {
+          ko: "누가, 언제, 어디서, 무엇을 했는지 육하원칙에 따라 메모해 두면 긴 기사도 훨씬 명쾌하게 정리돼요.",
+          ru: "Если выписывать по принципу «кто, когда, где, что сделал», даже длинная статья становится намного понятнее.",
+          uk: "Якщо виписувати за принципом «хто, коли, де, що зробив», навіть довга стаття стає набагато зрозумілішою.",
+          en: "Jotting down who, when, where, and what happened makes even a long article much clearer to follow."
+        },
+        {
+          ko: "모르는 어휘가 나오더라도 곧바로 멈추지 말고 한 문단을 끝까지 읽은 뒤에 자주 반복되는 핵심 단어만 따로 찾아보세요.",
+          ru: "Даже встретив незнакомое слово, не останавливайтесь сразу: дочитайте абзац до конца и проверьте только ключевые слова, которые повторяются.",
+          uk: "Навіть зустрівши незнайоме слово, не зупиняйтеся одразу: дочитайте абзац до кінця й перевірте лише ключові слова, що повторюються.",
+          en: "Even when you encounter unfamiliar vocabulary, do not stop immediately; finish the paragraph first and look up only the key words that repeat."
         },
         {
           ko: "전문가들은 기사 내용을 자기 말로 세 줄 정도 요약해 보면 기억에 훨씬 오래 남는다고 합니다.",
@@ -1051,6 +1471,18 @@
           ru: "Кроме того, обращая внимание на официальную статистику, опубликованную ведомствами или институтами, и на косвенную речь, легче отличать факты от мнений.",
           uk: "Крім того, звертаючи увагу на офіційну статистику, оприлюднену відомствами чи інститутами, та на непряму мову, легше відрізняти факти від думок.",
           en: "Moreover, paying attention to official statistics announced by institutions and quotation forms helps you accurately distinguish facts from opinions."
+        },
+        {
+          ko: "같은 주제를 다룬 두세 개 언론사의 기사를 비교해 읽으면 사건을 바라보는 다양한 시각까지 균형 있게 익힐 수 있어요.",
+          ru: "А если сравнить статьи двух-трёх изданий на одну тему, можно сбалансированно увидеть разные точки зрения на событие.",
+          uk: "А якщо порівняти статті двох-трьох видань на одну тему, можна збалансовано побачити різні погляди на подію.",
+          en: "Comparing articles from two or three media outlets on the same topic also helps you gain a balanced view of different perspectives."
+        },
+        {
+          ko: "처음에는 문화나 생활처럼 자신이 관심 있는 분야의 기사부터 시작하면 부담 없이 읽기 습관을 들일 수 있어요.",
+          ru: "Начать лучше с близких вам тем — например, культуры или повседневной жизни, — тогда привычка к чтению сформируется без лишнего напряжения.",
+          uk: "Почати краще з близьких вам тем — наприклад, культури чи повсякденного життя, — тоді звичка до читання сформується без зайвої напруги.",
+          en: "Starting with sections you personally enjoy, such as culture or lifestyle, makes it easy to build a reading habit without pressure."
         },
         {
           ko: "이렇게 꾸준히 뉴스를 읽고 요약하는 연습을 이어 가면 고급 수준의 한국어 글도 자신 있게 읽을 수 있게 돼요.",

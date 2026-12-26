@@ -1,4 +1,4 @@
-// Gaga Korean v1.0 -- Advanced 1 Reading Expansion (6-line editorial passages + 3 questions/lesson)
+// Gaga Korean v1.0 -- Advanced 1 Reading Expansion (12-line editorial passages + 3 questions/lesson)
 (function () {
   const EXT = {
     a1_l1: {
@@ -23,10 +23,28 @@
           en: "In particular, cases of sharp confrontation between opposing stances over development and the environment, or generational and regional issues, are steadily increasing."
         },
         {
+          ko: "이러한 대립이 장기화되면 막대한 사회적 비용이 발생할 뿐만 아니라 공동체 내부의 결속력마저 크게 약화됩니다.",
+          ru: "Если такое противостояние затягивается, оно не только влечёт огромные социальные издержки, но и серьёзно ослабляет сплочённость внутри сообщества.",
+          uk: "Якщо таке протистояння затягується, воно не лише спричиняє величезні соціальні витрати, а й серйозно послаблює згуртованість усередині громади.",
+          en: "When such confrontations drag on, they not only incur massive social costs, but also severely weaken cohesion within the community."
+        },
+        {
+          ko: "그럼에도 많은 경우 갈등을 부정적인 현상으로만 여겨 서둘러 봉합하거나 회피하려는 경향이 강하게 나타납니다.",
+          ru: "Тем не менее во многих случаях конфликт воспринимают исключительно негативно и стремятся поскорее его замять или избежать.",
+          uk: "Утім, у багатьох випадках конфлікт сприймають виключно негативно і прагнуть якнайшвидше його зам'яти або уникнути.",
+          en: "Nevertheless, in many cases people view conflict solely as a negative phenomenon and strongly tend to paper over or evade it hastily."
+        },
+        {
           ko: "이때 갈등을 억지로 덮어 두는 것은 문제를 악화시킬 뿐이며, 오히려 투명한 공론화 과정을 통해 쟁점을 드러내는 것이 바람직합니다.",
           ru: "Попытка насильно замалчивать конфликт лишь усугубляет проблему; напротив, желательно выносить спорные вопросы на открытое публичное обсуждение.",
           uk: "Спроба силоміць замовчувати конфлікт лише погіршує проблему; навпаки, варто виносити спірні питання на відкрите публічне обговорення.",
           en: "Suppressing conflict only worsens the problem; instead, it is desirable to bring the issues into the open through transparent public discussion."
+        },
+        {
+          ko: "실제로 주요 정책을 둘러싼 시민 공론화 위원회나 숙의 토론은 서로의 처지를 이해하는 데 적지 않은 성과를 거두어 왔습니다.",
+          ru: "На практике гражданские комиссии по общественному обсуждению и делиберативные дебаты по ключевым политическим вопросам принесли немалые плоды в понимании позиций друг друга.",
+          uk: "На практиці громадянські комісії з громадського обговорення та деліберативні дебати щодо ключових політичних питань дали чималі плоди у розумінні позицій одне одного.",
+          en: "In practice, citizen deliberation committees and structured debates over major policies have achieved considerable success in helping sides understand one another's circumstances."
         },
         {
           ko: "한쪽의 주장만 일방적으로 밀어붙이는 방식은 불신을 키우는 데 반해, 공정한 중재와 경청은 대화의 물꼬를 틉니다.",
@@ -35,10 +53,28 @@
           en: "While pushing only one side's claim unilaterally breeds distrust, fair mediation and attentive listening open the door to dialogue."
         },
         {
+          ko: "상대방의 주장에 담긴 우려와 배경을 차분히 살필 때 감정적인 비난은 줄어들고 실질적인 대안을 모색할 여지가 생깁니다.",
+          ru: "Когда стороны спокойно вникают в опасения и предпосылки оппонента, эмоциональные обвинения стихают и появляется пространство для поиска реальных альтернатив.",
+          uk: "Коли сторони спокійно вникають у побоювання та передумови опонента, емоційні звинувачення вщухають і з'являється простір для пошуку реальних альтернатив.",
+          en: "When parties calmly examine the concerns and background behind the other side's claims, emotional blame subsides and room opens up to explore practical alternatives."
+        },
+        {
+          ko: "물론 모든 구성원의 요구를 완벽하게 충족하는 해법을 찾기란 현실적으로 쉽지 않습니다.",
+          ru: "Разумеется, на практике непросто найти решение, которое полностью удовлетворило бы запросы абсолютно всех членов общества.",
+          uk: "Звісно, на практиці непросто знайти рішення, яке повністю задовольнило б запити абсолютно всіх членів суспільства.",
+          en: "Of course, finding a solution that perfectly satisfies the demands of every single member is realistically difficult."
+        },
+        {
           ko: "이해 당사자들이 서로 한 발씩 양보하며 요구를 조정할 때 비로소 모두가 수용할 수 있는 합리적인 타협과 합의에 도달할 수 있습니다.",
           ru: "Лишь когда заинтересованные стороны уступают друг другу по шагу и согласовывают требования, удаётся достичь разумного компромисса и консенсуса, приемлемого для всех.",
           uk: "Лише коли зацікавлені сторони поступаються одна одній на крок і узгоджують вимоги, вдається досягти розумного компромісу та консенсусу, прийнятного для всіх.",
           en: "Only when stakeholders concede a step to one another and coordinate their demands can they reach a reasonable compromise and consensus acceptable to all."
+        },
+        {
+          ko: "나아가 어렵게 도출된 합의가 현장에서 충실히 이행되도록 제도적 장치를 마련하고 지속적으로 점검하는 노력도 뒤따라야 합니다.",
+          ru: "Более того, необходимо создать институциональные механизмы и вести постоянный контроль, чтобы с трудом достигнутые договорённости добросовестно исполнялись на деле.",
+          uk: "Ба більше, необхідно створити інституційні механізми та вести постійний контроль, щоб із трудом досягнуті домовленості сумлінно виконувалися на практиці.",
+          en: "Furthermore, institutional mechanisms and ongoing monitoring must follow so that hard-won agreements are faithfully implemented on the ground."
         },
         {
           ko: "결국 갈등의 유무보다 그것을 민주적으로 해결해 나가는 역량이야말로 성숙한 사회를 가늠하는 가장 분명한 척도입니다.",
@@ -109,6 +145,12 @@
           en: "Price levels, interest rates, and growth rates are key macroeconomic indicators used to objectively diagnose a nation's economic conditions."
         },
         {
+          ko: "이 밖에도 실업률과 환율, 무역 수지 같은 수치들은 경제 전반의 체력을 입체적으로 보여 주는 중요한 단서가 됩니다.",
+          ru: "Помимо этого, такие показатели, как уровень безработицы, валютный курс и торговый баланс, служат важными ориентирами, объёмно отражающими общее состояние экономики.",
+          uk: "Окрім цього, такі показники, як рівень безробіття, валютний курс і торговельний баланс, слугують важливими орієнтирами, що об'ємно відображають загальний стан економіки.",
+          en: "In addition, figures such as unemployment rates, exchange rates, and the trade balance serve as vital clues that reveal the economy's overall health from multiple angles."
+        },
+        {
           ko: "이 지표들은 각각 따로 움직이지 않고 서로 밀접하게 맞물려 있어 하나의 변화가 연쇄적인 파장을 일으킵니다.",
           ru: "Эти показатели не движутся изолированно: они тесно взаимосвязаны, и изменение одного вызывает цепную реакцию.",
           uk: "Ці показники не рухаються ізольовано: вони тісно взаємопов'язані, і зміна одного спричиняє ланцюгову реакцію.",
@@ -127,16 +169,46 @@
           en: "As interest rates rise, borrowing burdens grow, naturally tending to dampen household consumption and corporate investment."
         },
         {
+          ko: "그 결과 시중에 풀린 자금이 줄어들면서 과열되었던 물가 상승세가 점차 안정되는 효과를 기대할 수 있습니다.",
+          ru: "В результате объём денег в обращении сокращается, и можно рассчитывать на постепенную стабилизацию перегретого роста цен.",
+          uk: "У результаті обсяг грошей в обігу скорочується, і можна розраховувати на поступову стабілізацію перегрітого зростання цін.",
+          en: "As a result, the money circulating in the market shrinks, which can be expected to gradually stabilize overheated price increases."
+        },
+        {
+          ko: "다만 금리 인상이 지나치게 길어지면 경기 둔화와 고용 위축이라는 부작용이 동반될 수 있어 신중한 속도 조절이 요구됩니다.",
+          ru: "Однако если период высоких ставок затягивается, возможны побочные эффекты в виде замедления экономики и сокращения занятости, что требует осторожного регулирования темпов.",
+          uk: "Проте якщо період високих ставок затягується, можливі побічні ефекти у вигляді сповільнення економіки та скорочення зайнятості, що потребує обережного регулювання темпів.",
+          en: "However, if rate hikes last too long, side effects such as economic slowdown and shrinking employment can follow, demanding careful pacing."
+        },
+        {
           ko: "반대로 경기가 지나치게 침체될 경우에는 금리 인하와 산업 지원을 통해 내수와 수출의 활력을 되살리려 합니다.",
           ru: "Напротив, при чрезмерном спаде конъюнктуры стараются оживить внутренний спрос и экспорт за счёт снижения ставки и поддержки отраслей.",
           uk: "Навпаки, за надмірного спаду кон'юнктури намагаються пожвавити внутрішній попит та експорт завдяки зниженню ставки й підтримці галузей.",
           en: "Conversely, when economic conditions slump too deeply, policymakers aim to revive domestic demand and exports through rate cuts and industrial support."
         },
         {
+          ko: "이 과정에서 시중에 유동성이 풍부해지면 기업 활동은 살아나지만, 자산 가격 급등이나 물가 재상승의 위험도 함께 커집니다.",
+          ru: "Когда в ходе этого процесса на рынке становится много ликвидности, деловая активность оживляется, но одновременно растёт риск скачка цен на активы и нового витка инфляции.",
+          uk: "Коли в ході цього процесу на ринку стає багато ліквідності, ділова активність пожвавлюється, але водночас зростає ризик стрибка цін на активи та нового витка інфляції.",
+          en: "When abundant liquidity enters the market in this process, business activity revives, yet the risks of surging asset prices and renewed inflation also grow."
+        },
+        {
+          ko: "또한 오늘날에는 글로벌 공급망과 주요국의 통화 정책이 국내 경제에 즉각적인 영향을 미치므로 대외 변수까지 폭넓게 살펴야 합니다.",
+          ru: "Кроме того, сегодня глобальные цепочки поставок и денежно-кредитная политика ведущих стран мгновенно влияют на национальную экономику, поэтому необходимо широко учитывать и внешние факторы.",
+          uk: "Крім того, сьогодні глобальні ланцюги постачання та грошово-кредитна політика провідних країн миттєво впливають на національну економіку, тому необхідно широко враховувати й зовнішні чинники.",
+          en: "Moreover, because global supply chains and major nations' monetary policies now affect domestic economies immediately, external variables must also be examined broadly."
+        },
+        {
           ko: "따라서 단편적인 수치 하나에 일희일비하기보다 여러 지표의 흐름을 종합적으로 읽어 내는 안목이 필요합니다.",
           ru: "Поэтому вместо эмоциональной реакции на одну отдельную цифру важно умение комплексно анализировать динамику всех показателей.",
           uk: "Тому замість емоційної реакції на одну окрему цифру важливе вміння комплексно аналізувати динаміку всіх показників.",
           en: "Therefore, rather than reacting emotionally to a single isolated figure, one needs the insight to read the trends of multiple indicators comprehensively."
+        },
+        {
+          ko: "이러한 균형 잡힌 시선을 갖출 때 비로소 개인의 합리적인 재무 설계는 물론 합리적인 경제 정책 논의에도 능동적으로 참여할 수 있습니다.",
+          ru: "Лишь обретя такой сбалансированный взгляд, человек способен не только разумно планировать личные финансы, но и осознанно участвовать в обсуждении экономической политики.",
+          uk: "Лише здобувши такий збалансований погляд, людина здатна не лише розумно планувати особисті фінанси, а й свідомо брати участь в обговоренні економічної політики.",
+          en: "Only with such a balanced perspective can one actively engage not just in sound personal financial planning, but also in informed discussions of economic policy."
         }
       ],
       questions: [
@@ -201,10 +273,22 @@
           en: "In a democratic society, civic participation encompasses not only voting on election day, but also monitoring policy in everyday life."
         },
         {
+          ko: "대의 민주주의가 대표자에게 권한을 위임하는 제도라 하더라도, 그 권한이 올바르게 쓰이려면 주권자의 지속적인 관심이 필수적입니다.",
+          ru: "Даже если представительная демократия делегирует полномочия избранникам, постоянное внимание граждан-суверенов необходимо для их правильного применения.",
+          uk: "Навіть якщо представницька демократія делегує повноваження обранцям, постійна увага громадян-суверенів необхідна для їх правильного застосування.",
+          en: "Even though representative democracy delegates authority to elected officials, continuous attention from sovereign citizens is essential for that authority to be exercised properly."
+        },
+        {
           ko: "최근에는 공청회와 주민 참여 예산제, 온라인 청원 등을 통해 시민이 정책 수립 과정에 직접 의견을 내는 통로가 넓어졌습니다.",
           ru: "В последнее время расширились каналы прямого участия граждан в выработке политики через общественные слушания, партисипаторный бюджет и онлайн-петиции.",
           uk: "Останнім часом розширилися канали прямої участі громадян у формуванні політики через громадські слухання, партисипаторний бюджет та онлайн-петиції.",
           en: "Recently, channels for citizens to directly voice opinions in policymaking have expanded through public hearings, participatory budgeting, and online petitions."
+        },
+        {
+          ko: "특히 지역 사회의 생활 밀착형 현안에서는 현장을 가장 잘 아는 주민들의 제안이 행정의 사각지대를 메우는 데 큰 힘을 발휘합니다.",
+          ru: "Особенно в насущных вопросах местной жизни предложения жителей, лучше всех знающих ситуацию на местах, помогают восполнять пробелы управления.",
+          uk: "Особливо в нагальних питаннях місцевого життя пропозиції мешканців, які найкраще знають ситуацію на місцях, допомагають заповнювати прогалини управління.",
+          en: "In particular, on everyday local issues, proposals from residents who know the situation on the ground best play a major role in filling administrative blind spots."
         },
         {
           ko: "시민들이 공동체의 현안에 관심을 기울이고 책임감 있게 토론할 때 비로소 건강한 여론이 형성됩니다.",
@@ -219,10 +303,34 @@
           en: "Such public opinion not only checks arbitrary power, but also ensures that the voices of marginalized groups are reflected in institutions."
         },
         {
+          ko: "물론 참여의 문턱이 낮아진 만큼 사실 확인 없는 비방이나 극단적인 주장이 공론장을 흐릴 위험도 경계해야 합니다.",
+          ru: "Конечно, по мере снижения порога участия следует остерегаться и того, что непроверенные нападки и крайние заявления могут исказить пространство общественной дискуссии.",
+          uk: "Звісно, у міру зниження порогу участі слід остерігатися й того, що неперевірені нападки та крайні заяви можуть спотворити простір суспільної дискусії.",
+          en: "Of course, as barriers to participation fall, society must also guard against unverified slander or extreme claims muddying the public sphere."
+        },
+        {
+          ko: "성숙한 시민 참여란 자신의 이익만을 앞세우기보다 공동체 전체의 공익을 고려하며 합리적인 근거로 설득하는 태도를 뜻합니다.",
+          ru: "Зрелое гражданское участие означает готовность учитывать общественное благо всего сообщества и убеждать разумными доводами, а не ставить во главу угла лишь личную выгоду.",
+          uk: "Зріла громадянська участь означає готовність враховувати суспільне благо всієї громади та переконувати розумними аргументами, а не ставити на перше місце лише особисту вигоду.",
+          en: "Mature civic participation means considering the common good of the entire community and persuading with rational evidence, rather than putting only self-interest first."
+        },
+        {
           ko: "반면 시민의 무관심이 깊어지면 정책의 투명성이 떨어지고 사회적 신뢰 역시 약화될 위험이 커집니다.",
           ru: "Напротив, если углубляется равнодушие граждан, снижается прозрачность политики и возрастает риск ослабления общественного доверия.",
           uk: "Натомість якщо поглиблюється байдужість громадян, знижується прозорість політики та зростає ризик послаблення суспільної довіри.",
           en: "On the other hand, as civic apathy deepens, policy transparency declines and the risk of weakening social trust grows."
+        },
+        {
+          ko: "정책 결정 과정이 소수의 전유물로 변질되면 사회 구성원 간의 소외감과 불만이 누적되어 민주주의의 토대 자체가 흔들릴 수 있습니다.",
+          ru: "Если принятие решений становится уделом узкого круга лиц, среди граждан накапливаются отчуждение и недовольство, что способно расшатать сами основы демократии.",
+          uk: "Якщо ухвалення рішень стає справою вузького кола осіб, серед громадян накопичуються відчуження та невдоволення, що здатне розхитати самі основи демократії.",
+          en: "If policymaking turns into the preserve of a few, alienation and discontent accumulate among citizens, potentially shaking the very foundations of democracy."
+        },
+        {
+          ko: "그러므로 정부와 지방자치단체는 정책 정보를 투명하게 공개하고, 시민이 실질적으로 목소리를 낼 수 있는 제도적 기반을 꾸준히 보완해야 합니다.",
+          ru: "Поэтому центральные и местные органы власти должны открыто публиковать информацию о политике и постоянно совершенствовать институциональные условия для реального участия граждан.",
+          uk: "Тому центральні та місцеві органи влади повинні відкрито оприлюднювати інформацію про політику й постійно вдосконалювати інституційні умови для реальної участі громадян.",
+          en: "Therefore, central and local governments must disclose policy information transparently and steadily refine institutional frameworks through which citizens can meaningfully make their voices heard."
         },
         {
           ko: "따라서 깨어 있는 시민의 지속적인 감시와 참여야말로 제도를 더욱 공정하고 탄탄하게 만드는 원동력입니다.",
@@ -299,10 +407,22 @@
           en: "Population aging, where the working-age population shrinks and the elderly share grows, places direct strain on the labor market and pension finances."
         },
         {
+          ko: "학령인구 감소로 학교 통폐합이 늘어나고 지역 상권이 활력을 잃는 등 변화의 파장은 이미 일상 곳곳에서 현실로 나타나고 있습니다.",
+          ru: "Последствия перемен уже ощущаются в повседневной жизни: из-за сокращения числа школьников объединяются и закрываются школы, а местная торговля теряет динамику.",
+          uk: "Наслідки змін уже відчуваються у повсякденному житті: через скорочення кількості школярів об'єднуються й закриваються школи, а місцева торгівля втрачає динаміку.",
+          en: "The ripple effects are already becoming reality across everyday life, with declining school-age populations leading to school consolidations and local commercial districts losing vitality."
+        },
+        {
           ko: "주거비 부담과 고용 불안, 양육 환경의 어려움은 청년 세대가 결혼과 출산을 망설이게 만드는 주요 원인으로 지적됩니다.",
           ru: "Бремя расходов на жильё, нестабильность занятости и трудности с воспитанием детей называют главными причинами, по которым молодёжь откладывает брак и рождение детей.",
           uk: "Тягар витрат на житло, нестабільність зайнятості та труднощі з вихованням дітей називають головними причинами, через які молодь відкладає шлюб і народження дітей.",
           en: "Housing costs, job insecurity, and childcare difficulties are cited as major factors making young people hesitate to marry and have children."
+        },
+        {
+          ko: "여기에 과도한 경쟁과 사교육비 부담까지 겹치면서 미래에 대한 불확실성이 커진 점도 출산 기피 현상을 부추깁니다.",
+          ru: "Наслоение чрезмерной конкуренции и расходов на частное образование усиливает неуверенность в будущем, ещё больше подталкивая к отказу от рождения детей.",
+          uk: "Нашарування надмірної конкуренції та витрат на приватну освіту посилює невпевненість у майбутньому, ще більше підштовхуючи до відмови від народження дітей.",
+          en: "Compounding this, excessive competition and private education costs heighten uncertainty about the future, further fueling reluctance to have children."
         },
         {
           ko: "이에 대응하려면 단기적인 현금 지원에 머무르지 않고 일과 육아가 양립할 수 있는 노동 문화와 돌봄 기반을 확충해야 합니다.",
@@ -311,16 +431,40 @@
           en: "To respond effectively, society must go beyond short-term cash subsidies and expand care infrastructure and a work culture that supports balancing work and childcare."
         },
         {
+          ko: "구체적으로는 유연근무제와 육아휴직의 실질적 사용을 보장하고, 믿고 맡길 수 있는 공공 보육 시설의 접근성을 높이는 노력이 필요합니다.",
+          ru: "В частности, необходимо гарантировать реальное право на гибкий график и отпуск по уходу за ребёнком, а также повышать доступность надёжных государственных детских учреждений.",
+          uk: "Зокрема, необхідно гарантувати реальне право на гнучкий графік і відпустку для догляду за дитиною, а також підвищувати доступність надійних державних дитячих закладів.",
+          en: "Specifically, efforts are needed to guarantee the practical use of flexible work arrangements and parental leave, while improving access to trustworthy public childcare facilities."
+        },
+        {
           ko: "아울러 노년층이 축적한 경험을 사회에 환원하며 건강하게 살아갈 수 있도록 지속 가능한 복지 체계와 일자리 모델도 마련되어야 합니다.",
           ru: "Кроме того, необходимо создать устойчивую систему соцобеспечения и модели занятости, чтобы пожилые люди могли жить достойно и делиться накопленным опытом с обществом.",
           uk: "Крім того, необхідно створити стійку систему соцзабезпечення та моделі зайнятості, щоб літні люди могли жити гідно й ділитися накопиченим досвідом із суспільством.",
           en: "At the same time, sustainable welfare systems and employment models must be built so older adults can live healthily while contributing their experience to society."
         },
         {
+          ko: "정년 연장이나 재교육 프로그램의 활성화는 숙련된 인력의 이탈을 막고 고령층의 경제적 자립을 돕는 현실적인 대안이 될 수 있습니다.",
+          ru: "Продление пенсионного возраста и развитие программ переобучения могут стать реалистичной мерой, удерживающей опытные кадры и поддерживающей финансовую самостоятельность пожилых.",
+          uk: "Продовження пенсійного віку та розвиток програм перенавчання можуть стати реалістичним заходом, що утримує досвідчені кадри й підтримує фінансову самостійність літніх людей.",
+          en: "Extending retirement ages and expanding retraining programs can serve as practical alternatives that prevent the loss of skilled workers and support older adults' financial independence."
+        },
+        {
+          ko: "더 나아가 의료와 돌봄 분야에 첨단 기술을 접목하고 다양한 배경의 인재를 포용하는 개방적 사회 전략도 함께 논의되어야 합니다.",
+          ru: "Более того, следует обсуждать и открытые общественные стратегии, сочетающие передовые технологии в медицине и уходе с привлечением специалистов разного происхождения.",
+          uk: "Ба більше, слід обговорювати й відкриті суспільні стратегії, що поєднують передові технології в медицині та догляді із залученням фахівців різного походження.",
+          en: "Furthermore, open social strategies that integrate advanced technology into healthcare and caregiving while welcoming talent from diverse backgrounds should also be discussed."
+        },
+        {
           ko: "인구 위기는 특정 세대만의 과제가 아니므로 세대 간 연대를 바탕으로 장기적인 사회 구조를 재설계할 시점입니다.",
           ru: "Демографический кризис — задача не одного поколения, поэтому настало время перестроить общественную систему на долгосрочную перспективу на основе солидарности поколений.",
           uk: "Демографічна криза — завдання не одного покоління, тому настав час перебудувати суспільну систему на довгострокову перспективу на основі солідарності поколінь.",
           en: "Because the demographic crisis is not the burden of a single generation, now is the time to redesign long-term social structures through intergenerational solidarity."
+        },
+        {
+          ko: "변화의 속도를 정직하게 직시하고 선제적으로 대응할 때 비로소 저출산과 고령화의 파고를 넘어 지속 가능한 미래를 열 수 있습니다.",
+          ru: "Лишь честно оценив скорость перемен и действуя на опережение, можно преодолеть волну низкой рождаемости и старения и открыть путь к устойчивому будущему.",
+          uk: "Лише чесно оцінивши швидкість змін і діючи на випередження, можна подолати хвилю низької народжуваності та старіння й відкрити шлях до сталого майбутнього.",
+          en: "Only by facing the pace of change honestly and responding proactively can society overcome the wave of low birthrates and aging to open a sustainable future."
         }
       ],
       questions: [
@@ -385,6 +529,12 @@
           en: "As artificial intelligence and digital technology rapidly reshape daily life, traditional approaches to education are also being called to undergo fundamental change."
         },
         {
+          ko: "방대한 정보를 몇 초 만에 검색하고 요약할 수 있는 시대에 단순 지식의 축적만으로는 급변하는 사회를 헤쳐 나가기 어렵기 때문입니다.",
+          ru: "В эпоху, когда огромные массивы информации можно найти и обобщить за считаные секунды, одного лишь накопления знаний недостаточно для жизни в стремительно меняющемся обществе.",
+          uk: "В епоху, коли величезні масиви інформації можна знайти й узагальнити за лічені секунди, самого лише накопичення знань недостатньо для життя у стрімко змінному суспільстві.",
+          en: "In an era when vast amounts of information can be searched and summarized in seconds, merely accumulating facts is no longer enough to navigate a rapidly changing society."
+        },
+        {
           ko: "미래 사회의 교육은 정해진 지식을 일방적으로 암기하기보다는 스스로 질문하고 탐구하는 창의력을 기르는 데 초점을 맞춥니다.",
           ru: "Образование будущего сосредоточено не столько на односторонней зубрёжке готовых знаний, сколько на развитии креативности через умение задавать вопросы и исследовать.",
           uk: "Освіта майбутнього зосереджена не стільки на однобічному зубрінні готових знань, скільки на розвитку креативності через уміння ставити запитання й досліджувати.",
@@ -397,16 +547,46 @@
           en: "To solve complex real-world problems, classes that cultivate core competencies such as critical thinking and collaboration in balance are essential."
         },
         {
+          ko: "이를 위해 교실에서는 토론과 프로젝트 중심 학습을 확대하여 학생들이 서로 다른 관점을 조율하며 해답을 찾아가는 경험을 쌓도록 해야 합니다.",
+          ru: "Для этого в классах нужно расширять дискуссии и проектное обучение, чтобы учащиеся учились согласовывать разные точки зрения и вместе находить решения.",
+          uk: "Для цього в класах потрібно розширювати дискусії та проєктне навчання, щоб учні вчилися узгоджувати різні точки зору й разом знаходити рішення.",
+          en: "To this end, classrooms should expand discussion and project-based learning so students gain experience reconciling different perspectives to find solutions."
+        },
+        {
+          ko: "평가 방식 역시 결과 중심의 획일적인 점수 경쟁에서 벗어나 학습 과정에서의 성장과 사고의 깊이를 살피는 방향으로 나아가야 합니다.",
+          ru: "Система оценивания также должна отойти от однообразной гонки за баллами и обращать внимание на прогресс в ходе обучения и глубину мышления.",
+          uk: "Система оцінювання також має відійти від одноманітної гонитви за балами та звертати увагу на прогрес у процесі навчання й глибину мислення.",
+          en: "Assessment methods must likewise move beyond uniform, outcome-driven score competition toward examining growth and depth of thinking throughout the learning process."
+        },
+        {
           ko: "그러나 교육 환경이 빠르게 변할수록 지역이나 소득 수준에 따른 교육 격차가 벌어질 수 있다는 우려도 적지 않습니다.",
           ru: "Однако чем быстрее меняется образовательная среда, тем сильнее опасения, что разрыв в образовании между регионами и уровнями дохода может увеличиться.",
           uk: "Проте чим швидше змінюється освітнє середовище, тим сильніші побоювання, що розрив в освіті між регіонами та рівнями доходу може зрости.",
           en: "Yet as the educational landscape shifts rapidly, there is considerable concern that educational gaps by region or income level could widen."
         },
         {
+          ko: "디지털 기기 활용 능력이나 양질의 학습 자원에 대한 접근성이 가정 배경에 따라 달라진다면 기회의 불평등이 더욱 고착될 수 있습니다.",
+          ru: "Если навыки работы с цифровыми устройствами и доступ к качественным учебным ресурсам зависят от семейного положения, неравенство возможностей может закрепиться ещё сильнее.",
+          uk: "Якщо навички роботи з цифровими пристроями та доступ до якісних навчальних ресурсів залежать від сімейного стану, нерівність можливостей може закріпитися ще сильніше.",
+          en: "If digital literacy or access to quality learning resources varies by family background, inequality of opportunity could become even more entrenched."
+        },
+        {
           ko: "따라서 공교육의 질을 높여 출발선의 공정성을 지키고, 누구나 생애 주기마다 다시 배울 수 있는 평생교육 기반을 넓혀야 합니다.",
           ru: "Поэтому необходимо повышать качество государственного образования ради равенства стартовых возможностей и расширять базу непрерывного обучения на всех этапах жизни.",
           uk: "Тому необхідно підвищувати якість державної освіти задля рівності стартових можливостей і розширювати базу безперервної освіти на всіх етапах життя.",
           en: "Therefore, we must raise the quality of public education to protect fair starting lines and expand lifelong learning infrastructure so anyone can relearn at every stage of life."
+        },
+        {
+          ko: "특히 직업 세계의 변화 속도가 빨라지는 만큼 성인들이 새로운 직무 역량을 습득하고 경력을 전환할 수 있도록 체계적인 재교육 지원이 절실합니다.",
+          ru: "Особенно с учётом ускоряющихся перемен на рынке труда крайне необходима системная поддержка переобучения, помогающая взрослым осваивать новые навыки и менять профессию.",
+          uk: "Особливо з огляду на прискорення змін на ринку праці вкрай необхідна системна підтримка перенавчання, що допомагає дорослим опановувати нові навички та змінювати професію.",
+          en: "Especially as the world of work changes ever faster, systematic retraining support is urgently needed so adults can acquire new job competencies and transition careers."
+        },
+        {
+          ko: "교사 또한 지식 전달자에 머무르지 않고 학생의 탐구를 이끄는 조력자로서 전문성을 꾸준히 계발할 수 있는 환경이 뒷받침되어야 합니다.",
+          ru: "Кроме того, необходимо создать условия, позволяющие учителям развивать профессионализм уже не просто как передатчикам знаний, а как наставникам, направляющим поиск учеников.",
+          uk: "Крім того, необхідно створити умови, що дозволяють учителям розвивати професіоналізм уже не просто як передавачам знань, а як наставникам, які спрямовують пошук учнів.",
+          en: "Teachers, too, must be supported by an environment where they can continuously build expertise not merely as transmitters of knowledge, but as facilitators guiding student inquiry."
         },
         {
           ko: "결국 배움이 학교 울타리를 넘어 삶 전체로 이어질 때 개인과 사회 모두 변화에 유연하게 대응할 수 있습니다.",
@@ -477,10 +657,22 @@
           en: "In the digital media environment, while useful knowledge is shared rapidly, unverified rumors and misinformation also spread in an instant."
         },
         {
+          ko: "무엇보다 사회관계망서비스와 짧은 영상 플랫폼이 주요 뉴스 소비 창구로 자리 잡으면서 사실 확인을 거치지 않은 콘텐츠가 여과 없이 유통되는 일이 잦아졌습니다.",
+          ru: "Прежде всего, по мере того как социальные сети и платформы коротких видео становятся главными источниками новостей, непроверенный контент всё чаще распространяется без какой-либо фильтрации.",
+          uk: "Насамперед у міру того як соціальні мережі та платформи коротких відео стають головними джерелами новин, неперевірений контент дедалі частіше поширюється без жодної фільтрації.",
+          en: "Above all, as social media and short-form video platforms become primary gateways for news consumption, unverified content increasingly circulates without filtering."
+        },
+        {
           ko: "특히 개인의 관심사에 맞춘 추천 알고리즘은 이용자가 기존의 생각과 일치하는 편향된 정보만 반복해서 접하도록 만들 수 있습니다.",
           ru: "В частности, рекомендательные алгоритмы, подстраивающиеся под интересы пользователя, могут заставить его постоянно видеть лишь предвзятую информацию, подтверждающую прежние взгляды.",
           uk: "Зокрема, рекомендаційні алгоритми, що підлаштовуються під інтереси користувача, можуть змусити його постійно бачити лише упереджену інформацію, яка підтверджує попередні погляди.",
           en: "In particular, recommendation algorithms tailored to personal interests can expose users repeatedly to biased information that merely reinforces their existing views."
+        },
+        {
+          ko: "이른바 필터 버블 속에 갇히게 되면 자신이 보고 싶은 정보만을 진실로 받아들이는 확증 편향이 더욱 강해지기 쉽습니다.",
+          ru: "Оказавшись в так называемом информационном пузыре, человек легко усиливает склонность к подтверждению, принимая за истину лишь те сведения, которые хочет видеть.",
+          uk: "Опинившись у так званій інформаційній бульбашці, людина легко посилює упередження підтвердження, сприймаючи за істину лише ті відомості, які хоче бачити.",
+          en: "Once trapped inside a so-called filter bubble, confirmation bias—accepting only the information one wants to see as truth—can easily grow stronger."
         },
         {
           ko: "이러한 정보 편식이 심화되면 서로 다른 의견을 이해하기 어려워지고 사회적 대화의 기반마저 흔들릴 수 있습니다.",
@@ -489,16 +681,40 @@
           en: "When such information echo chambers deepen, understanding differing viewpoints becomes harder and even the foundation of social dialogue can be shaken."
         },
         {
+          ko: "실제로 근거 없는 가짜 뉴스가 여론을 왜곡하여 사회적 갈등을 증폭시키거나 경제적 피해를 초래한 사례도 적지 않습니다.",
+          ru: "На деле немало случаев, когда беспочвенные фейковые новости искажали общественное мнение, усиливая социальные конфликты или нанося экономический ущерб.",
+          uk: "Насправді чимало випадків, коли безпідставні фейкові новини спотворювали громадську думку, посилюючи соціальні конфлікти або завдаючи економічних збитків.",
+          en: "In fact, there are many cases in which baseless fake news has distorted public opinion, amplifying social conflict or causing economic harm."
+        },
+        {
           ko: "따라서 자극적인 제목에 휩쓸려 기사를 곧바로 공유하기 전에 반드시 출처가 신뢰할 만한지 꼼꼼히 검증해야 합니다.",
           ru: "Поэтому прежде чем поддаться громкому заголовку и сразу поделиться статьёй, необходимо тщательно проверить, заслуживает ли доверия её источник.",
           uk: "Тому перш ніж піддатися гучному заголовку й одразу поділитися статтею, необхідно ретельно перевірити, чи заслуговує на довіру її джерело.",
           en: "Therefore, before getting swept up by sensational headlines and sharing an article immediately, one must carefully verify whether the source is trustworthy."
         },
         {
+          ko: "기사에 인용된 통계나 전문가 발언이 원문과 일치하는지, 혹은 특정 의도에 따라 맥락이 잘려 나가지 않았는지도 살펴볼 필요가 있습니다.",
+          ru: "Стоит также проверить, соответствуют ли приведённые в статье статистические данные и цитаты экспертов оригиналу и не вырваны ли они из контекста с определённым умыслом.",
+          uk: "Варто також перевірити, чи відповідають наведені у статті статистичні дані та цитати експертів оригіналу й чи не вирвано їх із контексту з певним наміром.",
+          en: "It is also necessary to check whether statistics or expert quotes cited in an article match the original source, or whether context has been cropped to serve a specific agenda."
+        },
+        {
           ko: "또한 하나의 매체에만 의존하지 않고 여러 언론의 보도를 비교하며 사실과 의견을 구분하는 객관적인 시각이 요구됩니다.",
           ru: "Кроме того, требуется объективный взгляд: не полагаться на одно издание, а сравнивать сообщения разных СМИ и отличать факты от мнений.",
           uk: "Крім того, потрібен об'єктивний погляд: не покладатися на одне видання, а порівнювати повідомлення різних ЗМІ й відрізняти факти від думок.",
           en: "Moreover, an objective perspective is required—comparing reports from multiple outlets rather than relying on one, and distinguishing facts from opinions."
+        },
+        {
+          ko: "최근에는 생성형 인공지능으로 정교하게 조작된 이미지와 영상까지 등장하면서 이용자의 비판적 판별력이 한층 더 중요해졌습니다.",
+          ru: "В последнее время с появлением изображений и видео, искусно сфабрикованных генеративным ИИ, способность пользователей к критической оценке стала ещё важнее.",
+          uk: "Останнім часом із появою зображень і відео, майстерно сфабрикованих генеративним ШІ, здатність користувачів до критичної оцінки стала ще важливішою.",
+          en: "Recently, as images and videos intricately manipulated with generative AI have emerged, users' critical discernment has become even more vital."
+        },
+        {
+          ko: "개인의 노력과 더불어 플랫폼 기업의 투명한 알고리즘 운영과 체계적인 미디어 교육 확대 역시 함께 추진되어야 합니다.",
+          ru: "Наряду с личными усилиями необходимо добиваться прозрачной работы алгоритмов платформ и расширения системного медиаобразования.",
+          uk: "Поряд з особистими зусиллями необхідно домагатися прозорої роботи алгоритмів платформ і розширення системної медіаосвіти.",
+          en: "Alongside individual effort, transparent algorithm governance by platform companies and broader systematic media education must also be pursued."
         },
         {
           ko: "비판적으로 정보를 가려내는 정보 리터러시는 오늘날 모든 시민이 갖추어야 할 필수적인 민주적 역량입니다.",
@@ -569,10 +785,22 @@
           en: "Advances in gene editing and precision medicine are bringing new hope to patients with long-incurable diseases."
         },
         {
+          ko: "개인의 유전적 특성에 맞춘 맞춤형 치료와 조기 진단 기술은 질병의 예방과 완치 가능성을 획기적으로 높이고 있습니다.",
+          ru: "Персонализированная терапия с учётом индивидуальных генетических особенностей и технологии ранней диагностики радикально повышают шансы на профилактику и полное излечение болезней.",
+          uk: "Персоналізована терапія з урахуванням індивідуальних генетичних особливостей і технології ранньої діагностики радикально підвищують шанси на профілактику й повне вилікування хвороб.",
+          en: "Personalized therapies tailored to individual genetic traits and early diagnostic technologies are dramatically raising the prospects for preventing and curing disease."
+        },
+        {
           ko: "그러나 생명 과학 기술이 인류의 건강 증진에 기여하는 한편, 생명의 경계와 안전을 둘러싼 깊은 윤리적 질문을 던지기도 합니다.",
           ru: "Однако, способствуя укреплению здоровья человечества, биотехнологии одновременно ставят глубокие этические вопросы о границах жизни и безопасности.",
           uk: "Проте, сприяючи зміцненню здоров'я людства, біотехнології водночас ставлять глибокі етичні питання про межі життя та безпеку.",
           en: "Yet while life-science technologies contribute to human health, they also raise profound ethical questions surrounding safety and the boundaries of life."
+        },
+        {
+          ko: "예컨대 유전자 조작 기술이 치료 목적을 넘어 인간의 형질을 인위적으로 선별하거나 강화하는 데 쓰일 경우 심각한 사회적 논란을 피하기 어렵습니다.",
+          ru: "Например, если технологии генной модификации выйдут за рамки лечения и начнут применяться для искусственного отбора или усиления человеческих качеств, серьёзных общественных споров не избежать.",
+          uk: "Наприклад, якщо технології генної модифікації вийдуть за межі лікування й почнуть застосовуватися для штучного добору чи посилення людських якостей, серйозних суспільних суперечок не уникнути.",
+          en: "For instance, if genetic modification moves beyond therapeutic purposes to artificially select or enhance human traits, serious social controversy will be unavoidable."
         },
         {
           ko: "아무리 획기적인 신약이나 치료법이라 하더라도 충분한 임상 시험과 과학적 검증 없이는 환자에게 적용할 수 없습니다.",
@@ -581,16 +809,40 @@
           en: "No matter how groundbreaking a new drug or therapy may be, it cannot be applied to patients without thorough clinical trials and scientific verification."
         },
         {
+          ko: "단기적인 효능만 확인된 상태에서 성급하게 도입했다가는 예측하지 못한 부작용으로 환자의 생명을 위협할 수 있기 때문입니다.",
+          ru: "Поспешное внедрение после подтверждения лишь краткосрочного эффекта способно обернуться непредсказуемыми побочными реакциями и поставить под угрозу жизнь пациентов.",
+          uk: "Поспішне впровадження після підтвердження лише короткострокового ефекту здатне обернутися непередбачуваними побічними реакціями й поставити під загрозу життя пацієнтів.",
+          en: "This is because hasty adoption after confirming only short-term efficacy can endanger patients' lives through unforeseen side effects."
+        },
+        {
           ko: "특히 연구 과정에서는 참여자의 자발적 동의와 개인 유전 정보의 철저한 보호가 무엇보다 엄격하게 지켜져야 합니다.",
           ru: "Особенно строго в ходе исследований должны соблюдаться добровольное согласие участников и надёжная защита личных генетических данных.",
           uk: "Особливо суворо під час досліджень мають дотримуватися добровільна згода учасників і надійний захист особистих генетичних даних.",
           en: "In particular, voluntary informed consent of participants and strict protection of personal genetic data must be upheld above all else during research."
         },
         {
+          ko: "민감한 생체 정보와 유전 기록이 외부로 유출되거나 상업적으로 악용된다면 개인의 사생활 침해는 물론 사회적 차별로 이어질 우려가 큽니다.",
+          ru: "Если уязвимые биометрические сведения и генетические данные утекут наружу или будут использованы в коммерческих злоупотреблениях, это грозит не только нарушением частной жизни, но и социальной дискриминацией.",
+          uk: "Якщо вразливі біометричні відомості та генетичні дані витечуть назовні або будуть використані в комерційних зловживаннях, це загрожує не лише порушенням приватного життя, а й соціальною дискримінацією.",
+          en: "If sensitive biometric data and genetic records are leaked or commercially misused, there is a grave risk not only of privacy violations, but also of social discrimination."
+        },
+        {
           ko: "기술의 효율성과 속도만을 앞세우다 보면 인간의 존엄성이 훼손되거나 의료 혜택의 불평등이 심화될 위험이 있습니다.",
           ru: "Если ставить во главу угла лишь эффективность и скорость технологий, возникает риск ущемления человеческого достоинства и углубления неравенства в доступе к медицине.",
           uk: "Якщо ставити на перше місце лише ефективність і швидкість технологій, виникає ризик приниження людської гідності та поглиблення нерівності в доступі до медицини.",
           en: "Prioritizing only technological efficiency and speed risks undermining human dignity or deepening inequality in access to medical care."
+        },
+        {
+          ko: "고가의 첨단 치료법이 경제적 여유가 있는 일부 계층에게만 허용된다면 건강권마저 소득 수준에 따라 갈리는 불공정한 현실이 고착될 수 있습니다.",
+          ru: "Если дорогостоящие передовые методы лечения окажутся доступны лишь состоятельному меньшинству, может закрепиться несправедливая реальность, в которой даже право на здоровье зависит от дохода.",
+          uk: "Якщо дороговартісні передові методи лікування виявляться доступними лише заможній меншості, може закріпитися несправедлива реальність, у якій навіть право на здоров'я залежить від доходу.",
+          en: "If costly advanced therapies are available only to a wealthy few, an unjust reality could become entrenched in which even the right to health is divided by income."
+        },
+        {
+          ko: "따라서 의료계와 법조계, 시민 사회가 폭넓게 참여하는 공론화를 통해 기술 활용의 허용 범위와 책임 원칙을 명확히 규정해야 합니다.",
+          ru: "Следовательно, посредством широкого общественного диалога с участием медиков, юристов и гражданского общества необходимо чётко определить допустимые пределы применения технологий и принципы ответственности.",
+          uk: "Отже, за допомогою широкого суспільного діалогу за участю медиків, правників і громадянського суспільства необхідно чітко визначити допустимі межі застосування технологій та принципи відповідальності.",
+          en: "Therefore, through broad public deliberation involving medical professionals, legal experts, and civil society, the permissible scope of technology use and principles of accountability must be clearly defined."
         },
         {
           ko: "결국 의학의 진보가 진정한 가치를 지니려면 과학계와 사회가 함께 투명한 생명윤리 기준을 세워 나가야 합니다.",
@@ -661,10 +913,22 @@
           en: "The more quality jobs, universities, and cultural facilities concentrate in the capital area, the harder regional cities struggle with youth outflow and population decline."
         },
         {
+          ko: "젊은 인구가 빠져나간 지역에서는 소비와 투자가 위축되고, 병원과 학교 같은 기본 생활 시설마저 점차 사라지는 악순환이 이어집니다.",
+          ru: "В регионах, откуда уезжает молодёжь, сокращаются потребление и инвестиции, и запускается порочный круг, в котором постепенно исчезают даже базовые учреждения вроде больниц и школ.",
+          uk: "У регіонах, звідки виїжджає молодь, скорочуються споживання та інвестиції, і запускається хибне коло, в якому поступово зникають навіть базові заклади на кшталт лікарень і шкіл.",
+          en: "In regions losing their young population, consumption and investment shrink, creating a vicious cycle in which even basic facilities like hospitals and schools gradually disappear."
+        },
+        {
           ko: "반면 수도권 역시 과도한 인구 밀집으로 인해 주택 가격 상승과 교통 혼잡 같은 심각한 도시 문제를 떠안게 됩니다.",
           ru: "С другой стороны, сам столичный регион из-за чрезмерной плотности населения сталкивается с серьёзными городскими проблемами, такими как рост цен на жильё и пробки.",
           uk: "З іншого боку, сам столичний регіон через надмірну щільність населення стикається із серйозними міськими проблемами, такими як зростання цін на житло та затори.",
           en: "Meanwhile, the capital area itself faces severe urban problems such as soaring housing prices and traffic congestion due to overcrowding."
+        },
+        {
+          ko: "높은 주거비와 장시간 통근에 시달리는 청년층의 삶의 만족도가 떨어지면서 수도권 집중은 저출산 문제를 심화시키는 요인으로도 작용합니다.",
+          ru: "Из-за дорогого жилья и долгих поездок на работу снижается удовлетворённость жизнью у молодёжи, вследствие чего концентрация в столице усугубляет и проблему низкой рождаемости.",
+          uk: "Через дороге житло та тривалі поїздки на роботу знижується задоволеність життям у молоді, унаслідок чого концентрація у столиці поглиблює і проблему низької народжуваності.",
+          en: "As high housing costs and long commutes lower young people's life satisfaction, concentration in the capital region also acts as a factor deepening the low-birthrate crisis."
         },
         {
           ko: "이처럼 국토의 불균형이 고착되면 지역 간 삶의 질 격차가 커지고 국가 전체의 지속 가능성마저 위협받습니다.",
@@ -673,16 +937,40 @@
           en: "When such territorial imbalance becomes entrenched, quality-of-life gaps widen between regions and the sustainability of the entire nation is threatened."
         },
         {
+          ko: "그동안 공공기관 이전이나 신도시 조성 같은 분산 정책이 추진되어 왔으나, 자생적인 산업 생태계를 만드는 데에는 여전히 한계가 지적됩니다.",
+          ru: "До сих пор проводились меры децентрализации вроде переноса госучреждений и строительства новых городов, но их по-прежнему считают недостаточными для формирования самодостаточных отраслевых экосистем.",
+          uk: "Досі проводилися заходи децентралізації на кшталт перенесення держустанов і будівництва нових міст, але їх досі вважають недостатніми для формування самодостатніх галузевих екосистем.",
+          en: "Although decentralization measures such as relocating public institutions and building new towns have been pursued, limitations remain in creating self-sustaining industrial ecosystems."
+        },
+        {
           ko: "진정한 균형 발전을 이루려면 단순히 건물을 새로 짓는 데 그치지 않고 의료와 교육, 교통 등 생활 인프라를 체계적으로 확충해야 합니다.",
           ru: "Для подлинно сбалансированного развития недостаточно просто строить новые здания: необходимо системно расширять бытовую инфраструктуру — медицину, образование и транспорт.",
           uk: "Для справді збалансованого розвитку недостатньо просто будувати нові будівлі: необхідно системно розширювати побутову інфраструктуру — медицину, освіту та транспорт.",
           en: "To achieve genuine balanced development, we must not stop at constructing new buildings, but systematically expand everyday infrastructure such as healthcare, education, and transit."
         },
         {
+          ko: "특히 지역 대학과 현지 기업이 긴밀히 협력하여 인재를 양성하고 양질의 일자리로 연결하는 선순환 구조를 구축하는 일이 시급합니다.",
+          ru: "Особенно срочно необходимо наладить тесное сотрудничество региональных университетов и местных компаний, создавая благотворный цикл подготовки кадров и их трудоустройства на достойные места.",
+          uk: "Особливо терміново необхідно налагодити тісну співпрацю регіональних університетів і місцевих компаній, створюючи доброчинний цикл підготовки кадрів та їхнього працевлаштування на гідні місця.",
+          en: "In particular, it is urgent to build a virtuous cycle in which regional universities and local companies collaborate closely to train talent and connect graduates to quality jobs."
+        },
+        {
           ko: "동시에 지역 고유의 역사와 산업 자원을 살린 도시 재생을 통해 청년들이 머물며 일하고 싶은 매력적인 공간을 만들어야 합니다.",
           ru: "Одновременно через городское обновление, опирающееся на уникальную историю и промышленные ресурсы региона, нужно создавать привлекательную среду, где молодёжь захочет жить и работать.",
           uk: "Водночас через міське оновлення, що спирається на унікальну історію та промислові ресурси регіону, потрібно створювати привабливе середовище, де молодь захоче жити й працювати.",
           en: "At the same time, urban revitalization that leverages each region's unique history and industrial resources must create attractive places where young people want to live and work."
+        },
+        {
+          ko: "최근 원격 근무와 디지털 기반 산업이 확산되는 흐름은 물리적 거리의 제약을 줄여 지역에 새로운 기회의 창을 열어 주고 있습니다.",
+          ru: "Современное распространение удалённой работы и цифровых отраслей ослабляет ограничения физического расстояния, открывая регионам новое окно возможностей.",
+          uk: "Сучасне поширення віддаленої роботи та цифрових галузей послаблює обмеження фізичної відстані, відкриваючи регіонам нове вікно можливостей.",
+          en: "The recent spread of remote work and digitally driven industries is reducing the constraints of physical distance, opening a new window of opportunity for regional areas."
+        },
+        {
+          ko: "중앙 정부의 일방적인 지원 방식에서 벗어나 지방자치단체가 지역의 특성에 맞는 발전 전략을 주도적으로 설계할 수 있는 권한도 확대되어야 합니다.",
+          ru: "Необходимо также отходить от односторонней опеки центра и расширять полномочия местных властей, чтобы они сами разрабатывали стратегии развития с учётом специфики своих регионов.",
+          uk: "Необхідно також відходити від однобічної опіки центру й розширювати повноваження місцевої влади, щоб вона сама розробляла стратегії розвитку з урахуванням специфіки своїх регіонів.",
+          en: "Moving beyond one-sided central government subsidies, local governments must also be granted greater authority to proactively design development strategies tailored to their regional strengths."
         },
         {
           ko: "각 지역이 저마다의 경쟁력과 자생력을 갖출 때 비로소 수도권과 지방이 함께 번영하는 건강한 국토가 완성됩니다.",
@@ -753,10 +1041,22 @@
           en: "Traditional culture gains true vitality not merely by being kept behind museum glass, but when it breathes anew in contemporary daily life."
         },
         {
+          ko: "시대와 단절된 채 과거의 형식으로만 남아 있다면 아무리 훌륭한 문화유산이라도 다음 세대의 관심에서 점차 멀어지기 쉽습니다.",
+          ru: "Если культурное наследие остаётся лишь формой прошлого, оторванной от эпохи, то каким бы выдающимся оно ни было, интерес следующих поколений к нему постепенно угаснет.",
+          uk: "Якщо культурна спадщина залишається лише формою минулого, відірваною від епохи, то якою б видатною вона не була, інтерес наступних поколінь до неї поступово згасне.",
+          en: "If left isolated from the times purely as a relic of the past, even the finest cultural heritage can easily fade from the interest of future generations."
+        },
+        {
           ko: "최근 한복과 국악, 전통 공예가 현대 디자인 및 대중음악과 어우러지며 젊은 세대와 세계인의 공감을 끌어내고 있습니다.",
           ru: "В последнее время ханбок, традиционная музыка кугак и ремёсла, соединяясь с современным дизайном и поп-музыкой, находят отклик у молодёжи и аудитории по всему миру.",
           uk: "Останнім часом ханбок, традиційна музика кугак і ремесла, поєднуючись із сучасним дизайном та поп-музикою, знаходять відгук у молоді й аудиторії по всьому світу.",
           en: "Recently, hanbok, gugak, and traditional crafts have blended with modern design and pop music, resonating with younger generations and global audiences."
+        },
+        {
+          ko: "일상복처럼 편하게 입을 수 있는 생활 한복이나 전통 가락에 현대적 리듬을 결합한 공연은 전통에 대한 고정관념을 유쾌하게 깨뜨리고 있습니다.",
+          ru: "Повседневный ханбок, удобный для ежедневной носки, и выступления, сочетающие традиционные мелодии с современными ритмами, ярко разрушают стереотипы о традиции.",
+          uk: "Повсякденний ханбок, зручний для щоденного носіння, та виступи, що поєднують традиційні мелодії із сучасними ритмами, яскраво руйнують стереотипи про традицію.",
+          en: "Everyday hanbok designed for comfortable daily wear and performances blending traditional melodies with modern rhythms are refreshingly breaking stereotypes about tradition."
         },
         {
           ko: "이러한 현대적 재해석은 과거의 유산을 단순히 흉내 내는 것이 아니라 오늘의 감각에 맞게 의미를 확장하는 창조적 과정입니다.",
@@ -765,16 +1065,40 @@
           en: "Such modern reinterpretation is not mere imitation of the past, but a creative process of expanding its meaning to fit contemporary sensibilities."
         },
         {
+          ko: "나아가 디지털 아카이브와 가상현실 기술을 활용하면 시간과 공간의 제약을 넘어 전 세계 누구나 우리 전통문화를 생생하게 체험할 수 있습니다.",
+          ru: "Более того, с помощью цифровых архивов и технологий виртуальной реальности люди по всему миру могут живо приобщаться к традиционной культуре вне ограничений времени и пространства.",
+          uk: "Ба більше, за допомогою цифрових архівів і технологій віртуальної реальності люди в усьому світі можуть жваво долучатися до традиційної культури поза обмеженнями часу й простору.",
+          en: "Furthermore, by utilizing digital archives and virtual reality technology, anyone around the world can vividly experience traditional culture beyond the limits of time and space."
+        },
+        {
           ko: "다만 유행만 쫓다 보면 전통이 지닌 고유한 원형과 정신이 훼손될 수 있으므로 본질에 대한 깊은 이해가 전제되어야 합니다.",
           ru: "Однако слепая погоня за модой может исказить первоначальную форму и дух традиции, поэтому необходимо глубокое понимание её сути.",
           uk: "Проте сліпа гонитва за модою може спотворити первісну форму та дух традиції, тому необхідне глибоке розуміння її суті.",
           en: "However, chasing trends alone can distort the original form and spirit of tradition, so a deep understanding of its essence must come first."
         },
         {
+          ko: "상업적 흥행만을 앞세워 전통의 맥락을 왜곡하거나 표면적인 장식 요소만 차용한다면 일시적인 호기심에 그치고 말 위험이 큽니다.",
+          ru: "Если ради коммерческого успеха искажать контекст традиции или заимствовать лишь внешние декоративные детали, велик риск, что интерес окажется мимолётным.",
+          uk: "Якщо заради комерційного успіху спотворювати контекст традиції або запозичувати лише зовнішні декоративні деталі, великий ризик, що інтерес виявиться скороминущим.",
+          en: "If commercial success alone is prioritized—distorting traditional context or borrowing only superficial decorative elements—there is a high risk that it will end as a passing curiosity."
+        },
+        {
+          ko: "따라서 장인과 연구자들이 오랜 세월 지켜 온 기법과 역사적 의미를 체계적으로 기록하고 전승하는 기초 작업이 무엇보다 탄탄해야 합니다.",
+          ru: "Поэтому прежде всего необходима прочная базовая работа по системной фиксации и передаче техник и исторических смыслов, которые мастера и исследователи берегли веками.",
+          uk: "Тому насамперед необхідна міцна базова робота із системної фіксації та передавання технік і історичних сенсів, які майстри й дослідники берегли століттями.",
+          en: "Therefore, foundational work to systematically document and pass down the techniques and historical meanings safeguarded by artisans and scholars over generations must be rock-solid."
+        },
+        {
           ko: "원형의 가치를 충실히 계승하면서 시대적 상상력을 더할 때 비로소 다른 문화와 구별되는 독창성이 완성됩니다.",
           ru: "Лишь когда бережное наследование ценности оригинала соединяется с воображением эпохи, рождается самобытность, отличающая культуру от других.",
           uk: "Лише коли дбайливе успадкування цінності оригіналу поєднується з уявою епохи, народжується самобутність, що вирізняє культуру серед інших.",
           en: "Only when faithful inheritance of the original form's value is combined with contemporary imagination does distinctiveness that stands apart from other cultures emerge."
+        },
+        {
+          ko: "전통을 지키려는 노력과 새롭게 변주하려는 도전은 서로 대립하는 것이 아니라 문화를 더욱 풍요롭게 만드는 두 축입니다.",
+          ru: "Стремление сохранить традицию и смелость по-новому её варьировать не противоречат друг другу, а образуют две опоры, обогащающие культуру.",
+          uk: "Прагнення зберегти традицію та сміливість по-новому її варіювати не суперечать одне одному, а утворюють дві опори, що збагачують культуру.",
+          en: "The effort to preserve tradition and the challenge of creatively varying it are not opposing forces, but twin pillars that enrich culture."
         },
         {
           ko: "전통은 과거에 머무른 화석이 아니라 세대를 이어 끊임없이 새로워지는 살아 있는 문화 자산입니다.",
@@ -845,10 +1169,22 @@
           en: "Great literature does not merely list entertaining events, but illuminates the essence of human life through tight narrative and subtle symbolism."
         },
         {
+          ko: "빠르게 소비되고 잊히는 단편적인 영상 콘텐츠와 달리, 문학은 언어의 결을 천천히 음미하며 사유의 폭을 넓히는 고유한 경험을 제공합니다.",
+          ru: "В отличие от фрагментарного видеоконтента, который быстро потребляется и забывается, литература дарит уникальный опыт неспешного вчитывания в ткань языка и расширения горизонта мысли.",
+          uk: "На відміну від фрагментарного відеоконтенту, який швидко споживається й забувається, література дарує унікальний досвід неспішного вчитування у тканину мови та розширення горизонту думки.",
+          en: "Unlike fragmentary video content that is quickly consumed and forgotten, literature offers the unique experience of slowly savoring the texture of language and broadening one's scope of thought."
+        },
+        {
           ko: "독자는 인물이 겪는 갈등과 선택을 따라가며 평소에는 미처 깨닫지 못했던 타인의 고통과 내면을 깊이 공감하게 됩니다.",
           ru: "Следя за конфликтами и выборами героев, читатель начинает глубоко сопереживать чужой боли и внутреннему миру, которых раньше не замечал.",
           uk: "Стежачи за конфліктами й виборами героїв, читач починає глибоко співпереживати чужому болю та внутрішньому світу, яких раніше не помічав.",
           en: "Following the conflicts and choices of characters, readers come to deeply empathize with the pain and inner worlds of others they had not previously noticed."
+        },
+        {
+          ko: "서로 다른 시대와 문화권에서 살아가는 인물의 시선으로 세상을 바라보는 과정은 편견을 허물고 인간에 대한 이해를 한층 깊어지게 합니다.",
+          ru: "Взгляд на мир глазами героев из других эпох и культур разрушает предрассудки и делает понимание человека ещё глубже.",
+          uk: "Погляд на світ очима героїв з інших епох і культур руйнує упередження та робить розуміння людини ще глибшим.",
+          en: "Viewing the world through the eyes of characters living in different eras and cultures breaks down prejudice and deepens one's understanding of humanity."
         },
         {
           ko: "특히 문장 사이에 숨겨진 상징과 은유는 작품에 다층적인 의미를 부여하여 읽을 때마다 새로운 발견을 이끌어 냅니다.",
@@ -857,16 +1193,40 @@
           en: "In particular, symbols and metaphors woven between the lines give a work layered meaning, leading to new discoveries with every reading."
         },
         {
+          ko: "같은 소설이라도 청소년기에 읽었을 때와 세월이 흐른 뒤 다시 펼쳤을 때 전혀 다른 울림으로 다가오는 까닭도 바로 여기에 있습니다.",
+          ru: "Именно поэтому один и тот же роман, прочитанный в юности и перечитанный спустя годы, отзывается в душе совершенно по-новому.",
+          uk: "Саме тому один і той самий роман, прочитаний у юності та перечитаний через роки, відгукується в душі зовсім по-новому.",
+          en: "That is precisely why the very same novel can strike a completely different chord when read in adolescence versus reopened years later."
+        },
+        {
           ko: "책을 덮은 뒤에도 마음속에 오래 남는 여운은 독자 스스로 자신의 삶과 시대를 되돌아보게 만드는 힘으로 작용합니다.",
           ru: "Послевкусие, надолго остающееся в душе после того, как книга закрыта, побуждает читателя осмыслить собственную жизнь и свою эпоху.",
           uk: "Післясмак, що надовго залишається в душі після того, як книгу закрито, спонукає читача осмислити власне життя та свою епоху.",
           en: "The lingering resonance that stays in the heart after closing the book acts as a force prompting readers to reflect on their own lives and era."
         },
         {
+          ko: "작품이 던지는 묵직한 질문에 답을 찾아가는 동안 독자는 수동적인 수용자를 넘어 능동적인 해석자로 거듭납니다.",
+          ru: "Ища ответы на весомые вопросы, которые ставит текст, читатель перестаёт быть пассивным потребителем и становится активным интерпретатором.",
+          uk: "Шукаючи відповіді на вагомі запитання, які ставить текст, читач перестає бути пасивним споживачем і стає активним інтерпретатором.",
+          en: "While searching for answers to the weighty questions a work poses, the reader moves beyond being a passive recipient to become an active interpreter."
+        },
+        {
           ko: "더 나아가 다양한 관점의 문학 비평이 더해질 때 작품은 작가의 의도를 넘어 더욱 풍성하고 입체적인 의미로 확장됩니다.",
           ru: "Более того, когда добавляется литературная критика с разных точек зрения, произведение выходит за рамки авторского замысла и обретает ещё более богатое, объёмное звучание.",
           uk: "Ба більше, коли додається літературна критика з різних точок зору, твір виходить за межі авторського задуму й набуває ще багатшого, об'ємного звучання.",
           en: "Furthermore, when literary criticism from diverse perspectives is added, the work expands beyond the author's original intent into richer, multidimensional meaning."
+        },
+        {
+          ko: "독서 모임이나 서평을 통해 서로 다른 해석을 나누는 과정은 작품 속에 감춰진 새로운 맥락을 발견하게 해 주는 소중한 계기가 됩니다.",
+          ru: "Обмен разными толкованиями в книжных клубах или через рецензии служит ценным поводом открыть новые скрытые контексты произведения.",
+          uk: "Обмін різними тлумаченнями в книжкових клубах або через рецензії слугує цінним приводом відкрити нові приховані контексти твору.",
+          en: "Sharing differing interpretations through book clubs or reviews serves as a valuable opportunity to uncover new contexts hidden within the work."
+        },
+        {
+          ko: "비록 시대가 변하고 매체 환경이 달라져도, 인간의 고뇌와 희망을 언어로 탐구하는 문학의 가치는 결코 퇴색하지 않습니다.",
+          ru: "Даже если меняются эпохи и медиасреда, ценность литературы, исследующей человеческие тревоги и надежды средствами языка, никогда не тускнеет.",
+          uk: "Навіть якщо змінюються епохи та медіасередовище, цінність літератури, що досліджує людські тривоги й надії засобами мови, ніколи не тьмяніє.",
+          en: "Even as eras shift and media landscapes evolve, the value of literature exploring human anguish and hope through language never fades."
         },
         {
           ko: "이처럼 작품과 독자, 비평이 끊임없이 대화할 때 좋은 문학은 시대를 초월해 시사하는 바가 큰 고전으로 거듭납니다.",

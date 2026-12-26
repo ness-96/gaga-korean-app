@@ -1,5 +1,5 @@
 // Gaga Korean — Upgraded Beginner 1 Reading Passages (Lessons 1~12)
-// 12 lessons x 6 lines x 3 comprehension questions
+// 12 lessons x 12 lines x 3 comprehension questions
 (function () {
   const EXT = {
     b1_l1: {
@@ -24,10 +24,28 @@
           en: "I am a university student. These days I am studying Korean hard."
         },
         {
+          ko: "우리 반에는 여러 나라에서 온 친구들이 많아요.",
+          ru: "В нашем классе много друзей из разных стран.",
+          uk: "У нашому класі багато друзів із різних країн.",
+          en: "In our class there are many friends from various countries."
+        },
+        {
+          ko: "수업 시간이 재미있어서 매일 학교에 가는 것이 즐거워요.",
+          ru: "Уроки интересные, поэтому каждый день ходить в университет — одно удовольствие.",
+          uk: "Уроки цікаві, тому щодня ходити до університету — одне задоволення.",
+          en: "Class time is fun, so going to school every day is enjoyable."
+        },
+        {
           ko: "제 한국어 선생님은 한국 사람이에요. 아주 친절한 분이에요.",
           ru: "Мой учитель корейского — кореец. Это очень добрый человек.",
           uk: "Мій учитель корейської — кореєць. Це дуже добра людина.",
           en: "My Korean teacher is Korean. They are a very kind person."
+        },
+        {
+          ko: "선생님은 발음을 천천히 설명해 주셔서 이해하기 쉬워요.",
+          ru: "Учитель медленно объясняет произношение, поэтому всё легко понять.",
+          uk: "Учитель повільно пояснює вимову, тому все легко зрозуміти.",
+          en: "The teacher explains pronunciation slowly, so it is easy to understand."
         },
         {
           ko: "제 친구 민수는 서울에서 일하는 요리사예요.",
@@ -36,10 +54,28 @@
           en: "My friend Minsu is a chef working in Seoul."
         },
         {
+          ko: "민수는 맛있는 한국 음식을 자주 만들어 줘요.",
+          ru: "Минсу часто готовит для меня вкусную корейскую еду.",
+          uk: "Мінсу часто готує для мене смачну корейську їжу.",
+          en: "Minsu often makes delicious Korean food for me."
+        },
+        {
           ko: "그리고 우리 오빠의 직업은 회사원이에요.",
           ru: "А мой старший брат по профессии офисный работник.",
           uk: "А мій старший брат за професією офісний працівник.",
           en: "And my older brother's occupation is an office worker."
+        },
+        {
+          ko: "오빠는 바쁘지만 주말마다 저에게 전화를 자주 해요.",
+          ru: "Брат занят, но каждые выходные часто звонит мне.",
+          uk: "Брат зайнятий, але щовихідних часто мені телефонує.",
+          en: "My older brother is busy, yet he calls me often every weekend."
+        },
+        {
+          ko: "앞으로 한국 친구를 더 많이 사귀고 싶어요.",
+          ru: "В будущем я хочу завести ещё больше корейских друзей.",
+          uk: "У майбутньому я хочу знайти ще більше корейських друзів.",
+          en: "In the future I want to make even more Korean friends."
         },
         {
           ko: "저는 한국 문화와 사람들을 좋아해요. 만나서 반갑습니다!",
@@ -98,16 +134,40 @@
           en: "Here is a small library near our house."
         },
         {
+          ko: "집에서 걸어서 5분쯤 걸려서 아주 가까워요.",
+          ru: "От дома идти около 5 минут, поэтому она очень близко.",
+          uk: "Від дому йти близько 5 хвилин, тому вона дуже близько.",
+          en: "It takes about 5 minutes on foot from home, so it is very close."
+        },
+        {
           ko: "이 도서관 안에는 큰 책상과 편한 의자가 있어요.",
           ru: "Внутри этой библиотеки есть большой письменный стол и удобные стулья.",
           uk: "Усередині цієї бібліотеки є великий письмовий стіл і зручні стільці.",
           en: "Inside this library, there is a big desk and comfortable chairs."
         },
         {
+          ko: "창문 앞 자리에는 따뜻한 햇빛이 잘 들어와요.",
+          ru: "На места у окна хорошо падает тёплый солнечный свет.",
+          uk: "На місця біля вікна добре падає тепле сонячне світло.",
+          en: "Warm sunlight comes in nicely at the seats by the window."
+        },
+        {
+          ko: "책장에는 한국어 책뿐만 아니라 재미있는 만화책도 많아요.",
+          ru: "На книжных полках много не только книг на корейском, но и интересных комиксов.",
+          uk: "На книжкових полицях багато не лише книжок корейською, а й цікавих коміксів.",
+          en: "On the bookshelves there are not only Korean books, but also many fun comic books."
+        },
+        {
           ko: "제 가방 안에는 한국어 책과 공책이 있어요.",
           ru: "Внутри моей сумки есть учебник корейского и тетрадь.",
           uk: "Усередині моєї сумки є підручник корейської та зошит.",
           en: "Inside my bag, there is a Korean book and a notebook."
+        },
+        {
+          ko: "필통 안에는 검은색 펜과 연필, 그리고 지우개가 들어 있어요.",
+          ru: "В пенале лежат чёрная ручка, карандаш и ластик.",
+          uk: "У пеналі лежать чорна ручка, олівець і гумка.",
+          en: "Inside my pencil case there is a black pen, a pencil, and an eraser."
         },
         {
           ko: "하지만 오늘은 날씨가 맑아서 가방에 우산은 없어요.",
@@ -122,10 +182,22 @@
           en: "Over there next to the library, there is a very quiet cafe."
         },
         {
+          ko: "그 카페는 커피 냄새가 좋고 맛있는 빵도 팔아요.",
+          ru: "В этом кафе приятно пахнет кофе, и там также продают вкусную выпечку.",
+          uk: "У цьому кафе приємно пахне кавою, і там також продають смачну випічку.",
+          en: "That cafe smells of good coffee and also sells delicious bread."
+        },
+        {
           ko: "학교 수업이 끝나면 저는 거기에 자주 가요.",
           ru: "Когда заканчиваются занятия в школе, я часто туда хожу.",
           uk: "Коли закінчуються заняття в школі, я часто туди ходжу.",
           en: "When school classes finish, I often go there."
+        },
+        {
+          ko: "조용한 공간에서 공부하고 차를 마시면 기분이 정말 좋아요.",
+          ru: "Когда я учусь и пью чай в тихом месте, у меня отличное настроение.",
+          uk: "Коли я навчаюся й п'ю чай у тихому місці, у мене чудовий настрій.",
+          en: "When I study and drink tea in a quiet space, I feel really good."
         }
       ],
       questions: [
@@ -178,10 +250,22 @@
           en: "Jisu wakes up at 7 o'clock every morning."
         },
         {
+          ko: "먼저 창문을 열고 시원한 아침 공기를 마셔요.",
+          ru: "Сначала она открывает окно и дышит свежим утренним воздухом.",
+          uk: "Спочатку вона відчиняє вікно й дихає свіжим ранковим повітрям.",
+          en: "First she opens the window and breathes in the cool morning air."
+        },
+        {
           ko: "집에서 간단한 아침을 먹고 따뜻한 커피를 마셔요.",
           ru: "Дома она ест лёгкий завтрак и пьёт тёплый кофе.",
           uk: "Удома вона їсть легкий сніданок і п'є теплу каву.",
           en: "At home she eats a light breakfast and drinks warm coffee."
+        },
+        {
+          ko: "8시 15분쯤 집을 나와서 지하철을 타고 출근해요.",
+          ru: "Около 8:15 она выходит из дома и едет на работу на метро.",
+          uk: "Близько 8:15 вона виходить із дому й їде на роботу на метро.",
+          en: "Around 8:15 she leaves home and commutes by subway."
         },
         {
           ko: "오전 9시에 회사에 가고 하루 종일 열심히 일해요.",
@@ -190,16 +274,40 @@
           en: "At 9 a.m. she goes to the office and works hard all day."
         },
         {
+          ko: "점심시간에는 동료들과 회사 근처 식당에서 밥을 먹어요.",
+          ru: "В обеденный перерыв она ест с коллегами в ресторане рядом с офисом.",
+          uk: "В обідню перерву вона їсть із колегами в ресторані поруч із офісом.",
+          en: "At lunchtime she eats with her coworkers at a restaurant near the office."
+        },
+        {
+          ko: "오후 6시에 일이 끝나면 가벼운 마음으로 퇴근해요.",
+          ru: "Когда в 6 вечера работа заканчивается, она с лёгким сердцем идёт домой.",
+          uk: "Коли о 6-й вечора робота закінчується, вона з легким серцем іде додому.",
+          en: "When work finishes at 6 p.m., she leaves the office feeling refreshed."
+        },
+        {
           ko: "저녁에는 집 앞 카페에서 한국어 책을 읽고 새 단어를 써요.",
           ru: "Вечером в кафе перед домом она читает корейскую книгу и записывает новые слова.",
           uk: "Увечері в кафе перед домом вона читає корейську книгу й записує нові слова.",
           en: "In the evening at a cafe in front of her house, she reads a Korean book and writes new words."
         },
         {
+          ko: "조금씩 공부하지만 매일 꾸준히 해서 실력이 늘고 있어요.",
+          ru: "Она учится понемногу, но регулярно каждый день, поэтому её уровень растёт.",
+          uk: "Вона вчиться потроху, але регулярно щодня, тому її рівень зростає.",
+          en: "She studies a little at a time, yet steadily every day, so her skills are improving."
+        },
+        {
           ko: "집에 와서 좋아하는 음악을 듣고 짧은 영화를 봐요.",
           ru: "Придя домой, она слушает любимую музыку и смотрит короткий фильм.",
           uk: "Прийшовши додому, вона слухає улюблену музику й дивиться короткий фільм.",
           en: "After coming home, she listens to her favorite music and watches a short movie."
+        },
+        {
+          ko: "잠자리에 들기 전에 내일 입을 옷과 가방을 미리 챙겨요.",
+          ru: "Перед сном она заранее готовит одежду и сумку на завтра.",
+          uk: "Перед сном вона заздалегідь готує одяг і сумку на завтра.",
+          en: "Before going to bed, she prepares her clothes and bag for tomorrow in advance."
         },
         {
           ko: "그리고 밤 11시에 침대에 누워서 푹 자요.",
@@ -264,10 +372,28 @@
           en: "Tomorrow is my close friend Mark's birthday."
         },
         {
+          ko: "마크는 한국에서 만난 뒤로 저와 아주 친해졌어요.",
+          ru: "После знакомства в Корее мы с Марком стали очень близкими друзьями.",
+          uk: "Після знайомства в Кореї ми з Марком стали дуже близькими друзями.",
+          en: "Since meeting in Korea, Mark and I have become very close."
+        },
+        {
           ko: "저는 어제 마크에게 줄 생일 카드를 미리 샀어요.",
           ru: "Вчера я заранее купил открытку на день рождения для Марка.",
           uk: "Учора я заздалегідь купив листівку на день народження для Марка.",
           en: "Yesterday I bought a birthday card for Mark in advance."
+        },
+        {
+          ko: "카드 안에는 한국어로 축하 메시지도 정성껏 썼어요.",
+          ru: "Внутри открытки я старательно написал поздравление на корейском языке.",
+          uk: "Усередині листівки я старанно написав привітання корейською мовою.",
+          en: "Inside the card I also carefully wrote a birthday message in Korean."
+        },
+        {
+          ko: "오늘 저녁에는 작은 선물도 예쁘게 포장할 거예요.",
+          ru: "Сегодня вечером я ещё красиво упакую небольшой подарок.",
+          uk: "Сьогодні ввечері я ще гарно запакую невеликий подарунок.",
+          en: "This evening I will also wrap a small gift nicely."
         },
         {
           ko: "우리는 토요일 오후 3시에 강남역 카페에서 만나요.",
@@ -276,16 +402,34 @@
           en: "We are meeting on Saturday at 3 p.m. at a cafe by Gangnam Station."
         },
         {
+          ko: "다른 반 친구 세 명도 함께 오기로 약속했어요.",
+          ru: "Ещё трое друзей из другого класса тоже пообещали прийти вместе.",
+          uk: "Ще троє друзів з іншого класу також пообіцяли прийти разом.",
+          en: "Three friends from another class also promised to come along."
+        },
+        {
           ko: "오후 3시부터 5시까지 케이크를 먹고 재미있게 이야기해요.",
           ru: "С 3 до 5 вечера мы будем есть торт и весело общаться.",
           uk: "З 3-ї до 5-ї вечора ми будемо їсти торт і весело спілкуватися.",
           en: "From 3 p.m. to 5 p.m., we will eat cake and chat happily."
         },
         {
+          ko: "다 같이 생일 축하 노래를 부르고 사진도 많이 찍을 거예요.",
+          ru: "Все вместе споём поздравительную песню и сделаем много фотографий.",
+          uk: "Усі разом заспіваємо вітальну пісню й зробимо багато фотографій.",
+          en: "We will all sing the happy birthday song together and take lots of photos."
+        },
+        {
           ko: "저녁 6시에는 근처 식당에서 다 같이 맛있는 저녁을 먹어요.",
           ru: "А в 6 вечера мы все вместе вкусно поужинаем в ресторане рядом.",
           uk: "А о 6-й вечора ми всі разом смачно повечеряємо в ресторані поруч.",
           en: "At 6 p.m., we will all eat a delicious dinner together at a nearby restaurant."
+        },
+        {
+          ko: "마크가 환하게 웃는 모습을 생각하니 벌써부터 기대돼요.",
+          ru: "Как только думаю о светлой улыбке Марка, уже с нетерпением жду завтрашнего дня.",
+          uk: "Щойно думаю про щиру усмішку Марка, уже з нетерпінням чекаю завтрашнього дня.",
+          en: "Thinking of Mark smiling brightly makes me excited already."
         }
       ],
       questions: [
@@ -338,6 +482,18 @@
           en: "Today for lunch I went with my friend to a Korean restaurant in front of school."
         },
         {
+          ko: "점심시간이라서 식당 안에 손님이 꽤 많았어요.",
+          ru: "Было обеденное время, поэтому в ресторане было довольно много посетителей.",
+          uk: "Був обідній час, тому в ресторані було доволі багато відвідувачів.",
+          en: "Because it was lunchtime, there were quite a few customers inside the restaurant."
+        },
+        {
+          ko: "우리는 창가 쪽 빈자리에 앉아서 메뉴판을 천천히 봤어요.",
+          ru: "Мы сели за свободный столик у окна и не спеша посмотрели меню.",
+          uk: "Ми сіли за вільний столик біля вікна й не поспішаючи переглянули меню.",
+          en: "We sat at an empty table by the window and looked over the menu slowly."
+        },
+        {
           ko: "저는 매운 음식을 잘 안 먹어서 불고기를 주문했어요.",
           ru: "Я почти не ем острую еду, поэтому заказал пулькоги.",
           uk: "Я майже не їм гостру їжу, тому замовив пулькоґі.",
@@ -356,16 +512,40 @@
           en: "My friend likes spicy food, so he ordered kimchi stew and rice."
         },
         {
+          ko: "잠시 후에 따뜻한 국과 여러 가지 반찬이 테이블 가득 나왔어요.",
+          ru: "Вскоре на столе появилось много разных закусок панчхан и горячий суп.",
+          uk: "Невдовзі на столі з'явилося багато різних закусок панчхан і гарячий суп.",
+          en: "A moment later, warm soup and various side dishes filled the table."
+        },
+        {
           ko: "우리는 직원에게 '시원한 물 좀 주세요'라고 말했어요.",
           ru: "Мы сказали официанту: «Принесите, пожалуйста, прохладной воды».",
           uk: "Ми сказали офіціанту: «Принесіть, будь ласка, прохолодної води».",
           en: "We said to the staff, 'Please give us some cool water.'"
         },
         {
+          ko: "친구의 김치찌개도 한 숟가락 먹어 봤는데 생각보다 괜찮았어요.",
+          ru: "Я попробовал ложку кимчи-ччигэ друга, и оно оказалось вкуснее, чем я думал.",
+          uk: "Я скуштував ложку кімчі-ччіґе друга, і воно виявилося смачнішим, ніж я думав.",
+          en: "I also tried a spoonful of my friend's kimchi stew, and it was better than I expected."
+        },
+        {
+          ko: "음식이 모두 맛있어서 우리는 그릇을 깨끗하게 비웠어요.",
+          ru: "Вся еда была такой вкусной, что мы съели всё до последней крошки.",
+          uk: "Уся їжа була такою смачною, що ми з'їли все до останньої крихти.",
+          en: "All the food was delicious, so we cleaned our plates completely."
+        },
+        {
           ko: "식사 후에는 신선한 과일도 조금 나와서 기분이 아주 좋았어요.",
           ru: "После еды принесли ещё и немного свежих фруктов, так что настроение было отличным.",
           uk: "Після їжі принесли ще й трохи свіжих фруктів, тож настрій був чудовим.",
           en: "After the meal, some fresh fruit came out too, so we felt very happy."
+        },
+        {
+          ko: "다음 주에는 같은 식당에 와서 비빔밥도 먹어 보고 싶어요.",
+          ru: "На следующей неделе я хочу снова прийти в этот ресторан и попробовать пибимпап.",
+          uk: "Наступного тижня я хочу знову прийти до цього ресторану й спробувати пібімпап.",
+          en: "Next week I want to come back to the same restaurant and try bibimbap too."
         }
       ],
       questions: [
@@ -418,10 +598,22 @@
           en: "On the weekend I wanted to buy a birthday gift for my friend, so I went to a clothing shop in the department store."
         },
         {
+          ko: "백화점은 주말이라서 쇼핑하는 사람들로 아주 붐볐어요.",
+          ru: "Поскольку были выходные, в универмаге было очень много покупателей.",
+          uk: "Оскільки були вихідні, в універмазі було дуже багато покупців.",
+          en: "Because it was the weekend, the department store was very crowded with shoppers."
+        },
+        {
           ko: "가게 안에 예쁜 신발하고 파란색 가방이 많았어요.",
           ru: "В магазине было много красивой обуви и синих сумок.",
           uk: "У магазині було багато гарного взуття та синіх сумок.",
           en: "There were many pretty shoes and blue bags inside the shop."
+        },
+        {
+          ko: "친구가 평소에 파란색을 좋아해서 가방을 먼저 살펴봤어요.",
+          ru: "Друг обычно любит синий цвет, поэтому я сначала осмотрел сумку.",
+          uk: "Друг зазвичай любить синій колір, тому я спочатку оглянув сумку.",
+          en: "My friend usually likes blue, so I looked at the bag first."
         },
         {
           ko: "파란색 가방이 마음에 들었지만 가격이 조금 비쌌어요.",
@@ -430,10 +622,28 @@
           en: "I liked the blue bag, but the price was a bit expensive."
         },
         {
+          ko: "그래서 가게 안을 천천히 돌며 다른 물건을 더 찾아봤어요.",
+          ru: "Поэтому я не спеша прошёлся по магазину и поискал другие вещи.",
+          uk: "Тому я не поспішаючи пройшовся магазином і пошукав інші речі.",
+          en: "So I walked slowly around the shop and looked for other items."
+        },
+        {
+          ko: "요즘 바람이 많이 차가워서 겨울 소품 코너로 갔어요.",
+          ru: "В последнее время ветер стал очень холодным, поэтому я пошёл в отдел зимних аксессуаров.",
+          uk: "Останнім часом вітер став дуже холодним, тому я пішов у відділ зимових аксесуарів.",
+          en: "Lately the wind has been very cold, so I went to the winter accessories section."
+        },
+        {
           ko: "그래서 따뜻하고 색깔이 예쁜 목도리를 골랐어요.",
           ru: "Поэтому я выбрал тёплый шарф красивого цвета.",
           uk: "Тому я обрав теплий шарф гарного кольору.",
           en: "So I chose a warm scarf in a pretty color."
+        },
+        {
+          ko: "손으로 만져 보니 부드럽고 친구에게도 잘 어울릴 것 같았어요.",
+          ru: "На ощупь он был мягким, и мне показалось, что он отлично подойдёт другу.",
+          uk: "На дотик він був м'яким, і мені здалося, що він чудово пасуватиме другу.",
+          en: "When I touched it, it was soft and seemed like it would suit my friend well."
         },
         {
           ko: "직원에게 '얼마예요?'라고 물었는데 값이 아주 쌌어요.",
@@ -446,6 +656,12 @@
           ru: "Я сказал: «Дайте, пожалуйста, вот этот» и расплатился картой.",
           uk: "Я сказав: «Дайте, будь ласка, ось цей» і розрахувався карткою.",
           en: "I said, 'I'll take this one, please,' and paid by card."
+        },
+        {
+          ko: "직원이 선물 상자에 예쁘게 포장해 주셔서 아주 만족했어요.",
+          ru: "Продавец красиво упаковал его в подарочную коробку, и я остался очень доволен.",
+          uk: "Продавець гарно запакував його в подарункову коробку, і я залишився дуже задоволений.",
+          en: "The clerk wrapped it nicely in a gift box, so I was very satisfied."
         }
       ],
       questions: [
@@ -498,10 +714,22 @@
           en: "Yesterday on Sunday I met my hometown friend after a long time and went to Han River Park."
         },
         {
+          ko: "하늘이 맑고 햇빛이 따뜻해서 나들이하기에 딱 좋은 날이었어요.",
+          ru: "Небо было ясным, а солнце тёплым — идеальный день для прогулки.",
+          uk: "Небо було ясним, а сонце теплим — ідеальний день для прогулянки.",
+          en: "The sky was clear and the sunlight was warm, so it was the perfect day for an outing."
+        },
+        {
           ko: "오전에는 시원한 바람을 맞으며 같이 자전거를 타고 운동했어요.",
           ru: "Утром мы вместе покатались на велосипедах и позанимались спортом на свежем ветерке.",
           uk: "Уранці ми разом покаталися на велосипедах і позаймалися спортом на свіжому вітерці.",
           en: "In the morning we rode bicycles and exercised together in the cool breeze."
+        },
+        {
+          ko: "강변 자전거 길이 넓고 깨끗해서 달리는 기분이 상쾌했어요.",
+          ru: "Велодорожка вдоль реки была широкой и чистой, поэтому кататься было очень приятно.",
+          uk: "Велодоріжка вздовж річки була широкою й чистою, тому кататися було дуже приємно.",
+          en: "The riverside bike path was wide and clean, so riding felt refreshing."
         },
         {
           ko: "강 앞에서 예쁜 사진도 아주 많이 찍었어요.",
@@ -510,16 +738,40 @@
           en: "We also took lots of pretty photos in front of the river."
         },
         {
+          ko: "점심에는 근처 편의점에서 라면과 김밥을 사서 야외에서 먹었어요.",
+          ru: "На обед мы купили рамён и кимпап в ближайшем круглосуточном магазине и поели на свежем воздухе.",
+          uk: "На обід ми купили рамьон і кімпап у найближчому магазині та поїли на свіжому повітрі.",
+          en: "For lunch we bought ramen and gimbap at a nearby convenience store and ate outdoors."
+        },
+        {
           ko: "오후에는 나무 아래에 앉아서 잔잔한 음악을 듣고 편하게 쉬었어요.",
           ru: "Днём мы сидели под деревом, слушали спокойную музыку и уютно отдыхали.",
           uk: "Удень ми сиділи під деревом, слухали спокійну музику й затишно відпочивали.",
           en: "In the afternoon we sat under a tree, listened to calm music, and rested comfortably."
         },
         {
+          ko: "오랜만에 고향 이야기를 나누면서 시간 가는 줄 몰랐어요.",
+          ru: "За разговорами о родном городе мы и не заметили, как пролетело время.",
+          uk: "За розмовами про рідне місто ми й не помітили, як пролетів час.",
+          en: "Talking about our hometown after a long time, we lost track of time."
+        },
+        {
+          ko: "해가 질 때쯤 강 위의 노을이 붉게 물들어 정말 아름다웠어요.",
+          ru: "На закате река окрасилась в багровые тона, и это было невероятно красиво.",
+          uk: "На заході сонця річка забарвилася в багряні тони, і це було неймовірно красиво.",
+          en: "Around sunset, the glow over the river turned red and was truly beautiful."
+        },
+        {
           ko: "저녁에는 극장에서 한국 영화를 보고 맛있는 치킨을 먹었어요.",
           ru: "Вечером мы посмотрели корейский фильм в кинотеатре и поели вкусную курочку.",
           uk: "Увечері ми подивилися корейський фільм у кінотеатрі й поїли смачну курочку.",
           en: "In the evening we watched a Korean movie at the theater and ate delicious chicken."
+        },
+        {
+          ko: "헤어질 때 다음 달에도 꼭 다시 만나자고 약속했어요.",
+          ru: "Прощаясь, мы пообещали обязательно встретиться снова в следующем месяце.",
+          uk: "Прощаючись, ми пообіцяли обов'язково зустрітися знову наступного місяця.",
+          en: "When we said goodbye, we promised to definitely meet again next month."
         },
         {
           ko: "집에 돌아오니 조금 피곤했지만 정말 재미있고 행복한 하루였어요.",
@@ -578,10 +830,22 @@
           en: "Korea has four distinct seasons: spring, summer, autumn, and winter."
         },
         {
+          ko: "계절마다 날씨와 풍경이 달라서 일 년 내내 새로운 매력이 있어요.",
+          ru: "В каждое время года погода и пейзажи разные, поэтому круглый год есть своё очарование.",
+          uk: "У кожну пору року погода й краєвиди різні, тому цілий рік є своя чарівність.",
+          en: "Each season has different weather and scenery, so there is new charm all year round."
+        },
+        {
           ko: "봄에는 날씨가 따뜻해서 예쁜 벚꽃이 많이 펴요.",
           ru: "Весной погода тёплая, поэтому расцветает много красивой сакуры.",
           uk: "Навесні погода тепла, тому розквітає багато гарної сакури.",
           en: "In spring the weather is warm, so lots of pretty cherry blossoms bloom."
+        },
+        {
+          ko: "사람들이 공원에 모여서 꽃을 구경하고 사진을 찍어요.",
+          ru: "Люди собираются в парках, чтобы полюбоваться цветами и сделать фотографии.",
+          uk: "Люди збираються в парках, щоб помилуватися квітами й зробити фотографії.",
+          en: "People gather in parks to view the flowers and take photos."
         },
         {
           ko: "여름에는 날씨가 너무 덥고 비도 자주 와요.",
@@ -590,10 +854,22 @@
           en: "In summer the weather is too hot and it rains often."
         },
         {
+          ko: "그래도 여름방학에 바다에 가서 수영하고 시원한 수박을 먹으면 즐거워요.",
+          ru: "И всё же на летних каникулах весело поехать на море, поплавать и поесть прохладного арбуза.",
+          uk: "І все ж на літніх канікулах весело поїхати на море, поплавати й поїсти прохолодного кавуна.",
+          en: "Still, during summer vacation it is fun to go to the sea, swim, and eat cool watermelon."
+        },
+        {
           ko: "겨울은 많이 춥지만 하얀 눈이 와서 풍경이 아주 예뻐요.",
           ru: "Зима очень холодная, но идёт белый снег, и пейзажи становятся очень красивыми.",
           uk: "Зима дуже холодна, але йде білий сніг, і краєвиди стають дуже гарними.",
           en: "Winter is very cold, yet white snow falls and the scenery is very pretty."
+        },
+        {
+          ko: "추운 날에는 따뜻한 코트를 입고 길에서 따끈한 호떡을 사 먹어요.",
+          ru: "В холодные дни люди надевают тёплые пальто и покупают на улице горячий хотток.",
+          uk: "У холодні дні люди вдягають теплі пальта й купують на вулиці гарячий хотток.",
+          en: "On cold days people wear warm coats and buy hot hotteok on the street."
         },
         {
           ko: "저는 네 계절 중에서 가을을 가장 좋아해요.",
@@ -606,6 +882,18 @@
           ru: "Осенью небо ясное, а ветер прохладный, поэтому очень хорошо гулять и путешествовать.",
           uk: "Восени небо ясне, а вітер прохолодний, тому дуже добре гуляти й подорожувати.",
           en: "In autumn the sky is clear and the breeze is cool, so it is wonderful for walking and traveling."
+        },
+        {
+          ko: "산과 거리의 나뭇잎이 빨갛고 노랗게 물들어서 그림처럼 멋져요.",
+          ru: "Листья в горах и на улицах окрашиваются в красный и жёлтый цвета и выглядят как на картине.",
+          uk: "Листя в горах і на вулицях забарвлюється в червоний і жовтий кольори та виглядає мов на картині.",
+          en: "The leaves on the mountains and streets turn red and yellow, looking as splendid as a painting."
+        },
+        {
+          ko: "올가을에도 친구들과 함께 단풍 구경을 꼭 가고 싶어요.",
+          ru: "Этой осенью я обязательно хочу поехать с друзьями любоваться осенней листвой.",
+          uk: "Цієї осені я обов'язково хочу поїхати з друзями милуватися осіннім листям.",
+          en: "This autumn too, I definitely want to go see the autumn foliage with my friends."
         }
       ],
       questions: [
@@ -658,6 +946,12 @@
           en: "There are four people in my family in total: father, mother, younger sister, and me."
         },
         {
+          ko: "우리는 조용하고 깨끗한 동네의 작은 아파트에서 함께 살아요.",
+          ru: "Мы живём вместе в небольшой квартире в тихом и чистом районе.",
+          uk: "Ми живемо разом у невеликій квартирі в тихому й чистому районі.",
+          en: "We live together in a small apartment in a quiet and clean neighborhood."
+        },
+        {
           ko: "아버지는 키가 크시고 멋진 안경을 쓰고 계세요.",
           ru: "Мой отец высокий и носит стильные очки.",
           uk: "Мій батько високий і носить стильні окуляри.",
@@ -670,10 +964,22 @@
           en: "Every weekend he cooks delicious Korean food for the family."
         },
         {
+          ko: "특히 아버지께서 만드시는 된장찌개와 잡채는 정말 최고예요.",
+          ru: "Особенно твенджан-ччигэ и чапче, которые готовит папа, просто бесподобны.",
+          uk: "Особливо твенджан-ччіґе й чапче, які готує тато, просто неперевершені.",
+          en: "In particular, the soybean paste stew and japchae that my father makes are the very best."
+        },
+        {
           ko: "어머니는 성격이 아주 친절하시고 정원의 꽃을 좋아하세요.",
           ru: "Мама очень добрая по характеру и любит цветы в саду.",
           uk: "Мама дуже добра за характером і любить квіти в саду.",
           en: "My mother has a very kind personality and loves flowers in the garden."
+        },
+        {
+          ko: "아침마다 화분에 물을 주시면서 하루를 밝게 시작하세요.",
+          ru: "Каждое утро она поливает цветы в горшках и радостно начинает день.",
+          uk: "Щоранку вона поливає квіти в горщиках і радісно починає день.",
+          en: "Every morning she waters the potted plants and starts the day brightly."
         },
         {
           ko: "지금 어머니께서는 거실 소파에서 재미있는 책을 읽고 계세요.",
@@ -686,6 +992,24 @@
           ru: "Моя младшая сестра довольно тихая, и сейчас она делает школьные уроки в своей комнате.",
           uk: "Моя молодша сестра досить тиха, і зараз вона робить шкільні уроки у своїй кімнаті.",
           en: "My younger sister is on the quiet side and is doing her school homework in her room right now."
+        },
+        {
+          ko: "여동생은 그림 그리기를 아주 잘해서 방 벽에 멋진 그림이 많아요.",
+          ru: "Младшая сестра очень хорошо рисует, поэтому на стенах её комнаты много красивых рисунков.",
+          uk: "Молодша сестра дуже добре малює, тому на стінах її кімнати багато гарних малюнків.",
+          en: "My younger sister is very good at drawing, so there are many nice drawings on her room walls."
+        },
+        {
+          ko: "저녁에는 가족이 모두 식탁에 모여 앉아 하루 동안 있었던 일을 이야기해요.",
+          ru: "Вечером вся семья собирается за обеденным столом и рассказывает, как прошёл день.",
+          uk: "Увечері вся сім'я збирається за обіднім столом і розповідає, як минув день.",
+          en: "In the evening the whole family gathers around the dining table and talks about what happened during the day."
+        },
+        {
+          ko: "서로를 아끼고 사랑하는 우리 가족이 저는 정말 좋아요.",
+          ru: "Я очень люблю нашу семью, где все берегут и любят друг друга.",
+          uk: "Я дуже люблю нашу сім'ю, де всі бережуть і люблять одне одного.",
+          en: "I truly love my family, where we all care for and love one another."
         }
       ],
       questions: [
@@ -732,6 +1056,12 @@
       },
       lines: [
         {
+          ko: "서울에 오면 많은 여행객들이 경복궁을 꼭 방문해요.",
+          ru: "Приезжая в Сеул, многие туристы обязательно посещают дворец Кёнбоккун.",
+          uk: "Приїжджаючи до Сеула, багато туристів обов'язково відвідують палац Кьонбоккун.",
+          en: "When visiting Seoul, many travelers make sure to visit Gyeongbokgung Palace."
+        },
+        {
           ko: "명동에서 경복궁까지는 지하철로 아주 쉽게 갈 수 있어요.",
           ru: "От Мёндона до дворца Кёнбоккун можно очень легко доехать на метро.",
           uk: "Від Мьондона до палацу Кьонбоккун можна дуже легко доїхати на метро.",
@@ -744,10 +1074,22 @@
           en: "Buses and taxis sometimes get stuck in traffic, so the subway is faster."
         },
         {
+          ko: "지하철을 타기 전에 교통카드에 잔액이 충분한지 확인하세요.",
+          ru: "Перед посадкой в метро проверьте, достаточно ли средств на транспортной карте.",
+          uk: "Перед посадкою в метро перевірте, чи достатньо коштів на транспортній картці.",
+          en: "Before getting on the subway, check that you have enough balance on your transit card."
+        },
+        {
           ko: "먼저 명동역에서 지하철을 타고 충무로역에서 3호선으로 갈아타세요.",
           ru: "Сначала сядьте на метро на станции Мёндон и на станции Чхунмуро пересядьте на 3-ю линию.",
           uk: "Спочатку сядьте на метро на станції Мьондон і на станції Чхунмуро пересядьте на 3-тю лінію.",
           en: "First take the subway at Myeongdong Station and transfer to Line 3 at Chungmuro Station."
+        },
+        {
+          ko: "환승 통로에 안내 표지판이 잘 되어 있어서 길을 찾기 쉬워요.",
+          ru: "В переходе хорошо расставлены указатели, поэтому найти дорогу легко.",
+          uk: "У переході добре розставлені покажчики, тому знайти дорогу легко.",
+          en: "There are clear directional signs in the transfer passage, so it is easy to find your way."
         },
         {
           ko: "그리고 세 정거장 뒤에 경복궁역에서 내리세요.",
@@ -766,6 +1108,24 @@
           ru: "Дорога от Мёндона до Кёнбоккуна занимает всего около 20 минут, так что можно спокойно погулять.",
           uk: "Дорога від Мьондона до Кьонбоккуна займає всього близько 20 хвилин, тож можна спокійно погуляти.",
           en: "It takes about 20 minutes total from Myeongdong to Gyeongbokgung, so you can sightsee comfortably."
+        },
+        {
+          ko: "궁 근처에는 예쁜 한복을 빌려주는 가게도 아주 많아요.",
+          ru: "Рядом с дворцом также очень много магазинов, где можно взять напрокат красивый ханбок.",
+          uk: "Поруч із палацом також дуже багато крамниць, де можна взяти напрокат гарний ханбок.",
+          en: "Near the palace there are also many shops that rent out pretty hanbok."
+        },
+        {
+          ko: "한복을 입고 들어가면 입장료가 무료이고 멋진 사진도 남길 수 있어요.",
+          ru: "Если зайти в ханбоке, вход бесплатный, и можно сделать чудесные фотографии.",
+          uk: "Якщо зайти в ханбоку, вхід безкоштовний, і можна зробити чудові фотографії.",
+          en: "If you enter wearing a hanbok, admission is free and you can take wonderful photos."
+        },
+        {
+          ko: "구경이 끝난 뒤에는 근처 전통 찻집에서 따뜻한 차 한 잔 마셔 보세요.",
+          ru: "После прогулки попробуйте выпить чашку тёплого чая в традиционной чайной неподалёку.",
+          uk: "Після прогулянки спробуйте випити чашку теплого чаю в традиційній чайній неподалік.",
+          en: "After sightseeing, try having a cup of warm tea at a nearby traditional teahouse."
         }
       ],
       questions: [
@@ -818,10 +1178,22 @@
           en: "Minsu, I'm really sorry! Suddenly there is a lot of work at the office today, so I don't think I can make our dinner plans."
         },
         {
+          ko: "오후에 급한 회의가 생겨서 밤 8시쯤까지 야근을 해야 해요.",
+          ru: "Днём назначили срочное совещание, поэтому мне придётся задержаться на работе примерно до 8 вечера.",
+          uk: "Удень призначили термінову нараду, тому мені доведеться затриматися на роботі приблизно до 8-ї вечора.",
+          en: "An urgent meeting came up in the afternoon, so I have to work overtime until around 8 p.m."
+        },
+        {
           ko: "아까 전화했는데 안 받으셔서 이렇게 문자를 보내요.",
           ru: "Я звонил чуть раньше, но вы не ответили, поэтому пишу сообщение.",
           uk: "Я телефонував трохи раніше, але ви не відповіли, тому пишу повідомлення.",
           en: "I called a little while ago, but you didn't answer, so I am sending a text like this."
+        },
+        {
+          ko: "당일에 갑자기 약속을 바꾸게 되어서 정말 죄송한 마음이에요.",
+          ru: "Мне очень неловко, что приходится внезапно менять планы в самый день встречи.",
+          uk: "Мені дуже незручно, що доводиться раптово змінювати плани в сам день зустрічі.",
+          en: "I feel really apologetic about suddenly changing our plans on the same day."
         },
         {
           ko: "민수 씨가 바로 답장을 보냈어요. '정말 바쁘시군요. 괜찮아요! 일 끝나고 푹 쉬세요.'",
@@ -830,16 +1202,40 @@
           en: "Minsu replied right away: 'You're really busy. It's okay! Rest well after work.'"
         },
         {
+          ko: "민수 씨가 따뜻하게 이해해 주셔서 마음이 한결 가벼워졌어요.",
+          ru: "Минсу так тепло отнёсся с пониманием, что у меня сразу стало легче на душе.",
+          uk: "Мінсу так тепло поставився з розумінням, що в мене одразу стало легше на душі.",
+          en: "Minsu understood so warmly that I felt much more relieved."
+        },
+        {
           ko: "대신 이번 토요일 점심에 같이 맛있는 파스타를 먹을까요?",
           ru: "Вместо этого, может, поедим вместе вкусную пасту в эту субботу в обед?",
           uk: "Натомість, може, поїмо разом смачну пасту цієї суботи в обід?",
           en: "Instead, shall we eat delicious pasta together this Saturday at lunch?"
         },
         {
+          ko: "지난번에 민수 씨가 가 보고 싶다고 한 이탈리안 식당이 아주 좋대요.",
+          ru: "Говорят, тот итальянский ресторан, куда вы хотели сходить в прошлый раз, очень хороший.",
+          uk: "Кажуть, той італійський ресторан, куди ви хотіли сходити минулого разу, дуже хороший.",
+          en: "I heard that the Italian restaurant you said you wanted to visit last time is very good."
+        },
+        {
+          ko: "민수 씨도 좋다고 해서 토요일 낮 12시에 만나기로 정했어요.",
+          ru: "Минсу тоже согласился, поэтому мы договорились встретиться в субботу в 12 часов дня.",
+          uk: "Мінсу також погодився, тому ми домовилися зустрітися в суботу о 12-й годині дня.",
+          en: "Minsu said that sounds great too, so we decided to meet on Saturday at 12 noon."
+        },
+        {
           ko: "제가 미리 식당을 예약하고 역 출구 앞에서 기다릴게요.",
           ru: "Я заранее забронирую столик в ресторане и подожду у выхода со станции.",
           uk: "Я заздалегідь забронюю столик у ресторані й почекаю біля виходу зі станції.",
           en: "I'll reserve the restaurant in advance and wait in front of the station exit."
+        },
+        {
+          ko: "식사 후에는 근처 카페에서 제가 맛있는 커피도 살게요.",
+          ru: "После обеда я также угощу вас вкусным кофе в кафе неподалёку.",
+          uk: "Після обіду я також пригощу вас смачною кавою в кафе неподалік.",
+          en: "After lunch, I will also treat you to delicious coffee at a nearby cafe."
         },
         {
           ko: "토요일에는 절대 안 늦고 도착하면 바로 전화할게요!",
@@ -898,16 +1294,34 @@
           en: "Yesterday the weather suddenly got cold, so I caught a cold."
         },
         {
+          ko: "저녁에 얇은 옷을 입고 오래 밖에 있어서 더 심해진 것 같아요.",
+          ru: "Кажется, стало хуже из-за того, что вечером я долго был на улице в лёгкой одежде.",
+          uk: "Здається, стало гірше через те, що ввечері я довго був надворі в легкому одязі.",
+          en: "I think it got worse because I stayed outside for a long time in thin clothes in the evening."
+        },
+        {
           ko: "오늘 아침부터 목이 아프고 머리도 아팠어요.",
           ru: "Сегодня с самого утра у меня болело горло и болела голова.",
           uk: "Сьогодні з самого ранку в мене боліло горло й боліла голова.",
           en: "Since this morning my throat hurt and my head ached too."
         },
         {
+          ko: "기침도 계속 나고 몸에 힘이 하나도 없었어요.",
+          ru: "Я также постоянно кашлял, и в теле совсем не было сил.",
+          uk: "Я також постійно кашляв, і в тілі зовсім не було сил.",
+          en: "I kept coughing too, and I had no strength in my body at all."
+        },
+        {
           ko: "열도 조금 나서 오전 일찍 동네 병원에 갔어요.",
           ru: "Ещё поднялась небольшая температура, поэтому рано утром я пошёл в местную клинику.",
           uk: "Ще піднялася невелика температура, тому рано-вранці я пішов до місцевої клініки.",
           en: "I also had a mild fever, so I went to the neighborhood clinic early in the morning."
+        },
+        {
+          ko: "병원 대기실에 앉아서 15분쯤 기다린 뒤에 진료를 받았어요.",
+          ru: "Я посидел в зале ожидания клиники около 15 минут, а потом меня осмотрел врач.",
+          uk: "Я посидів у залі очікування клініки близько 15 хвилин, а потім мене оглянув лікар.",
+          en: "I sat in the clinic waiting room for about 15 minutes and then had my checkup."
         },
         {
           ko: "의사 선생님께서 '식사 후에 약을 잘 먹고 따뜻한 물을 많이 마셔야 돼요'라고 하셨어요.",
@@ -926,6 +1340,24 @@
           ru: "Я купил лекарство от простуды в аптеке рядом с клиникой и сегодня хорошо отдыхаю дома.",
           uk: "Я купив ліки від застуди в аптеці поруч із клінікою й сьогодні добре відпочиваю вдома.",
           en: "I bought cold medicine at the pharmacy next to the clinic and am resting well at home today."
+        },
+        {
+          ko: "점심에는 소화가 잘되는 따뜻한 죽을 먹고 약을 챙겨 먹었어요.",
+          ru: "На обед я поел тёплой лёгкой каши и вовремя принял лекарство.",
+          uk: "На обід я поїв теплої легкої каші й вчасно прийняв ліки.",
+          en: "For lunch I ate warm, easy-to-digest porridge and took my medicine."
+        },
+        {
+          ko: "오후에 따뜻한 유자차를 마시고 한숨 자니 열이 조금 내렸어요.",
+          ru: "Днём я выпил тёплого чая с юдзу и немного поспал, и температура слегка спала.",
+          uk: "Удень я випив теплого чаю з юдзу й трохи поспав, і температура злегка спала.",
+          en: "In the afternoon I drank warm yuja tea and took a nap, and my fever went down a little."
+        },
+        {
+          ko: "내일은 꼭 건강을 회복해서 다시 활기차게 학교에 가고 싶어요.",
+          ru: "Завтра я обязательно хочу поправиться и снова бодро пойти на занятия.",
+          uk: "Завтра я обов'язково хочу одужати й знову бадьоро піти на заняття.",
+          en: "Tomorrow I definitely want to recover my health and go back to school full of energy."
         }
       ],
       questions: [
