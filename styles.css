@@ -2671,6 +2671,64 @@ body {
 .media-quiz-done-title { font-family: var(--font-ko); font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
 .media-quiz-done-score { font-size: 14px; color: var(--text-muted); margin-bottom: 14px; }
 .media-quiz-done-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+/* App Confirmation & Celebration Modal */
+.app-modal {
+  position: fixed; inset: 0; z-index: 1200;
+  background: rgba(15, 12, 28, 0.56); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.app-modal.hidden { display: none; }
+.app-modal-card {
+  width: 100%; max-width: 380px; border-radius: 20px; padding: 24px 20px 20px;
+  background: var(--surface); border: 1.5px solid var(--border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28); text-align: center;
+  animation: fadeInStep 0.18s ease;
+}
+.app-modal-ico {
+  width: 52px; height: 52px; border-radius: 16px; margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--primary-soft); color: var(--primary);
+}
+.app-modal-ico.warn { background: rgba(245, 158, 11, 0.14); color: #d97706; }
+.app-modal-ico.ok { background: rgba(16, 185, 129, 0.15); color: #059669; }
+.app-modal-title { font-family: var(--font-ko); font-size: 18px; font-weight: 800; color: var(--text); margin: 0 0 8px; }
+.app-modal-msg { font-size: 13.5px; line-height: 1.55; color: var(--text-muted); margin: 0 0 18px; }
+.app-modal-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.app-modal-actions .btn { flex: 1; min-width: 120px; justify-content: center; }
+
+/* Reading View Mode Toggle (Grid vs Carousel) */
+.media-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.media-toolbar .tabs { margin-bottom: 0; }
+.media-view-toggle {
+  display: inline-flex; gap: 4px; padding: 3px; border-radius: 12px;
+  background: var(--surface-soft); border: 1px solid var(--border);
+}
+.media-view-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 10px; border-radius: 9px; border: none; background: transparent;
+  color: var(--text-muted); font-family: var(--font-ko); font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.media-view-btn.active { background: var(--primary); color: #fff; }
+.media-carousel-wrap { position: relative; }
+.media-carousel-track {
+  display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 4px 2px 12px; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.media-carousel-track > .book-cover-card {
+  flex: 0 0 240px; scroll-snap-align: start;
+}
+.media-carousel-track > .card {
+  flex: 0 0 270px; scroll-snap-align: start;
+}
+.media-carousel-nav {
+  display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 6px;
+}
+.cul-body-p { font-size: 14.5px; line-height: 1.78; color: var(--text); margin: 0 0 12px; }
+.cul-body-p:last-child { margin-bottom: 0; }
 .wk-dw-syl {
   padding: 5px 10px; border-radius: 10px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); font-family: var(--font-ko);

@@ -281,7 +281,8 @@
     wkDiagPlace: "bilabial", // velar | alveolar | bilabial | palatal
     wkDiagType: "lax", // lax | tense | asp
     wkDiagPhase: 0, // 0=shut/block, 1=release
-    hgVowelDiag: "ㅏ" // ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ
+    hgVowelDiag: "ㅏ", // ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ
+    mediaViewMode: "grid" // grid | carousel
   };
 
   function saveStore() {
@@ -389,6 +390,101 @@
     el.classList.remove("hidden");
     clearTimeout(showToast._t);
     showToast._t = setTimeout(() => el.classList.add("hidden"), 2000);
+  }
+
+  function closeAppModal() {
+    const m = document.getElementById("appDialogModal");
+    if (m) m.classList.add("hidden");
+  }
+
+  function showAppModal({ kind, title, msg, buttons }) {
+    const m = document.getElementById("appDialogModal");
+    const card = document.getElementById("appDialogCard");
+    if (!m || !card) return;
+    const icoSvg = kind === "ok"
+      ? `<svg class="ui-ico" style="width:26px;height:26px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.6 5.4L20.5 9.3l-4.2 4.1 1 5.9L12 16.5l-5.3 2.8 1-5.9-4.2-4.1 5.9-.9z"/></svg>`
+      : `<svg class="ui-ico" style="width:26px;height:26px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>`;
+    card.innerHTML = `
+      <div class="app-modal-ico ${kind || ""}">${icoSvg}</div>
+      <h3 class="app-modal-title">${esc(title)}</h3>
+      <p class="app-modal-msg">${esc(msg)}</p>
+      <div class="app-modal-actions">
+        ${buttons.map((b, i) => `<button type="button" class="btn ${b.primary ? "primary" : ""}" data-am-btn="${i}">${esc(b.label)}</button>`).join("")}
+      </div>
+    `;
+    m.classList.remove("hidden");
+    card.querySelectorAll("[data-am-btn]").forEach(btn => {
+      btn.onclick = () => {
+        const cfg = buttons[Number(btn.dataset.amBtn)];
+        closeAppModal();
+        if (cfg && cfg.onClick) cfg.onClick();
+      };
+    });
+    m.onclick = (e) => { if (e.target === m) closeAppModal(); };
+  }
+
+  function showCompleteModal({ unitTitle, scoreText, onList, onReview }) {
+    const cp = {
+      ru: { title: "Поздравляем!", done: "Вы успешно завершили раздел.", toList: "К списку", review: "Повторить" },
+      uk: { title: "Вітаємо!", done: "Ви успішно завершили розділ.", toList: "До списку", review: "Повторити" },
+      en: { title: "Congratulations!", done: "You completed this unit.", toList: "Back to List", review: "Review" },
+      ko: { title: "축하합니다!", done: "이번 단원을 끝까지 완수했어요.", toList: "목록으로 돌아가기", review: "복습하기" }
+    }[state.lang] || { title: "축하합니다!", done: "단원을 완수했어요.", toList: "목록으로", review: "복습하기" };
+    const msg = [unitTitle, scoreText, cp.done].filter(Boolean).join(" · ");
+    showAppModal({
+      kind: "ok",
+      title: cp.title,
+      msg,
+      buttons: [
+        { label: cp.review, primary: false, onClick: onReview },
+        { label: cp.toList, primary: true, onClick: onList }
+      ]
+    });
+  }
+
+  function isMidUnitInProgress() {
+    if (!state.subView) return false;
+    if (state.subView.type === "weaknessUnit") {
+      const reg = getWeaknessRegistry();
+      const l1 = reg.find(r => r.id === state.subView.l1) || reg[0];
+      const u = (l1.units || []).find(x => x.id === state.subView.unitId);
+      if (!u) return false;
+      const qLen = (u.quiz || []).length;
+      const ansCnt = (u.quiz || []).filter((_, i) => state.wkQuizState && state.wkQuizState[i] !== undefined).length;
+      if (qLen > 0 && ansCnt >= qLen) return false;
+      return state.wkStep > 0 || (state.wkQuizState && Object.keys(state.wkQuizState).length > 0);
+    }
+    if (state.subView.type === "mediaItem") {
+      const item = (window.GAGA_MEDIA || []).find(m => m.id === state.subView.id);
+      if (!item) return false;
+      const qList = Array.isArray(item.quiz) ? item.quiz : (item.quiz ? [item.quiz] : []);
+      const ansCnt = qList.filter((_, i) => state.mediaQuizAns && state.mediaQuizAns[i] !== undefined).length;
+      return ansCnt > 0 && ansCnt < qList.length;
+    }
+    if (state.subView.type === "lesson") {
+      if (state.lessonTab === "practice" && (state.pIdx > 0 || Object.keys(state.pState || {}).length > 0)) return true;
+      if (state.lessonTab === "grammar" && state.gPracticeMode && state.gStep > 0 && !state.gFinished) return true;
+    }
+    return false;
+  }
+
+  function guardLeave(onProceed) {
+    if (!isMidUnitInProgress()) { onProceed(); return; }
+    const cp = {
+      ru: { title: "Урок ещё не завершён", msg: "Если выйти сейчас, текущий прогресс в этом упражнении не сохранится. Выйти?", stay: "Продолжить", leave: "Выйти" },
+      uk: { title: "Урок ще не завершено", msg: "Якщо вийти зараз, поточний прогрес у цій вправі не збережеться. Вийти?", stay: "Продовжити", leave: "Вийти" },
+      en: { title: "Lesson Not Finished Yet", msg: "You are still in the middle of this unit. Leave without finishing?", stay: "Keep Studying", leave: "Leave" },
+      ko: { title: "아직 학습을 다 끝내지 않았어요", msg: "지금 나가면 현재 진행 중인 풀이가 초기화됩니다. 정말 나가시겠어요?", stay: "계속 학습하기", leave: "나가기" }
+    }[state.lang] || { title: "나가시겠어요?", msg: "진행 중인 학습이 초기화됩니다.", stay: "계속하기", leave: "나가기" };
+    showAppModal({
+      kind: "warn",
+      title: cp.title,
+      msg: cp.msg,
+      buttons: [
+        { label: cp.leave, primary: false, onClick: onProceed },
+        { label: cp.stay, primary: true, onClick: () => {} }
+      ]
+    });
   }
 
   // Audio engine: prefers pre-generated commercial MP3 (`audio/{key}.mp3`), falls back to Web Speech API
@@ -1965,6 +2061,18 @@
           saveStore();
         }
         render();
+        if (nowDone) {
+          const okCnt = u.quiz.filter((qq, i) => state.wkQuizState[i] === qq.ans).length;
+          showCompleteModal({
+            unitTitle: L(u.title),
+            scoreText: `${okCnt} / ${u.quiz.length}`,
+            onList: () => { state.nav = "weakness"; state.subView = null; render(); },
+            onReview: () => {
+              state.wkQuizState = {}; state.wkStep = 0; state.wkQIdx = 0; state.wkDetailOpen = false;
+              render(); window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          });
+        }
       };
     });
 
@@ -3760,45 +3868,77 @@
       `;
     };
 
+    const vm = state.mediaViewMode === "carousel" ? "carousel" : "grid";
+    const vmLbl = {
+      ru: { grid: "Сетка", carousel: "Карусель" },
+      uk: { grid: "Сітка", carousel: "Карусель" },
+      en: { grid: "Grid", carousel: "Carousel" },
+      ko: { grid: "펼쳐 보기", carousel: "캐러셀" }
+    }[state.lang] || { grid: "Grid", carousel: "Carousel" };
+
+    const wrapList = (innerHtml, gridCls, trackId) => {
+      if (vm === "carousel") {
+        return `
+          <div class="media-carousel-wrap">
+            <div class="media-carousel-nav">
+              <button type="button" class="mini-btn" data-car-prev="${trackId}" aria-label="Previous">←</button>
+              <button type="button" class="mini-btn" data-car-next="${trackId}" aria-label="Next">→</button>
+            </div>
+            <div class="media-carousel-track" id="${trackId}">${innerHtml}</div>
+          </div>
+        `;
+      }
+      return `<div class="${gridCls}">${innerHtml}</div>`;
+    };
+
     const mythsHtml = (mf === "all" || mf === "reader") ? `
       ${mf === "all" ? `<div class="section-title" style="margin-top:4px;"><h2>${t().readerOnly}</h2><span class="pill">${mythBooks.length}</span></div>` : ""}
-      <div class="book-shelf-grid">
-        ${mythBooks.map(renderBookCard).join("")}
-      </div>
+      ${wrapList(mythBooks.map(renderBookCard).join(""), "book-shelf-grid", "carMyths")}
     ` : "";
+
+    const culCardsInner = cultureGuides.map(c => `
+      <div class="card clickable" data-open-cul="${c.id}">
+        <div class="stage-card-head">
+          <span class="pill green">${esc(L(c.tag))}</span>
+          <span class="pill">${esc(c.level)}</span>
+        </div>
+        <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(L(c.title))}</h3>
+        <p style="font-size:13px;color:var(--text-muted);">${esc(L(c.summary))}</p>
+      </div>
+    `).join("");
 
     const cultureHtml = (mf === "all" || mf === "culture") ? `
       ${mf === "all" ? `<div class="section-title" style="margin-top:22px;"><h2>${t().cultureTitle}</h2><span class="pill green">${cultureBooks.length + cultureGuides.length}</span></div>` : ""}
-      <div class="book-shelf-grid">
-        ${cultureBooks.map(renderBookCard).join("")}
-      </div>
-      ${cultureGuides.length ? `
-        <div class="grid-2" style="margin-top:14px;">
-          ${cultureGuides.map(c => `
-            <div class="card clickable" data-open-cul="${c.id}">
-              <div class="stage-card-head">
-                <span class="pill green">${esc(L(c.tag))}</span>
-                <span class="pill">${esc(c.level)}</span>
-              </div>
-              <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(L(c.title))}</h3>
-              <p style="font-size:13px;color:var(--text-muted);">${esc(L(c.summary))}</p>
-            </div>
-          `).join("")}
-        </div>
-      ` : ""}
+      ${wrapList(cultureBooks.map(renderBookCard).join(""), "book-shelf-grid", "carCulBooks")}
+      ${cultureGuides.length ? `<div style="margin-top:14px;">${wrapList(culCardsInner, "grid-2", "carCulCards")}</div>` : ""}
     ` : "";
 
     root.innerHTML = `
-      <div class="tabs">
-        <button class="tab-btn ${mf === "all" ? "active" : ""}" data-mf="all">${t().allMedia}</button>
-        <button class="tab-btn ${mf === "reader" ? "active" : ""}" data-mf="reader">${t().readerOnly}</button>
-        <button class="tab-btn ${mf === "culture" ? "active" : ""}" data-mf="culture">${t().cultureTitle}</button>
+      <div class="media-toolbar">
+        <div class="tabs">
+          <button class="tab-btn ${mf === "all" ? "active" : ""}" data-mf="all">${t().allMedia}</button>
+          <button class="tab-btn ${mf === "reader" ? "active" : ""}" data-mf="reader">${t().readerOnly}</button>
+          <button class="tab-btn ${mf === "culture" ? "active" : ""}" data-mf="culture">${t().cultureTitle}</button>
+        </div>
+        <div class="media-view-toggle">
+          <button type="button" class="media-view-btn ${vm === "grid" ? "active" : ""}" data-mview="grid">${esc(vmLbl.grid)}</button>
+          <button type="button" class="media-view-btn ${vm === "carousel" ? "active" : ""}" data-mview="carousel">${esc(vmLbl.carousel)}</button>
+        </div>
       </div>
       ${mythsHtml}
       ${cultureHtml}
     `;
     root.querySelectorAll("[data-mf]").forEach(btn => {
       btn.onclick = () => { state.mediaFilter = btn.dataset.mf; renderMediaList(root); };
+    });
+    root.querySelectorAll("[data-mview]").forEach(btn => {
+      btn.onclick = () => { state.mediaViewMode = btn.dataset.mview; renderMediaList(root); };
+    });
+    root.querySelectorAll("[data-car-prev]").forEach(btn => {
+      btn.onclick = () => { const tr = document.getElementById(btn.dataset.carPrev); if (tr) tr.scrollBy({ left: -260, behavior: "smooth" }); };
+    });
+    root.querySelectorAll("[data-car-next]").forEach(btn => {
+      btn.onclick = () => { const tr = document.getElementById(btn.dataset.carNext); if (tr) tr.scrollBy({ left: 260, behavior: "smooth" }); };
     });
     root.querySelectorAll("[data-open-media]").forEach(el => {
       el.onclick = () => {
@@ -4104,7 +4244,17 @@
         state.mediaQuizAns[qi] = oi;
         const ok = qList[qi] && oi === qList[qi].ans;
         if (ok) showToast(t().correctMsg);
+        const nowDone = qList.every((_, i) => state.mediaQuizAns[i] !== undefined);
         renderMediaPlayer(root, mediaId);
+        if (nowDone) {
+          const okCnt = qList.filter((qq, i) => state.mediaQuizAns[i] === qq.ans).length;
+          showCompleteModal({
+            unitTitle: item.titleKo,
+            scoreText: `${okCnt} / ${qList.length}`,
+            onList: () => { stopAudio(); state.subView = null; render(); window.scrollTo({ top: 0, behavior: "smooth" }); },
+            onReview: () => { state.mediaQuizAns = {}; renderMediaPlayer(root, mediaId); }
+          });
+        }
       };
     });
     const retryQBtn = document.getElementById("mediaRetryQuizBtn");
@@ -4149,7 +4299,7 @@
             <span class="pill">${esc(c.level)}</span>
           </div>
           <h2 style="font-family:var(--font-ko);margin:8px 0 10px;">${esc(L(c.title))}</h2>
-          <p style="font-size:14.5px;line-height:1.7;color:var(--text);">${esc(L(c.body))}</p>
+          ${String(L(c.body) || "").split(/\n\n+/).map(para => `<p class="cul-body-p">${esc(para)}</p>`).join("")}
         </div>
 
         <div class="section-title"><h2>${t().keywords}</h2></div>
@@ -4182,6 +4332,14 @@
           });
           if (!ok) b.classList.add("bad");
           else showToast(t().correctMsg);
+          setTimeout(() => {
+            showCompleteModal({
+              unitTitle: L(c.title),
+              scoreText: ok ? "1 / 1" : "0 / 1",
+              onList: () => { stopAudio(); state.subView = null; render(); },
+              onReview: () => { renderCulture(root); }
+            });
+          }, 350);
         };
       });
       return;
@@ -4566,35 +4724,43 @@
 
   // ==================== EVENTS ====================
   document.getElementById("brandHomeBtn").onclick = () => {
-    stopAudio();
-    if (state.nav === "home" && !state.subView) {
-      state.showWelcome = true;
-    } else {
-      state.showWelcome = false;
-      state.nav = "home";
-      state.subView = null;
-    }
-    render();
+    guardLeave(() => {
+      stopAudio();
+      if (state.nav === "home" && !state.subView) {
+        state.showWelcome = true;
+      } else {
+        state.showWelcome = false;
+        state.nav = "home";
+        state.subView = null;
+      }
+      render();
+    });
   };
   document.getElementById("backBtn").onclick = () => {
-    stopAudio();
-    if (state.subView && state.subView.type === "lesson") {
-      const found = findStageForLesson(state.subView.id);
-      state.subView = { type: "substage", id: found.stageId, sub: found.sub };
-    } else if (state.subView && state.subView.type === "substage") {
-      state.subView = { type: "stage", id: state.subView.id };
-    } else if (state.subView && state.subView.type === "hangul") {
-      state.subView = { type: "stage", id: "foundation" };
-    } else if (state.subView && state.subView.type === "weaknessUnit") {
-      state.nav = "weakness";
-      state.subView = null;
-    } else {
-      state.subView = null;
-    }
-    render();
+    guardLeave(() => {
+      stopAudio();
+      if (state.subView && state.subView.type === "lesson") {
+        const found = findStageForLesson(state.subView.id);
+        state.subView = { type: "substage", id: found.stageId, sub: found.sub };
+      } else if (state.subView && state.subView.type === "substage") {
+        state.subView = { type: "stage", id: state.subView.id };
+      } else if (state.subView && state.subView.type === "hangul") {
+        state.subView = { type: "stage", id: "foundation" };
+      } else if (state.subView && state.subView.type === "weaknessUnit") {
+        state.nav = "weakness";
+        state.subView = null;
+      } else {
+        state.subView = null;
+      }
+      render();
+    });
   };
   document.querySelectorAll(".nav-item").forEach(btn => {
-    btn.onclick = () => { stopAudio(); state.nav = btn.dataset.nav; state.subView = null; state.fcFlipped = false; render(); };
+    btn.onclick = () => {
+      guardLeave(() => {
+        stopAudio(); state.nav = btn.dataset.nav; state.subView = null; state.fcFlipped = false; render();
+      });
+    };
   });
   document.getElementById("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveStore(); };
   document.getElementById("fontBtn").onclick = () => {
