@@ -796,13 +796,13 @@
         <div class="wk-banner-left">
           <div class="wk-banner-badges">
             <span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.28);">${t().wkBadge}</span>
-            <span class="pill green">RU ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 30}</span>
+            <span class="pill green">RU ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 31}</span>
           </div>
           <h3>${t().wkTitle}</h3>
           <p>${t().wkSub}</p>
         </div>
         <div class="wk-banner-right">
-          <span class="wk-prog-pill">${Object.keys(state.weaknessDone || {}).length} / ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 30}</span>
+          <span class="wk-prog-pill">${Object.keys(state.weaknessDone || {}).length} / ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 31}</span>
           <span class="wk-arrow">${t().open}</span>
         </div>
       </div>
@@ -1034,22 +1034,7 @@
   function renderCoursesOverview(root) {
     const stages = window.GAGA_CURRICULUM.stages;
     root.innerHTML = `
-      <div class="wk-home-banner clickable" id="openWeaknessCoursesBtn" style="margin-bottom:18px;">
-        <div class="wk-banner-left">
-          <div class="wk-banner-badges">
-            <span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.28);">${t().wkBadge}</span>
-            <span class="pill green">RU ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 30}</span>
-          </div>
-          <h3>${t().wkTitle}</h3>
-          <p>${t().wkSub}</p>
-        </div>
-        <div class="wk-banner-right">
-          <span class="wk-prog-pill">${Object.keys(state.weaknessDone || {}).length} / ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 30}</span>
-          <span class="wk-arrow">${t().open}</span>
-        </div>
-      </div>
-
-      <div class="section-title">
+      <div class="section-title" style="margin-top:0;">
         <h2>${t().stagesTitle}</h2>
         <span class="section-sub">NIKL 1~6급</span>
       </div>
@@ -1070,31 +1055,6 @@
         `).join("")}
       </div>
     `;
-    const resumeBtn = document.getElementById("resumeLessonBtn");
-    if (resumeBtn && state.lastLesson) {
-      resumeBtn.onclick = () => {
-        state.nav = "courses";
-        state.lessonTab = state.lastLesson.tab || "words";
-        state.subView = { type: "lesson", id: state.lastLesson.id };
-        render();
-      };
-    }
-    const ltBtn = document.getElementById("openLevelTestBtn");
-    if (ltBtn) {
-      ltBtn.onclick = () => {
-        state.ltIdx = 0; state.ltScore = 0;
-        state.subView = { type: "levelTest" };
-        render();
-      };
-    }
-    const wkCoursesBtn = document.getElementById("openWeaknessCoursesBtn");
-    if (wkCoursesBtn) {
-      wkCoursesBtn.onclick = () => {
-        state.nav = "weakness";
-        state.subView = null;
-        render();
-      };
-    }
     root.querySelectorAll("[data-open-stage]").forEach(el => {
       el.onclick = () => {
         state.subView = { type: "stage", id: el.dataset.openStage };
@@ -4213,7 +4173,16 @@
       `;
       root.querySelectorAll("[data-cul-speak]").forEach(b => { b.onclick = () => speakText(b.dataset.culSpeak); });
       root.querySelectorAll("[data-cq]").forEach(b => {
-        b.onclick = () => b.classList.add(Number(b.dataset.cq) === c.quiz.answer ? "ok" : "bad");
+        b.onclick = () => {
+          const allBtns = root.querySelectorAll("[data-cq]");
+          const ok = Number(b.dataset.cq) === c.quiz.answer;
+          allBtns.forEach(x => {
+            x.disabled = true;
+            if (Number(x.dataset.cq) === c.quiz.answer) x.classList.add("ok");
+          });
+          if (!ok) b.classList.add("bad");
+          else showToast(t().correctMsg);
+        };
       });
       return;
     }
