@@ -1017,30 +1017,23 @@
         { phase: 3, ids: ["hg_phonology", "hg6"], lbl: { ru: "Шаг 3 · Чтение слов (звуковые изменения)", uk: "Крок 3 · Читання слів (звукові зміни)", en: "Step 3 · Reading Words (Sound Changes)", ko: "3단계 · 단어 읽기 (기초 · 심화 음운 변동)" } },
         { phase: 4, ids: ["hg7"], lbl: { ru: "Шаг 4 · Ритм, паузы и интонация", uk: "Крок 4 · Ритм, паузи та інтонація", en: "Step 4 · Rhythm, Phrasing & Intonation", ko: "4단계 · 문장 리듬 · 끊어 읽기 · 억양" } }
       ];
+      const labSec = {
+        ru: { head: "Практика с микрофоном (дополнительно)", vTitle: "Тренажёр гласных с микрофоном (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "Тренажёр похожих согласных (가/까/카 · 다/따/타 · 바/빠/파 · 자/짜/차)" },
+        uk: { head: "Практика з мікрофоном (додатково)", vTitle: "Тренажер голосних із мікрофоном (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "Тренажер схожих приголосних (가/까/카 · 다/따/타 · 바/빠/파 · 자/짜/차)" },
+        en: { head: "Live Microphone Practice Labs (Bonus)", vTitle: "Microphone Vowel Practice (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "Similar Consonants Practice (가/까/카 · 다/따/타 · 바/빠/파 · 자/짜/차)" },
+        ko: { head: "마이크 발음 실습 (심화 연습)", vTitle: "마이크로 따라 말하는 모음 발음 연습 (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "비슷한 자음 발음 연습 (가/까/카 · 다/따/타 · 바/빠/파 · 자/짜/차)" }
+      }[state.lang] || { head: "마이크 발음 실습", vTitle: "모음 발음 연습", cTitle: "비슷한 자음 발음 연습" };
+
       root.innerHTML = `
         <div class="section-title">
           <h2>${L(stage.title)}</h2>
           <span class="pill green">LIVE · ${hgList.length}</span>
         </div>
-        <div class="ai-banner">
-          <div>
-            <div style="font-size:11px;font-weight:800;opacity:0.8;">VOWEL PRACTICE</div>
-            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">마이크로 따라 말하는 모음 발음 연습 (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)</div>
-          </div>
-          <button class="play-main-btn" id="openAiCoachTop">${t().hgAiBtn}</button>
-        </div>
-        <div class="ai-banner" style="margin-top:10px;background:linear-gradient(135deg,#2a1d59,#6c47ff);">
-          <div>
-            <div style="font-size:11px;font-weight:800;opacity:0.8;">CONSONANT PRACTICE</div>
-            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;">비슷한 자음 발음 연습 (가/까/카 · 다/따/타 · 바/빠/파 · 자/짜/차)</div>
-          </div>
-          <button class="play-main-btn" id="openConsLabTop">${t().wkOpenCons}</button>
-        </div>
         ${phaseMeta.map(pm => {
           const items = pm.ids.map(id => hgList.find(x => x.id === id)).filter(Boolean);
           if (!items.length) return "";
           return `
-            <div class="section-title" style="margin-top:18px;">
+            <div class="section-title" style="margin-top:16px;">
               <h2 style="font-size:15px;">${esc(L(pm.lbl))}</h2>
             </div>
             ${items.map(m => {
@@ -1058,6 +1051,23 @@
             }).join("")}
           `;
         }).join("")}
+        <div class="section-title" style="margin-top:24px;">
+          <h2 style="font-size:15px;">${esc(labSec.head)}</h2>
+        </div>
+        <div class="ai-banner">
+          <div>
+            <div style="font-size:11px;font-weight:800;opacity:0.8;">VOWEL PRACTICE</div>
+            <div style="font-family:var(--font-ko);font-weight:800;font-size:14.5px;">${esc(labSec.vTitle)}</div>
+          </div>
+          <button class="play-main-btn" id="openAiCoachTop">${t().hgAiBtn}</button>
+        </div>
+        <div class="ai-banner" style="margin-top:10px;background:linear-gradient(135deg,#2a1d59,#6c47ff);">
+          <div>
+            <div style="font-size:11px;font-weight:800;opacity:0.8;">CONSONANT PRACTICE</div>
+            <div style="font-family:var(--font-ko);font-weight:800;font-size:14.5px;">${esc(labSec.cTitle)}</div>
+          </div>
+          <button class="play-main-btn" id="openConsLabTop">${t().wkOpenCons}</button>
+        </div>
       `;
       document.getElementById("openAiCoachTop").onclick = () => { window.location.href = "vowels/index.html"; };
       const consTop = document.getElementById("openConsLabTop");
