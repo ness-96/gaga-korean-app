@@ -13,7 +13,7 @@
       navHome: "Главная", navCourses: "Курсы", navWeakness: "По языку", navMedia: "Чтение", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, культуры и 6-го уровня по стандарту NIKL.",
       dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение и культура",
-      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", wordsTab: "Словарь", grammarTab: "Грамматика", fcTab: "Карточки", practiceTab: "Практика (5)", readingTab: "Чтение",
+      open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", dialogueTab: "Диалог", wordsTab: "Словарь", grammarTab: "Грамматика", fcTab: "Карточки", practiceTab: "Практика (5)", readingTab: "Чтение",
       gStudyTab: "Конспект", gPracticeTab: "Тренажёр", gStartBtn: "Начать практику →", gFormLbl: "Форма и присоединение",
       gModeCloze: "1. Пропуск", gModeConj: "2. Спряжение", gModeError: "3. Найди ошибку", gModeDial: "4. Мини-диалог", gModeProduce: "5. Сборка·Письмо",
       gClozeHint: "Выберите правильную форму грамматики для пропуска:",
@@ -62,7 +62,7 @@
       navHome: "Головна", navCourses: "Курси", navWeakness: "За мовою", navMedia: "Читання", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейська крок за кроком", heroDesc: "Від фонетики з AI до міфів, культури та 6-го рівня за стандартом NIKL.",
       dailyGoal: "Ціль на сьогодні", wordsDone: "слів", stagesTitle: "4 етапи навчання", immersionTitle: "Читання та культура",
-      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", wordsTab: "Словник", grammarTab: "Граматика", fcTab: "Картки", practiceTab: "Практика (5)", readingTab: "Читання",
+      open: "Відкрити →", soon: "Скоро", grammar: "Граматика уроку", dialogueTab: "Діалог", wordsTab: "Словник", grammarTab: "Граматика", fcTab: "Картки", practiceTab: "Практика (5)", readingTab: "Читання",
       gStudyTab: "Конспект", gPracticeTab: "Тренажер", gStartBtn: "Почати практику →", gFormLbl: "Форма та приєднання",
       gModeCloze: "1. Пропуск", gModeConj: "2. Відмінювання", gModeError: "3. Знайди помилку", gModeDial: "4. Міні-діалог", gModeProduce: "5. Збірка·Письмо",
       gClozeHint: "Оберіть правильну форму граматики для пропуску:",
@@ -111,7 +111,7 @@
       navHome: "Home", navCourses: "Courses", navWeakness: "By Language", navMedia: "Reading", navCulture: "Culture", navReview: "Review",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Master Korean, Step by Step", heroDesc: "From AI pronunciation coaching to Korean myths, culture, and NIKL Levels 1–6.",
       dailyGoal: "Today's Goal", wordsDone: "words", stagesTitle: "4 Learning Stages", immersionTitle: "Reading & Culture",
-      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", wordsTab: "Vocabulary", grammarTab: "Grammar", fcTab: "Flashcards", practiceTab: "Practice (5)", readingTab: "Reading",
+      open: "Open →", soon: "Coming Soon", grammar: "Lesson Grammar", dialogueTab: "Dialogue", wordsTab: "Vocabulary", grammarTab: "Grammar", fcTab: "Flashcards", practiceTab: "Practice (5)", readingTab: "Reading",
       gStudyTab: "Grammar Notes", gPracticeTab: "Grammar Practice", gStartBtn: "Start Practice →", gFormLbl: "Form & Conjugation",
       gModeCloze: "1. Cloze Fill", gModeConj: "2. Conjugation", gModeError: "3. Fix Error", gModeDial: "4. Mini-Dialogue", gModeProduce: "5. Build & Write",
       gClozeHint: "Choose the right conjugated grammar form for the blank:",
@@ -160,7 +160,7 @@
       navHome: "홈", navCourses: "커리큘럼", navWeakness: "언어별 약점", navMedia: "읽기", navCulture: "문화", navReview: "SRS 복습",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "기초 발음부터 고급·문화까지", heroDesc: "국립국어원 1~6급 표준 자체 커리큘럼 + 신화·민담·문화 읽기 올인원.",
       dailyGoal: "오늘의 학습 목표", wordsDone: "단어", stagesTitle: "4단계 정규 커리큘럼", immersionTitle: "읽기 · 한국 문화",
-      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", wordsTab: "단어장", grammarTab: "문법", fcTab: "플래시카드", practiceTab: "연습 5종", readingTab: "읽기 과제",
+      open: "학습하기 →", soon: "준비 중", grammar: "단원 핵심 문법", dialogueTab: "대화", wordsTab: "단어장", grammarTab: "문법", fcTab: "플래시카드", practiceTab: "연습 5종", readingTab: "읽기 과제",
       gStudyTab: "문법 노트", gPracticeTab: "문법 연습", gStartBtn: "문법 연습 시작 →", gFormLbl: "접속 · 활용 규칙",
       gModeCloze: "1. 문맥 빈칸", gModeConj: "2. 활용 변형", gModeError: "3. 오류 고치기", gModeDial: "4. 2턴 대화", gModeProduce: "5. 조립·쓰기",
       gClozeHint: "문맥에 맞게 빈칸에 들어갈 정확한 문법 활용형을 고르세요:",
@@ -234,7 +234,7 @@
     subView: window.location.hash === "#foundation" ? { type: "stage", id: "foundation" } : null, // null | { type: 'stage', id } | { type: 'lesson', id } | { type: 'mediaItem', id } | { type: 'cultureItem', id }
     activeStageId: "beginner",
     subLevel: { beginner: 1, intermediate: 1, advanced: 1 },
-    lessonTab: "words",
+    lessonTab: "dialogue",
     grammarView: "study", // study | practice
     grammarMode: "cloze", // cloze | conj | error | dial | produce
     gIdx: 0,
@@ -1153,7 +1153,7 @@
     root.querySelectorAll("[data-open-lesson]").forEach(el => {
       el.onclick = () => {
         state.subView = { type: "lesson", id: el.dataset.openLesson };
-        state.lessonTab = "words";
+        state.lessonTab = "dialogue";
         render();
       };
     });
@@ -2890,16 +2890,194 @@
     });
   }
 
+  function renderDialogueSceneSvg(theme, isDark) {
+    const palMap = {
+      cafe:   isDark ? ["#241b35", "#4c2f6e", "#f59e0b"] : ["#fef3e2", "#f6d8b5", "#d97706"],
+      school: isDark ? ["#182538", "#27476e", "#38bdf8"] : ["#e8f4fd", "#c5e2fa", "#2563eb"],
+      home:   isDark ? ["#29201c", "#523a2c", "#fb923c"] : ["#fdf2e9", "#f5d7bf", "#ea580c"],
+      street: isDark ? ["#18292b", "#245257", "#34d399"] : ["#e6f7f4", "#bdeae1", "#0d9488"],
+      shop:   isDark ? ["#2b1a2e", "#5c2c66", "#f472b6"] : ["#fcebf6", "#f5cbe8", "#db2777"],
+      travel: isDark ? ["#17243b", "#29467a", "#60a5fa"] : ["#eaf2ff", "#c7dcff", "#3b82f6"],
+      food:   isDark ? ["#2e1b18", "#613128", "#fb7185"] : ["#fff0ed", "#ffd3c9", "#e11d48"],
+      office: isDark ? ["#1c2030", "#333d5c", "#a78bfa"] : ["#eef0ff", "#d4d9ff", "#5236f4"],
+      phone:  isDark ? ["#1e1b33", "#3d336e", "#818cf8"] : ["#f0edff", "#dad3ff", "#6d28d9"],
+      hobby:  isDark ? ["#182b23", "#265943", "#4ade80"] : ["#ebfaf1", "#c5f0d6", "#16a34a"]
+    };
+    const [c1, c2, acc] = palMap[theme] || palMap.cafe;
+    const fg = isDark ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.72)";
+    const ink = isDark ? "#e6e2f5" : "#2e2a3d";
+    return `
+      <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="dlgBg_${theme}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+        <rect width="640" height="180" fill="url(#dlgBg_${theme})"/>
+        <circle cx="540" cy="36" r="56" fill="${acc}" opacity="0.18"/>
+        <circle cx="96" cy="148" r="68" fill="${acc}" opacity="0.14"/>
+        <rect x="0" y="138" width="640" height="42" fill="${fg}" opacity="0.55"/>
+        <g transform="translate(175, 42)" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="38" cy="36" r="20" fill="${fg}"/>
+          <path d="M 10 96 C 12 68, 64 68, 66 96" fill="${fg}"/>
+          <rect x="74" y="14" width="76" height="34" rx="14" fill="${acc}" stroke="none" opacity="0.88"/>
+          <path d="M 88 48 L 78 58 L 98 48" fill="${acc}" stroke="none" opacity="0.88"/>
+          <line x1="90" y1="27" x2="134" y2="27" stroke="#fff" stroke-width="3"/>
+          <line x1="90" y1="37" x2="122" y2="37" stroke="#fff" stroke-width="3"/>
+        </g>
+        <g transform="translate(365, 46)" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="62" cy="34" r="20" fill="${fg}"/>
+          <path d="M 34 94 C 36 66, 88 66, 90 94" fill="${fg}"/>
+          <rect x="-46" y="34" width="72" height="32" rx="14" fill="${fg}" stroke="${ink}" stroke-width="2.4"/>
+          <line x1="-30" y1="46" x2="10" y2="46" stroke="${ink}" stroke-width="2.6"/>
+          <line x1="-30" y1="56" x2="0" y2="56" stroke="${ink}" stroke-width="2.6"/>
+        </g>
+      </svg>
+    `;
+  }
+
+  function renderLessonDialogue(body, lesson) {
+    const dlg = (window.GAGA_DIALOGUES && window.GAGA_DIALOGUES[lesson.id]) || null;
+    if (!dlg || !dlg.lines || !dlg.lines.length) {
+      body.innerHTML = `<div class="card"><p style="color:var(--text-muted);">${esc(L(lesson.title))}</p></div>`;
+      return;
+    }
+    const gArtEntry = window.GAGA_GRAMMAR_ART && window.GAGA_GRAMMAR_ART[`${lesson.id}_0`];
+    const artSrc = typeof gArtEntry === "string" ? gArtEntry : (gArtEntry && gArtEntry.src) || "";
+    const isDark = state.theme === "dark";
+    const playAllLbl = state.lang === "ko" ? "▶ 전체 대화 듣기" : state.lang === "en" ? "▶ Play Dialogue" : state.lang === "uk" ? "▶ Слухати діалог" : "▶ Слушать диалог";
+    const stopLbl = t().stop;
+    const goWordsLbl = state.lang === "ko" ? "단어장 보러 가기 →" : state.lang === "en" ? "Next: Vocabulary →" : state.lang === "uk" ? "Далі: Словник →" : "Далее: Словарь →";
+
+    body.innerHTML = `
+      <div class="dlg-scene-card">
+        <div class="dlg-scene-art">
+          ${artSrc ? `<img src="${esc(artSrc)}" alt="${esc(lesson.titleKo)}" />` : renderDialogueSceneSvg(dlg.theme || "cafe", isDark)}
+        </div>
+        <div class="dlg-scene-meta">
+          <div class="dlg-scene-desc">${esc(L(dlg.scene))}</div>
+          <div class="dlg-toolbar">
+            <button type="button" class="play-main-btn" id="dlgPlayAllBtn" style="padding:7px 14px;font-size:13px;">${esc(playAllLbl)}</button>
+            <button type="button" class="mini-btn ${state.showTrans ? "active" : ""}" id="dlgToggleTrBtn">${t().toggleTr}</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dlg-chat-list" id="dlgChatList">
+        ${dlg.lines.map((ln, idx) => {
+          const tokens = ln.ko.split(/(\s+)/).map(part => !part.trim() ? part : `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`).join("");
+          return `
+            <div class="dlg-row side-${ln.side === "B" ? "B" : "A"}" data-dlg-idx="${idx}">
+              <div class="dlg-avatar">${esc(ln.speaker.slice(0, 1))}</div>
+              <div class="dlg-bubble" data-dlg-play="${idx}">
+                <div class="dlg-bubble-head">
+                  <span class="dlg-speaker">${esc(ln.speaker)}</span>
+                  <button type="button" class="dlg-play-dot" data-dlg-play="${idx}" aria-label="Listen">▶</button>
+                </div>
+                <div class="dlg-ko">${tokens}</div>
+                ${state.lang !== "ko" ? `<div class="dlg-tr ${state.showTrans ? "" : "hidden"}">${esc(L(ln))}</div>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="dlg-next-bar">
+        <button type="button" class="btn primary" id="dlgToWordsBtn">${esc(goWordsLbl)}</button>
+      </div>
+    `;
+
+    let dlgPlaying = false;
+    const setBubbleActive = (idx) => {
+      body.querySelectorAll(".dlg-bubble").forEach((el, i) => el.classList.toggle("playing", i === idx));
+    };
+    const speakDlgLine = (idx, onEnd) => {
+      const ln = dlg.lines[idx];
+      if (!ln) { if (onEnd) onEnd(); return; }
+      setBubbleActive(idx);
+      if (!("speechSynthesis" in window)) { setBubbleActive(-1); if (onEnd) onEnd(); return; }
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+      const u = new SpeechSynthesisUtterance(ln.ko);
+      u.lang = "ko-KR";
+      u.rate = state.rate;
+      u.pitch = ln.side === "B" ? 1.12 : 0.94;
+      const voices = window.speechSynthesis.getVoices();
+      const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ko"));
+      if (koVoice) u.voice = koVoice;
+      u.onend = () => { if (onEnd) onEnd(); else setBubbleActive(-1); };
+      u.onerror = () => { setBubbleActive(-1); if (onEnd) onEnd(); };
+      window.speechSynthesis.speak(u);
+    };
+
+    const playAllBtn = document.getElementById("dlgPlayAllBtn");
+    if (playAllBtn) {
+      playAllBtn.onclick = () => {
+        if (dlgPlaying) {
+          dlgPlaying = false;
+          stopAudio();
+          setBubbleActive(-1);
+          playAllBtn.textContent = playAllLbl;
+          return;
+        }
+        dlgPlaying = true;
+        playAllBtn.textContent = stopLbl;
+        const stepPlay = (i) => {
+          if (!dlgPlaying || i >= dlg.lines.length) {
+            dlgPlaying = false;
+            setBubbleActive(-1);
+            if (playAllBtn) playAllBtn.textContent = playAllLbl;
+            return;
+          }
+          speakDlgLine(i, () => {
+            if (!dlgPlaying) return;
+            setTimeout(() => stepPlay(i + 1), 280);
+          });
+        };
+        stepPlay(0);
+      };
+    }
+
+    const trBtn = document.getElementById("dlgToggleTrBtn");
+    if (trBtn) trBtn.onclick = () => {
+      state.showTrans = !state.showTrans;
+      trBtn.classList.toggle("active", state.showTrans);
+      body.querySelectorAll(".dlg-tr").forEach(el => el.classList.toggle("hidden", !state.showTrans));
+    };
+
+    body.querySelectorAll("[data-dlg-play]").forEach(el => {
+      el.onclick = (e) => {
+        if (e.target.closest(".tok")) return;
+        e.stopPropagation();
+        dlgPlaying = false;
+        if (playAllBtn) playAllBtn.textContent = playAllLbl;
+        speakDlgLine(Number(el.dataset.dlgPlay));
+      };
+    });
+
+    body.querySelectorAll(".tok").forEach(tokEl => {
+      tokEl.onclick = (e) => {
+        e.stopPropagation();
+        showWordPopover(tokEl, tokEl.dataset.tok, { id: lesson.id, glossary: {} }, e.clientX, e.clientY);
+      };
+    });
+
+    const toWordsBtn = document.getElementById("dlgToWordsBtn");
+    if (toWordsBtn) toWordsBtn.onclick = () => {
+      dlgPlaying = false;
+      stopAudio();
+      state.lessonTab = "words";
+      renderLesson(document.getElementById("mainView"), lesson.id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  }
+
   function renderLesson(root, lessonId) {
     const lesson = allCurriculumLessons().find(l => l.id === lessonId);
     if (!lesson) return;
     state.lastLesson = { id: lesson.id, level: lesson.level, titleKo: lesson.titleKo, tab: state.lessonTab };
-    markLessonProgress(lesson.id, state.lessonTab === "fc" ? "words" : state.lessonTab);
+    markLessonProgress(lesson.id, state.lessonTab === "fc" || state.lessonTab === "dialogue" ? "words" : state.lessonTab);
 
     root.innerHTML = `
       <div class="section-title"><h2>${esc(L(lesson.title))}</h2></div>
       ${renderL1TipCardHtml(lesson.id)}
       <div class="tabs">
+        <button class="tab-btn ${state.lessonTab === "dialogue" ? "active" : ""}" data-ltab="dialogue">${t().dialogueTab}</button>
         <button class="tab-btn ${state.lessonTab === "words" ? "active" : ""}" data-ltab="words">${t().wordsTab} (${lesson.words.length})</button>
         <button class="tab-btn ${state.lessonTab === "grammar" ? "active" : ""}" data-ltab="grammar">${t().grammarTab} (${lesson.grammar.length})</button>
         <button class="tab-btn ${state.lessonTab === "fc" ? "active" : ""}" data-ltab="fc">${t().fcTab}</button>
@@ -2911,6 +3089,7 @@
     bindL1TipCard(root);
     root.querySelectorAll("[data-ltab]").forEach(btn => {
       btn.onclick = () => {
+        stopAudio();
         state.lessonTab = btn.dataset.ltab;
         state.fcIdx = 0; state.fcFlipped = false;
         state.pIdx = 0; state.pState = {};
@@ -2920,7 +3099,9 @@
     });
 
     const body = document.getElementById("lessonBody");
-    if (state.lessonTab === "words") {
+    if (state.lessonTab === "dialogue") {
+      renderLessonDialogue(body, lesson);
+    } else if (state.lessonTab === "words") {
       body.innerHTML = `
         <div class="grammar-box clickable" id="jumpGrammarBox" style="cursor:pointer;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
@@ -4739,6 +4920,9 @@
     const appEl = document.getElementById("app");
     appEl.classList.toggle("welcome-mode", Boolean(state.showWelcome));
     const root = document.getElementById("mainView");
+    root.classList.remove("view-anim");
+    void root.offsetWidth;
+    root.classList.add("view-anim");
     if (state.showWelcome) {
       renderWelcome(root);
       return;
