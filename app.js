@@ -397,6 +397,28 @@
     if (m) m.classList.add("hidden");
   }
 
+  function closeReadingLightbox() {
+    const lb = document.getElementById("readingLightbox");
+    if (lb) lb.classList.add("hidden");
+    closeImgLightbox();
+  }
+
+  function openImgLightbox(src, cap) {
+    const lb = document.getElementById("imgLightbox");
+    const img = document.getElementById("imgLbSrc");
+    const capEl = document.getElementById("imgLbCap");
+    if (!lb || !img) return;
+    img.src = src;
+    img.alt = cap || "";
+    if (capEl) capEl.textContent = cap || "";
+    lb.classList.remove("hidden");
+  }
+
+  function closeImgLightbox() {
+    const lb = document.getElementById("imgLightbox");
+    if (lb) lb.classList.add("hidden");
+  }
+
   function showAppModal({ kind, title, msg, buttons }) {
     const m = document.getElementById("appDialogModal");
     const card = document.getElementById("appDialogCard");
@@ -4212,6 +4234,17 @@
       state.mediaTextPeek = !state.mediaTextPeek;
       renderMediaPlayer(root, mediaId);
     };
+    const scrollLbTop = () => {
+      const lbBody = document.getElementById("readingLightboxBody");
+      if (lbBody && lbBody.contains(root)) lbBody.scrollTo({ top: 0, behavior: "smooth" });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    root.querySelectorAll(".book-page-art img").forEach(img => {
+      img.onclick = (e) => {
+        e.stopPropagation();
+        openImgLightbox(img.src, `${item.titleKo} · p.${curPage + 1}`);
+      };
+    });
     root.querySelectorAll("[data-mpage]").forEach(btn => {
       btn.onclick = () => {
         const nextP = Number(btn.dataset.mpage);
@@ -4219,7 +4252,7 @@
         stopAudio();
         state.mediaPage = nextP;
         renderMediaPlayer(root, mediaId);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        scrollLbTop();
       };
     });
     root.querySelectorAll("[data-jump-line]").forEach(btn => {
@@ -4702,6 +4735,29 @@
     }
     updateHeaderAndNav();
 
+    if (state.subView && (state.subView.type === "mediaItem" || state.subView.type === "cultureItem")) {
+      state.nav = "media";
+      updateHeaderAndNav();
+      renderMediaList(root);
+      const lb = document.getElementById("readingLightbox");
+      const lbBody = document.getElementById("readingLightboxBody");
+      const lbTitle = document.getElementById("readingLbTitle");
+      if (lb && lbBody) {
+        lb.classList.remove("hidden");
+        if (state.subView.type === "mediaItem") {
+          const it = (window.GAGA_MEDIA || []).find(m => m.id === state.subView.id);
+          if (lbTitle) lbTitle.textContent = it ? it.titleKo : t().navMedia;
+          renderMediaPlayer(lbBody, state.subView.id);
+        } else {
+          const c = (window.GAGA_CULTURE || []).find(x => x.id === state.subView.id);
+          if (lbTitle) lbTitle.textContent = c ? L(c.title) : t().cultureTitle;
+          renderCulture(lbBody);
+        }
+      }
+      return;
+    }
+    closeReadingLightbox();
+
     if (state.subView) {
       if (state.subView.type === "levelTest") { renderLevelTest(root); return; }
       if (state.subView.type === "weakness") { renderWeaknessClinic(root); return; }
@@ -4710,8 +4766,6 @@
       if (state.subView.type === "substage") { renderSubStageDetail(root, state.subView.id, state.subView.sub); return; }
       if (state.subView.type === "hangul") { renderHangulLesson(root, state.subView.id); return; }
       if (state.subView.type === "lesson") { renderLesson(root, state.subView.id); return; }
-      if (state.subView.type === "mediaItem") { renderMediaPlayer(root, state.subView.id); return; }
-      if (state.subView.type === "cultureItem") { renderCulture(root); return; }
     }
 
     if (state.nav === "home") renderHome(root);
@@ -4770,11 +4824,37 @@
     applyTheme();
     saveStore();
   };
+  const closeReadingLbAction = () => {
+    guardLeave(() => {
+      stopAudio();
+      closeReadingLightbox();
+      state.subView = null;
+      render();
+    });
+  };
+  const closeReadingLbBtn = document.getElementById("closeReadingLbBtn");
+  if (closeReadingLbBtn) closeReadingLbBtn.onclick = closeReadingLbAction;
+  const readingLbEl = document.getElementById("readingLightbox");
+  if (readingLbEl) readingLbEl.onclick = (e) => { if (e.target === readingLbEl) closeReadingLbAction(); };
+  const closeImgLbBtn = document.getElementById("closeImgLbBtn");
+  if (closeImgLbBtn) closeImgLbBtn.onclick = closeImgLightbox;
+  const imgLbEl = document.getElementById("imgLightbox");
+  if (imgLbEl) imgLbEl.onclick = (e) => { if (e.target === imgLbEl) closeImgLightbox(); };
+
   document.getElementById("searchBtn").onclick = openSearchModal;
   document.getElementById("closeSearchBtn").onclick = closeSearchModal;
   document.getElementById("searchModal").onclick = (e) => { if (e.target.id === "searchModal") closeSearchModal(); };
   document.getElementById("globalSearchInput").oninput = (e) => renderSearchResults(e.target.value);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSearchModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const imgLb = document.getElementById("imgLightbox");
+    if (imgLb && !imgLb.classList.contains("hidden")) { closeImgLightbox(); return; }
+    const appM = document.getElementById("appDialogModal");
+    if (appM && !appM.classList.contains("hidden")) { closeAppModal(); return; }
+    const readLb = document.getElementById("readingLightbox");
+    if (readLb && !readLb.classList.contains("hidden")) { closeReadingLbAction(); return; }
+    closeSearchModal();
+  });
   document.getElementById("speedBtn").onclick = () => {
     const rates = [0.75, 1.0, 1.25];
     state.rate = rates[(rates.indexOf(state.rate) + 1) % rates.length];

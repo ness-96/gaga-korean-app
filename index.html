@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=71" />
+  <link rel="stylesheet" href="styles.css?v=72" />
 </head>
 <body>
   <div class="app-container" id="app">
@@ -85,6 +85,24 @@
     </div>
   </div>
 
+  <!-- Reading Lightbox Overlay (Books & Culture Cards) -->
+  <div class="reading-lightbox hidden" id="readingLightbox" role="dialog" aria-modal="true">
+    <div class="reading-lb-dialog">
+      <div class="reading-lb-head">
+        <span class="reading-lb-title" id="readingLbTitle">읽기</span>
+        <button class="icon-btn" id="closeReadingLbBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="reading-lb-body" id="readingLightboxBody"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Artwork Zoom Lightbox -->
+  <div class="img-lightbox hidden" id="imgLightbox" role="dialog" aria-modal="true">
+    <button class="img-lb-close" id="closeImgLbBtn" aria-label="Close">&times;</button>
+    <img id="imgLbSrc" src="" alt="" />
+    <div class="img-lb-cap" id="imgLbCap"></div>
+  </div>
+
   <!-- App Confirmation & Celebration Dialog Modal -->
   <div class="app-modal hidden" id="appDialogModal" role="dialog" aria-modal="true">
     <div class="app-modal-card" id="appDialogCard"></div>
@@ -139,6 +157,6 @@
   <script src="data-reader-dict.js?v=47"></script>
   <script src="data-weakness-ru.js?v=66"></script>
   <script src="data-l1-tips.js?v=63"></script>
-  <script src="app.js?v=71"></script>
+  <script src="app.js?v=72"></script>
 </body>
 </html>
