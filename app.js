@@ -282,7 +282,8 @@
     wkDiagType: "lax", // lax | tense | asp
     wkDiagPhase: 0, // 0=shut/block, 1=release
     hgVowelDiag: "ㅏ", // ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ
-    mediaViewMode: "grid" // grid | carousel
+    mediaViewMode: "grid", // grid | carousel
+    dlgRoleMask: "none" // none | A | B
   };
 
   function saveStore() {
@@ -2890,87 +2891,70 @@
     });
   }
 
-  function renderDialogueSceneSvg(theme, isDark) {
-    const palMap = {
-      cafe:   isDark ? ["#241b35", "#4c2f6e", "#f59e0b"] : ["#fef3e2", "#f6d8b5", "#d97706"],
-      school: isDark ? ["#182538", "#27476e", "#38bdf8"] : ["#e8f4fd", "#c5e2fa", "#2563eb"],
-      home:   isDark ? ["#29201c", "#523a2c", "#fb923c"] : ["#fdf2e9", "#f5d7bf", "#ea580c"],
-      street: isDark ? ["#18292b", "#245257", "#34d399"] : ["#e6f7f4", "#bdeae1", "#0d9488"],
-      shop:   isDark ? ["#2b1a2e", "#5c2c66", "#f472b6"] : ["#fcebf6", "#f5cbe8", "#db2777"],
-      travel: isDark ? ["#17243b", "#29467a", "#60a5fa"] : ["#eaf2ff", "#c7dcff", "#3b82f6"],
-      food:   isDark ? ["#2e1b18", "#613128", "#fb7185"] : ["#fff0ed", "#ffd3c9", "#e11d48"],
-      office: isDark ? ["#1c2030", "#333d5c", "#a78bfa"] : ["#eef0ff", "#d4d9ff", "#5236f4"],
-      phone:  isDark ? ["#1e1b33", "#3d336e", "#818cf8"] : ["#f0edff", "#dad3ff", "#6d28d9"],
-      hobby:  isDark ? ["#182b23", "#265943", "#4ade80"] : ["#ebfaf1", "#c5f0d6", "#16a34a"]
-    };
-    const [c1, c2, acc] = palMap[theme] || palMap.cafe;
-    const fg = isDark ? "rgba(255,255,255,0.16)" : "rgba(255,255,255,0.72)";
-    const ink = isDark ? "#e6e2f5" : "#2e2a3d";
-    return `
-      <svg viewBox="0 0 640 180" preserveAspectRatio="xMidYMid slice">
-        <defs><linearGradient id="dlgBg_${theme}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
-        <rect width="640" height="180" fill="url(#dlgBg_${theme})"/>
-        <circle cx="540" cy="36" r="56" fill="${acc}" opacity="0.18"/>
-        <circle cx="96" cy="148" r="68" fill="${acc}" opacity="0.14"/>
-        <rect x="0" y="138" width="640" height="42" fill="${fg}" opacity="0.55"/>
-        <g transform="translate(175, 42)" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="38" cy="36" r="20" fill="${fg}"/>
-          <path d="M 10 96 C 12 68, 64 68, 66 96" fill="${fg}"/>
-          <rect x="74" y="14" width="76" height="34" rx="14" fill="${acc}" stroke="none" opacity="0.88"/>
-          <path d="M 88 48 L 78 58 L 98 48" fill="${acc}" stroke="none" opacity="0.88"/>
-          <line x1="90" y1="27" x2="134" y2="27" stroke="#fff" stroke-width="3"/>
-          <line x1="90" y1="37" x2="122" y2="37" stroke="#fff" stroke-width="3"/>
-        </g>
-        <g transform="translate(365, 46)" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="62" cy="34" r="20" fill="${fg}"/>
-          <path d="M 34 94 C 36 66, 88 66, 90 94" fill="${fg}"/>
-          <rect x="-46" y="34" width="72" height="32" rx="14" fill="${fg}" stroke="${ink}" stroke-width="2.4"/>
-          <line x1="-30" y1="46" x2="10" y2="46" stroke="${ink}" stroke-width="2.6"/>
-          <line x1="-30" y1="56" x2="0" y2="56" stroke="${ink}" stroke-width="2.6"/>
-        </g>
-      </svg>
-    `;
-  }
-
   function renderLessonDialogue(body, lesson) {
     const dlg = (window.GAGA_DIALOGUES && window.GAGA_DIALOGUES[lesson.id]) || null;
     if (!dlg || !dlg.lines || !dlg.lines.length) {
       body.innerHTML = `<div class="card"><p style="color:var(--text-muted);">${esc(L(lesson.title))}</p></div>`;
       return;
     }
-    const gArtEntry = window.GAGA_GRAMMAR_ART && window.GAGA_GRAMMAR_ART[`${lesson.id}_0`];
-    const artSrc = typeof gArtEntry === "string" ? gArtEntry : (gArtEntry && gArtEntry.src) || "";
-    const isDark = state.theme === "dark";
-    const playAllLbl = state.lang === "ko" ? "▶ 전체 대화 듣기" : state.lang === "en" ? "▶ Play Dialogue" : state.lang === "uk" ? "▶ Слухати діалог" : "▶ Слушать диалог";
+    const mask = state.dlgRoleMask || "none";
+    const spA = (dlg.lines.find(l => l.side !== "B") || dlg.lines[0]).speaker;
+    const spB = (dlg.lines.find(l => l.side === "B") || dlg.lines[1] || dlg.lines[0]).speaker;
+    const cp = {
+      ru: { playAll: "▶ Слушать всё", all: "Весь диалог", hideA: `Скрыть ${spA}`, hideB: `Скрыть ${spB}`, tapReveal: "Скажите вслух и нажмите, чтобы проверить", goWords: "Далее: Словарь →", gramLbl: "Грамматика в диалоге" },
+      uk: { playAll: "▶ Слухати все", all: "Увесь діалог", hideA: `Сховати ${spA}`, hideB: `Сховати ${spB}`, tapReveal: "Скажіть уголос і натисніть для перевірки", goWords: "Далі: Словник →", gramLbl: "Граматика у діалозі" },
+      en: { playAll: "▶ Play All", all: "Show All", hideA: `Hide ${spA}`, hideB: `Hide ${spB}`, tapReveal: "Say it aloud, then tap to reveal", goWords: "Next: Vocabulary →", gramLbl: "Target Grammar" },
+      ko: { playAll: "▶ 전체 듣기", all: "전체 보기", hideA: `${spA} 가리기`, hideB: `${spB} 가리기`, tapReveal: "직접 말해 본 뒤 눌러서 확인하세요", goWords: "단어장 보러 가기 →", gramLbl: "대화 속 핵심 문법" }
+    }[state.lang] || { playAll: "▶ 전체 듣기", all: "전체 보기", hideA: `${spA} 가리기`, hideB: `${spB} 가리기`, tapReveal: "눌러서 확인", goWords: "단어장 →", gramLbl: "핵심 문법" };
     const stopLbl = t().stop;
-    const goWordsLbl = state.lang === "ko" ? "단어장 보러 가기 →" : state.lang === "en" ? "Next: Vocabulary →" : state.lang === "uk" ? "Далі: Словник →" : "Далее: Словарь →";
+
+    // Build lesson vocabulary stem set for automatic orange highlight inside dialogue
+    const lessonStems = (lesson.words || [])
+      .map(w => String(w.ko || "").replace(/\(.*?\)/g, "").replace(/다$/, "").trim())
+      .filter(s => s.length >= 2);
+    const isLessonWord = (tok) => {
+      const clean = tok.replace(/[.,?!~"'()]/g, "");
+      return clean.length >= 2 && lessonStems.some(st => clean.startsWith(st));
+    };
 
     body.innerHTML = `
-      <div class="dlg-scene-card">
-        <div class="dlg-scene-art">
-          ${artSrc ? `<img src="${esc(artSrc)}" alt="${esc(lesson.titleKo)}" />` : renderDialogueSceneSvg(dlg.theme || "cafe", isDark)}
+      <div class="dlg-compact-head">
+        <div class="dlg-scene-line">
+          <span class="pill" style="flex-shrink:0;">${esc(t().dialogueTab)}</span>
+          <span class="dlg-scene-desc">${esc(L(dlg.scene))}</span>
         </div>
-        <div class="dlg-scene-meta">
-          <div class="dlg-scene-desc">${esc(L(dlg.scene))}</div>
-          <div class="dlg-toolbar">
-            <button type="button" class="play-main-btn" id="dlgPlayAllBtn" style="padding:7px 14px;font-size:13px;">${esc(playAllLbl)}</button>
-            <button type="button" class="mini-btn ${state.showTrans ? "active" : ""}" id="dlgToggleTrBtn">${t().toggleTr}</button>
+        <div class="dlg-ctrl-bar">
+          <button type="button" class="play-main-btn" id="dlgPlayAllBtn" style="padding:7px 14px;font-size:12.5px;">${esc(cp.playAll)}</button>
+          <button type="button" class="mini-btn ${state.showTrans ? "active" : ""}" id="dlgToggleTrBtn">${t().toggleTr}</button>
+          <div class="dlg-role-seg" role="group">
+            <button type="button" class="dlg-role-btn ${mask === "none" ? "active" : ""}" data-dlg-mask="none">${esc(cp.all)}</button>
+            <button type="button" class="dlg-role-btn ${mask === "A" ? "active" : ""}" data-dlg-mask="A">${esc(cp.hideA)}</button>
+            <button type="button" class="dlg-role-btn ${mask === "B" ? "active" : ""}" data-dlg-mask="B">${esc(cp.hideB)}</button>
           </div>
         </div>
       </div>
 
       <div class="dlg-chat-list" id="dlgChatList">
         ${dlg.lines.map((ln, idx) => {
-          const tokens = ln.ko.split(/(\s+)/).map(part => !part.trim() ? part : `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`).join("");
+          const side = ln.side === "B" ? "B" : "A";
+          const isMasked = (mask === side);
+          const tokens = ln.ko.split(/(\s+)/).map(part => {
+            if (!part.trim()) return part;
+            const hlCls = isLessonWord(part) ? " tok-lesson" : "";
+            return `<span class="tok${hlCls}" data-tok="${esc(part)}">${esc(part)}</span>`;
+          }).join("");
           return `
-            <div class="dlg-row side-${ln.side === "B" ? "B" : "A"}" data-dlg-idx="${idx}">
+            <div class="dlg-row side-${side}" data-dlg-idx="${idx}">
               <div class="dlg-avatar">${esc(ln.speaker.slice(0, 1))}</div>
-              <div class="dlg-bubble" data-dlg-play="${idx}">
+              <div class="dlg-bubble ${isMasked ? "is-masked" : ""}" data-dlg-bubble="${idx}">
                 <div class="dlg-bubble-head">
                   <span class="dlg-speaker">${esc(ln.speaker)}</span>
-                  <button type="button" class="dlg-play-dot" data-dlg-play="${idx}" aria-label="Listen">▶</button>
+                  <button type="button" class="dlg-play-btn" data-dlg-play="${idx}" aria-label="Listen">▶</button>
                 </div>
-                <div class="dlg-ko">${tokens}</div>
+                <div class="dlg-ko-wrap">
+                  <div class="dlg-ko">${tokens}</div>
+                  ${isMasked ? `<button type="button" class="dlg-mask-veil" data-dlg-reveal="${idx}">${esc(cp.tapReveal)}</button>` : ""}
+                </div>
                 ${state.lang !== "ko" ? `<div class="dlg-tr ${state.showTrans ? "" : "hidden"}">${esc(L(ln))}</div>` : ""}
               </div>
             </div>
@@ -2978,8 +2962,15 @@
         }).join("")}
       </div>
 
+      <div class="dlg-gram-strip">
+        <span class="dlg-gram-lbl">${esc(cp.gramLbl)}</span>
+        <div class="dlg-gram-pills">
+          ${(lesson.grammar || []).map(g => `<span class="pill" style="font-family:var(--font-ko);">${esc(g.pattern)}</span>`).join("")}
+        </div>
+      </div>
+
       <div class="dlg-next-bar">
-        <button type="button" class="btn primary" id="dlgToWordsBtn">${esc(goWordsLbl)}</button>
+        <button type="button" class="btn primary" id="dlgToWordsBtn">${esc(cp.goWords)}</button>
       </div>
     `;
 
@@ -3012,7 +3003,7 @@
           dlgPlaying = false;
           stopAudio();
           setBubbleActive(-1);
-          playAllBtn.textContent = playAllLbl;
+          playAllBtn.textContent = cp.playAll;
           return;
         }
         dlgPlaying = true;
@@ -3021,7 +3012,7 @@
           if (!dlgPlaying || i >= dlg.lines.length) {
             dlgPlaying = false;
             setBubbleActive(-1);
-            if (playAllBtn) playAllBtn.textContent = playAllLbl;
+            if (playAllBtn) playAllBtn.textContent = cp.playAll;
             return;
           }
           speakDlgLine(i, () => {
@@ -3040,13 +3031,31 @@
       body.querySelectorAll(".dlg-tr").forEach(el => el.classList.toggle("hidden", !state.showTrans));
     };
 
-    body.querySelectorAll("[data-dlg-play]").forEach(el => {
-      el.onclick = (e) => {
-        if (e.target.closest(".tok")) return;
+    body.querySelectorAll("[data-dlg-mask]").forEach(btn => {
+      btn.onclick = () => {
+        dlgPlaying = false;
+        stopAudio();
+        state.dlgRoleMask = btn.dataset.dlgMask;
+        renderLessonDialogue(body, lesson);
+      };
+    });
+
+    body.querySelectorAll("[data-dlg-reveal]").forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const bub = btn.closest(".dlg-bubble");
+        if (bub) bub.classList.remove("is-masked");
+        btn.remove();
+        speakDlgLine(Number(btn.dataset.dlgReveal));
+      };
+    });
+
+    body.querySelectorAll("[data-dlg-play]").forEach(btn => {
+      btn.onclick = (e) => {
         e.stopPropagation();
         dlgPlaying = false;
-        if (playAllBtn) playAllBtn.textContent = playAllLbl;
-        speakDlgLine(Number(el.dataset.dlgPlay));
+        if (playAllBtn) playAllBtn.textContent = cp.playAll;
+        speakDlgLine(Number(btn.dataset.dlgPlay));
       };
     });
 
