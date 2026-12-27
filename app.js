@@ -124,7 +124,7 @@
       gWriteHint: "Write your own Korean sentence for each grammar pattern (auto-saved):",
       gDoneTitle: "Grammar Practice Complete! ", gScore: "Score", gRetry: "Try Again",
       resumeTitle: "Continue Learning", resumeBtn: "Resume →",
-      ltTitle: "1-Min Level Test", ltSub: "Find your ideal starting level in 8 quick questions", ltBtn: "Start →",
+      ltTitle: "1-Min Level Test", ltSub: "Find your ideal starting level in 10 quick questions", ltBtn: "Start →",
       hideMeaning: "Hide Meanings", showMeaning: "Show Meanings", autoPlayVocab: "▶ Auto-Play All", stopAuto: "■ Stop",
       searchPh: "Search 1,529 words & 272 grammar patterns...", searchEmpty: "Type any word or grammar (KR / EN / RU / UK)", searchNoHit: "No matches found",
       compareTitle: "Compare & Don't Confuse", readingHlHint: "Highlighted words are from this lesson's vocabulary.",
@@ -173,7 +173,7 @@
       gWriteHint: "각 문법을 사용해 나만의 한국어 문장을 직접 써 보세요 (자동 저장):",
       gDoneTitle: "문법 연습 완료! ", gScore: "정답률", gRetry: "다시 풀기",
       resumeTitle: "이어서 학습하기", resumeBtn: "계속하기 →",
-      ltTitle: "1분 레벨 테스트", ltSub: "8문항으로 나에게 딱 맞는 시작 급수 찾기", ltBtn: "테스트 →",
+      ltTitle: "1분 레벨 테스트", ltSub: "10문항으로 나에게 딱 맞는 시작 급수 찾기", ltBtn: "테스트 →",
       hideMeaning: "뜻 가리기", showMeaning: "뜻 보기", autoPlayVocab: "▶ 전체 연속 듣기", stopAuto: "■ 정지",
       searchPh: "1,529단어 · 272문법 통합 검색...", searchEmpty: "한국어·러시아어·우크라이나어·영어로 검색해 보세요", searchNoHit: "검색 결과가 없습니다",
       compareTitle: "헷갈리는 문법 비교", readingHlHint: "주황색 밑줄은 이번 단원에서 배운 핵심 단어입니다.",
@@ -4864,14 +4864,16 @@
 
   // ==================== 1-MINUTE LEVEL PLACEMENT TEST ====================
   const LEVEL_TEST_Q = [
-    { lv: 0, q: { ru: "Как читается слог «한»?", uk: "Як читається склад «한»?", en: "How is the syllable '한' read?", ko: "'한'의 발음으로 알맞은 것은?" }, opts: ["[han]", "[kan]", "[man]", "[san]"], ans: 0 },
+    { lv: 0, q: { ru: "Как читается слог «한»?", uk: "Як читається склад «한»?", en: "How is the syllable '한' read?", ko: "'한'의 발음으로 알맞은 것은?" }, opts: ["[kan]", "[han]", "[man]", "[san]"], ans: 1 },
+    { lv: 1, q: { ru: "Выберите правильную частицу: «사과___ 먹어요» (Я ем яблоко).", uk: "Оберіть правильну частку: «사과___ 먹어요» (Я їм яблуко).", en: "Pick the right particle: '사과___ 먹어요.' (I eat an apple.)", ko: "빈칸에 알맞은 것은? '사과___ 먹어요.'" }, opts: ["을", "이", "를", "에서"], ans: 2 },
     { lv: 1, q: { ru: "Выберите правильное окончание: «저는 학생___».", uk: "Оберіть правильне закінчення: «저는 학생___».", en: "Pick the right ending: '저는 학생___'.", ko: "빈칸에 알맞은 것은? '저는 학생___.'" }, opts: ["이에요", "예요", "에서", "부터"], ans: 0 },
-    { lv: 2, q: { ru: "«Поскольку пошёл дождь, я остался дома»: 비가 ___ 집에 있었어요.", uk: "«Оскільки пішов дощ, я залишився вдома»: 비가 ___ 집에 있었어요.", en: "'Because it rained, I stayed home': 비가 ___ 집에 있었어요.", ko: "'비가 ___ 집에 있었어요.' 빈칸에 알맞은 것은?" }, opts: ["와서", "오지만", "오려고", "오면"], ans: 0 },
-    { lv: 3, q: { ru: "«Я живу в Корее уже 2 года»: 한국에 ___ 2년이 됐어요.", uk: "«Я живу в Кореї вже 2 роки»: 한국에 ___ 2년이 됐어요.", en: "'It has been 2 years since I came to Korea': 한국에 ___ 2년이 됐어요.", ko: "'한국에 ___ 2년이 됐어요.' 빈칸에 알맞은 것은?" }, opts: ["온 지", "오느라고", "오더니", "올 뻔"], ans: 0 },
-    { lv: 4, q: { ru: "«Из-за пробки я опоздал на встречу»: 차가 막히는 ___ 회의에 늦었어요.", uk: "«Через затор я спізнився на зустріч»: 차가 막히는 ___ 회의에 늦었어요.", en: "'Because of traffic I was late': 차가 막히는 ___ 회의에 늦었어요.", ko: "'차가 막히는 ___ 회의에 늦었어요.' 빈칸에 알맞은 것은?" }, opts: ["바람에", "덕분에", "대신에", "김에"], ans: 0 },
+    { lv: 2, q: { ru: "«Завтра я встречусь с другом»: 내일 친구를 ___.", uk: "«Завтра я зустрінуся з другом»: 내일 친구를 ___.", en: "'Tomorrow I will meet a friend': 내일 친구를 ___.", ko: "'내일 친구를 ___.' 빈칸에 알맞은 것은?" }, opts: ["만났어요", "만나고 있어요", "만나지 마세요", "만날 거예요"], ans: 3 },
+    { lv: 2, q: { ru: "«Поскольку пошёл дождь, я остался дома»: 비가 ___ 집에 있었어요.", uk: "«Оскільки пішов дощ, я залишився вдома»: 비가 ___ 집에 있었어요.", en: "'Because it rained, I stayed home': 비가 ___ 집에 있었어요.", ko: "'비가 ___ 집에 있었어요.' 빈칸에 알맞은 것은?" }, opts: ["오지만", "오려고", "와서", "오면"], ans: 2 },
+    { lv: 3, q: { ru: "«Я живу в Корее уже 2 года»: 한국에 ___ 2년이 됐어요.", uk: "«Я живу в Кореї вже 2 роки»: 한국에 ___ 2년이 됐어요.", en: "'It has been 2 years since I came to Korea': 한국에 ___ 2년이 됐어요.", ko: "'한국에 ___ 2년이 됐어요.' 빈칸에 알맞은 것은?" }, opts: ["오느라고", "온 지", "오더니", "올 뻔"], ans: 1 },
+    { lv: 4, q: { ru: "«Из-за пробки я опоздал на встречу»: 차가 막히는 ___ 회의에 늦었어요.", uk: "«Через затор я спізнився на зустріч»: 차가 막히는 ___ 회의에 늦었어요.", en: "'Because of traffic I was late': 차가 막히는 ___ 회의에 늦었어요.", ko: "'차가 막히는 ___ 회의에 늦었어요.' 빈칸에 알맞은 것은?" }, opts: ["덕분에", "대신에", "김에", "바람에"], ans: 3 },
     { lv: 5, q: { ru: "«Не только удобно, но и экономично»: 편리할 ___ 비용도 적게 들어요.", uk: "«Не лише зручно, а й економно»: 편리할 ___ 비용도 적게 들어요.", en: "'Not only convenient, but also low-cost': 편리할 ___ 비용도 적게 들어요.", ko: "'편리할 ___ 비용도 적게 들어요.' 빈칸에 알맞은 것은?" }, opts: ["뿐만 아니라", "지언정", "나위 없이", "마당에"], ans: 0 },
-    { lv: 6, q: { ru: "«Без сокращения выбросов кризис не остановить»: 탄소를 줄이지 ___ 위기를 막을 수 없다.", uk: "«Без скорочення викидів кризу не зупинити»: 탄소를 줄이지 ___ 위기를 막을 수 없다.", en: "'Without cutting carbon, we cannot stop the crisis': 탄소를 줄이지 ___ 위기를 막을 수 없다.", ko: "'탄소를 줄이지 ___ 위기를 막을 수 없다.' 빈칸에 알맞은 것은?" }, opts: ["않고서는", "마련이다", "다시피", "기 마련"], ans: 0 },
-    { lv: 6, q: { ru: "Что означает идиома «역지사지»?", uk: "Що означає ідіома «역지사지»?", en: "What does the idiom '역지사지' mean?", ko: "한자성어 '역지사지'의 뜻은?" }, opts: ["상대방의 처지에서 생각해 봄", "한 번에 두 가지 이익을 얻음", "미리 준비하면 걱정이 없음", "시작이 절반이다"], ans: 0 }
+    { lv: 6, q: { ru: "«Без сокращения выбросов кризис не остановить»: 탄소를 줄이지 ___ 위기를 막을 수 없다.", uk: "«Без скорочення викидів кризу не зупинити»: 탄소를 줄이지 ___ 위기를 막을 수 없다.", en: "'Without cutting carbon, we cannot stop the crisis': 탄소를 줄이지 ___ 위기를 막을 수 없다.", ko: "'탄소를 줄이지 ___ 위기를 막을 수 없다.' 빈칸에 알맞은 것은?" }, opts: ["마련이다", "다시피", "않고서는", "기 마련"], ans: 2 },
+    { lv: 6, q: { ru: "Что означает идиома «역지사지»?", uk: "Що означає ідіома «역지사지»?", en: "What does the idiom '역지사지' mean?", ko: "한자성어 '역지사지'의 뜻은?" }, opts: ["한 번에 두 가지 이익을 얻음", "상대방의 처지에서 생각해 봄", "미리 준비하면 걱정이 없음", "시작이 절반이다"], ans: 1 }
   ];
 
   function renderLevelTest(root) {
@@ -4880,10 +4882,10 @@
       const sc = state.ltScore;
       const rec = sc <= 1 ? { stage: "foundation", sub: null, lbl: { ru: "Этап 0 · Хангыль и произношение", uk: "Етап 0 · Хангиль і вимова", en: "Stage 0 · Hangul & Pronunciation", ko: "기초 · 한글 & 발음" } }
         : sc <= 3 ? { stage: "beginner", sub: 1, lbl: SUB_LEVEL_META.beginner[1].label }
-        : sc <= 4 ? { stage: "beginner", sub: 2, lbl: SUB_LEVEL_META.beginner[2].label }
-        : sc <= 5 ? { stage: "intermediate", sub: 1, lbl: SUB_LEVEL_META.intermediate[1].label }
-        : sc <= 6 ? { stage: "intermediate", sub: 2, lbl: SUB_LEVEL_META.intermediate[2].label }
-        : sc === 7 ? { stage: "advanced", sub: 1, lbl: SUB_LEVEL_META.advanced[1].label }
+        : sc <= 5 ? { stage: "beginner", sub: 2, lbl: SUB_LEVEL_META.beginner[2].label }
+        : sc === 6 ? { stage: "intermediate", sub: 1, lbl: SUB_LEVEL_META.intermediate[1].label }
+        : sc === 7 ? { stage: "intermediate", sub: 2, lbl: SUB_LEVEL_META.intermediate[2].label }
+        : sc <= 9 ? { stage: "advanced", sub: 1, lbl: SUB_LEVEL_META.advanced[1].label }
         : { stage: "advanced", sub: 2, lbl: SUB_LEVEL_META.advanced[2].label };
       root.innerHTML = `
         <div class="card g-done-box" style="padding:32px 20px;">
@@ -4909,6 +4911,11 @@
 
     const cur = LEVEL_TEST_Q[state.ltIdx];
     const pct = Math.round((state.ltIdx / total) * 100);
+    const shuffled = cur.opts.map((text, oi) => ({ text, isCorrect: oi === cur.ans }));
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
     root.innerHTML = `
       <div class="section-title">
         <h2> ${t().ltTitle}</h2>
@@ -4918,13 +4925,13 @@
       <div class="card">
         <div style="font-size:16px;font-weight:800;margin-bottom:12px;font-family:var(--font-ko);">${esc(L(cur.q))}</div>
         <div class="g-opt-grid">
-          ${cur.opts.map((o, oi) => `<button class="quiz-opt g-opt-btn" data-ltopt="${oi}">${esc(o)}</button>`).join("")}
+          ${shuffled.map((o, oi) => `<button class="quiz-opt g-opt-btn" data-ltopt="${oi}">${esc(o.text)}</button>`).join("")}
         </div>
       </div>
     `;
     root.querySelectorAll("[data-ltopt]").forEach(btn => {
       btn.onclick = () => {
-        if (Number(btn.dataset.ltopt) === cur.ans) state.ltScore++;
+        if (shuffled[Number(btn.dataset.ltopt)].isCorrect) state.ltScore++;
         state.ltIdx++;
         renderLevelTest(root);
       };
