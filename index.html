@@ -7,8 +7,8 @@
   <title>Gaga Korean — 자체 커리큘럼 한국어 학습 앱 (v1.0)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=82" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=84" />
 </head>
 <body>
   <div class="app-container" id="app">
@@ -17,8 +17,11 @@
       <div class="header-left">
         <button class="back-btn hidden" id="backBtn" aria-label="Back">←</button>
         <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
-          <span class="brand-badge">GAGA</span>
-          <span class="brand-name">Korean</span>
+          <span class="brand-seal" aria-hidden="true">가</span>
+          <span class="brand-wordmark">
+            <span class="brand-name">Gaga</span>
+            <span class="brand-sub">한국어</span>
+          </span>
         </div>
       </div>
 
@@ -26,17 +29,24 @@
         <div class="streak-pill" id="streakPill" title="Daily Streak">
           <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.5c1.5 3 4.5 4.8 4.5 9a4.5 4.5 0 1 1-9 0c0-2 1-4 2.5-5.5 0 1.8 1 2.8 2 2.8 0-2.5-.5-4.3 0-6.3z"/></svg><span id="streakCount">1</span>
         </div>
-        <button class="icon-btn" id="searchBtn" title="Search Vocabulary & Grammar" aria-label="Search"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
-        <button class="icon-btn" id="fontBtn" title="Korean Font Size">가+</button>
-        <button class="icon-btn" id="speedBtn" title="Audio Speed">1.0x</button>
-        <button class="icon-btn" id="themeBtn" title="Toggle Theme" aria-label="Theme"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+        <button class="icon-btn header-action-btn" id="searchBtn" title="Search Vocabulary & Grammar" aria-label="Search"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
         <div class="lang-wrap">
-          <button class="icon-btn lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">RU</button>
-          <div class="lang-menu hidden" id="langMenu">
-            <button data-lang="ru"><span class="flag-slot" data-flag="ru"></span> Русский</button>
-            <button data-lang="uk"><span class="flag-slot" data-flag="uk"></span> Українська</button>
-            <button data-lang="en"><span class="flag-slot" data-flag="en"></span> English</button>
-            <button data-lang="ko"><span class="flag-slot" data-flag="ko"></span> 한국어</button>
+          <button class="icon-btn header-settings-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Settings & Language"></button>
+          <div class="lang-menu settings-popover hidden" id="langMenu">
+            <div class="sp-section-lbl" data-set-lbl="prefs">환경 설정</div>
+            <div class="sp-quick-grid">
+              <button class="sp-tile" id="fontBtn" title="Korean Font Size">가</button>
+              <button class="sp-tile" id="speedBtn" title="Audio Speed">1.0x</button>
+              <button class="sp-tile" id="themeBtn" title="Toggle Theme" aria-label="Theme"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+            </div>
+            <div class="sp-divider"></div>
+            <div class="sp-section-lbl" data-set-lbl="lang">언어</div>
+            <div class="sp-lang-grid">
+              <button data-lang="ru"><span class="flag-slot" data-flag="ru"></span><span>Русский</span></button>
+              <button data-lang="uk"><span class="flag-slot" data-flag="uk"></span><span>Українська</span></button>
+              <button data-lang="en"><span class="flag-slot" data-flag="en"></span><span>English</span></button>
+              <button data-lang="ko"><span class="flag-slot" data-flag="ko"></span><span>한국어</span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -158,6 +168,6 @@
   <script src="data-weakness-ru.js?v=66"></script>
   <script src="data-l1-tips.js?v=63"></script>
   <script src="data-dialogues.js?v=76"></script>
-  <script src="app.js?v=83"></script>
+  <script src="app.js?v=84"></script>
 </body>
 </html>

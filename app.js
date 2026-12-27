@@ -861,10 +861,28 @@
     return found ? L(found.tip) : "";
   }
 
+  const SETTINGS_LABELS = {
+    ru: { prefs: "Настройки", lang: "Язык интерфейса" },
+    uk: { prefs: "Налаштування", lang: "Мова інтерфейсу" },
+    en: { prefs: "Display & Audio", lang: "Language" },
+    ko: { prefs: "화면 · 음성 설정", lang: "언어 선택" }
+  };
+
   function updateHeaderAndNav() {
-    document.getElementById("langBtn").innerHTML = `${FLAGS[state.lang] || ""}<span>${state.lang.toUpperCase()}</span>`;
+    const langBtn = document.getElementById("langBtn");
+    if (langBtn) {
+      langBtn.innerHTML = `${FLAGS[state.lang] || ""}<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="var(--surface)"/><circle cx="15" cy="17" r="2.2" fill="var(--surface)"/></svg>`;
+    }
     document.querySelectorAll(".flag-slot[data-flag]").forEach(el => {
       el.innerHTML = FLAGS[el.dataset.flag] || "";
+    });
+    document.querySelectorAll("#langMenu [data-lang]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === state.lang);
+    });
+    const sl = SETTINGS_LABELS[state.lang] || SETTINGS_LABELS.ko;
+    document.querySelectorAll("[data-set-lbl]").forEach(el => {
+      const k = el.dataset.setLbl;
+      if (sl[k]) el.textContent = sl[k];
     });
     document.getElementById("speedBtn").textContent = `${state.rate}x`;
     document.getElementById("streakCount").textContent = state.streak;
@@ -5224,8 +5242,9 @@
       });
     };
   });
-  document.getElementById("themeBtn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveStore(); };
-  document.getElementById("fontBtn").onclick = () => {
+  document.getElementById("themeBtn").onclick = (e) => { e.stopPropagation(); state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveStore(); };
+  document.getElementById("fontBtn").onclick = (e) => {
+    e.stopPropagation();
     const scales = [1, 1.12, 1.24, 0.92];
     const curIdx = scales.findIndex(s => Math.abs(s - (state.fontScale || 1)) < 0.02);
     state.fontScale = scales[(curIdx + 1) % scales.length];
@@ -5255,6 +5274,8 @@
   document.getElementById("globalSearchInput").oninput = (e) => renderSearchResults(e.target.value);
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
+    const lm = document.getElementById("langMenu");
+    if (lm && !lm.classList.contains("hidden")) { lm.classList.add("hidden"); return; }
     const imgLb = document.getElementById("imgLightbox");
     if (imgLb && !imgLb.classList.contains("hidden")) { closeImgLightbox(); return; }
     const appM = document.getElementById("appDialogModal");
@@ -5263,19 +5284,28 @@
     if (readLb && !readLb.classList.contains("hidden")) { closeReadingLbAction(); return; }
     closeSearchModal();
   });
-  document.getElementById("speedBtn").onclick = () => {
+  document.getElementById("speedBtn").onclick = (e) => {
+    e.stopPropagation();
     const rates = [0.75, 1.0, 1.25];
     state.rate = rates[(rates.indexOf(state.rate) + 1) % rates.length];
     saveStore();
     updateHeaderAndNav();
   };
   const langMenu = document.getElementById("langMenu");
-  document.getElementById("langBtn").onclick = (e) => { e.stopPropagation(); langMenu.classList.toggle("hidden"); };
+  document.getElementById("langBtn").onclick = (e) => {
+    e.stopPropagation();
+    const willOpen = langMenu.classList.contains("hidden");
+    langMenu.classList.toggle("hidden");
+    document.getElementById("langBtn").setAttribute("aria-expanded", String(willOpen));
+  };
   langMenu.querySelectorAll("[data-lang]").forEach(btn => {
-    btn.onclick = () => { state.lang = btn.dataset.lang; langMenu.classList.add("hidden"); saveStore(); render(); };
+    btn.onclick = () => { state.lang = btn.dataset.lang; langMenu.classList.add("hidden"); document.getElementById("langBtn").setAttribute("aria-expanded", "false"); saveStore(); render(); };
   });
   document.addEventListener("click", (e) => {
-    if (!e.target.closest(".lang-wrap")) langMenu.classList.add("hidden");
+    if (!e.target.closest(".lang-wrap")) {
+      langMenu.classList.add("hidden");
+      document.getElementById("langBtn").setAttribute("aria-expanded", "false");
+    }
     if (!e.target.closest("#wordPopover") && !e.target.closest(".tok")) hidePopover();
   });
 
