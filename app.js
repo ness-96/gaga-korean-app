@@ -250,6 +250,7 @@
     srs: saved.srs || {}, // { wordKey: { word, ru, uk, en, ko, ex, due, box } }
     writing: saved.writing || {},
     lastLesson: saved.lastLesson || null, // { id, level, titleKo, tab }
+    lastRead: saved.lastRead || null, // { kind: "book"|"culture", id, titleKo, level, art, pageIdx }
     lessonProgress: saved.lessonProgress || {}, // { [lessonId]: { words, grammar, practice, reading } }
     fontScale: saved.fontScale || 1,
     hideMeaning: false,
@@ -302,6 +303,7 @@
         srs: state.srs,
         writing: state.writing,
         lastLesson: state.lastLesson,
+        lastRead: state.lastRead,
         lessonProgress: state.lessonProgress,
         fontScale: state.fontScale,
         weaknessDone: state.weaknessDone
@@ -901,15 +903,71 @@
     badge.classList.toggle("hidden", dueCount === 0);
   }
 
+  // ==================== LAST READ HELPER ====================
+  const LAST_READ_UI = {
+    ru: { eyebrow: "Последнее прочитанное", btn: "Читать дальше →", page: "стр.", empty: "Вы ещё не открывали тексты — выберите книгу ниже" },
+    uk: { eyebrow: "Останнє прочитане", btn: "Читати далі →", page: "стор.", empty: "Ви ще не відкривали тексти — оберіть книгу нижче" },
+    en: { eyebrow: "Last Read", btn: "Continue →", page: "p.", empty: "No reading history yet — pick any story or culture card below" },
+    ko: { eyebrow: "마지막으로 본 글", btn: "이어 읽기 →", page: "쪽", empty: "아직 읽은 글이 없어요 — 아래에서 책이나 문화 글을 골라 보세요" }
+  };
+  function renderLastReadCard(btnId, showEmpty = false) {
+    const lr = state.lastRead;
+    const copy = LAST_READ_UI[state.lang] || LAST_READ_UI.ko;
+    if (!lr || !lr.id) {
+      if (!showEmpty) return "";
+      return `
+        <div class="last-read-card last-read-empty">
+          <div class="lr-info">
+            <div class="lr-eyebrow">${esc(copy.eyebrow)}</div>
+            <div class="lr-meta">${esc(copy.empty)}</div>
+          </div>
+        </div>
+      `;
+    }
+    const meta = lr.kind === "book" && typeof lr.pageIdx === "number"
+      ? `${lr.level || ""} · ${lr.pageIdx + 1}${copy.page}`
+      : (lr.level || "");
+    return `
+      <div class="last-read-card clickable" id="${btnId}">
+        ${lr.art ? `<div class="lr-thumb"><img src="${esc(lr.art)}" alt="${esc(lr.titleKo)}" /></div>` : `<div class="lr-thumb lr-thumb-fallback"><span>${esc((lr.titleKo || "글").slice(0, 2))}</span></div>`}
+        <div class="lr-info">
+          <div class="lr-eyebrow">${esc(copy.eyebrow)}</div>
+          <div class="lr-title">${esc(lr.titleKo)}</div>
+          ${meta ? `<div class="lr-meta">${esc(meta)}</div>` : ""}
+        </div>
+        <span class="pill green lr-cta">${esc(copy.btn)}</span>
+      </div>
+    `;
+  }
+  function bindLastReadCard(btnId) {
+    const el = document.getElementById(btnId);
+    const lr = state.lastRead;
+    if (!el || !lr || !lr.id) return;
+    el.onclick = () => {
+      state.nav = "media";
+      if (lr.kind === "culture") {
+        state.culQuizMode = false;
+        state.culQuizAns = {};
+        state.culTextPeek = false;
+        state.subView = { type: "cultureItem", id: lr.id };
+      } else {
+        state.mediaPage = typeof lr.pageIdx === "number" ? lr.pageIdx : 0;
+        state.mediaQuizAns = {};
+        state.mediaTextPeek = false;
+        state.subView = { type: "mediaItem", id: lr.id };
+      }
+      render();
+    };
+  }
+
   // ==================== VIEWS ====================
   function renderHome(root) {
     const pct = Math.min(100, Math.round((state.todayCount / 10) * 100));
     const stages = window.GAGA_CURRICULUM.stages;
     root.innerHTML = `
-      <section class="hero-card">
+      <section class="hero-card home-hero-slim">
         <div class="hero-eyebrow">${t().heroEyebrow}</div>
         <h1>${t().heroTitle}</h1>
-        <p>${t().heroDesc}</p>
         <div class="goal-bar-wrap">
           <div class="goal-row">
             <span>${t().dailyGoal}</span>
@@ -919,38 +977,23 @@
         </div>
       </section>
 
-      <div class="home-quick-row">
+      <div class="home-quick-stack">
         ${state.lastLesson ? `
           <div class="resume-card" id="resumeLessonBtn">
             <div>
-              <div style="font-size:11px;font-weight:800;color:var(--primary);text-transform:uppercase;">▶ ${t().resumeTitle}</div>
-              <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;margin-top:2px;">${esc(state.lastLesson.level)} · ${esc(state.lastLesson.titleKo)}</div>
+              <div class="hq-eyebrow">▶ ${t().resumeTitle}</div>
+              <div class="hq-title">${esc(state.lastLesson.level)} · ${esc(state.lastLesson.titleKo)}</div>
             </div>
             <span class="pill green">${t().resumeBtn}</span>
           </div>
         ` : ""}
+        ${renderLastReadCard("homeLastReadBtn")}
         <div class="level-test-card" id="openLevelTestBtn">
           <div>
-            <div style="font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;"> LEVEL TEST</div>
-            <div style="font-family:var(--font-ko);font-weight:800;font-size:15px;margin-top:2px;">${t().ltTitle}</div>
-            <div style="font-size:12px;color:var(--text-muted);">${t().ltSub}</div>
+            <div class="hq-eyebrow accent">LEVEL TEST</div>
+            <div class="hq-title">${t().ltTitle}</div>
           </div>
           <span class="pill">${t().ltBtn}</span>
-        </div>
-      </div>
-
-      <div class="wk-home-banner clickable" id="openWeaknessHomeBtn">
-        <div class="wk-banner-left">
-          <div class="wk-banner-badges">
-            <span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.28);">${t().wkBadge}</span>
-            <span class="pill green">RU ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 31}</span>
-          </div>
-          <h3>${t().wkTitle}</h3>
-          <p>${t().wkSub}</p>
-        </div>
-        <div class="wk-banner-right">
-          <span class="wk-prog-pill">${Object.keys(state.weaknessDone || {}).length} / ${(window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 31}</span>
-          <span class="wk-arrow">${t().open}</span>
         </div>
       </div>
 
@@ -958,37 +1001,16 @@
         <h2>${t().stagesTitle}</h2>
         <span class="section-sub">NIKL 1~6급</span>
       </div>
-      <div class="grid-2">
+      <div class="home-stage-grid">
         ${stages.map(s => `
-          <div class="card stage-card clickable" data-open-stage="${s.id}">
-            <div class="stage-card-head">
+          <div class="card home-stage-compact clickable" data-open-stage="${s.id}">
+            <div class="hsc-top">
               <span class="pill">${L(s.badge)}</span>
-              <span class="pill green">LIVE</span>
+              <span class="hsc-arrow">→</span>
             </div>
             <h3>${L(s.title)}</h3>
-            <p>${L(s.desc)}</p>
-            <div class="stage-meta">
-              <span>${s.targetWords} ${t().wordsDone}</span>
-              <span>${t().open}</span>
-            </div>
           </div>
         `).join("")}
-      </div>
-
-      <div class="section-title">
-        <h2>${t().immersionTitle}</h2>
-      </div>
-      <div class="grid-2">
-        <div class="card clickable" data-jump-nav="media" data-filter="reader">
-          <span class="pill"> Reader</span>
-          <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().readerOnly}</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);">호랑이와 곶감 · 단군신화 · 심청전</p>
-        </div>
-        <div class="card clickable" data-jump-nav="media" data-filter="culture">
-          <span class="pill green"> Culture</span>
-          <h3 style="margin:8px 0 4px;font-family:var(--font-ko);">${t().cultureTitle}</h3>
-          <p style="font-size:12.5px;color:var(--text-muted);">세종대왕과 훈민정음 · 정과 눈치 · 나이 문화</p>
-        </div>
       </div>
     `;
 
@@ -1001,6 +1023,7 @@
         render();
       };
     }
+    bindLastReadCard("homeLastReadBtn");
     const ltBtn = document.getElementById("openLevelTestBtn");
     if (ltBtn) {
       ltBtn.onclick = () => {
@@ -1009,26 +1032,10 @@
         render();
       };
     }
-    const wkHomeBtn = document.getElementById("openWeaknessHomeBtn");
-    if (wkHomeBtn) {
-      wkHomeBtn.onclick = () => {
-        state.nav = "weakness";
-        state.subView = null;
-        render();
-      };
-    }
     root.querySelectorAll("[data-open-stage]").forEach(el => {
       el.onclick = () => {
         state.nav = "courses";
         state.subView = { type: "stage", id: el.dataset.openStage };
-        render();
-      };
-    });
-    root.querySelectorAll("[data-jump-nav]").forEach(el => {
-      el.onclick = () => {
-        state.nav = el.dataset.jumpNav;
-        if (el.dataset.filter) state.mediaFilter = el.dataset.filter;
-        state.subView = null;
         render();
       };
     });
@@ -4159,30 +4166,41 @@
       ${wrapList(mythBooks.map(renderBookCard).join(""), "book-shelf-grid", "carMyths")}
     ` : "";
 
-    const culCardsInner = cultureGuides.map(c => {
+    const renderCultureBookCard = (c) => {
+      const pal = coverPalettes[bookColorIdx++ % coverPalettes.length];
       const cArt = CULTURE_ART[c.id] || "";
+      const titleKo = c.titleKo || (c.title && c.title.ko) || L(c.title);
+      const subText = state.lang === "ko" ? L(c.summary) : L(c.title);
       return `
-      <div class="card clickable cul-shelf-card" data-open-cul="${c.id}">
-        ${cArt ? `<div class="cul-card-thumb"><img src="${cArt}" alt="${esc(c.titleKo || L(c.title))}" loading="lazy" /></div>` : ""}
-        <div class="cul-card-body">
-          <div class="stage-card-head">
-            <span class="pill green">${esc(L(c.tag))}</span>
-            <span class="pill">${esc(c.level)}</span>
+        <div class="book-cover-card ${pal}" data-open-cul="${c.id}">
+          <div class="book-spine"></div>
+          <div class="book-cover-body">
+            ${cArt ? `<div class="book-cover-art"><img src="${cArt}" alt="${esc(titleKo)}" loading="lazy" /></div>` : `<div class="book-cover-art book-art-placeholder"><span>${esc(titleKo.slice(0, 2))}</span></div>`}
+            <div class="book-cover-inner">
+              <div class="stage-card-head" style="margin-bottom:4px;">
+                <span class="book-ribbon">${esc(c.level)}</span>
+                <span class="book-lvl">${esc(L(c.tag))}</span>
+              </div>
+              <h3 class="book-cover-title">${esc(titleKo)}</h3>
+              <p class="book-cover-sub">${esc(subText)}</p>
+            </div>
           </div>
-          <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(L(c.title))}</h3>
-          <p style="font-size:13px;color:var(--text-muted);margin:0;">${esc(L(c.summary))}</p>
         </div>
-      </div>
-    `;
-    }).join("");
+      `;
+    };
+
+    const cultureUnifiedCards = [
+      ...cultureBooks.map(renderBookCard),
+      ...cultureGuides.map(renderCultureBookCard)
+    ].join("");
 
     const cultureHtml = (mf === "all" || mf === "culture") ? `
       ${mf === "all" ? `<div class="section-title" style="margin-top:22px;"><h2>${t().cultureTitle}</h2><span class="pill green">${cultureBooks.length + cultureGuides.length}</span></div>` : ""}
-      ${wrapList(cultureBooks.map(renderBookCard).join(""), "book-shelf-grid", "carCulBooks")}
-      ${cultureGuides.length ? `<div style="margin-top:14px;">${wrapList(culCardsInner, "grid-2", "carCulCards")}</div>` : ""}
+      ${wrapList(cultureUnifiedCards, "book-shelf-grid", "carCulture")}
     ` : "";
 
     root.innerHTML = `
+      ${renderLastReadCard("mediaLastReadBtn", true)}
       <div class="media-toolbar">
         <div class="tabs">
           <button class="tab-btn ${mf === "all" ? "active" : ""}" data-mf="all">${t().allMedia}</button>
@@ -4197,6 +4215,7 @@
       ${mythsHtml}
       ${cultureHtml}
     `;
+    bindLastReadCard("mediaLastReadBtn");
     root.querySelectorAll("[data-mf]").forEach(btn => {
       btn.onclick = () => { state.mediaFilter = btn.dataset.mf; renderMediaList(root); };
     });
@@ -4252,6 +4271,17 @@
     const hasQuiz = qList.length > 0;
     const maxPageIdx = hasPages ? (hasQuiz ? totalPages : totalPages - 1) : 0;
     const curPage = hasPages ? Math.max(0, Math.min(state.mediaPage || 0, maxPageIdx)) : 0;
+    if (isBook) {
+      state.lastRead = {
+        kind: "book",
+        id: item.id,
+        titleKo: item.titleKo,
+        level: item.level || "",
+        art: BOOK_COVERS[item.id] || "",
+        pageIdx: Math.min(curPage, Math.max(0, totalPages - 1))
+      };
+      saveStore();
+    }
     const isQuizPage = hasPages && hasQuiz && curPage === totalPages;
     const pageObj = (hasPages && !isQuizPage) ? pages[curPage] : null;
     const activeLines = pageObj ? pageObj.lines : (item.lines || []);
@@ -4578,6 +4608,14 @@
     if (state.subView && state.subView.type === "cultureItem") {
       const c = window.GAGA_CULTURE.find(x => x.id === state.subView.id);
       if (!c) return;
+      state.lastRead = {
+        kind: "culture",
+        id: c.id,
+        titleKo: c.titleKo || (c.title && c.title.ko) || L(c.title),
+        level: c.level || "",
+        art: CULTURE_ART[c.id] || ""
+      };
+      saveStore();
       const koParas = String((c.body && c.body.ko) || "").split(/\n\n+/).filter(Boolean);
       const trParas = String(L(c.body) || "").split(/\n\n+/).filter(Boolean);
       const qList = Array.isArray(c.quizzes) && c.quizzes.length ? c.quizzes : (c.quiz ? [c.quiz] : []);
