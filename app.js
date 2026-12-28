@@ -1001,16 +1001,26 @@
         <h2>${t().stagesTitle}</h2>
         <span class="section-sub">NIKL 1~6급</span>
       </div>
-      <div class="home-stage-grid">
-        ${stages.map(s => `
-          <div class="card home-stage-compact clickable" data-open-stage="${s.id}">
-            <div class="hsc-top">
-              <span class="pill">${L(s.badge)}</span>
-              <span class="hsc-arrow">→</span>
-            </div>
-            <h3>${L(s.title)}</h3>
-          </div>
-        `).join("")}
+      <div class="home-stage-list">
+        ${stages.map((s, idx) => {
+          const rangeMap = {
+            foundation: { ru: "Хангыль и произношение", uk: "Хангиль і вимова", en: "Hangul & Pronunciation", ko: "한글 · 발음" },
+            beginner: { ru: "Уровни 1–2", uk: "Рівні 1–2", en: "Levels 1–2", ko: "1~2급" },
+            intermediate: { ru: "Уровни 3–4", uk: "Рівні 3–4", en: "Levels 3–4", ko: "3~4급" },
+            advanced: { ru: "Уровни 5–6", uk: "Рівні 5–6", en: "Levels 5–6", ko: "5~6급" }
+          };
+          const subRange = L(rangeMap[s.id]) || "";
+          return `
+            <button type="button" class="home-stage-row" data-open-stage="${s.id}">
+              <span class="hsr-num">${idx}</span>
+              <span class="hsr-main">
+                <span class="hsr-title">${esc(L(s.title))}</span>
+                ${subRange ? `<span class="hsr-sub">${esc(subRange)}</span>` : ""}
+              </span>
+              <span class="hsr-arrow" aria-hidden="true">→</span>
+            </button>
+          `;
+        }).join("")}
       </div>
     `;
 

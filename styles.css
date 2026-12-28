@@ -3314,35 +3314,73 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   margin-top: 2px;
   color: var(--text);
 }
-.home-stage-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-.home-stage-compact {
-  padding: 14px 15px !important;
+.home-stage-list {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
-.home-stage-compact h3 {
-  font-family: var(--font-ko);
-  font-size: 15.5px;
-  font-weight: 800;
-  margin: 0;
-  color: var(--text);
-}
-.hsc-top {
+.home-stage-row {
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 13px;
+  padding: 13px 16px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.14s ease;
 }
-.hsc-arrow {
-  font-size: 14px;
+.home-stage-row:last-child { border-bottom: none; }
+.home-stage-row:hover { background: var(--primary-soft); }
+.home-stage-row:active { background: var(--surface-soft); }
+.hsr-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.hsr-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hsr-title {
+  font-family: var(--font-ko);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+.hsr-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.hsr-arrow {
+  font-size: 15px;
   font-weight: 800;
   color: var(--text-light);
+  transition: transform 0.14s ease, color 0.14s ease;
 }
-.home-stage-compact:hover .hsc-arrow { color: var(--primary); }
+.home-stage-row:hover .hsr-arrow {
+  color: var(--primary);
+  transform: translateX(3px);
+}
 
 /* Last Read Card (Home & Reading Hub) */
 .last-read-card {
