@@ -5125,9 +5125,7 @@
             </svg>
           </div>
 
-          <div class="welcome-eyebrow">GAGA KOREAN · NIKL 1–6</div>
-          <h1 class="welcome-title">${esc(t().wTitle)}</h1>
-          <p class="welcome-sub">${esc(t().wSub)}</p>
+          <div class="welcome-eyebrow" style="margin-bottom:14px;">GAGA KOREAN</div>
 
           <div class="welcome-pills">
             <span class="w-pill">${MIC_ICO} ${esc(t().wPill1)}</span>
