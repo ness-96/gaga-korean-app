@@ -3080,7 +3080,7 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
 
 /* ==================== SLIM EDITORIAL HEADER & STUDIO CHARACTER (v84) ==================== */
 :root {
-  --font-editorial: 'Gowun Batang', 'Noto Serif KR', Georgia, serif;
+  --font-editorial: var(--font-ko);
   --seal-ink: #d1442f;
   --seal-ink-deep: #a93220;
 }
@@ -3259,23 +3259,19 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   font-weight: 800;
 }
 
-/* Selective Editorial Serif Character (Bookish Korean Studio Identity) */
+/* Restore clean Noto Sans KR typography across headings and reading */
 .hero-card h1,
 .wk-hero h1,
 .section-title h2,
 .book-cover-title,
-.reading-lb-title {
-  font-family: var(--font-editorial);
-  letter-spacing: -0.02em;
-}
+.reading-lb-title,
 .book-flow-ko,
 .cul-body-p {
-  font-family: var(--font-editorial);
-  letter-spacing: -0.005em;
+  font-family: var(--font-ko);
 }
 .section-title h2 {
-  font-size: 17.5px;
-  font-weight: 700;
+  font-size: 16.5px;
+  font-weight: 800;
 }
 @media (max-width: 420px) {
   .app-header { padding: 0 12px; }
