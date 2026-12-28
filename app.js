@@ -5048,16 +5048,16 @@
   function renderWelcome(root) {
     const SUN_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
     const MOON_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>`;
-    const MIC_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>`;
-    const BOOK_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 7h8M8 11h6"/></svg>`;
-    const HEAD_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg>`;
 
     root.innerHTML = `
-      <section class="welcome-screen">
+      <section class="welcome-screen welcome-sleek">
         <div class="welcome-top">
           <div class="brand">
-            <span class="brand-badge">GAGA</span>
-            <span class="brand-name">Korean</span>
+            <span class="brand-seal" aria-hidden="true">가</span>
+            <span class="brand-wordmark">
+              <span class="brand-name">Gaga</span>
+              <span class="brand-sub">한국어</span>
+            </span>
           </div>
           <div class="welcome-controls">
             <div class="welcome-lang-bar" role="group" aria-label="Language">
@@ -5067,70 +5067,26 @@
                 </button>
               `).join("")}
             </div>
-            <button class="icon-btn" id="welcomeThemeBtn" aria-label="Theme">${state.theme === "dark" ? SUN_ICO : MOON_ICO}</button>
+            <button class="icon-btn header-action-btn" id="welcomeThemeBtn" aria-label="Theme">${state.theme === "dark" ? SUN_ICO : MOON_ICO}</button>
           </div>
         </div>
 
         <div class="welcome-center">
-          <div class="welcome-art-wrap">
-            <svg class="welcome-art-svg" viewBox="0 0 320 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gaga Korean Hangul Visual">
-              <defs>
-                <linearGradient id="wgMain" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#6c47ff"/>
-                  <stop offset="100%" stop-color="#9b6dff"/>
-                </linearGradient>
-                <linearGradient id="wgMint" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#10b981"/>
-                  <stop offset="100%" stop-color="#34d399"/>
-                </linearGradient>
-                <linearGradient id="wgCoral" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ff5e62"/>
-                  <stop offset="100%" stop-color="#ff9966"/>
-                </linearGradient>
-              </defs>
-              <!-- Soft ambient rings -->
-              <circle cx="160" cy="94" r="78" fill="none" stroke="rgba(108,71,255,0.12)" stroke-width="2" stroke-dasharray="6 6"/>
-              <circle cx="160" cy="94" r="56" fill="rgba(108,71,255,0.06)"/>
-              <!-- Left floating tile: 나 -->
-              <g class="w-float-slow">
-                <g transform="rotate(-9 68 106)">
-                  <rect x="34" y="68" width="68" height="74" rx="18" fill="url(#wgMint)" opacity="0.95"/>
-                  <text x="68" y="114" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff" font-family="Noto Sans KR,sans-serif">나</text>
-                </g>
-              </g>
-              <!-- Right floating tile: 다 -->
-              <g class="w-float-rev">
-                <g transform="rotate(9 252 104)">
-                  <rect x="218" y="66" width="68" height="74" rx="18" fill="url(#wgCoral)" opacity="0.95"/>
-                  <text x="252" y="112" text-anchor="middle" font-size="30" font-weight="900" fill="#ffffff" font-family="Noto Sans KR,sans-serif">다</text>
-                </g>
-              </g>
-              <!-- Center hero tile: 가 -->
-              <g class="w-float-main">
-                <rect x="112" y="34" width="96" height="106" rx="26" fill="url(#wgMain)"/>
-                <rect x="120" y="42" width="80" height="90" rx="20" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
-                <text x="160" y="98" text-anchor="middle" font-size="48" font-weight="900" fill="#ffffff" font-family="Noto Sans KR,sans-serif">가</text>
-                <rect x="132" y="112" width="56" height="16" rx="8" fill="rgba(255,255,255,0.22)"/>
-                <text x="160" y="123.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff" font-family="Montserrat,sans-serif">[ka]</text>
-              </g>
-              <!-- Minimal geometric sound-wave pill at bottom -->
-              <rect x="116" y="152" width="88" height="22" rx="11" fill="rgba(108,71,255,0.12)"/>
-              <rect x="134" y="160" width="4" height="6" rx="2" fill="#6c47ff"/>
-              <rect x="142" y="156" width="4" height="14" rx="2" fill="#6c47ff"/>
-              <rect x="150" y="158" width="4" height="10" rx="2" fill="#9b6dff"/>
-              <rect x="158" y="155" width="4" height="16" rx="2" fill="#ff5e62"/>
-              <rect x="166" y="158" width="4" height="10" rx="2" fill="#10b981"/>
-              <rect x="174" y="156" width="4" height="14" rx="2" fill="#6c47ff"/>
-              <rect x="182" y="160" width="4" height="6" rx="2" fill="#6c47ff"/>
-            </svg>
+          <div class="welcome-monogram-card" aria-hidden="true">
+            <div class="wmc-inner">
+              <span class="wmc-seal-dot"></span>
+              <span class="wmc-glyph">가</span>
+              <span class="wmc-phonetic">[ka]</span>
+            </div>
           </div>
 
-          <div class="welcome-eyebrow" style="margin-bottom:14px;">GAGA KOREAN</div>
-
-          <div class="welcome-pills">
-            <span class="w-pill">${MIC_ICO} ${esc(t().wPill1)}</span>
-            <span class="w-pill">${BOOK_ICO} ${esc(t().wPill2)}</span>
-            <span class="w-pill">${HEAD_ICO} ${esc(t().wPill3)}</span>
+          <div class="welcome-brand-title">Gaga Korean</div>
+          <div class="welcome-meta-strip">
+            <span>${esc(t().wPill1)}</span>
+            <span class="w-dot">·</span>
+            <span>${esc(t().wPill2)}</span>
+            <span class="w-dot">·</span>
+            <span>${esc(t().wPill3)}</span>
           </div>
 
           <div class="welcome-actions">

@@ -3423,3 +3423,103 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   .lr-thumb { width: 56px; height: 40px; }
   .lr-cta { font-size: 10.5px; padding: 3px 8px; }
 }
+
+/* ==================== SLEEK EDITORIAL WELCOME SCREEN (v88) ==================== */
+.welcome-sleek .welcome-center {
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 20px 0 36px;
+}
+.welcome-monogram-card {
+  width: 124px;
+  height: 136px;
+  border-radius: 30px;
+  padding: 10px;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 112, 80, 0.4) 0%, transparent 52%),
+    linear-gradient(145deg, #271b6b 0%, #4d31eb 58%, #6d4dff 100%);
+  box-shadow: 0 22px 46px rgba(62, 37, 214, 0.28), 0 4px 12px rgba(21, 20, 28, 0.08);
+  display: flex;
+  margin-bottom: 24px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.welcome-monogram-card:hover { transform: translateY(-3px); }
+.wmc-inner {
+  flex: 1;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: #ffffff;
+}
+.wmc-seal-dot {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--seal-ink);
+  box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.28);
+}
+.wmc-glyph {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.wmc-phonetic {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.8);
+}
+.welcome-brand-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(24px, 4.5vw, 30px);
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.welcome-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+  max-width: 420px;
+  line-height: 1.5;
+}
+.welcome-meta-strip .w-dot {
+  color: var(--text-light);
+  font-weight: 800;
+}
+.welcome-sleek .welcome-actions {
+  max-width: 340px;
+  gap: 10px;
+}
+.welcome-sleek .welcome-cta-primary {
+  padding: 14px 20px;
+  font-size: 15px;
+}
+.welcome-sleek .welcome-cta-secondary {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
