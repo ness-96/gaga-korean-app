@@ -4110,3 +4110,152 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   line-height: 1.55;
   color: var(--text-muted);
 }
+
+/* ==================== DUOLINGO-STYLE VERTICAL LEARNING PATH (v96) ==================== */
+.path-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 0 8px;
+}
+.path-node {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+.path-rail {
+  position: relative;
+  width: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.path-rail::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  bottom: -14px;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: var(--border);
+  z-index: 0;
+}
+.path-node:first-child .path-rail::before { top: 50%; }
+.path-node:last-child .path-rail::before { bottom: 50%; }
+.path-node.is-done .path-rail::before { background: rgba(14, 165, 114, 0.45); }
+.path-dot {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(21, 20, 28, 0.06);
+}
+.path-node.is-done .path-dot {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+.path-node.is-cur .path-dot {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 5px var(--primary-soft), 0 4px 12px rgba(82, 54, 244, 0.28);
+}
+.path-dot.milestone-wk {
+  background: rgba(255, 90, 54, 0.14);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.path-dot.milestone-read {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: var(--success);
+}
+.path-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-bottom-width: 3px;
+  box-shadow: var(--shadow);
+  text-align: left;
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.path-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(82, 54, 244, 0.45);
+  box-shadow: 0 10px 24px rgba(82, 54, 244, 0.09);
+}
+.path-card:active { transform: translateY(1px); }
+.path-node.is-cur .path-card {
+  border-color: var(--primary);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--primary-soft) 100%);
+}
+.path-card-main {
+  flex: 1;
+  min-width: 0;
+}
+.path-mini-bar {
+  margin-top: 6px;
+  height: 4px;
+  max-width: 140px;
+  border-radius: 99px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+.path-mini-bar span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 99px;
+}
+.path-milestone-card.wk {
+  border-color: rgba(255, 90, 54, 0.35);
+  background: linear-gradient(180deg, var(--surface) 0%, rgba(255, 90, 54, 0.06) 100%);
+}
+.path-milestone-card.read {
+  border-color: rgba(14, 165, 114, 0.35);
+  background: linear-gradient(180deg, var(--surface) 0%, rgba(14, 165, 114, 0.06) 100%);
+}
+.pm-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+.pm-eyebrow.wk { color: var(--accent); }
+.pm-eyebrow.read { color: var(--success); }
+.pm-thumb {
+  width: 54px;
+  height: 38px;
+  border-radius: 9px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.pm-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

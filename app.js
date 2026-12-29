@@ -1464,28 +1464,138 @@
     state.activeStageId = stageId;
     state.subLevel[stageId] = subNum;
     const lessons = meta.get();
+
+    const pCopy = {
+      ru: { cur: "Текущий", done: "Пройдено", wkTag: "Слабое место (RU)", readTag: "Чтение · Сказка и культура", open: "Открыть →" },
+      uk: { cur: "Поточний", done: "Пройдено", wkTag: "Слабке місце (RU)", readTag: "Читання · Казка й культура", open: "Відкрити →" },
+      en: { cur: "Current", done: "Completed", wkTag: "L1 Weakness Checkpoint", readTag: "Story & Culture Milestone", open: "Open →" },
+      ko: { cur: "지금 학습", done: "완료", wkTag: "언어별 약점 체크포인트", readTag: "수채화 읽기 마일스톤", open: "열기 →" }
+    }[state.lang] || { cur: "지금 학습", done: "완료", wkTag: "약점 체크포인트", readTag: "읽기 마일스톤", open: "열기 →" };
+
+    // Pick matched L1 weakness unit & Watercolor Reading milestone for this sub-level
+    const ruUnits = (window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units) || [];
+    const tierUnits = ruUnits.filter(u => u.tier === stageId);
+    const wkMilestone = tierUnits[subNum === 2 ? Math.min(3, tierUnits.length - 1) : 0] || ruUnits[0] || null;
+
+    const readMap = {
+      "beginner_1": { kind: "culture", id: "cul_01" },
+      "beginner_2": { kind: "book", id: "story_tiger_persimmon" },
+      "intermediate_1": { kind: "book", id: "rd_sejong" },
+      "intermediate_2": { kind: "culture", id: "cul_08" },
+      "advanced_1": { kind: "culture", id: "cul_10" },
+      "advanced_2": { kind: "book", id: "rd_jeong" }
+    };
+    const rSpec = readMap[`${stageId}_${subNum}`] || { kind: "culture", id: "cul_01" };
+    let readMilestone = null;
+    if (rSpec.kind === "culture") {
+      const c = (window.GAGA_CULTURE || []).find(x => x.id === rSpec.id);
+      if (c) readMilestone = { kind: "culture", id: c.id, title: c.titleKo || L(c.title), art: CULTURE_ART[c.id] || "" };
+    } else {
+      const b = (window.GAGA_MEDIA || []).find(x => x.id === rSpec.id);
+      if (b) readMilestone = { kind: "book", id: b.id, title: b.titleKo, art: BOOK_COVERS[b.id] || "" };
+    }
+
+    const activeIdx = lessons.findIndex(l => getLessonProgressPct(l.id) < 100);
+    const doneTotal = lessons.filter(l => getLessonProgressPct(l.id) >= 100).length;
+
+    const nodesHtml = lessons.map((l, i) => {
+      const pct = getLessonProgressPct(l.id);
+      const isDone = pct >= 100;
+      const isCur = i === (activeIdx >= 0 ? activeIdx : 0);
+      const stateCls = isDone ? "is-done" : isCur ? "is-cur" : "";
+      const badgeTxt = isDone ? pCopy.done : isCur ? pCopy.cur : pct > 0 ? `${pct}%` : `${l.words.length} ${t().wordsDone}`;
+
+      let chunk = `
+        <div class="path-node ${stateCls}">
+          <div class="path-rail">
+            <div class="path-dot">${isDone ? `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>` : isCur ? "▶" : l.num}</div>
+          </div>
+          <button type="button" class="path-card" data-open-lesson="${l.id}">
+            <div class="path-card-main">
+              <div class="lesson-num">${esc(l.level)} · Lesson ${l.num}</div>
+              <div class="lesson-title">${esc(L(l.title))}</div>
+              ${pct > 0 && pct < 100 ? `<div class="path-mini-bar"><span style="width:${pct}%"></span></div>` : ""}
+            </div>
+            <span class="pill ${isDone ? "green" : isCur ? "" : "gray"}">${esc(badgeTxt)}</span>
+          </button>
+        </div>
+      `;
+
+      // Insert L1 Weakness Checkpoint after Lesson 4 (index 3)
+      if (i === 3 && wkMilestone) {
+        const wkDone = Boolean(state.weaknessDone && state.weaknessDone[wkMilestone.id]);
+        chunk += `
+          <div class="path-node is-milestone-wk ${wkDone ? "is-done" : ""}">
+            <div class="path-rail">
+              <div class="path-dot milestone-wk"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+            </div>
+            <button type="button" class="path-card path-milestone-card wk" data-open-wk="${wkMilestone.id}">
+              <div class="path-card-main">
+                <div class="pm-eyebrow wk">${esc(pCopy.wkTag)}</div>
+                <div class="lesson-title">${esc(L(wkMilestone.title))}</div>
+              </div>
+              <span class="pill ${wkDone ? "green" : "warn"}">${esc(wkDone ? pCopy.done : pCopy.open)}</span>
+            </button>
+          </div>
+        `;
+      }
+
+      // Insert Watercolor Reading Milestone after Lesson 8 (index 7)
+      if (i === 7 && readMilestone) {
+        chunk += `
+          <div class="path-node is-milestone-read">
+            <div class="path-rail">
+              <div class="path-dot milestone-read"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg></div>
+            </div>
+            <button type="button" class="path-card path-milestone-card read" data-open-mread="${readMilestone.kind}:${readMilestone.id}">
+              ${readMilestone.art ? `<span class="pm-thumb"><img src="${esc(readMilestone.art)}" alt="${esc(readMilestone.title)}" loading="lazy" /></span>` : ""}
+              <div class="path-card-main">
+                <div class="pm-eyebrow read">${esc(pCopy.readTag)}</div>
+                <div class="lesson-title">${esc(readMilestone.title)}</div>
+              </div>
+              <span class="pill green">${esc(pCopy.open)}</span>
+            </button>
+          </div>
+        `;
+      }
+      return chunk;
+    }).join("");
+
     root.innerHTML = `
       <div class="section-title">
         <h2>${esc(L(meta.label))}</h2>
-        <span class="pill green">LIVE · ${esc(meta.range)}</span>
+        <span class="pill green">${doneTotal} / ${lessons.length} · ${esc(meta.range)}</span>
       </div>
-      ${lessons.map(l => {
-        const pct = getLessonProgressPct(l.id);
-        const badgeTxt = pct >= 100 ? "100%" : pct > 0 ? `${pct}% · ${l.words.length} ${t().wordsDone}` : `${l.words.length} ${t().wordsDone}`;
-        return `
-        <div class="lesson-row ${l.status}" ${l.status === "live" ? `data-open-lesson="${l.id}"` : ""}>
-          <div>
-            <div class="lesson-num">${esc(l.level)} · Lesson ${l.num}</div>
-            <div class="lesson-title">${esc(L(l.title))}</div>
-          </div>
-          <span class="pill ${pct >= 100 ? "green" : l.status === "live" ? "green" : "gray"}">${badgeTxt}</span>
-        </div>
-      `; }).join("")}
+      <div class="path-track">${nodesHtml}</div>
     `;
     root.querySelectorAll("[data-open-lesson]").forEach(el => {
       el.onclick = () => {
         state.subView = { type: "lesson", id: el.dataset.openLesson };
         state.lessonTab = "dialogue";
+        render();
+      };
+    });
+    root.querySelectorAll("[data-open-wk]").forEach(el => {
+      el.onclick = () => {
+        state.nav = "weakness";
+        state.wkStep = 0;
+        state.wkQIdx = 0;
+        state.wkQuizState = {};
+        state.subView = { type: "weaknessUnit", l1: "ru", unitId: el.dataset.openWk };
+        render();
+      };
+    });
+    root.querySelectorAll("[data-open-mread]").forEach(el => {
+      el.onclick = () => {
+        const [kind, id] = el.dataset.openMread.split(":");
+        state.nav = "media";
+        if (kind === "culture") {
+          state.culQuizMode = false; state.culQuizAns = {}; state.culTextPeek = false;
+          state.subView = { type: "cultureItem", id };
+        } else {
+          state.mediaPage = 0; state.mediaQuizAns = {}; state.mediaTextPeek = false;
+          state.subView = { type: "mediaItem", id };
+        }
         render();
       };
     });
