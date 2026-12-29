@@ -4259,3 +4259,19 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   object-fit: cover;
   display: block;
 }
+.pop-pron-badge {
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pop-pron-badge small {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}

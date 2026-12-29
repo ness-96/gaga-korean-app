@@ -910,6 +910,23 @@
     return null;
   }
 
+  let _pronMapCache = null;
+  function getPronHint(surface, base) {
+    if (!_pronMapCache) {
+      _pronMapCache = {};
+      (window.GAGA_HANGUL || []).forEach(l => {
+        (l.sections || []).forEach(sec => {
+          (sec.items || []).forEach(it => {
+            if (it.char && it.spoken && it.spoken !== `[${it.char}]`) {
+              _pronMapCache[it.char] = { spoken: it.spoken, tip: it.tip };
+            }
+          });
+        });
+      });
+    }
+    return _pronMapCache[surface] || _pronMapCache[base] || null;
+  }
+
   function showWordPopover(el, rawTok, item, x, y) {
     const clean = rawTok.replace(/[.,!?'"“”‘’()·…—]/g, "").trim();
     const g = lookupWordMeaning(rawTok, item);
@@ -918,6 +935,8 @@
     const fallbackMsg = { ru: "Слово не найдено в словаре", uk: "Слово не знайдено у словнику", en: "Expression not in dictionary", ko: "사전에 등록되지 않은 표현" };
     const meaning = g ? L(g) : (fallbackMsg[state.lang] || fallbackMsg.en);
     const inSrs = Boolean(state.srs[base]);
+    const pron = getPronHint(clean, base);
+    const pronLbl = { ru: "Звучит", uk: "Звучить", en: "Sound", ko: "실제 소리" }[state.lang] || "소리";
 
     pop.innerHTML = `
       <div class="pop-head">
@@ -929,6 +948,7 @@
       </div>
       <div class="pop-body">
         <div><strong>${esc(meaning)}</strong></div>
+        ${pron ? `<div class="pop-pron-badge"><span>${esc(pronLbl)} <strong>${esc(pron.spoken)}</strong></span>${pron.tip ? `<small>${esc(L(pron.tip))}</small>` : ""}</div>` : ""}
         ${g && g.ko && state.lang !== "ko" ? `<div style="margin-top:3px;font-size:12px;opacity:0.85;"><span style="display:inline-block;padding:0 5px;border-radius:4px;background:rgba(124,92,191,0.16);font-weight:700;font-size:10px;margin-right:4px;">KO</span>${esc(g.ko)}</div>` : ""}
       </div>
     `;
