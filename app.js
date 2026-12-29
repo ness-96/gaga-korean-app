@@ -1060,27 +1060,39 @@
         upNext: "Следующий урок", go: "Начать сейчас →", resume: "Продолжить →",
         statLessons: "Уроки", statWeak: "Слабые места", statReview: "Повтор",
         featRead: "Рекомендуем почитать", readNow: "Читать →",
+        micTitle: "Тренажёр произношения", micSub: "Микрофон",
+        micV: "Гласные", micVSub: "ㅏ · ㅓ · ㅗ · ㅜ · ㅡ · ㅣ",
+        micC: "Согласные", micCSub: "가 · 까 · 카 / 다 · 따 · 타",
         ltBanner: "Не уверены в уровне? Пройти тест за 1 минуту →"
       },
       uk: {
         upNext: "Наступний урок", go: "Почати зараз →", resume: "Продовжити →",
         statLessons: "Уроки", statWeak: "Слабкі місця", statReview: "Повтор",
         featRead: "Рекомендуємо почитати", readNow: "Читати →",
+        micTitle: "Тренажер вимови", micSub: "Мікрофон",
+        micV: "Голосні", micVSub: "ㅏ · ㅓ · ㅗ · ㅜ · ㅡ · ㅣ",
+        micC: "Приголосні", micCSub: "가 · 까 · 카 / 다 · 따 · 타",
         ltBanner: "Не впевнені у рівні? Пройти тест за 1 хвилину →"
       },
       en: {
         upNext: "Up Next for You", go: "Start Now →", resume: "Continue →",
         statLessons: "Lessons", statWeak: "Weaknesses", statReview: "Review",
         featRead: "Featured Reading", readNow: "Read →",
+        micTitle: "Mic Pronunciation Lab", micSub: "Live Voice",
+        micV: "Vowel Lab", micVSub: "ㅏ · ㅓ · ㅗ · ㅜ · ㅡ · ㅣ",
+        micC: "Consonant Lab", micCSub: "가 · 까 · 카 / 다 · 따 · 타",
         ltBanner: "Not sure where to start? Take the 1-min Level Test →"
       },
       ko: {
         upNext: "오늘의 다음 학습", go: "지금 바로 시작 →", resume: "이어서 공부하기 →",
         statLessons: "학습 단원", statWeak: "약점 정복", statReview: "복습 대기",
         featRead: "오늘의 추천 읽기", readNow: "읽기 →",
+        micTitle: "마이크 발음 연습실", micSub: "실시간 음성",
+        micV: "모음 발음실", micVSub: "ㅏ · ㅓ · ㅗ · ㅜ · ㅡ · ㅣ",
+        micC: "자음 발음실", micCSub: "가 · 까 · 카 / 다 · 따 · 타",
         ltBanner: "내 시작 급수가 궁금하다면? 1분 레벨 테스트 →"
       }
-    }[state.lang] || { upNext: "오늘의 다음 학습", go: "바로 시작 →", resume: "이어하기 →", statLessons: "단원", statWeak: "약점", statReview: "복습", featRead: "추천 읽기", readNow: "읽기 →", ltBanner: "1분 레벨 테스트 →" };
+    }[state.lang] || { upNext: "오늘의 다음 학습", go: "바로 시작 →", resume: "이어하기 →", statLessons: "단원", statWeak: "약점", statReview: "복습", featRead: "추천 읽기", readNow: "읽기 →", micTitle: "마이크 발음 연습실", micSub: "실시간", micV: "모음 발음실", micVSub: "ㅏ · ㅓ · ㅗ · ㅜ", micC: "자음 발음실", micCSub: "가 · 까 · 카", ltBanner: "1분 레벨 테스트 →" };
 
     // Live stats
     const totalLessons = allLessons.length || 68;
@@ -1237,6 +1249,29 @@
             </button>
           `;
         }).join("")}
+      </div>
+
+      <div class="section-title">
+        <h2>${esc(hCopy.micTitle)}</h2>
+        <span class="section-sub">${esc(hCopy.micSub)}</span>
+      </div>
+      <div class="home-mic-grid">
+        <a class="home-mic-card" href="vowels/index.html">
+          <span class="hmc-ico indigo"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span>
+          <span class="hmc-text">
+            <strong>${esc(hCopy.micV)}</strong>
+            <span>${esc(hCopy.micVSub)}</span>
+          </span>
+          <span class="hmc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="home-mic-card" href="consonants/index.html">
+          <span class="hmc-ico coral"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span>
+          <span class="hmc-text">
+            <strong>${esc(hCopy.micC)}</strong>
+            <span>${esc(hCopy.micCSub)}</span>
+          </span>
+          <span class="hmc-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
 
       <button type="button" class="home-lt-link" id="openLevelTestBtn">
