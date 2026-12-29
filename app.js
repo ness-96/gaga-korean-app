@@ -766,8 +766,12 @@
         const st = base.slice(0, -1);
         addStem(st, entry);
         if (st.endsWith("하") && st.length >= 2) {
-          addStem(st.slice(0, -1) + "해", entry);
-          addStem(st.slice(0, -1) + "했", entry);
+          const pre = st.slice(0, -1);
+          addStem(pre + "해", entry);
+          addStem(pre + "했", entry);
+          addStem(pre + "한", entry);
+          addStem(pre + "할", entry);
+          addStem(pre + "합", entry);
         }
         const lastCode = st.charCodeAt(st.length - 1);
         if (lastCode >= 0xAC00 && lastCode <= 0xD7A3) {
@@ -775,9 +779,16 @@
           const jong = idx % 28;
           const jung = ((idx - jong) / 28) % 21;
           const cho = Math.floor(idx / 588);
-          // ㅂ-irregular
+          // ㅂ-irregular (쉽다 -> 쉬워/쉬웠/쉬운/쉬울/쉬우)
           if (jong === 17) {
             const noB = st.slice(0, -1) + String.fromCharCode(lastCode - 17);
+            addStem(noB + "워", entry);
+            addStem(noB + "웠", entry);
+            addStem(noB + "운", entry);
+            addStem(noB + "울", entry);
+            addStem(noB + "우", entry);
+            addStem(noB + "와", entry);
+            addStem(noB + "왔", entry);
             if (noB.length >= 2) addStem(noB, entry);
           }
           // ㄹ-drop
@@ -856,7 +867,7 @@
     if (dict.exact[clean]) return dict.exact[clean];
 
     // 2. Strip Korean particles (longest first, including plural 들 + particle)
-    const particles = ["에서는", "에서도", "에게는", "에게도", "한테서", "으로는", "으로도", "이라는", "이라도", "이라고", "입니다", "이에요", "였어요", "이었다", "처럼", "부터", "까지", "에서", "에게", "한테", "으로", "하고", "보다", "마다", "이나", "밖에", "만의", "만은", "라도", "예요", "이죠", "인데", "라서", "이랑", "랑", "은", "는", "이", "가", "을", "를", "에", "로", "의", "와", "과", "도", "만", "께", "들"];
+    const particles = ["에서는", "에서도", "에서의", "에게는", "에게도", "한테서", "으로는", "으로도", "으로의", "이라는", "이라도", "이라고", "입니다", "입니까", "이에요", "였어요", "이었다", "이었어요", "까지도", "까지는", "부터는", "부터도", "에는", "에도", "에만", "과의", "와의", "처럼", "부터", "까지", "에서", "에게", "한테", "으로", "하고", "보다", "마다", "이나", "밖에", "만의", "만은", "라도", "예요", "이죠", "인데", "라서", "이랑", "조차", "마저", "대로", "만큼", "랑", "뿐", "은", "는", "이", "가", "을", "를", "에", "로", "의", "와", "과", "도", "만", "께", "들"];
     for (const p of particles) {
       if (clean.length > p.length && clean.endsWith(p)) {
         const root = clean.slice(0, -p.length);
@@ -871,7 +882,7 @@
     }
 
     // 3. Noun + 하다/되다/적 match
-    const haIdx = clean.search(/(하|해|했|되|돼|됐|적)/);
+    const haIdx = clean.search(/(하|해|했|한|할|합|되|돼|됐|된|될|됩|적)/);
     if (haIdx >= 2) {
       const nounPart = clean.slice(0, haIdx);
       if (local[nounPart]) return local[nounPart];
@@ -892,7 +903,7 @@
     // 5. Global verb/adjective stem match
     for (const { st, entry } of dict.stems) {
       if (st.length >= 2 && clean.startsWith(st)) return entry;
-      if (st.length === 1 && clean.startsWith(st) && clean.length >= 2 && /[았었아어고면는은을ㄹ자서니지려]/.test(clean[1])) {
+      if (st.length === 1 && clean.startsWith(st) && clean.length >= 2 && /[았었아어고면는은을ㄹ자서니지려습합겠게도요]/.test(clean[1])) {
         return entry;
       }
     }
