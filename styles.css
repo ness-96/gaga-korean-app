@@ -3736,3 +3736,244 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
 [data-theme="dark"] .bee-tr-sent.active-line {
   background: rgba(52, 211, 153, 0.24) !important;
 }
+
+/* ==================== 4-BLOCK STUDIO-GAMIFIED HOME (v93) ==================== */
+.home-mission-hero {
+  padding: 20px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.hmh-top {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.hmh-ring-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+}
+.hmh-ring {
+  width: 64px;
+  height: 64px;
+  transform: rotate(-90deg);
+}
+.hmh-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 6;
+}
+.hmh-ring-fg {
+  fill: none;
+  stroke: #d9f56c;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hmh-ring-val {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  line-height: 64px;
+  color: #fff;
+  font-family: var(--font-display);
+}
+.hmh-ring-val strong { font-size: 16px; font-weight: 900; }
+.hmh-ring-val span { font-size: 10.5px; font-weight: 700; opacity: 0.8; }
+.hmh-info { flex: 1; min-width: 0; }
+.hmh-title {
+  font-family: var(--font-ko) !important;
+  font-size: 18.5px !important;
+  font-weight: 800;
+  margin: 3px 0 3px !important;
+  line-height: 1.3;
+  color: #fff;
+}
+.hmh-goal-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+}
+.hmh-cta-btn {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #2f1bb5;
+  font-family: var(--font-ko);
+  font-size: 14.5px;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(21, 12, 74, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+.hmh-cta-btn:hover { background: #f8f7ff; transform: translateY(-1px); }
+.hmh-cta-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(21, 12, 74, 0.25); }
+
+/* 3-Tile Learning Snapshot */
+.home-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.home-stat-tile {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 18px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease;
+}
+.home-stat-tile:hover { transform: translateY(-2px); border-color: rgba(82, 54, 244, 0.42); }
+.home-stat-tile:active { transform: translateY(1px); }
+.hst-dot { width: 8px; height: 8px; border-radius: 999px; margin-bottom: 2px; }
+.hst-dot.indigo { background: var(--primary); }
+.hst-dot.coral { background: var(--accent); }
+.hst-dot.mint { background: var(--success); }
+.hst-num {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+}
+.hst-num small { font-size: 12px; font-weight: 700; color: var(--text-light); }
+.hst-lbl { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+
+/* Featured Watercolor Reading Card (Beelinguapp Visual Hook) */
+.home-feature-read {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.home-feature-read:hover {
+  transform: translateY(-2px);
+  border-color: rgba(82, 54, 244, 0.42);
+  box-shadow: 0 12px 28px rgba(82, 54, 244, 0.1);
+}
+.hfr-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7.5;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+.hfr-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.home-feature-read:hover .hfr-art img { transform: scale(1.03); }
+.hfr-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(21, 20, 28, 0.68);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+.hfr-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 15px;
+}
+.hfr-text { min-width: 0; flex: 1; }
+.hfr-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--success);
+  letter-spacing: 0.02em;
+}
+.hfr-title {
+  font-family: var(--font-ko);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Stage List Mini Progress Bars */
+.hsr-main {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+.hsr-head-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hsr-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hsr-bar-track {
+  flex: 1;
+  max-width: 160px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+.hsr-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--primary);
+  transition: width 0.35s ease;
+}
+.hsr-pct {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+/* Quiet 1-Line Level Test Footer Link */
+.home-lt-link {
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-ko);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+.home-lt-link:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}

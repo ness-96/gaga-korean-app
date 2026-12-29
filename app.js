@@ -1052,46 +1052,165 @@
     const goalTarget = state.dailyGoal || 10;
     const pct = Math.min(100, Math.round((state.todayCount / goalTarget) * 100));
     const stages = window.GAGA_CURRICULUM.stages;
+    const allLessons = (window.GAGA_CURRICULUM && window.GAGA_CURRICULUM.lessons) || [];
     const nextRec = getRecommendedNextLesson();
-    const nextLbl = {
-      ru: { upNext: "Следующий урок", go: "Начать →" },
-      uk: { upNext: "Наступний урок", go: "Почати →" },
-      en: { upNext: "Up Next for You", go: "Start →" },
-      ko: { upNext: "오늘의 다음 학습", go: "바로 시작 →" }
-    }[state.lang] || { upNext: "오늘의 다음 학습", go: "바로 시작 →" };
+
+    const hCopy = {
+      ru: {
+        upNext: "Следующий урок", go: "Начать сейчас →", resume: "Продолжить →",
+        statLessons: "Уроки", statWeak: "Слабые места", statReview: "Повтор",
+        featRead: "Рекомендуем почитать", readNow: "Читать →",
+        ltBanner: "Не уверены в уровне? Пройти тест за 1 минуту →"
+      },
+      uk: {
+        upNext: "Наступний урок", go: "Почати зараз →", resume: "Продовжити →",
+        statLessons: "Уроки", statWeak: "Слабкі місця", statReview: "Повтор",
+        featRead: "Рекомендуємо почитати", readNow: "Читати →",
+        ltBanner: "Не впевнені у рівні? Пройти тест за 1 хвилину →"
+      },
+      en: {
+        upNext: "Up Next for You", go: "Start Now →", resume: "Continue →",
+        statLessons: "Lessons", statWeak: "Weaknesses", statReview: "Review",
+        featRead: "Featured Reading", readNow: "Read →",
+        ltBanner: "Not sure where to start? Take the 1-min Level Test →"
+      },
+      ko: {
+        upNext: "오늘의 다음 학습", go: "지금 바로 시작 →", resume: "이어서 공부하기 →",
+        statLessons: "학습 단원", statWeak: "약점 정복", statReview: "복습 대기",
+        featRead: "오늘의 추천 읽기", readNow: "읽기 →",
+        ltBanner: "내 시작 급수가 궁금하다면? 1분 레벨 테스트 →"
+      }
+    }[state.lang] || { upNext: "오늘의 다음 학습", go: "바로 시작 →", resume: "이어하기 →", statLessons: "단원", statWeak: "약점", statReview: "복습", featRead: "추천 읽기", readNow: "읽기 →", ltBanner: "1분 레벨 테스트 →" };
+
+    // Live stats
+    const totalLessons = allLessons.length || 68;
+    const startedLessons = allLessons.filter(l => {
+      const p = state.lessonProgress && state.lessonProgress[l.id];
+      return p && (p.words || p.grammar || p.practice || p.reading);
+    }).length;
+    const totalWeak = (window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units.length) || 31;
+    const doneWeak = Object.keys(state.weaknessDone || {}).length;
+    const dueReview = getDueSrsList().length + (state.mistakes ? state.mistakes.length : 0);
+
+    // Featured Watercolor Reading (Last Read OR daily curated watercolor card)
+    const lrCopy = LAST_READ_UI[state.lang] || LAST_READ_UI.ko;
+    let feat = null;
+    if (state.lastRead && state.lastRead.id) {
+      feat = {
+        isLast: true,
+        kind: state.lastRead.kind,
+        id: state.lastRead.id,
+        titleKo: state.lastRead.titleKo,
+        level: state.lastRead.level || "",
+        art: state.lastRead.art || "",
+        pageIdx: state.lastRead.pageIdx,
+        eyebrow: lrCopy.eyebrow,
+        cta: lrCopy.btn
+      };
+    } else {
+      const curatedPool = [
+        { kind: "book", id: "story_tiger_persimmon", titleKo: "호랑이와 곶감", level: "초급", art: BOOK_COVERS.story_tiger_persimmon || "images/books/story_tiger_persimmon_p1.jpg" },
+        { kind: "culture", id: "cul_01", titleKo: "한국의 나이 문화와 존댓말·반말", level: "초급", art: CULTURE_ART.cul_01 || "images/culture/cul_01.jpg" },
+        { kind: "book", id: "rd_sejong", titleKo: "세종대왕과 훈민정음", level: "중급", art: BOOK_COVERS.rd_sejong || "images/books/rd_sejong_p1.jpg" },
+        { kind: "culture", id: "cul_02", titleKo: "식당 호출벨과 밑반찬 문화", level: "초급", art: CULTURE_ART.cul_02 || "images/culture/cul_02.jpg" },
+        { kind: "culture", id: "cul_08", titleKo: "한국의 사계절과 온돌", level: "중급", art: CULTURE_ART.cul_08 || "images/culture/cul_08.jpg" }
+      ];
+      const dayIdx = (new Date().getDate()) % curatedPool.length;
+      const pick = curatedPool[dayIdx];
+      feat = {
+        isLast: false,
+        kind: pick.kind,
+        id: pick.id,
+        titleKo: pick.titleKo,
+        level: pick.level,
+        art: pick.art,
+        eyebrow: hCopy.featRead,
+        cta: hCopy.readNow
+      };
+    }
+
+    // SVG circular progress ring math
+    const ringR = 25;
+    const ringC = +(2 * Math.PI * ringR).toFixed(2);
+    const ringOff = +(ringC * (1 - pct / 100)).toFixed(2);
+
+    const rangeMap = {
+      foundation: { ru: "Хангыль и произношение", uk: "Хангиль і вимова", en: "Hangul & Pronunciation", ko: "한글 · 발음" },
+      beginner: { ru: "Уровни 1–2", uk: "Рівні 1–2", en: "Levels 1–2", ko: "1~2급" },
+      intermediate: { ru: "Уровни 3–4", uk: "Рівні 3–4", en: "Levels 3–4", ko: "3~4급" },
+      advanced: { ru: "Уровни 5–6", uk: "Рівні 5–6", en: "Levels 5–6", ko: "5~6급" }
+    };
+
+    const getStagePct = (stageId) => {
+      if (stageId === "foundation") {
+        const wCnt = Object.keys(state.writing || {}).length;
+        return Math.min(100, Math.round((wCnt / 14) * 100));
+      }
+      const stLessons = allLessons.filter(l => l.stage === stageId);
+      if (!stLessons.length) return 0;
+      const doneCnt = stLessons.filter(l => {
+        const p = state.lessonProgress && state.lessonProgress[l.id];
+        return p && (p.words || p.grammar || p.practice || p.reading);
+      }).length;
+      return Math.round((doneCnt / stLessons.length) * 100);
+    };
 
     root.innerHTML = `
-      <section class="hero-card home-hero-slim">
-        <div class="hero-eyebrow">${t().heroEyebrow}</div>
-        <h1>${t().heroTitle}</h1>
-        <div class="goal-bar-wrap">
-          <div class="goal-row">
-            <span>${t().dailyGoal}</span>
-            <span>${state.todayCount} / ${goalTarget} ${t().wordsDone}</span>
+      <section class="hero-card home-mission-hero">
+        <div class="hmh-top">
+          <div class="hmh-ring-wrap" aria-label="${pct}%">
+            <svg class="hmh-ring" viewBox="0 0 64 64">
+              <circle class="hmh-ring-bg" cx="32" cy="32" r="${ringR}"/>
+              <circle class="hmh-ring-fg" cx="32" cy="32" r="${ringR}" stroke-dasharray="${ringC}" stroke-dashoffset="${ringOff}"/>
+            </svg>
+            <div class="hmh-ring-val"><strong>${state.todayCount}</strong><span>/${goalTarget}</span></div>
           </div>
-          <div class="goal-track"><div class="goal-fill" style="width:${pct}%"></div></div>
+          <div class="hmh-info">
+            <div class="hero-eyebrow">${esc(nextRec && nextRec.isResume ? t().resumeTitle : hCopy.upNext)}</div>
+            <h1 class="hmh-title">${esc(nextRec ? `${nextRec.level} · ${nextRec.titleKo}` : t().heroTitle)}</h1>
+            <div class="hmh-goal-sub">${esc(t().dailyGoal)} · ${pct}%</div>
+          </div>
         </div>
+        ${nextRec ? `
+          <button type="button" class="hmh-cta-btn" id="resumeLessonBtn">
+            <span>▶ ${esc(nextRec.isResume ? hCopy.resume : hCopy.go)}</span>
+          </button>
+        ` : ""}
       </section>
 
-      <div class="home-quick-stack">
-        ${nextRec ? `
-          <div class="resume-card home-next-card" id="resumeLessonBtn">
-            <div>
-              <div class="hq-eyebrow">▶ ${esc(nextRec.isResume ? t().resumeTitle : nextLbl.upNext)}</div>
-              <div class="hq-title">${esc(nextRec.level)} · ${esc(nextRec.titleKo)}</div>
-            </div>
-            <span class="pill green">${esc(nextRec.isResume ? t().resumeBtn : nextLbl.go)}</span>
-          </div>
-        ` : ""}
-        ${renderLastReadCard("homeLastReadBtn")}
-        <div class="level-test-card" id="openLevelTestBtn">
-          <div>
-            <div class="hq-eyebrow accent">LEVEL TEST</div>
-            <div class="hq-title">${t().ltTitle}</div>
-          </div>
-          <span class="pill">${t().ltBtn}</span>
-        </div>
+      <div class="home-stat-strip">
+        <button type="button" class="home-stat-tile" data-jump-tab="courses">
+          <span class="hst-dot indigo"></span>
+          <strong class="hst-num">${startedLessons}<small>/${totalLessons}</small></strong>
+          <span class="hst-lbl">${esc(hCopy.statLessons)}</span>
+        </button>
+        <button type="button" class="home-stat-tile" data-jump-tab="weakness">
+          <span class="hst-dot coral"></span>
+          <strong class="hst-num">${doneWeak}<small>/${totalWeak}</small></strong>
+          <span class="hst-lbl">${esc(hCopy.statWeak)}</span>
+        </button>
+        <button type="button" class="home-stat-tile" data-jump-tab="review">
+          <span class="hst-dot mint"></span>
+          <strong class="hst-num">${dueReview}</strong>
+          <span class="hst-lbl">${esc(hCopy.statReview)}</span>
+        </button>
       </div>
+
+      ${feat ? `
+        <div class="home-feature-read clickable" id="homeFeatureReadBtn">
+          <div class="hfr-art">
+            ${feat.art ? `<img src="${esc(feat.art)}" alt="${esc(feat.titleKo)}" loading="lazy" />` : ""}
+            <span class="hfr-badge">${esc(feat.level)}</span>
+          </div>
+          <div class="hfr-body">
+            <div class="hfr-text">
+              <div class="hfr-eyebrow">${esc(feat.eyebrow)}</div>
+              <div class="hfr-title">${esc(feat.titleKo)}</div>
+            </div>
+            <span class="pill green">${esc(feat.cta)}</span>
+          </div>
+        </div>
+      ` : ""}
 
       <div class="section-title">
         <h2>${t().stagesTitle}</h2>
@@ -1099,25 +1218,30 @@
       </div>
       <div class="home-stage-list">
         ${stages.map((s, idx) => {
-          const rangeMap = {
-            foundation: { ru: "Хангыль и произношение", uk: "Хангиль і вимова", en: "Hangul & Pronunciation", ko: "한글 · 발음" },
-            beginner: { ru: "Уровни 1–2", uk: "Рівні 1–2", en: "Levels 1–2", ko: "1~2급" },
-            intermediate: { ru: "Уровни 3–4", uk: "Рівні 3–4", en: "Levels 3–4", ko: "3~4급" },
-            advanced: { ru: "Уровни 5–6", uk: "Рівні 5–6", en: "Levels 5–6", ko: "5~6급" }
-          };
           const subRange = L(rangeMap[s.id]) || "";
+          const sPct = getStagePct(s.id);
           return `
             <button type="button" class="home-stage-row" data-open-stage="${s.id}">
               <span class="hsr-num">${idx}</span>
               <span class="hsr-main">
-                <span class="hsr-title">${esc(L(s.title))}</span>
-                ${subRange ? `<span class="hsr-sub">${esc(subRange)}</span>` : ""}
+                <span class="hsr-head-line">
+                  <span class="hsr-title">${esc(L(s.title))}</span>
+                  ${subRange ? `<span class="hsr-sub">${esc(subRange)}</span>` : ""}
+                </span>
+                <span class="hsr-bar-wrap">
+                  <span class="hsr-bar-track"><span class="hsr-bar-fill" style="width:${sPct}%"></span></span>
+                  <span class="hsr-pct">${sPct}%</span>
+                </span>
               </span>
               <span class="hsr-arrow" aria-hidden="true">→</span>
             </button>
           `;
         }).join("")}
       </div>
+
+      <button type="button" class="home-lt-link" id="openLevelTestBtn">
+        <span>${esc(hCopy.ltBanner)}</span>
+      </button>
     `;
 
     const resumeBtn = document.getElementById("resumeLessonBtn");
@@ -1134,7 +1258,31 @@
         render();
       };
     }
-    bindLastReadCard("homeLastReadBtn");
+    const featBtn = document.getElementById("homeFeatureReadBtn");
+    if (featBtn && feat) {
+      featBtn.onclick = () => {
+        state.nav = "media";
+        if (feat.kind === "culture") {
+          state.culQuizMode = false;
+          state.culQuizAns = {};
+          state.culTextPeek = false;
+          state.subView = { type: "cultureItem", id: feat.id };
+        } else {
+          state.mediaPage = typeof feat.pageIdx === "number" ? feat.pageIdx : 0;
+          state.mediaQuizAns = {};
+          state.mediaTextPeek = false;
+          state.subView = { type: "mediaItem", id: feat.id };
+        }
+        render();
+      };
+    }
+    root.querySelectorAll("[data-jump-tab]").forEach(btn => {
+      btn.onclick = () => {
+        state.nav = btn.dataset.jumpTab;
+        state.subView = null;
+        render();
+      };
+    });
     const ltBtn = document.getElementById("openLevelTestBtn");
     if (ltBtn) {
       ltBtn.onclick = () => {
