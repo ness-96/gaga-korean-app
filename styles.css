@@ -3557,3 +3557,95 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   font-weight: 700;
   color: var(--text);
 }
+
+/* ==================== 3-STEP MICRO ONBOARDING (v91) ==================== */
+.ob-wrap {
+  max-width: 520px;
+  margin: 8px auto 0;
+}
+.ob-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.ob-card {
+  padding: 22px 20px !important;
+}
+.ob-title {
+  font-family: var(--font-ko);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+.ob-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 18px;
+}
+.ob-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.ob-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  border-bottom-width: 3px;
+  background: var(--surface-soft);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+.ob-choice.active, .ob-choice:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.ob-choice-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ob-choice-row {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  border-bottom-width: 3px;
+  background: var(--surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.ob-choice-row strong {
+  font-family: var(--font-ko);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+.ob-choice-row span {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.ob-choice-row.active, .ob-choice-row:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.ob-choice-row.active strong { color: var(--primary); }
+.ob-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  gap: 10px;
+}

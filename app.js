@@ -251,6 +251,14 @@
     writing: saved.writing || {},
     lastLesson: saved.lastLesson || null, // { id, level, titleKo, tab }
     lastRead: saved.lastRead || null, // { kind: "book"|"culture", id, titleKo, level, art, pageIdx }
+    onboarded: Boolean(saved.onboarded),
+    dailyGoal: saved.dailyGoal || 10,
+    userStartStage: saved.userStartStage || "foundation",
+    mistakes: Array.isArray(saved.mistakes) ? saved.mistakes : [], // [{ id, source, prompt, opts, ans, speak }]
+    reviewTab: "srs", // srs | mistakes
+    mistakePicked: null,
+    obStep: 0,
+    obWantTest: false,
     lessonProgress: saved.lessonProgress || {}, // { [lessonId]: { words, grammar, practice, reading } }
     fontScale: saved.fontScale || 1,
     hideMeaning: false,
@@ -304,6 +312,10 @@
         writing: state.writing,
         lastLesson: state.lastLesson,
         lastRead: state.lastRead,
+        onboarded: state.onboarded,
+        dailyGoal: state.dailyGoal,
+        userStartStage: state.userStartStage,
+        mistakes: state.mistakes,
         lessonProgress: state.lessonProgress,
         fontScale: state.fontScale,
         weaknessDone: state.weaknessDone
@@ -625,6 +637,67 @@
     return Object.values(state.srs).filter(item => (item.due || 0) <= now);
   }
 
+  function recordMistake(entry) {
+    if (!entry || !entry.id || !Array.isArray(entry.opts) || entry.opts.length < 2) return;
+    const idx = state.mistakes.findIndex(m => m.id === entry.id);
+    const item = {
+      id: entry.id,
+      source: entry.source || "",
+      prompt: entry.prompt,
+      opts: entry.opts.slice(),
+      ans: entry.ans,
+      speak: entry.speak || "",
+      ts: Date.now()
+    };
+    if (idx >= 0) state.mistakes[idx] = item;
+    else state.mistakes.unshift(item);
+    if (state.mistakes.length > 50) state.mistakes.length = 50;
+    saveStore();
+    updateHeaderAndNav();
+  }
+
+  function getRecommendedNextLesson() {
+    if (state.lastLesson && state.lastLesson.id) {
+      return {
+        kind: "lesson",
+        id: state.lastLesson.id,
+        level: state.lastLesson.level,
+        titleKo: state.lastLesson.titleKo,
+        tab: state.lastLesson.tab || "dialogue",
+        isResume: true
+      };
+    }
+    if (state.userStartStage === "foundation" && window.GAGA_HANGUL && Array.isArray(window.GAGA_HANGUL.lessons)) {
+      const hg0 = window.GAGA_HANGUL.lessons[0];
+      if (hg0) {
+        return {
+          kind: "hangul",
+          id: hg0.id,
+          level: "0단계",
+          titleKo: hg0.titleKo || L(hg0.title),
+          isResume: false
+        };
+      }
+    }
+    const allLessons = (window.GAGA_CURRICULUM && window.GAGA_CURRICULUM.lessons) || [];
+    const prefStage = state.userStartStage && state.userStartStage !== "foundation" ? state.userStartStage : "beginner";
+    const preferred = allLessons.filter(l => l.stage === prefStage);
+    const pool = preferred.length ? preferred : allLessons;
+    const nextL = pool.find(l => {
+      const p = state.lessonProgress[l.id];
+      return !(p && p.words && p.grammar && p.practice && p.reading);
+    }) || pool[0];
+    if (!nextL) return null;
+    return {
+      kind: "lesson",
+      id: nextL.id,
+      level: nextL.level,
+      titleKo: nextL.titleKo,
+      tab: "dialogue",
+      isResume: false
+    };
+  }
+
   function hidePopover() {
     document.getElementById("wordPopover").classList.add("hidden");
     document.querySelectorAll(".tok.active-tok").forEach(el => el.classList.remove("active-tok"));
@@ -897,7 +970,7 @@
     document.querySelectorAll(".nav-item").forEach(btn => {
       btn.classList.toggle("active", btn.dataset.nav === state.nav);
     });
-    const dueCount = getDueSrsList().length;
+    const dueCount = getDueSrsList().length + (state.mistakes ? state.mistakes.length : 0);
     const badge = document.getElementById("reviewBadge");
     badge.textContent = dueCount;
     badge.classList.toggle("hidden", dueCount === 0);
@@ -962,8 +1035,17 @@
 
   // ==================== VIEWS ====================
   function renderHome(root) {
-    const pct = Math.min(100, Math.round((state.todayCount / 10) * 100));
+    const goalTarget = state.dailyGoal || 10;
+    const pct = Math.min(100, Math.round((state.todayCount / goalTarget) * 100));
     const stages = window.GAGA_CURRICULUM.stages;
+    const nextRec = getRecommendedNextLesson();
+    const nextLbl = {
+      ru: { upNext: "Следующий урок", go: "Начать →" },
+      uk: { upNext: "Наступний урок", go: "Почати →" },
+      en: { upNext: "Up Next for You", go: "Start →" },
+      ko: { upNext: "오늘의 다음 학습", go: "바로 시작 →" }
+    }[state.lang] || { upNext: "오늘의 다음 학습", go: "바로 시작 →" };
+
     root.innerHTML = `
       <section class="hero-card home-hero-slim">
         <div class="hero-eyebrow">${t().heroEyebrow}</div>
@@ -971,20 +1053,20 @@
         <div class="goal-bar-wrap">
           <div class="goal-row">
             <span>${t().dailyGoal}</span>
-            <span>${state.todayCount} / 10 ${t().wordsDone}</span>
+            <span>${state.todayCount} / ${goalTarget} ${t().wordsDone}</span>
           </div>
           <div class="goal-track"><div class="goal-fill" style="width:${pct}%"></div></div>
         </div>
       </section>
 
       <div class="home-quick-stack">
-        ${state.lastLesson ? `
-          <div class="resume-card" id="resumeLessonBtn">
+        ${nextRec ? `
+          <div class="resume-card home-next-card" id="resumeLessonBtn">
             <div>
-              <div class="hq-eyebrow">▶ ${t().resumeTitle}</div>
-              <div class="hq-title">${esc(state.lastLesson.level)} · ${esc(state.lastLesson.titleKo)}</div>
+              <div class="hq-eyebrow">▶ ${esc(nextRec.isResume ? t().resumeTitle : nextLbl.upNext)}</div>
+              <div class="hq-title">${esc(nextRec.level)} · ${esc(nextRec.titleKo)}</div>
             </div>
-            <span class="pill green">${t().resumeBtn}</span>
+            <span class="pill green">${esc(nextRec.isResume ? t().resumeBtn : nextLbl.go)}</span>
           </div>
         ` : ""}
         ${renderLastReadCard("homeLastReadBtn")}
@@ -1025,11 +1107,16 @@
     `;
 
     const resumeBtn = document.getElementById("resumeLessonBtn");
-    if (resumeBtn && state.lastLesson) {
+    if (resumeBtn && nextRec) {
       resumeBtn.onclick = () => {
         state.nav = "courses";
-        state.lessonTab = state.lastLesson.tab || "words";
-        state.subView = { type: "lesson", id: state.lastLesson.id };
+        if (nextRec.kind === "hangul") {
+          state.hgTab = "cards";
+          state.subView = { type: "hangul", id: nextRec.id };
+        } else {
+          state.lessonTab = nextRec.tab || "dialogue";
+          state.subView = { type: "lesson", id: nextRec.id };
+        }
         render();
       };
     }
@@ -2130,8 +2217,18 @@
         const q = u.quiz[qIdx];
         if (!q || state.wkQuizState[qIdx] !== undefined) return;
         state.wkQuizState[qIdx] = oi;
-        if (oi !== q.ans && q.srs) {
-          addToSRS({ word: q.srs.word, ru: q.srs.ru, uk: q.srs.uk, en: q.srs.en, ko: q.srs.ko, ex: "" });
+        if (oi !== q.ans) {
+          if (q.srs) {
+            addToSRS({ word: q.srs.word, ru: q.srs.ru, uk: q.srs.uk, en: q.srs.en, ko: q.srs.ko, ex: "" });
+          }
+          recordMistake({
+            id: `wk_${u.id}_${qIdx}`,
+            source: L(u.title),
+            prompt: q.q,
+            opts: q.opts,
+            ans: q.ans,
+            speak: q.speak || ""
+          });
         }
         const nowDone = u.quiz.every((_, i) => state.wkQuizState[i] !== undefined);
         if (nowDone) {
@@ -3510,6 +3607,14 @@
               addToSRS({ word: gRef.pattern, ru: gRef.desc?.ru || "", uk: gRef.desc?.uk || "", en: gRef.desc?.en || "", ko: gRef.desc?.ko || "", ex: gRef.ex || "" });
               showToast(t().wrongSrs);
             }
+            recordMistake({
+              id: `gr_${lesson.id}_${state.gMode}_${state.gIdx}`,
+              source: `${lesson.level} · ${lesson.titleKo}`,
+              prompt: item.q || item.prompt || (gRef ? gRef.pattern : lesson.titleKo),
+              opts: opts,
+              ans: opts.indexOf(ans),
+              speak: config.getSpeak(item, ans)
+            });
           }
           speakText(config.getSpeak(item, ans));
           renderGrammarPractice(container, lesson, grammars);
@@ -4570,6 +4675,15 @@
         state.mediaQuizAns[qi] = oi;
         const ok = qList[qi] && oi === qList[qi].ans;
         if (ok) showToast(t().correctMsg);
+        else if (qList[qi]) {
+          recordMistake({
+            id: `bk_${item.id}_${qi}`,
+            source: item.titleKo,
+            prompt: qList[qi].q,
+            opts: qList[qi].opts.map(o => typeof o === "string" ? o : L(o)),
+            ans: qList[qi].ans
+          });
+        }
         const nowDone = qList.every((_, i) => state.mediaQuizAns[i] !== undefined);
         renderMediaPlayer(root, mediaId);
         if (nowDone) {
@@ -4713,6 +4827,15 @@
             state.culQuizAns[qi] = oi;
             const ok = qList[qi] && oi === qList[qi].answer;
             if (ok) showToast(t().correctMsg);
+            else if (qList[qi]) {
+              recordMistake({
+                id: `cul_${c.id}_${qi}`,
+                source: c.titleKo || L(c.title),
+                prompt: qList[qi].question,
+                opts: qList[qi].options.map(o => typeof o === "string" ? o : L(o)),
+                ans: qList[qi].answer
+              });
+            }
             const nowDone = qList.every((_, i) => state.culQuizAns[i] !== undefined);
             renderCulture(root);
             if (nowDone) {
@@ -4864,19 +4987,119 @@
 
   function renderReview(root) {
     const due = getDueSrsList();
+    const mistakes = state.mistakes || [];
+    const rCopy = {
+      ru: { srsTab: "Слова (SRS)", misTab: "Работа над ошибками", misEmpty: "Ошибок пока нет! Все неверные ответы из тестов будут собираться здесь.", misHint: "Решите верно, чтобы убрать из списка ошибок", misOk: "Исправлено! Убрано из списка ошибок", misRetry: "Попробуйте снова — верный ответ выделен зелёным", next: "Следующий →", listen: "▶ Слушать" },
+      uk: { srsTab: "Слова (SRS)", misTab: "Робота над помилками", misEmpty: "Помилок поки немає! Усі невірні відповіді з тестів збиратимуться тут.", misHint: "Відповідайте правильно, щоб прибрати зі списку помилок", misOk: "Виправлено! Прибрано зі списку помилок", misRetry: "Спробуйте ще раз — правильну відповідь виділено зеленим", next: "Далі →", listen: "▶ Слухати" },
+      en: { srsTab: "Word SRS", misTab: "Mistake Bank", misEmpty: "No mistakes yet! Wrong answers from quizzes will automatically appear here.", misHint: "Answer correctly to clear from your Mistake Bank", misOk: "Cleared from Mistake Bank!", misRetry: "Try again later — correct answer highlighted", next: "Next →", listen: "▶ Listen" },
+      ko: { srsTab: "단어 SRS 복습", misTab: "오답 다시 풀기", misEmpty: "아직 쌓인 오답이 없어요! 퀴즈에서 틀린 문제가 여기에 자동으로 모입니다.", misHint: "정답을 맞히면 오답 노트에서 바로 지워져요", misOk: "정답! 오답 노트에서 완료 처리됐어요", misRetry: "초록색 정답을 확인하고 다음에 다시 도전해 보세요", next: "다음 오답 →", listen: "▶ 듣기" }
+    }[state.lang] || { srsTab: "단어 SRS 복습", misTab: "오답 다시 풀기", misEmpty: "아직 쌓인 오답이 없어요!", misHint: "정답을 맞히면 오답 노트에서 바로 지워져요", misOk: "정답!", misRetry: "정답을 확인해 보세요", next: "다음 오답 →", listen: "▶ 듣기" };
+
+    const activeTab = state.reviewTab === "mistakes" ? "mistakes" : "srs";
+    const tabBar = `
+      <div class="tabs" style="margin-bottom:14px;">
+        <button class="tab-btn ${activeTab === "srs" ? "active" : ""}" data-rvtab="srs">${esc(rCopy.srsTab)} (${due.length})</button>
+        <button class="tab-btn ${activeTab === "mistakes" ? "active" : ""}" data-rvtab="mistakes">${esc(rCopy.misTab)} (${mistakes.length})</button>
+      </div>
+    `;
+    const bindTabs = () => {
+      root.querySelectorAll("[data-rvtab]").forEach(b => {
+        b.onclick = () => { state.reviewTab = b.dataset.rvtab; state.mistakePicked = null; renderReview(root); };
+      });
+    };
+
+    if (activeTab === "mistakes") {
+      if (!mistakes.length) {
+        root.innerHTML = `${tabBar}
+          <div class="card" style="text-align:center;padding:36px 20px;">
+            <div class="g-done-emoji" style="margin-bottom:10px;"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h2 style="font-family:var(--font-ko);margin-bottom:6px;">${esc(rCopy.misTab)}</h2>
+            <p style="font-size:13.5px;color:var(--text-muted);">${esc(rCopy.misEmpty)}</p>
+          </div>
+        `;
+        bindTabs();
+        return;
+      }
+      const curM = mistakes[0];
+      const promptTxt = typeof curM.prompt === "string" ? curM.prompt : L(curM.prompt);
+      const picked = state.mistakePicked;
+      const answered = picked !== null && picked !== undefined;
+      root.innerHTML = `${tabBar}
+        <div class="section-title" style="margin-top:4px;">
+          <h2>${esc(rCopy.misTab)}</h2>
+          <span class="pill warn">${mistakes.length}</span>
+        </div>
+        <div class="card">
+          <div class="stage-card-head" style="margin-bottom:10px;">
+            <span class="pill gray">${esc(curM.source || "Quiz")}</span>
+            ${curM.speak ? `<button type="button" class="mini-btn" id="misSpeakBtn">${esc(rCopy.listen)}</button>` : ""}
+          </div>
+          <div style="font-size:16px;font-weight:800;margin-bottom:6px;font-family:var(--font-ko);line-height:1.5;">${esc(promptTxt)}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">${esc(rCopy.misHint)}</div>
+          <div class="g-opt-grid">
+            ${curM.opts.map((opt, oi) => {
+              let cls = "quiz-opt g-opt-btn";
+              if (answered) {
+                if (oi === curM.ans) cls += " ok";
+                else if (oi === picked) cls += " bad";
+              }
+              return `<button type="button" class="${cls}" data-misopt="${oi}" ${answered ? "disabled" : ""}>${esc(opt)}</button>`;
+            }).join("")}
+          </div>
+          ${answered ? `
+            <div style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <span style="font-size:13px;font-weight:700;color:${picked === curM.ans ? "var(--success)" : "var(--danger)"};">${esc(picked === curM.ans ? rCopy.misOk : rCopy.misRetry)}</span>
+              <button type="button" class="btn primary" id="misNextBtn">${esc(rCopy.next)}</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+      bindTabs();
+      const spk = document.getElementById("misSpeakBtn");
+      if (spk && curM.speak) spk.onclick = () => speakText(curM.speak);
+      root.querySelectorAll("[data-misopt]").forEach(btn => {
+        btn.onclick = () => {
+          const oi = Number(btn.dataset.misopt);
+          state.mistakePicked = oi;
+          if (oi === curM.ans) {
+            state.todayCount++;
+            showToast(rCopy.misOk);
+          }
+          renderReview(root);
+        };
+      });
+      const nxt = document.getElementById("misNextBtn");
+      if (nxt) {
+        nxt.onclick = () => {
+          if (state.mistakePicked === curM.ans) {
+            state.mistakes.shift();
+          } else {
+            const moved = state.mistakes.shift();
+            if (moved) state.mistakes.push(moved);
+          }
+          state.mistakePicked = null;
+          saveStore();
+          updateHeaderAndNav();
+          renderReview(root);
+        };
+      }
+      return;
+    }
+
     if (!due.length) {
-      root.innerHTML = `
+      root.innerHTML = `${tabBar}
         <div class="card" style="text-align:center;padding:36px 20px;">
           <div class="g-done-emoji" style="margin-bottom:10px;"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3l2.4 5.2L20 9l-4 3.8 1 5.7-5-2.8-5 2.8 1-5.7L4 9l5.6-.8z"/></svg></div>
           <h2 style="font-family:var(--font-ko);margin-bottom:6px;">${t().srsTitle}</h2>
           <p style="font-size:13.5px;color:var(--text-muted);">${t().srsEmpty}</p>
         </div>
       `;
+      bindTabs();
       return;
     }
     const cur = due[0];
-    root.innerHTML = `
-      <div class="section-title">
+    root.innerHTML = `${tabBar}
+      <div class="section-title" style="margin-top:4px;">
         <h2>${t().srsTitle}</h2>
         <span class="pill">${due.length} due</span>
       </div>
@@ -4894,6 +5117,7 @@
         <button class="srs-btn easy" data-srs-grade="easy">${t().easy} (3d)</button>
       </div>
     `;
+    bindTabs();
     document.getElementById("srsCard").onclick = () => { state.fcFlipped = !state.fcFlipped; speakText(cur.word); renderReview(root); };
     root.querySelectorAll("[data-srs-grade]").forEach(btn => {
       btn.onclick = () => {
@@ -4979,7 +5203,18 @@
     `;
     root.querySelectorAll("[data-ltopt]").forEach(btn => {
       btn.onclick = () => {
-        if (shuffled[Number(btn.dataset.ltopt)].isCorrect) state.ltScore++;
+        const picked = shuffled[Number(btn.dataset.ltopt)];
+        if (picked && picked.isCorrect) {
+          state.ltScore++;
+        } else {
+          recordMistake({
+            id: `lt_${state.ltIdx}`,
+            source: t().ltTitle,
+            prompt: cur.q,
+            opts: cur.opts,
+            ans: cur.ans
+          });
+        }
         state.ltIdx++;
         renderLevelTest(root);
       };
@@ -5127,8 +5362,14 @@
     };
     document.getElementById("welcomeStartBtn").onclick = () => {
       state.showWelcome = false;
-      state.nav = "home";
-      state.subView = null;
+      if (!state.onboarded) {
+        state.obStep = 0;
+        state.obWantTest = false;
+        state.subView = { type: "onboarding" };
+      } else {
+        state.nav = "home";
+        state.subView = null;
+      }
       render();
     };
     document.getElementById("welcomeTestBtn").onclick = () => {
@@ -5147,6 +5388,158 @@
         render();
       };
     }
+  }
+
+  // ==================== 3-STEP MICRO ONBOARDING ====================
+  function renderOnboarding(root) {
+    const obCopy = {
+      ru: {
+        skip: "Пропустить", next: "Далее →", start: "Начать обучение →", back: "← Назад",
+        s1Title: "Выберите язык обучения", s1Sub: "Его всегда можно изменить в настройках сверху",
+        s2Title: "Вы умеете читать Хангыль?", s2Sub: "Мы сразу подберём оптимальную точку старта",
+        s2A: "Нет, я начинаю с нуля", s2ASub: "Этап 0 · Алфавит и произношение",
+        s2B: "Да, немного читаю", s2BSub: "Пройти 1-минутный тест уровня",
+        s2C: "Начать сразу с Начального 1", s2CSub: "Урок 1 · Приветствие и знакомство",
+        s3Title: "Выберите цель на день", s3Sub: "Небольшие ежедневные шаги дают лучший результат",
+        g5: "5 слов · Лёгкий (3 мин)", g10: "10 слов · Оптимальный (7 мин)", g20: "20 слов · Интенсив (15 мин)"
+      },
+      uk: {
+        skip: "Пропустити", next: "Далі →", start: "Почати навчання →", back: "← Назад",
+        s1Title: "Оберіть мову інтерфейсу", s1Sub: "Її завжди можна змінити в налаштуваннях зверху",
+        s2Title: "Ви вмієте читати Хангиль?", s2Sub: "Ми одразу підберемо найкращий старт",
+        s2A: "Ні, я починаю з нуля", s2ASub: "Етап 0 · Алфавіт і вимова",
+        s2B: "Так, трохи читаю", s2BSub: "Пройти 1-хвилинний тест рівня",
+        s2C: "Почати одразу з Початкового 1", s2CSub: "Урок 1 · Знайомство",
+        s3Title: "Оберіть ціль на день", s3Sub: "Невеликі щоденні кроки дають найкращий результат",
+        g5: "5 слів · Легкий (3 хв)", g10: "10 слів · Рекомендовано (7 хв)", g20: "20 слів · Інтенсив (15 хв)"
+      },
+      en: {
+        skip: "Skip", next: "Next →", start: "Start Learning →", back: "← Back",
+        s1Title: "Choose your interface language", s1Sub: "You can change this anytime in top settings",
+        s2Title: "Can you read Hangul?", s2Sub: "We will jump you straight to the best starting point",
+        s2A: "No, I'm a complete beginner", s2ASub: "Stage 0 · Hangul & Pronunciation",
+        s2B: "Yes, I know some Korean", s2BSub: "Take the 1-minute Level Test",
+        s2C: "Start from Beginner 1", s2CSub: "Lesson 1 · Greetings & Introductions",
+        s3Title: "Set your daily goal", s3Sub: "Small daily steps build lasting fluency",
+        g5: "5 words · Casual (3 min)", g10: "10 words · Recommended (7 min)", g20: "20 words · Intensive (15 min)"
+      },
+      ko: {
+        skip: "건너뛰기", next: "다음 →", start: "학습 시작하기 →", back: "← 이전",
+        s1Title: "학습 언어를 선택해 주세요", s1Sub: "상단 설정에서 언제든 바꿀 수 있어요",
+        s2Title: "한글을 읽을 수 있나요?", s2Sub: "수준에 딱 맞는 시작 위치로 바로 안내해 드려요",
+        s2A: "아니요, 처음 시작해요", s2ASub: "기초 0단계 · 한글과 발음부터",
+        s2B: "네, 조금 읽을 수 있어요", s2BSub: "1분 레벨 테스트로 급수 찾기",
+        s2C: "초급 1부터 바로 시작할게요", s2CSub: "초급 1 · 첫인사와 자기소개",
+        s3Title: "하루 학습 목표를 골라 주세요", s3Sub: "부담 없는 작은 목표가 꾸준함의 비결이에요",
+        g5: "5단어 · 가볍게 (3분)", g10: "10단어 · 추천 (7분)", g20: "20단어 · 집중 (15분)"
+      }
+    }[state.lang] || {};
+    const step = state.obStep || 0;
+    const pct = Math.round(((step + 1) / 3) * 100);
+    let bodyHtml = "";
+    if (step === 0) {
+      bodyHtml = `
+        <h2 class="ob-title">${esc(obCopy.s1Title)}</h2>
+        <p class="ob-sub">${esc(obCopy.s1Sub)}</p>
+        <div class="ob-choice-grid">
+          ${[
+            { code: "ru", name: "Русский" },
+            { code: "uk", name: "Українська" },
+            { code: "en", name: "English" },
+            { code: "ko", name: "한국어" }
+          ].map(x => `
+            <button type="button" class="ob-choice ${state.lang === x.code ? "active" : ""}" data-oblang="${x.code}">
+              ${FLAGS[x.code] || ""}<span>${esc(x.name)}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    } else if (step === 1) {
+      const pick = state.obWantTest ? "test" : state.userStartStage;
+      bodyHtml = `
+        <h2 class="ob-title">${esc(obCopy.s2Title)}</h2>
+        <p class="ob-sub">${esc(obCopy.s2Sub)}</p>
+        <div class="ob-choice-stack">
+          <button type="button" class="ob-choice-row ${pick === "foundation" ? "active" : ""}" data-obpath="foundation">
+            <strong>${esc(obCopy.s2A)}</strong><span>${esc(obCopy.s2ASub)}</span>
+          </button>
+          <button type="button" class="ob-choice-row ${pick === "test" ? "active" : ""}" data-obpath="test">
+            <strong>${esc(obCopy.s2B)}</strong><span>${esc(obCopy.s2BSub)}</span>
+          </button>
+          <button type="button" class="ob-choice-row ${pick === "beginner" ? "active" : ""}" data-obpath="beginner">
+            <strong>${esc(obCopy.s2C)}</strong><span>${esc(obCopy.s2CSub)}</span>
+          </button>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <h2 class="ob-title">${esc(obCopy.s3Title)}</h2>
+        <p class="ob-sub">${esc(obCopy.s3Sub)}</p>
+        <div class="ob-choice-stack">
+          ${[
+            { val: 5, lbl: obCopy.g5 },
+            { val: 10, lbl: obCopy.g10 },
+            { val: 20, lbl: obCopy.g20 }
+          ].map(g => `
+            <button type="button" class="ob-choice-row ${state.dailyGoal === g.val ? "active" : ""}" data-obgoal="${g.val}">
+              <strong>${esc(g.lbl)}</strong>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    root.innerHTML = `
+      <div class="ob-wrap">
+        <div class="ob-head">
+          <span class="pill">${step + 1} / 3</span>
+          <button type="button" class="mini-btn" id="obSkipBtn">${esc(obCopy.skip)}</button>
+        </div>
+        <div class="goal-track" style="margin-bottom:18px;"><div class="goal-fill" style="width:${pct}%"></div></div>
+        <div class="card ob-card">${bodyHtml}</div>
+        <div class="ob-foot">
+          ${step > 0 ? `<button type="button" class="mini-btn" id="obBackBtn">${esc(obCopy.back)}</button>` : `<span></span>`}
+          <button type="button" class="play-main-btn" id="obNextBtn">${esc(step < 2 ? obCopy.next : obCopy.start)}</button>
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll("[data-oblang]").forEach(b => {
+      b.onclick = () => { state.lang = b.dataset.oblang; saveStore(); renderOnboarding(root); };
+    });
+    root.querySelectorAll("[data-obpath]").forEach(b => {
+      b.onclick = () => {
+        const p = b.dataset.obpath;
+        if (p === "test") { state.obWantTest = true; state.userStartStage = "beginner"; }
+        else { state.obWantTest = false; state.userStartStage = p; }
+        renderOnboarding(root);
+      };
+    });
+    root.querySelectorAll("[data-obgoal]").forEach(b => {
+      b.onclick = () => { state.dailyGoal = Number(b.dataset.obgoal); renderOnboarding(root); };
+    });
+    document.getElementById("obSkipBtn").onclick = () => {
+      state.onboarded = true;
+      saveStore();
+      state.nav = "home";
+      state.subView = null;
+      render();
+    };
+    const bk = document.getElementById("obBackBtn");
+    if (bk) bk.onclick = () => { state.obStep = Math.max(0, step - 1); renderOnboarding(root); };
+    document.getElementById("obNextBtn").onclick = () => {
+      if (step < 2) { state.obStep = step + 1; renderOnboarding(root); return; }
+      state.onboarded = true;
+      saveStore();
+      if (state.obWantTest) {
+        state.ltIdx = 0; state.ltScore = 0;
+        state.subView = { type: "levelTest" };
+      } else {
+        state.nav = "home";
+        state.subView = null;
+      }
+      render();
+    };
   }
 
   function render() {
@@ -5187,6 +5580,7 @@
     closeReadingLightbox();
 
     if (state.subView) {
+      if (state.subView.type === "onboarding") { renderOnboarding(root); return; }
       if (state.subView.type === "levelTest") { renderLevelTest(root); return; }
       if (state.subView.type === "weakness") { renderWeaknessClinic(root); return; }
       if (state.subView.type === "weaknessUnit") { renderWeaknessUnit(root, state.subView.l1, state.subView.unitId); return; }
