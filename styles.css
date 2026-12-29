@@ -4049,3 +4049,64 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   color: var(--primary);
   background: var(--primary-soft);
 }
+
+/* ==================== LEVEL TEST EXPLANATION REVIEW (v95) ==================== */
+.lt-exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lt-exp-card {
+  padding: 15px 16px !important;
+  border-left-width: 4px !important;
+}
+.lt-exp-card.is-ok { border-left-color: var(--success) !important; }
+.lt-exp-card.is-bad { border-left-color: var(--danger) !important; }
+.lt-exp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.lt-exp-q {
+  font-family: var(--font-ko);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.lt-exp-ans-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.lt-ans-chip {
+  font-size: 12.5px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-family: var(--font-ko);
+}
+.lt-ans-chip.ok { background: var(--success-soft); color: var(--success); }
+.lt-ans-chip.bad { background: var(--danger-soft); color: var(--danger); }
+.lt-exp-box {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.lt-exp-lbl {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.lt-exp-box p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}

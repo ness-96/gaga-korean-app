@@ -268,6 +268,8 @@
     autoVocabIdx: -1,
     ltIdx: 0,
     ltScore: 0,
+    ltAnswers: [],
+    ltReviewOpen: false,
     practiceMode: "match", // match | cloze | scramble | dict | write
     hgTab: "cards", // cards | trace | builder | quiz
     hgPartIdx: 0,
@@ -1321,7 +1323,7 @@
     const ltBtn = document.getElementById("openLevelTestBtn");
     if (ltBtn) {
       ltBtn.onclick = () => {
-        state.ltIdx = 0; state.ltScore = 0;
+        state.ltIdx = 0; state.ltScore = 0; state.ltAnswers = []; state.ltReviewOpen = false;
         state.subView = { type: "levelTest" };
         render();
       };
@@ -5402,16 +5404,126 @@
 
   // ==================== 1-MINUTE LEVEL PLACEMENT TEST ====================
   const LEVEL_TEST_Q = [
-    { lv: 0, q: { ru: "Как читается слог «한»?", uk: "Як читається склад «한»?", en: "How is the syllable '한' read?", ko: "'한'의 발음으로 알맞은 것은?" }, opts: ["[kan]", "[han]", "[man]", "[san]"], ans: 1 },
-    { lv: 1, q: { ru: "Выберите правильную частицу: «사과___ 먹어요» (Я ем яблоко).", uk: "Оберіть правильну частку: «사과___ 먹어요» (Я їм яблуко).", en: "Pick the right particle: '사과___ 먹어요.' (I eat an apple.)", ko: "빈칸에 알맞은 것은? '사과___ 먹어요.'" }, opts: ["을", "이", "를", "에서"], ans: 2 },
-    { lv: 1, q: { ru: "Выберите правильное окончание: «저는 학생___».", uk: "Оберіть правильне закінчення: «저는 학생___».", en: "Pick the right ending: '저는 학생___'.", ko: "빈칸에 알맞은 것은? '저는 학생___.'" }, opts: ["이에요", "예요", "에서", "부터"], ans: 0 },
-    { lv: 2, q: { ru: "«Завтра я встречусь с другом»: 내일 친구를 ___.", uk: "«Завтра я зустрінуся з другом»: 내일 친구를 ___.", en: "'Tomorrow I will meet a friend': 내일 친구를 ___.", ko: "'내일 친구를 ___.' 빈칸에 알맞은 것은?" }, opts: ["만났어요", "만나고 있어요", "만나지 마세요", "만날 거예요"], ans: 3 },
-    { lv: 2, q: { ru: "«Поскольку пошёл дождь, я остался дома»: 비가 ___ 집에 있었어요.", uk: "«Оскільки пішов дощ, я залишився вдома»: 비가 ___ 집에 있었어요.", en: "'Because it rained, I stayed home': 비가 ___ 집에 있었어요.", ko: "'비가 ___ 집에 있었어요.' 빈칸에 알맞은 것은?" }, opts: ["오지만", "오려고", "와서", "오면"], ans: 2 },
-    { lv: 3, q: { ru: "«Я живу в Корее уже 2 года»: 한국에 ___ 2년이 됐어요.", uk: "«Я живу в Кореї вже 2 роки»: 한국에 ___ 2년이 됐어요.", en: "'It has been 2 years since I came to Korea': 한국에 ___ 2년이 됐어요.", ko: "'한국에 ___ 2년이 됐어요.' 빈칸에 알맞은 것은?" }, opts: ["오느라고", "온 지", "오더니", "올 뻔"], ans: 1 },
-    { lv: 4, q: { ru: "«Из-за пробки я опоздал на встречу»: 차가 막히는 ___ 회의에 늦었어요.", uk: "«Через затор я спізнився на зустріч»: 차가 막히는 ___ 회의에 늦었어요.", en: "'Because of traffic I was late': 차가 막히는 ___ 회의에 늦었어요.", ko: "'차가 막히는 ___ 회의에 늦었어요.' 빈칸에 알맞은 것은?" }, opts: ["덕분에", "대신에", "김에", "바람에"], ans: 3 },
-    { lv: 5, q: { ru: "«Не только удобно, но и экономично»: 편리할 ___ 비용도 적게 들어요.", uk: "«Не лише зручно, а й економно»: 편리할 ___ 비용도 적게 들어요.", en: "'Not only convenient, but also low-cost': 편리할 ___ 비용도 적게 들어요.", ko: "'편리할 ___ 비용도 적게 들어요.' 빈칸에 알맞은 것은?" }, opts: ["뿐만 아니라", "지언정", "나위 없이", "마당에"], ans: 0 },
-    { lv: 6, q: { ru: "«Без сокращения выбросов кризис не остановить»: 탄소를 줄이지 ___ 위기를 막을 수 없다.", uk: "«Без скорочення викидів кризу не зупинити»: 탄소를 줄이지 ___ 위기를 막을 수 없다.", en: "'Without cutting carbon, we cannot stop the crisis': 탄소를 줄이지 ___ 위기를 막을 수 없다.", ko: "'탄소를 줄이지 ___ 위기를 막을 수 없다.' 빈칸에 알맞은 것은?" }, opts: ["마련이다", "다시피", "않고서는", "기 마련"], ans: 2 },
-    { lv: 6, q: { ru: "Что означает идиома «역지사지»?", uk: "Що означає ідіома «역지사지»?", en: "What does the idiom '역지사지' mean?", ko: "한자성어 '역지사지'의 뜻은?" }, opts: ["한 번에 두 가지 이익을 얻음", "상대방의 처지에서 생각해 봄", "미리 준비하면 걱정이 없음", "시작이 절반이다"], ans: 1 }
+    {
+      lv: 0,
+      q: { ru: "Как читается слог «한»?", uk: "Як читається склад «한»?", en: "How is the syllable '한' read?", ko: "'한'의 발음으로 알맞은 것은?" },
+      opts: ["[kan]", "[han]", "[man]", "[san]"],
+      ans: 1,
+      exp: {
+        ru: "«한» состоит из ㅎ [h] + ㅏ [a] + ㄴ [n] и читается как [han].",
+        uk: "«한» складається з ㅎ [h] + ㅏ [a] + ㄴ [n] і читається як [han].",
+        en: "'한' combines ㅎ [h] + ㅏ [a] + ㄴ [n], so it is pronounced [han].",
+        ko: "'한'은 초성 'ㅎ(h)' + 중성 'ㅏ(a)' + 받침 'ㄴ(n)'이 합쳐져 [han]으로 읽습니다."
+      }
+    },
+    {
+      lv: 1,
+      q: { ru: "Выберите правильную частицу: «사과___ 먹어요» (Я ем яблоко).", uk: "Оберіть правильну частку: «사과___ 먹어요» (Я їм яблуко).", en: "Pick the right particle: '사과___ 먹어요.' (I eat an apple.)", ko: "빈칸에 알맞은 것은? '사과___ 먹어요.'" },
+      opts: ["을", "이", "를", "에서"],
+      ans: 2,
+      exp: {
+        ru: "Слово «사과» оканчивается на гласную (без патчима), поэтому для прямого дополнения ставится «를» («을» — после согласной).",
+        uk: "Слово «사과» закінчується на голосну (без патчиму), тому для прямого додатка ставиться «를» («을» — після приголосної).",
+        en: "'사과' ends in a vowel (no final consonant), so the object marker is '를' ('을' follows a final consonant).",
+        ko: "'사과'는 받침이 없으므로 목적격 조사 '를'을 씁니다. ('을'은 받침이 있는 말 뒤에 붙습니다.)"
+      }
+    },
+    {
+      lv: 1,
+      q: { ru: "Выберите правильное окончание: «저는 학생___».", uk: "Оберіть правильне закінчення: «저는 학생___».", en: "Pick the right ending: '저는 학생___'.", ko: "빈칸에 알맞은 것은? '저는 학생___.'" },
+      opts: ["이에요", "예요", "에서", "부터"],
+      ans: 0,
+      exp: {
+        ru: "В слове «학생» есть конечная согласная (ㅇ), поэтому используется «이에요» («예요» — после гласной).",
+        uk: "У слові «학생» є кінцева приголосна (ㅇ), тому вживається «이에요» («예요» — після голосної).",
+        en: "'학생' ends with a final consonant (ㅇ), so '이에요' is required ('예요' follows a vowel).",
+        ko: "'학생'은 받침 'ㅇ'이 있으므로 '이에요'를 붙입니다. (받침이 없을 때 '예요'를 씁니다.)"
+      }
+    },
+    {
+      lv: 2,
+      q: { ru: "«Завтра я встречусь с другом»: 내일 친구를 ___.", uk: "«Завтра я зустрінуся з другом»: 내일 친구를 ___.", en: "'Tomorrow I will meet a friend': 내일 친구를 ___.", ko: "'내일 친구를 ___.' 빈칸에 알맞은 것은?" },
+      opts: ["만났어요", "만나고 있어요", "만나지 마세요", "만날 거예요"],
+      ans: 3,
+      exp: {
+        ru: "Слово «내일» (завтра) указывает на будущее время, поэтому нужна форма «-(으)ㄹ 거예요» → «만날 거예요».",
+        uk: "Слово «내일» (завтра) вказує на майбутній час, тому потрібна форма «-(으)ㄹ 거예요» → «만날 거예요».",
+        en: "'내일' (tomorrow) marks future tense, so '-(으)ㄹ 거예요' ('만날 거예요') is correct ('만났어요' is past).",
+        ko: "'내일'은 미래를 나타내므로 미래 계획 표현인 '-(으)ㄹ 거예요(만날 거예요)'가 알맞습니다."
+      }
+    },
+    {
+      lv: 2,
+      q: { ru: "«Поскольку пошёл дождь, я остался дома»: 비가 ___ 집에 있었어요.", uk: "«Оскільки пішов дощ, я залишився вдома»: 비가 ___ 집에 있었어요.", en: "'Because it rained, I stayed home': 비가 ___ 집에 있었어요.", ko: "'비가 ___ 집에 있었어요.' 빈칸에 알맞은 것은?" },
+      opts: ["오지만", "오려고", "와서", "오면"],
+      ans: 2,
+      exp: {
+        ru: "Конструкция «-아서/어서» («와서») передаёт причину («потому что пошёл дождь»). «-지만» — «но», «-면» — «если».",
+        uk: "Конструкція «-아서/어서» («와서») передає причину («оскільки пішов дощ»). «-지만» — «але», «-면» — «якщо».",
+        en: "'-아서/어서' ('와서') expresses cause/reason ('because it rained'), while '-지만' means 'but' and '-면' means 'if'.",
+        ko: "앞 절이 뒤 절의 이유('비가 오기 때문에')를 나타내므로 이유 연결어미 '-아서/어서(와서)'가 정답입니다."
+      }
+    },
+    {
+      lv: 3,
+      q: { ru: "«Я живу в Корее уже 2 года»: 한국에 ___ 2년이 됐어요.", uk: "«Я живу в Кореї вже 2 роки»: 한국에 ___ 2년이 됐어요.", en: "'It has been 2 years since I came to Korea': 한국에 ___ 2년이 됐어요.", ko: "'한국에 ___ 2년이 됐어요.' 빈칸에 알맞은 것은?" },
+      opts: ["오느라고", "온 지", "오더니", "올 뻔"],
+      ans: 1,
+      exp: {
+        ru: "«-(으)ㄴ 지 + срок + 되다» («온 지 2년이 됐어요») означает «прошло столько-то времени с момента действия».",
+        uk: "«-(으)ㄴ 지 + термін + 되다» («온 지 2년이 됐어요») означає «минуло стільки-то часу з моменту дії».",
+        en: "'-(으)ㄴ 지 + duration + 되다' ('온 지 2년이 됐어요') expresses how much time has elapsed since an event.",
+        ko: "어떤 일이 일어난 뒤 지난 시간을 말할 때는 '-(으)ㄴ 지 + 시간 + 되다(온 지)' 표현을 씁니다."
+      }
+    },
+    {
+      lv: 4,
+      q: { ru: "«Из-за пробки я опоздал на встречу»: 차가 막히는 ___ 회의에 늦었어요.", uk: "«Через затор я спізнився на зустріч»: 차가 막히는 ___ 회의에 늦었어요.", en: "'Because of traffic I was late': 차가 막히는 ___ 회의에 늦었어요.", ko: "'차가 막히는 ___ 회의에 늦었어요.' 빈칸에 알맞은 것은?" },
+      opts: ["덕분에", "대신에", "김에", "바람에"],
+      ans: 3,
+      exp: {
+        ru: "«-는 바람에» выражает неожиданную причину с негативным результатом (опоздание). «덕분에» используется только для хорошего результата.",
+        uk: "«-는 바람에» виражає несподівану причину з негативним наслідком (запізнення). «덕분에» вживається лише для позитивного результату.",
+        en: "'-는 바람에' introduces an unexpected cause with a negative outcome, whereas '덕분에' is only for positive outcomes.",
+        ko: "'-는 바람에'는 예상치 못한 원인으로 부정적 결과('늦었어요')가 생겼을 때 씁니다. ('덕분에'는 긍정적 결과에 사용)"
+      }
+    },
+    {
+      lv: 5,
+      q: { ru: "«Не только удобно, но и экономично»: 편리할 ___ 비용도 적게 들어요.", uk: "«Не лише зручно, а й економно»: 편리할 ___ 비용도 적게 들어요.", en: "'Not only convenient, but also low-cost': 편리할 ___ 비용도 적게 들어요.", ko: "'편리할 ___ 비용도 적게 들어요.' 빈칸에 알맞은 것은?" },
+      opts: ["뿐만 아니라", "지언정", "나위 없이", "마당에"],
+      ans: 0,
+      exp: {
+        ru: "«-(으)ㄹ 뿐만 아니라 ...도» переводится как «не только А, но и Б», соединяя два дополняющих достоинства.",
+        uk: "«-(으)ㄹ 뿐만 아니라 ...도» перекладається як «не лише А, а й Б», поєднуючи дві переваги.",
+        en: "'-(으)ㄹ 뿐만 아니라 ...도' means 'not only A, but also B', adding a second matching quality.",
+        ko: "'-(으)ㄹ 뿐만 아니라'는 앞 내용에 뒤 내용('비용도 적게 들어요')을 덧붙여 강조할 때 쓰는 표현입니다."
+      }
+    },
+    {
+      lv: 6,
+      q: { ru: "«Без сокращения выбросов кризис не остановить»: 탄소를 줄이지 ___ 위기를 막을 수 없다.", uk: "«Без скорочення викидів кризу не зупинити»: 탄소를 줄이지 ___ 위기를 막을 수 없다.", en: "'Without cutting carbon, we cannot stop the crisis': 탄소를 줄이지 ___ 위기를 막을 수 없다.", ko: "'탄소를 줄이지 ___ 위기를 막을 수 없다.' 빈칸에 알맞은 것은?" },
+      opts: ["마련이다", "다시피", "않고서는", "기 마련"],
+      ans: 2,
+      exp: {
+        ru: "«-지 않고서는 ... (으)ㄹ 수 없다» выражает обязательное условие: «не сделав А, невозможно добиться Б».",
+        uk: "«-지 않고서는 ... (으)ㄹ 수 없다» виражає обов'язкову умову: «не зробивши А, неможливо досягти Б».",
+        en: "'-지 않고서는 ... 수 없다' states an indispensable condition: 'without doing A, B cannot happen'.",
+        ko: "'-지 않고서는'은 뒤에 부정 표현('막을 수 없다')과 호응해 'A하지 않으면 B할 수 없다'는 필수 조건을 나타냅니다."
+      }
+    },
+    {
+      lv: 6,
+      q: { ru: "Что означает идиома «역지사지»?", uk: "Що означає ідіома «역지사지»?", en: "What does the idiom '역지사지' mean?", ko: "한자성어 '역지사지'의 뜻은?" },
+      opts: ["한 번에 두 가지 이익을 얻음", "상대방의 처지에서 생각해 봄", "미리 준비하면 걱정이 없음", "시작이 절반이다"],
+      ans: 1,
+      exp: {
+        ru: "«역지사지» (易地思之) буквально значит «поменяться местами и подумать» — поставить себя на место другого человека.",
+        uk: "«역지사지» (易地思之) буквально означає «помінятися місцями й подумати» — поставити себе на місце іншої людини.",
+        en: "'역지사지' (易地思之) literally means 'swap places and think' — putting yourself in the other person's shoes.",
+        ko: "'역지사지(易地思之)'는 처지를 바꾸어 생각한다는 뜻으로, 상대방의 입장에서 이해하고 배려함을 의미합니다."
+      }
+    }
   ];
 
   function renderLevelTest(root) {
@@ -5425,25 +5537,94 @@
         : sc === 7 ? { stage: "intermediate", sub: 2, lbl: SUB_LEVEL_META.intermediate[2].label }
         : sc <= 9 ? { stage: "advanced", sub: 1, lbl: SUB_LEVEL_META.advanced[1].label }
         : { stage: "advanced", sub: 2, lbl: SUB_LEVEL_META.advanced[2].label };
+
+      const ltUi = {
+        ru: { viewExp: "Смотреть разбор ответов", backRes: "← К результату", expTitle: "Разбор ответов", ok: "Верно", bad: "Ошибка", myAns: "Ваш ответ", rightAns: "Правильный ответ", why: "Почему это ответ" },
+        uk: { viewExp: "Переглянути розбір відповідей", backRes: "← До результату", expTitle: "Розбір відповідей", ok: "Вірно", bad: "Помилка", myAns: "Ваша відповідь", rightAns: "Правильна відповідь", why: "Чому це відповідь" },
+        en: { viewExp: "View Explanations", backRes: "← Back to Result", expTitle: "Answer Explanations", ok: "Correct", bad: "Missed", myAns: "Your answer", rightAns: "Correct answer", why: "Why" },
+        ko: { viewExp: "해설 보러가기", backRes: "← 결과로 돌아가기", expTitle: "문제별 정답 해설", ok: "정답", bad: "오답", myAns: "내가 고른 답", rightAns: "정답", why: "정답 이유" }
+      }[state.lang] || { viewExp: "해설 보러가기", backRes: "← 결과로 돌아가기", expTitle: "문제별 정답 해설", ok: "정답", bad: "오답", myAns: "내가 고른 답", rightAns: "정답", why: "정답 이유" };
+
+      const openRecStage = () => {
+        state.nav = "courses";
+        if (rec.sub) state.subView = { type: "substage", id: rec.stage, sub: rec.sub };
+        else state.subView = { type: "stage", id: rec.stage };
+        render();
+      };
+      const resetTest = () => {
+        state.ltIdx = 0; state.ltScore = 0; state.ltAnswers = []; state.ltReviewOpen = false;
+        renderLevelTest(root);
+      };
+
+      if (state.ltReviewOpen) {
+        root.innerHTML = `
+          <div class="section-title" style="margin-top:0;">
+            <h2>${esc(ltUi.expTitle)}</h2>
+            <span class="pill green">${sc} / ${total}</span>
+          </div>
+          <div class="lt-exp-list">
+            ${LEVEL_TEST_Q.map((qItem, qi) => {
+              const recAns = (state.ltAnswers || [])[qi] || {};
+              const isOk = Boolean(recAns.isCorrect);
+              const rightTxt = qItem.opts[qItem.ans];
+              const pickedTxt = recAns.pickedText || "";
+              return `
+                <div class="card lt-exp-card ${isOk ? "is-ok" : "is-bad"}">
+                  <div class="lt-exp-head">
+                    <span class="pill ${isOk ? "green" : "warn"}">Q${qi + 1} · ${esc(isOk ? ltUi.ok : ltUi.bad)}</span>
+                    <span class="pill gray">Lv.${qItem.lv}</span>
+                  </div>
+                  <div class="lt-exp-q">${esc(L(qItem.q))}</div>
+                  <div class="lt-exp-ans-row">
+                    ${!isOk && pickedTxt ? `<span class="lt-ans-chip bad">${esc(ltUi.myAns)}: <strong>${esc(pickedTxt)}</strong></span>` : ""}
+                    <span class="lt-ans-chip ok">${esc(ltUi.rightAns)}: <strong>${esc(rightTxt)}</strong></span>
+                  </div>
+                  <div class="lt-exp-box">
+                    <span class="lt-exp-lbl">${esc(ltUi.why)}</span>
+                    <p>${esc(L(qItem.exp))}</p>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="wk-step-nav" style="margin-top:16px;">
+            <button type="button" class="btn" id="ltBackResBtn">${esc(ltUi.backRes)}</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn" id="ltRetryBtn">${t().gRetry}</button>
+              <button type="button" class="btn primary" id="ltStartRecBtn">${t().open}</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("ltBackResBtn").onclick = () => {
+          state.ltReviewOpen = false;
+          renderLevelTest(root);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        document.getElementById("ltStartRecBtn").onclick = openRecStage;
+        document.getElementById("ltRetryBtn").onclick = resetTest;
+        return;
+      }
+
       root.innerHTML = `
         <div class="card g-done-box" style="padding:32px 20px;">
           <div class="g-done-emoji"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
           <h2 style="font-family:var(--font-ko);">${t().ltTitle}</h2>
           <div class="g-done-score">${t().gScore}: <strong>${sc} / ${total}</strong></div>
           <div class="pill green" style="font-size:15px;padding:8px 16px;">${esc(L(rec.lbl))}</div>
-          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center;">
+          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;">
             <button class="play-main-btn" id="ltStartRecBtn">${t().open}</button>
+            <button class="btn" id="ltReviewBtn">${esc(ltUi.viewExp)}</button>
             <button class="mini-btn" id="ltRetryBtn">${t().gRetry}</button>
           </div>
         </div>
       `;
-      document.getElementById("ltStartRecBtn").onclick = () => {
-        state.nav = "courses";
-        if (rec.sub) state.subView = { type: "substage", id: rec.stage, sub: rec.sub };
-        else state.subView = { type: "stage", id: rec.stage };
-        render();
+      document.getElementById("ltStartRecBtn").onclick = openRecStage;
+      document.getElementById("ltReviewBtn").onclick = () => {
+        state.ltReviewOpen = true;
+        renderLevelTest(root);
+        window.scrollTo({ top: 0, behavior: "smooth" });
       };
-      document.getElementById("ltRetryBtn").onclick = () => { state.ltIdx = 0; state.ltScore = 0; renderLevelTest(root); };
+      document.getElementById("ltRetryBtn").onclick = resetTest;
       return;
     }
 
@@ -5470,7 +5651,15 @@
     root.querySelectorAll("[data-ltopt]").forEach(btn => {
       btn.onclick = () => {
         const picked = shuffled[Number(btn.dataset.ltopt)];
-        if (picked && picked.isCorrect) {
+        const isOk = Boolean(picked && picked.isCorrect);
+        if (!Array.isArray(state.ltAnswers)) state.ltAnswers = [];
+        state.ltAnswers[state.ltIdx] = {
+          qIdx: state.ltIdx,
+          pickedText: picked ? picked.text : "",
+          correctText: cur.opts[cur.ans],
+          isCorrect: isOk
+        };
+        if (isOk) {
           state.ltScore++;
         } else {
           recordMistake({
@@ -5798,7 +5987,7 @@
       state.onboarded = true;
       saveStore();
       if (state.obWantTest) {
-        state.ltIdx = 0; state.ltScore = 0;
+        state.ltIdx = 0; state.ltScore = 0; state.ltAnswers = []; state.ltReviewOpen = false;
         state.subView = { type: "levelTest" };
       } else {
         state.nav = "home";
