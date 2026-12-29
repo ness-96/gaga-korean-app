@@ -259,6 +259,8 @@
     mistakePicked: null,
     obStep: 0,
     obWantTest: false,
+    readerSplit: saved.readerSplit !== undefined ? Boolean(saved.readerSplit) : true, // Beelinguapp split-view default ON for non-KO
+    shadowLoop: false,
     lessonProgress: saved.lessonProgress || {}, // { [lessonId]: { words, grammar, practice, reading } }
     fontScale: saved.fontScale || 1,
     hideMeaning: false,
@@ -316,6 +318,7 @@
         dailyGoal: state.dailyGoal,
         userStartStage: state.userStartStage,
         mistakes: state.mistakes,
+        readerSplit: state.readerSplit,
         lessonProgress: state.lessonProgress,
         fontScale: state.fontScale,
         weaknessDone: state.weaknessDone
@@ -587,10 +590,19 @@
       }
       state.activeLineIdx = idx;
       updateSyncHighlights();
-      const lineEl = document.querySelector(`[data-line-idx="${idx}"]`);
-      if (lineEl) lineEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.querySelectorAll(`[data-line-idx="${idx}"]`).forEach(lineEl => {
+        lineEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
 
-      const advance = () => { if (!syncStopFlag) { idx++; nextLine(); } };
+      const advance = () => {
+        if (syncStopFlag) return;
+        if (state.shadowLoop) {
+          setTimeout(() => { if (!syncStopFlag) nextLine(); }, 750);
+          return;
+        }
+        idx++;
+        nextLine();
+      };
       const audio = new Audio(`audio/${item.id}_${idx}.mp3`);
       audio.playbackRate = state.rate;
       currentAudio = audio;
@@ -615,8 +627,10 @@
       const i = Number(el.dataset.lineIdx);
       el.classList.toggle("active-line", i === state.activeLineIdx);
     });
-    const btn = document.getElementById("syncPlayBtn");
-    if (btn) btn.textContent = state.playingMediaId ? t().stop : t().playAll;
+    ["syncPlayBtn", "culSyncPlayBtn"].forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) btn.textContent = state.playingMediaId ? t().stop : t().playAll;
+    });
   }
 
   function addToSRS(entry) {
@@ -4538,6 +4552,19 @@
         .slice(0, 6);
       const bookArt = getBookPageArt(item.id, curPage);
       const pageHeading = pageObj.heading ? L(pageObj.heading) : item.titleKo;
+      const useSplit = state.lang !== "ko" && state.readerSplit;
+      const trLangName = { ru: "Русский", uk: "Українська", en: "English" }[state.lang] || "";
+      const koFlowHtml = activeLines.map((ln, idx) => {
+        const tokens = ln.ko.split(/(\s+)/).map(part => {
+          if (!part.trim()) return part;
+          return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
+        }).join("");
+        return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
+      }).join("");
+      const trFlowHtml = activeLines.map((ln, idx) =>
+        `<span class="p-sent bee-tr-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${esc(L(ln))}</span> `
+      ).join("");
+
       bodyHtml = `
         <article class="book-single-sheet" key="${curPage}">
           <div class="book-running-head">
@@ -4545,21 +4572,20 @@
             <span>p. ${curPage + 1} / ${totalPages}</span>
           </div>
           ${bookArt ? `<div class="book-page-art"><img src="${bookArt}" alt="${esc(item.titleKo)}" /></div>` : ""}
-          <div class="book-flow-ko" id="syncLines">
-            ${activeLines.map((ln, idx) => {
-              const tokens = ln.ko.split(/(\s+)/).map(part => {
-                if (!part.trim()) return part;
-                return `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`;
-              }).join("");
-              return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
-            }).join("")}
-          </div>
-          ${state.lang !== "ko" && state.showTrans ? `
-            <div class="book-tr-drawer">
-              <div class="book-footnotes-title">${t().toggleTr}</div>
-              <div class="book-flow-tr">${activeLines.map(ln => esc(L(ln))).join(" ")}</div>
+          ${useSplit ? `
+            <div class="bee-split-shell" id="syncLines">
+              <div class="bee-pane bee-pane-ko">
+                <div class="bee-pane-head"><span class="bee-lang-dot"></span>한국어</div>
+                <div class="book-flow-ko">${koFlowHtml}</div>
+              </div>
+              <div class="bee-pane bee-pane-tr">
+                <div class="bee-pane-head"><span class="bee-lang-dot tr"></span>${esc(trLangName)}</div>
+                <div class="book-flow-tr">${trFlowHtml}</div>
+              </div>
             </div>
-          ` : ""}
+          ` : `
+            <div class="book-flow-ko" id="syncLines">${koFlowHtml}</div>
+          `}
           ${pageNotes.length ? `
             <div class="book-footnotes">
               <div class="book-footnotes-title">${t().keywords}</div>
@@ -4598,6 +4624,13 @@
       `;
     }
 
+    const beeUi = {
+      ru: { loop: "↻ Повтор фразы", split: "Параллельно", koOnly: "Только KO" },
+      uk: { loop: "↻ Повтор фрази", split: "Паралельно", koOnly: "Лише KO" },
+      en: { loop: "↻ Loop Line", split: "Split-View", koOnly: "KO Only" },
+      ko: { loop: "↻ 1문장 반복", split: "병렬 대조", koOnly: "원문만" }
+    }[state.lang] || { loop: "↻ Loop", split: "Split-View", koOnly: "KO Only" };
+
     root.innerHTML = `
       <div class="section-title">
         <h2>${esc(item.titleKo)}</h2>
@@ -4609,8 +4642,14 @@
         <div class="player-bar ${isBook ? "player-bar-book" : ""}">
           <div class="player-controls">
             <button class="play-main-btn" id="syncPlayBtn">${state.playingMediaId === pagePlayItem.id ? t().stop : t().playAll}</button>
+            <button type="button" class="mini-btn ${state.shadowLoop ? "active" : ""}" id="shadowLoopBtn">${esc(beeUi.loop)}</button>
           </div>
-          <button class="mini-btn ${state.showTrans ? "active" : ""}" id="toggleTrBtn">${t().toggleTr}</button>
+          ${state.lang !== "ko" ? `
+            <div class="bee-mode-seg" role="group">
+              <button type="button" class="bee-mode-btn ${!state.readerSplit ? "active" : ""}" data-beesplit="0">${esc(beeUi.koOnly)}</button>
+              <button type="button" class="bee-mode-btn ${state.readerSplit ? "active" : ""}" data-beesplit="1">${esc(beeUi.split)}</button>
+            </div>
+          ` : ""}
         </div>
       ` : ""}
 
@@ -4622,11 +4661,18 @@
       if (state.playingMediaId === pagePlayItem.id) { stopAudio(); updateSyncHighlights(); }
       else playSyncFrom(pagePlayItem, 0);
     };
-    const trBtn = document.getElementById("toggleTrBtn");
-    if (trBtn) trBtn.onclick = () => {
-      state.showTrans = !state.showTrans;
-      renderMediaPlayer(root, mediaId);
+    const loopBtn = document.getElementById("shadowLoopBtn");
+    if (loopBtn) loopBtn.onclick = () => {
+      state.shadowLoop = !state.shadowLoop;
+      loopBtn.classList.toggle("active", state.shadowLoop);
     };
+    root.querySelectorAll("[data-beesplit]").forEach(btn => {
+      btn.onclick = () => {
+        state.readerSplit = btn.dataset.beesplit === "1";
+        saveStore();
+        renderMediaPlayer(root, mediaId);
+      };
+    });
     const peekBtn = document.getElementById("mediaPeekToggleBtn");
     if (peekBtn) peekBtn.onclick = () => {
       state.mediaTextPeek = !state.mediaTextPeek;
@@ -4863,6 +4909,32 @@
         });
       });
       const culPlayItem = { id: `cul_${c.id}`, lines: koLines };
+      const beeUi = {
+        ru: { loop: "↻ Повтор фразы", split: "Параллельно", koOnly: "Только KO" },
+        uk: { loop: "↻ Повтор фрази", split: "Паралельно", koOnly: "Лише KO" },
+        en: { loop: "↻ Loop Line", split: "Split-View", koOnly: "KO Only" },
+        ko: { loop: "↻ 1문장 반복", split: "병렬 대조", koOnly: "원문만" }
+      }[state.lang] || { loop: "↻ Loop", split: "Split-View", koOnly: "KO Only" };
+      const useSplit = state.lang !== "ko" && state.readerSplit;
+      const trLangName = { ru: "Русский", uk: "Українська", en: "English" }[state.lang] || "";
+      let trFlatIdx = 0;
+      const trParaGroups = trParas.map(para => {
+        const sents = para.split(/(?<=[.!?]['"”’)]*)\s+/).map(s => s.trim()).filter(Boolean);
+        return sents.map(tr => ({ idx: trFlatIdx++, tr }));
+      });
+      const culKoHtml = paraLineGroups.map(grp => `
+        <p class="cul-body-p">
+          ${grp.map(({ idx, ko }) => {
+            const tokens = ko.split(/(\s+)/).map(part => !part.trim() ? part : `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`).join("");
+            return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
+          }).join("")}
+        </p>
+      `).join("");
+      const culTrHtml = trParaGroups.map(grp => `
+        <p class="cul-body-p">
+          ${grp.map(({ idx, tr }) => `<span class="p-sent bee-tr-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${Math.min(idx, Math.max(0, koLines.length - 1))}">${esc(tr)}</span> `).join("")}
+        </p>
+      `).join("");
 
       root.innerHTML = `
         <div class="section-title" style="margin-top:0;">
@@ -4874,8 +4946,14 @@
         <div class="player-bar player-bar-book">
           <div class="player-controls">
             <button class="play-main-btn" id="culSyncPlayBtn">${state.playingMediaId === culPlayItem.id ? t().stop : t().playAll}</button>
+            <button type="button" class="mini-btn ${state.shadowLoop ? "active" : ""}" id="culShadowLoopBtn">${esc(beeUi.loop)}</button>
           </div>
-          ${state.lang !== "ko" ? `<button class="mini-btn ${state.showTrans ? "active" : ""}" id="culToggleTrBtn">${t().toggleTr}</button>` : ""}
+          ${state.lang !== "ko" ? `
+            <div class="bee-mode-seg" role="group">
+              <button type="button" class="bee-mode-btn ${!state.readerSplit ? "active" : ""}" data-culsplit="0">${esc(beeUi.koOnly)}</button>
+              <button type="button" class="bee-mode-btn ${state.readerSplit ? "active" : ""}" data-culsplit="1">${esc(beeUi.split)}</button>
+            </div>
+          ` : ""}
         </div>
 
         <article class="book-single-sheet">
@@ -4884,22 +4962,20 @@
             <span>${esc(c.level)}</span>
           </div>
           ${CULTURE_ART[c.id] ? `<div class="book-page-art"><img src="${CULTURE_ART[c.id]}" alt="${esc(c.titleKo || L(c.title))}" /></div>` : ""}
-          <div class="book-flow-ko" id="syncLines">
-            ${paraLineGroups.map(grp => `
-              <p class="cul-body-p">
-                ${grp.map(({ idx, ko }) => {
-                  const tokens = ko.split(/(\s+)/).map(part => !part.trim() ? part : `<span class="tok" data-tok="${esc(part)}">${esc(part)}</span>`).join("");
-                  return `<span class="p-sent ${state.activeLineIdx === idx ? "active-line" : ""}" data-line-idx="${idx}" data-jump-line="${idx}">${tokens}</span> `;
-                }).join("")}
-              </p>
-            `).join("")}
-          </div>
-          ${state.lang !== "ko" && state.showTrans ? `
-            <div class="book-tr-drawer">
-              <div class="book-footnotes-title">${t().toggleTr}</div>
-              <div class="book-flow-tr">${trParas.map(p => `<p style="margin:0 0 8px;">${esc(p)}</p>`).join("")}</div>
+          ${useSplit ? `
+            <div class="bee-split-shell" id="syncLines">
+              <div class="bee-pane bee-pane-ko">
+                <div class="bee-pane-head"><span class="bee-lang-dot"></span>한국어</div>
+                <div class="book-flow-ko">${culKoHtml}</div>
+              </div>
+              <div class="bee-pane bee-pane-tr">
+                <div class="bee-pane-head"><span class="bee-lang-dot tr"></span>${esc(trLangName)}</div>
+                <div class="book-flow-tr">${culTrHtml}</div>
+              </div>
             </div>
-          ` : ""}
+          ` : `
+            <div class="book-flow-ko" id="syncLines">${culKoHtml}</div>
+          `}
           <div class="book-footnotes">
             <div class="book-footnotes-title">${t().keywords}</div>
             <div class="book-fn-chips">
@@ -4919,11 +4995,18 @@
         if (state.playingMediaId === culPlayItem.id) { stopAudio(); updateSyncHighlights(); }
         else playSyncFrom(culPlayItem, 0);
       };
-      const trBtn = document.getElementById("culToggleTrBtn");
-      if (trBtn) trBtn.onclick = () => {
-        state.showTrans = !state.showTrans;
-        renderCulture(root);
+      const culLoopBtn = document.getElementById("culShadowLoopBtn");
+      if (culLoopBtn) culLoopBtn.onclick = () => {
+        state.shadowLoop = !state.shadowLoop;
+        culLoopBtn.classList.toggle("active", state.shadowLoop);
       };
+      root.querySelectorAll("[data-culsplit]").forEach(btn => {
+        btn.onclick = () => {
+          state.readerSplit = btn.dataset.culsplit === "1";
+          saveStore();
+          renderCulture(root);
+        };
+      });
       const backListBtn = document.getElementById("culBackListBtn");
       if (backListBtn) backListBtn.onclick = () => {
         stopAudio(); closeReadingLightbox(); state.subView = null; render();

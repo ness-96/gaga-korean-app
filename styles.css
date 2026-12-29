@@ -3649,3 +3649,90 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   margin-top: 16px;
   gap: 10px;
 }
+
+/* ==================== BEELINGUAPP PARALLEL SPLIT-VIEW KARAOKE READER (v92) ==================== */
+.bee-mode-seg {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.bee-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-family: var(--font-ko);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.bee-mode-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+.bee-split-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.bee-pane {
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  padding: 0 14px 12px;
+  max-height: 235px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+.bee-pane-tr {
+  background: var(--surface-soft);
+  border-style: solid;
+}
+.bee-pane-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0 6px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.bee-pane-tr .bee-pane-head { background: var(--surface-soft); }
+.bee-lang-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--primary);
+}
+.bee-lang-dot.tr { background: var(--success); }
+.bee-tr-sent {
+  display: inline;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 1px 3px;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.bee-tr-sent:hover { background: var(--primary-soft); }
+.bee-tr-sent.active-line {
+  background: rgba(14, 165, 114, 0.18) !important;
+  color: var(--text) !important;
+  font-weight: 700;
+}
+[data-theme="dark"] .bee-tr-sent.active-line {
+  background: rgba(52, 211, 153, 0.24) !important;
+}
