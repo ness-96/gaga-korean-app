@@ -554,6 +554,33 @@
   }
 
   function speakText(text, onEnd) {
+    if (!text) { if (onEnd) onEnd(); return; }
+    const cleanKey = String(text).trim();
+    const mappedSrc = window.GAGA_AUDIO_MAP && window.GAGA_AUDIO_MAP[cleanKey];
+    if (mappedSrc) {
+      if (currentAudio) { try { currentAudio.pause(); } catch (_) {} currentAudio = null; }
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+      const audio = new Audio(mappedSrc);
+      audio.playbackRate = state.rate;
+      currentAudio = audio;
+      let done = false;
+      const finish = (failed) => {
+        if (done) return;
+        done = true;
+        if (currentAudio === audio) currentAudio = null;
+        if (failed) speakWebSpeech(cleanKey, onEnd);
+        else if (onEnd) onEnd();
+      };
+      audio.onended = () => finish(false);
+      audio.onerror = () => finish(true);
+      const p = audio.play();
+      if (p && p.catch) p.catch(() => finish(true));
+      return;
+    }
+    speakWebSpeech(cleanKey, onEnd);
+  }
+
+  function speakWebSpeech(text, onEnd) {
     if (!("speechSynthesis" in window) || !text) { if (onEnd) onEnd(); return; }
     try { window.speechSynthesis.cancel(); } catch (_) {}
     const u = new SpeechSynthesisUtterance(text);
