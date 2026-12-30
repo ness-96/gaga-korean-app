@@ -1405,17 +1405,18 @@
     if (stageId === "foundation") {
       const hgList = window.GAGA_HANGUL || [];
       const phaseMeta = [
-        { phase: 1, ids: ["hg_vowels", "hg_consonants", "hg_double"], lbl: { ru: "Шаг 1 · Базовые звуки (гласные и согласные)", uk: "Крок 1 · Базові звуки (голосні та приголосні)", en: "Step 1 · Core Sounds (Vowels & Consonants)", ko: "1단계 · 소리 기초 (모음 · 자음 · 쌍자음 · 이중모음)" } },
-        { phase: 2, ids: ["hg_batchim"], lbl: { ru: "Шаг 2 · Слоги и патчим (конечные согласные)", uk: "Крок 2 · Склади та патчим (кінцеві приголосні)", en: "Step 2 · Syllables & Batchim", ko: "2단계 · 음절과 받침 (단일 받침 · 겹받침)" } },
-        { phase: 3, ids: ["hg_phonology", "hg6"], lbl: { ru: "Шаг 3 · Чтение слов (звуковые изменения)", uk: "Крок 3 · Читання слів (звукові зміни)", en: "Step 3 · Reading Words (Sound Changes)", ko: "3단계 · 단어 읽기 (기초 · 심화 음운 변동)" } },
-        { phase: 4, ids: ["hg7"], lbl: { ru: "Шаг 4 · Ритм, паузы и интонация", uk: "Крок 4 · Ритм, паузи та інтонація", en: "Step 4 · Rhythm, Phrasing & Intonation", ko: "4단계 · 문장 리듬 · 끊어 읽기 · 억양" } }
+        { phase: 1, ids: ["hg_vowels", "hg_consonants", "hg_double"], lbl: { ru: "Шаг 1 · Буквы и звуки", uk: "Крок 1 · Літери та звуки", en: "Step 1 · Letters & Sounds", ko: "1단계 · 글자와 소리" } },
+        { phase: 2, ids: ["hg_batchim"], lbl: { ru: "Шаг 2 · Нижние буквы (патчим)", uk: "Крок 2 · Нижні літери (патчим)", en: "Step 2 · Bottom Letters (Batchim)", ko: "2단계 · 받침 읽기" } },
+        { phase: 3, ids: ["hg_phonology", "hg6"], lbl: { ru: "Шаг 3 · Естественное чтение", uk: "Крок 3 · Природне читання", en: "Step 3 · Natural Reading", ko: "3단계 · 자연스럽게 읽기" } },
+        { phase: 4, ids: ["hg7"], lbl: { ru: "Шаг 4 · Ритм и интонация", uk: "Крок 4 · Ритм та інтонація", en: "Step 4 · Rhythm & Intonation", ko: "4단계 · 문장 억양" } }
       ];
+      const hgTagPrefix = { ru: "База", uk: "База", en: "Basics", ko: "기초" }[state.lang] || "Basics";
       const labSec = {
-        ru: { head: "Практика с микрофоном (дополнительно)", vTitle: "Тренажёр гласных с микрофоном (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "Тренажёр похожих согласных (가/까/카 · 다/따/타 · 바/빠/파 · 자/짜/차)" },
-        uk: { head: "Практика з мікрофоном (додатково)", vTitle: "Тренажер голосних із мікрофоном (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "Тренажер схожих приголосних (가/까/카 · 다/따/타 · 바/빠/파 · 자/짜/차)" },
-        en: { head: "Live Microphone Practice Labs (Bonus)", vTitle: "Microphone Vowel Practice (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "Similar Consonants Practice (가/까/카 · 다/따/타 · 바/빠/파 · 자/짜/차)" },
-        ko: { head: "마이크 발음 실습 (심화 연습)", vTitle: "마이크로 따라 말하는 모음 발음 연습 (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "비슷한 자음 발음 연습 (가/까/카 · 다/따/타 · 바/빠/파 · 자/짜/차)" }
-      }[state.lang] || { head: "마이크 발음 실습", vTitle: "모음 발음 연습", cTitle: "비슷한 자음 발음 연습" };
+        ru: { head: "Практика с микрофоном", vTitle: "Мои гласные (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "Похожие согласные (가 · 까 · 카)" },
+        uk: { head: "Практика з мікрофоном", vTitle: "Голосні з мікрофоном (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "Схожі приголосні (가 · 까 · 카)" },
+        en: { head: "Microphone Practice Labs", vTitle: "Vowel Practice (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "Similar Consonants (가 · 까 · 카)" },
+        ko: { head: "마이크 발음 실습", vTitle: "모음 발음 연습 (ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅐ ㅔ)", cTitle: "비슷한 자음 연습 (가 · 까 · 카)" }
+      }[state.lang] || { head: "마이크 발음 실습", vTitle: "모음 발음 연습", cTitle: "비슷한 자음 연습" };
 
       root.innerHTML = `
         <div class="section-title">
@@ -1434,7 +1435,7 @@
               return `
                 <div class="lesson-row live" data-open-hg="${m.id}">
                   <div>
-                    <div class="lesson-num">Pronunciation · ${esc(m.num)}</div>
+                    <div class="lesson-num">${esc(hgTagPrefix)} · ${esc(m.num)}</div>
                     <div class="lesson-title">${esc(L(m.title))}</div>
                     <div class="lesson-sub">${esc(L(m.sub))}</div>
                   </div>
