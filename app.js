@@ -3545,6 +3545,16 @@
   function renderHangulLesson(root, hgId) {
     const mod = (window.GAGA_HANGUL || []).find(x => x.id === hgId);
     if (!mod) return;
+    const isUnifiedStudio = !mod.hideTrace && mod.builderMode !== "batchim";
+    if (isUnifiedStudio && state.hgTab === "trace") state.hgTab = "cards";
+    const studioTabLbl = { ru: "Учить и писать", uk: "Вчити й писати", en: "Learn & Write", ko: "익히기 · 쓰기" }[state.lang] || "Learn & Write";
+    const studioUi = {
+      ru: { write: "Писать и слушать", grid: "Вся таблица", writeBtn: "Писать →" },
+      uk: { write: "Писати й слухати", grid: "Уся таблиця", writeBtn: "Писати →" },
+      en: { write: "Write & Listen", grid: "Overview Grid", writeBtn: "Write →" },
+      ko: { write: "쓰며 익히기", grid: "전체 한눈에 보기", writeBtn: "쓰기 →" }
+    }[state.lang] || { write: "쓰며 익히기", grid: "전체 한눈에 보기", writeBtn: "쓰기 →" };
+    if (!state.hgStudioMode) state.hgStudioMode = "write";
 
     root.innerHTML = `
       <div class="section-title">
@@ -3555,13 +3565,13 @@
       ${mod.intro ? `<div class="grammar-box" style="font-size:13.5px;">${esc(L(mod.intro))}</div>` : ""}
       ${mod.aiCoachUrl ? `
         <div class="ai-banner">
-          <div style="font-size:13.5px;font-weight:700;"> 마이크로 따라 말하며 확인하는 모음 발음 연습</div>
+          <div style="font-size:13.5px;font-weight:700;">마이크로 따라 말하며 확인하는 모음 발음 연습</div>
           <button class="play-main-btn" id="hgAiCoachBtn">${t().hgAiBtn}</button>
         </div>
       ` : ""}
       <div class="tabs">
-        <button class="tab-btn ${state.hgTab === "cards" ? "active" : ""}" data-hgtab="cards">${t().hgCardsTab}</button>
-        ${!mod.hideTrace ? `<button class="tab-btn ${state.hgTab === "trace" ? "active" : ""}" data-hgtab="trace">${t().hgTraceTab}</button>` : ""}
+        <button class="tab-btn ${state.hgTab === "cards" ? "active" : ""}" data-hgtab="cards">${isUnifiedStudio ? esc(studioTabLbl) : t().hgCardsTab}</button>
+        ${!mod.hideTrace && !isUnifiedStudio ? `<button class="tab-btn ${state.hgTab === "trace" ? "active" : ""}" data-hgtab="trace">${t().hgTraceTab}</button>` : ""}
         ${mod.builderMode ? `<button class="tab-btn ${state.hgTab === "builder" ? "active" : ""}" data-hgtab="builder">${t().hgBuilderTab}</button>` : ""}
         <button class="tab-btn ${state.hgTab === "quiz" ? "active" : ""}" data-hgtab="quiz">${t().hgQuizTab}</button>
       </div>
@@ -3583,6 +3593,26 @@
 
     const body = document.getElementById("hgBody");
     if (state.hgTab === "cards") {
+      const studioModeBar = isUnifiedStudio ? `
+        <div class="hg-studio-bar">
+          <button type="button" class="hg-studio-pill ${state.hgStudioMode === "write" ? "active" : ""}" data-hg-smode="write">${esc(studioUi.write)}</button>
+          <button type="button" class="hg-studio-pill ${state.hgStudioMode === "grid" ? "active" : ""}" data-hg-smode="grid">${esc(studioUi.grid)}</button>
+        </div>
+      ` : "";
+
+      if (isUnifiedStudio && state.hgStudioMode === "write") {
+        body.innerHTML = `${studioModeBar}<div id="hgStudioWriteSlot"></div>`;
+        body.querySelectorAll("[data-hg-smode]").forEach(btn => {
+          btn.onclick = () => {
+            state.hgStudioMode = btn.dataset.hgSmode;
+            renderHangulLesson(root, hgId);
+          };
+        });
+        const slot = document.getElementById("hgStudioWriteSlot");
+        if (slot) renderHangulTracer(slot, mod);
+        return;
+      }
+
       const renderHgCards = (items) => `
         <div class="hg-grid">
           ${items.map(it => `
@@ -3597,7 +3627,10 @@
                 <button class="mini-btn" data-hg-speak="${esc(it.read)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
               </div>
               <div class="hg-tip">${esc(L(it.tip))}</div>
-              <div class="hg-ex" data-hg-speak="${esc(it.ex.split('(')[0].split('[')[0].trim())}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(it.ex)}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                <div class="hg-ex" data-hg-speak="${esc(it.ex.split('(')[0].split('[')[0].trim())}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(it.ex)}</div>
+                ${isUnifiedStudio ? `<button type="button" class="mini-btn" data-hg-write-char="${esc(it.char)}" style="font-size:11.5px;padding:4px 9px;">${esc(studioUi.writeBtn)}</button>` : ""}
+              </div>
             </div>
           `).join("")}
         </div>
@@ -3642,10 +3675,26 @@
         : ({ ru: "Показать схему рта (입 모양 그림) ▼", uk: "Показати схему рота (입 모양 그림) ▼", en: "Show Mouth Diagram ▼", ko: "입 모양 그림으로 비교하기 ▼" }[state.lang] || "Show ▼");
 
       body.innerHTML = `
+        ${studioModeBar}
         ${isConsCollapsible ? `<button type="button" class="wk-detail-toggle" id="hgDiagToggleBtn" style="margin-bottom:${diagOpen ? "10px" : "12px"};">${esc(diagToggleLbl)}</button>` : ""}
         ${hgDiagKind && diagOpen ? `<div id="hgDiagSlot" style="margin-bottom:14px;">${renderHgDiagSlot()}</div>` : ""}
         ${sectionsHtml}
       `;
+      body.querySelectorAll("[data-hg-smode]").forEach(btn => {
+        btn.onclick = () => {
+          state.hgStudioMode = btn.dataset.hgSmode;
+          renderHangulLesson(root, hgId);
+        };
+      });
+      body.querySelectorAll("[data-hg-write-char]").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          state.hgTraceChar = btn.dataset.hgWriteChar;
+          state.hgStudioMode = "write";
+          renderHangulLesson(root, hgId);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
       const hgDiagToggle = document.getElementById("hgDiagToggleBtn");
       if (hgDiagToggle) {
         hgDiagToggle.onclick = () => {
@@ -3967,34 +4016,36 @@
         <div class="trace-picker">
           ${traceable.map(it => `<button class="b-key ${it.char === curItem.char ? "active" : ""}" data-tchar="${esc(it.char)}">${esc(it.char)}</button>`).join("")}
         </div>
-        <div class="trace-stage">
-          <div class="trace-rule">${esc(L(info.rule))}</div>
-          <div class="trace-canvas-box">
-            <canvas id="guideCanvas" width="260" height="260"></canvas>
-            <canvas id="drawCanvas" width="260" height="260"></canvas>
-          </div>
-          <div class="trace-actions">
-            <button class="play-main-btn" id="traceAnimBtn">${t().hgAnimBtn}</button>
-            <button class="mini-btn" id="traceSpeakBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(curItem.read || curItem.char)}</button>
-            <button class="mini-btn ${state.hgShowGuide ? "active" : ""}" id="traceGuideBtn">${t().hgGuideBtn}</button>
-            <button class="mini-btn" id="traceClearBtn">${t().hgClearBtn}</button>
-          </div>
-        </div>
-        <div class="trace-phon-card">
-          <div class="trace-phon-head">
-            <div class="trace-phon-left">
-              <span class="trace-phon-badge">${esc(traceUi.sound)}</span>
-              <span class="trace-phon-read">${esc(curItem.read || curItem.char)}</span>
-              ${curItem.rom ? `<span class="trace-phon-rom">${esc(curItem.rom)}</span>` : ""}
+        <div class="trace-studio-grid">
+          <div class="trace-stage">
+            <div class="trace-rule">${esc(L(info.rule))}</div>
+            <div class="trace-canvas-box">
+              <canvas id="guideCanvas" width="260" height="260"></canvas>
+              <canvas id="drawCanvas" width="260" height="260"></canvas>
             </div>
-            <button type="button" class="mini-btn active" id="tracePhonSpeakBtn">▶ ${esc(traceUi.listen)}</button>
+            <div class="trace-actions">
+              <button class="play-main-btn" id="traceAnimBtn">${t().hgAnimBtn}</button>
+              <button class="mini-btn" id="traceSpeakBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(curItem.read || curItem.char)}</button>
+              <button class="mini-btn ${state.hgShowGuide ? "active" : ""}" id="traceGuideBtn">${t().hgGuideBtn}</button>
+              <button class="mini-btn" id="traceClearBtn">${t().hgClearBtn}</button>
+            </div>
           </div>
-          ${curItem.tip ? `<div class="trace-phon-tip">${esc(L(curItem.tip))}</div>` : ""}
-          <div class="trace-phon-foot">
-            ${traceExWord ? `<button type="button" class="wk-audio-pill" id="traceExSpeakBtn">▶ ${esc(traceUi.ex)}: ${esc(traceExWord)}</button>` : ""}
-            ${traceDiagKind ? `<button type="button" class="mini-btn" id="traceDiagToggleBtn">${esc(traceDiagOpen ? traceUi.hideDiag : traceUi.showDiag)}</button>` : ""}
+          <div class="trace-phon-card">
+            <div class="trace-phon-head">
+              <div class="trace-phon-left">
+                <span class="trace-phon-badge">${esc(traceUi.sound)}</span>
+                <span class="trace-phon-read">${esc(curItem.read || curItem.char)}</span>
+                ${curItem.rom ? `<span class="trace-phon-rom">${esc(curItem.rom)}</span>` : ""}
+              </div>
+              <button type="button" class="mini-btn active" id="tracePhonSpeakBtn">▶ ${esc(traceUi.listen)}</button>
+            </div>
+            ${curItem.tip ? `<div class="trace-phon-tip">${esc(L(curItem.tip))}</div>` : ""}
+            <div class="trace-phon-foot">
+              ${traceExWord ? `<button type="button" class="wk-audio-pill" id="traceExSpeakBtn">▶ ${esc(traceUi.ex)}: ${esc(traceExWord)}</button>` : ""}
+              ${traceDiagKind ? `<button type="button" class="mini-btn" id="traceDiagToggleBtn">${esc(traceDiagOpen ? traceUi.hideDiag : traceUi.showDiag)}</button>` : ""}
+            </div>
+            ${traceDiagKind && traceDiagOpen ? `<div id="traceDiagSlot" style="margin-top:12px;">${traceDiagKind === "vowel" ? renderVowelDiagHtml() : renderPlosiveDiagHtml("all")}</div>` : ""}
           </div>
-          ${traceDiagKind && traceDiagOpen ? `<div id="traceDiagSlot" style="margin-top:12px;">${traceDiagKind === "vowel" ? renderVowelDiagHtml() : renderPlosiveDiagHtml("all")}</div>` : ""}
         </div>
       </div>
     `;

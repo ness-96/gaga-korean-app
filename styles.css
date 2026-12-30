@@ -4439,3 +4439,41 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   gap: 8px;
   flex-wrap: wrap;
 }
+.hg-studio-bar {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  margin-bottom: 12px;
+}
+.hg-studio-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 800;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.hg-studio-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+.trace-studio-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.trace-studio-grid .trace-phon-card {
+  margin-top: 0;
+}
+@media (min-width: 700px) {
+  .trace-studio-grid {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 18px;
+  }
+}
