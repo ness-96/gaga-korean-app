@@ -553,22 +553,23 @@
     state.activeLineIdx = -1;
   }
 
-  function speakText(text, onEnd) {
+  function speakText(text, onEnd, customRate) {
     if (!text) { if (onEnd) onEnd(); return; }
     const cleanKey = String(text).trim();
+    const useRate = typeof customRate === "number" ? customRate : state.rate;
     const mappedSrc = window.GAGA_AUDIO_MAP && window.GAGA_AUDIO_MAP[cleanKey];
     if (mappedSrc) {
       if (currentAudio) { try { currentAudio.pause(); } catch (_) {} currentAudio = null; }
       if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
       const audio = new Audio(mappedSrc);
-      audio.playbackRate = state.rate;
+      audio.playbackRate = useRate;
       currentAudio = audio;
       let done = false;
       const finish = (failed) => {
         if (done) return;
         done = true;
         if (currentAudio === audio) currentAudio = null;
-        if (failed) speakWebSpeech(cleanKey, onEnd);
+        if (failed) speakWebSpeech(cleanKey, onEnd, useRate);
         else if (onEnd) onEnd();
       };
       audio.onended = () => finish(false);
@@ -577,15 +578,15 @@
       if (p && p.catch) p.catch(() => finish(true));
       return;
     }
-    speakWebSpeech(cleanKey, onEnd);
+    speakWebSpeech(cleanKey, onEnd, useRate);
   }
 
-  function speakWebSpeech(text, onEnd) {
+  function speakWebSpeech(text, onEnd, customRate) {
     if (!("speechSynthesis" in window) || !text) { if (onEnd) onEnd(); return; }
     try { window.speechSynthesis.cancel(); } catch (_) {}
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "ko-KR";
-    u.rate = state.rate;
+    u.rate = typeof customRate === "number" ? customRate : state.rate;
     const voices = window.speechSynthesis.getVoices();
     const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ko"));
     if (koVoice) u.voice = koVoice;
@@ -2248,10 +2249,32 @@
   }
 
   let diagAnimTimer = null;
+  let wkMediaRec = null;
+  let wkRecChunks = [];
+  let wkRecUrl = null;
+  let wkRecActive = false;
+
+  function stopWkRecorder() {
+    if (wkMediaRec && wkMediaRec.state !== "inactive") {
+      try { wkMediaRec.stop(); } catch (_) {}
+    }
+    wkRecActive = false;
+  }
+
   function bindPlosiveDiag(container, onUpdate) {
     const stopAnim = () => { if (diagAnimTimer) { clearTimeout(diagAnimTimer); diagAnimTimer = null; } };
+    const getActiveSay = () => {
+      const act = container.querySelector("[data-dw-type].active");
+      if (act && act.dataset.dwSay) return act.dataset.dwSay;
+      const first = container.querySelector("[data-dw-type]");
+      return first && first.dataset.dwSay ? first.dataset.dwSay : "";
+    };
     container.querySelectorAll("[data-dw-place]").forEach(b => {
-      b.onclick = () => { stopAnim(); state.wkDiagPlace = b.dataset.dwPlace; onUpdate(); };
+      b.onclick = () => {
+        stopAnim();
+        state.wkDiagPlace = b.dataset.dwPlace;
+        onUpdate();
+      };
     });
     container.querySelectorAll("[data-dw-type]").forEach(b => {
       b.onclick = () => {
@@ -2262,19 +2285,29 @@
       };
     });
     container.querySelectorAll("[data-dw-ph]").forEach(b => {
-      b.onclick = () => { stopAnim(); state.wkDiagPhase = Number(b.dataset.dwPh); onUpdate(); };
+      b.onclick = () => {
+        stopAnim();
+        state.wkDiagPhase = Number(b.dataset.dwPh);
+        if (state.wkDiagPhase === 1) {
+          const say = getActiveSay();
+          if (say) speakText(say);
+        }
+        onUpdate();
+      };
     });
     const dwAnim = container.querySelector("#wkDwAnimBtn");
     if (dwAnim) {
       dwAnim.onclick = () => {
         stopAnim();
+        const say = getActiveSay();
         state.wkDiagPhase = 0;
         onUpdate();
         diagAnimTimer = setTimeout(() => {
           diagAnimTimer = null;
           state.wkDiagPhase = 1;
+          if (say) speakText(say);
           onUpdate();
-        }, 650);
+        }, 620);
       };
     }
   }
@@ -2299,13 +2332,13 @@
     const nextUnit = units[idx + 1] || null;
     const isDone = Boolean(state.weaknessDone && state.weaknessDone[u.id]);
     const qState = state.wkQuizState || {};
-    const step = Math.max(0, Math.min(3, state.wkStep || 0));
+    const step = Math.max(0, Math.min(4, state.wkStep || 0));
     const stepLbls = {
-      ru: ["1. Ощутить", "2. Суть", "3. Примеры", "4. Тест"],
-      uk: ["1. Відчути", "2. Суть", "3. Приклади", "4. Тест"],
-      en: ["1. Try It", "2. Why", "3. Compare", "4. Quiz"],
-      ko: ["1. 체험", "2. 핵심 원리", "3. 비교", "4. 퀴즈"]
-    }[state.lang] || ["1. Try", "2. Why", "3. Compare", "4. Quiz"];
+      ru: ["1. Ощутить", "2. Суть", "3. Примеры", "4. Практика", "5. Тест"],
+      uk: ["1. Відчути", "2. Суть", "3. Приклади", "4. Практика", "5. Тест"],
+      en: ["1. Try It", "2. Why", "3. Compare", "4. Practice", "5. Quiz"],
+      ko: ["1. 체험", "2. 원리", "3. 비교", "4. 연습하기", "5. 퀴즈"]
+    }[state.lang] || ["1. Try", "2. Why", "3. Compare", "4. Practice", "5. Quiz"];
 
     const detailBtnLbl = state.wkDetailOpen
       ? ({ ru: "Скрыть подробности ▲", uk: "Сховати деталі ▲", en: "Hide Details ▲", ko: "상세 설명 접기 ▲" }[state.lang] || "Hide ▲")
@@ -2332,42 +2365,114 @@
       return `<div class="wk-audio-pills">${list.map(w => `<button type="button" class="wk-audio-pill" data-wk-say="${esc(w)}">▶ ${esc(w)}</button>`).join("")}</div>`;
     };
 
+    // Build 3 interactive warmup experiences per unit (1 authored + 2 derived from unit pairs)
+    const warmups = [];
+    if (u.warmup) warmups.push(u.warmup);
+    const pairPool = (u.pairs || []).slice(0, 4);
+    for (let pi = 0; pi < pairPool.length && warmups.length < 3; pi++) {
+      const p = pairPool[pi];
+      const pCleanLeft = String(p.left || "").replace(/[×○]/g, "").trim();
+      const pCleanRight = String(p.right || "").replace(/[×○]/g, "").trim();
+      if (u.track === "phonology") {
+        const toks = splitSpeakItems(p.speak || `${pCleanLeft}, ${pCleanRight}`);
+        if (toks.length >= 2) {
+          const targetIdx = (pi + 1) % toks.length;
+          const targetSay = toks[targetIdx];
+          warmups.push({
+            prompt: {
+              ru: "Послушайте и выберите, какое слово прозвучало:",
+              uk: "Послухайте та оберіть, яке слово пролунало:",
+              en: "Listen closely and pick the exact word you heard:",
+              ko: "소리를 잘 듣고 어떤 단어인지 골라 보세요:"
+            },
+            speak: targetSay,
+            opts: toks,
+            ans: targetIdx,
+            aha: {
+              ru: `Верно: «${targetSay}». ${L(p.tr)}`,
+              uk: `Вірно: «${targetSay}». ${L(p.tr)}`,
+              en: `It was '${targetSay}'. ${L(p.tr)}`,
+              ko: `방금 들은 소리는 '${targetSay}'예요. (${L(p.tr)})`
+            }
+          });
+        }
+      } else if (pCleanLeft && pCleanRight && pCleanLeft !== pCleanRight) {
+        const flip = (pi % 2 === 1);
+        const opts = flip ? [pCleanRight, pCleanLeft] : [pCleanLeft, pCleanRight];
+        const ansIdx = flip ? 0 : 1;
+        warmups.push({
+          prompt: {
+            ru: "Какой вариант звучит естественно по-корейски?",
+            uk: "Який варіант звучить природно корейською?",
+            en: "Which expression sounds natural in Korean?",
+            ko: "어느 표현이 자연스러운 한국어일까요?"
+          },
+          speak: p.speak || pCleanRight,
+          opts,
+          ans: ansIdx,
+          aha: {
+            ru: `Естественно: «${pCleanRight}» (${L(p.tr)})`,
+            uk: `Природно: «${pCleanRight}» (${L(p.tr)})`,
+            en: `Natural Korean: '${pCleanRight}' (${L(p.tr)})`,
+            ko: `자연스러운 표현은 '${pCleanRight}'예요. (${L(p.tr)})`
+          }
+        });
+      }
+    }
+    const wi = Math.max(0, Math.min(Math.max(0, warmups.length - 1), state.wkWIdx || 0));
+    const curW = warmups[wi];
+    const wAnsMap = qState.warmups || {};
+    const wPicked = wAnsMap[wi];
+    const wDone = wPicked !== undefined;
+    const allWarmupsDone = warmups.length > 0 && warmups.every((_, i) => wAnsMap[i] !== undefined);
+
+    // Practice items for Step 4 (Track-tailored active output)
+    const pracItems = (u.pairs || []).slice(0, 3);
+    const prIdx = Math.max(0, Math.min(Math.max(0, pracItems.length - 1), state.wkPIdx || 0));
+    const curPr = pracItems[prIdx];
+    const prFixedMap = qState.pracFixed || {};
+
     let stepBody = "";
     if (step === 0) {
-      const wDone = qState.warmup !== undefined;
+      const nextWLabel = { ru: "Следующий пример →", uk: "Наступний приклад →", en: "Next Try →", ko: "다음 체험 →" }[state.lang] || "Next →";
       stepBody = `
         <div class="card wk-section-card wk-step-card">
-          <div class="wk-step-title">${t().wkStep1}</div>
-          ${u.warmup ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div class="wk-step-title" style="margin:0;">${t().wkStep1}</div>
+            <span class="pill">${wi + 1} / ${Math.max(1, warmups.length)}</span>
+          </div>
+          <div class="wk-q-progress" style="margin-bottom:12px;"><div class="wk-q-progress-fill" style="width:${Math.round(((wi + (wDone ? 1 : 0)) / Math.max(1, warmups.length)) * 100)}%"></div></div>
+          ${curW ? `
             <div class="wk-warmup-box">
               <div class="wk-quiz-q" style="margin-bottom:12px;">
-                <span style="font-size:15px;">${esc(L(u.warmup.prompt))}</span>
-                ${u.warmup.speak ? `<button class="btn primary" id="wkWarmupSpeakBtn" style="padding:7px 14px;font-size:13px;">▶ ${state.lang === "ko" ? "소리 듣기" : state.lang === "en" ? "Listen" : "Слушать"}</button>` : ""}
+                <span style="font-size:15px;">${esc(L(curW.prompt))}</span>
+                ${curW.speak ? `<button class="btn primary" id="wkWarmupSpeakBtn" style="padding:7px 14px;font-size:13px;">▶ ${state.lang === "ko" ? "소리 듣기" : state.lang === "en" ? "Listen" : "Слушать"}</button>` : ""}
               </div>
               <div class="wk-quiz-opts">
-                ${(u.warmup.opts || []).map((opt, oi) => {
-                  const wp = qState.warmup;
+                ${(curW.opts || []).map((opt, oi) => {
                   let cls = "";
                   if (wDone) {
-                    if (oi === u.warmup.ans) cls = "ok";
-                    else if (oi === wp) cls = "no";
+                    if (oi === curW.ans) cls = "ok";
+                    else if (oi === wPicked) cls = "no";
                   }
                   return `<button class="wk-opt-btn ${cls}" data-wk-wopt="${oi}" ${wDone ? "disabled" : ""}>${esc(opt)}</button>`;
                 }).join("")}
               </div>
-              ${wDone ? renderAudioPills(u.warmup.opts) : ""}
+              ${wDone ? renderAudioPills(curW.opts) : ""}
               ${wDone ? `
-                <div class="wk-quiz-exp ${qState.warmup === u.warmup.ans ? "ok" : "no"}" style="margin-top:12px;">
-                  <div>${esc(L(u.warmup.aha))}</div>
+                <div class="wk-quiz-exp ${wPicked === curW.ans ? "ok" : "no"}" style="margin-top:12px;">
+                  <div>${esc(L(curW.aha))}</div>
                 </div>
               ` : ""}
             </div>
           ` : `<p style="font-size:14px;color:var(--text-muted);">${esc(L(u.summary))}</p>`}
           <div class="wk-step-nav">
-            <span></span>
-            ${wDone || !u.warmup
-              ? `<button class="btn primary" id="wkStepNextBtn">${t().next}</button>`
-              : `<button class="btn" id="wkStepNextBtn">${skipLbl}</button>`}
+            ${wi > 0 ? `<button class="btn" id="wkWPrevBtn">${prevLbl}</button>` : `<span></span>`}
+            ${wi < warmups.length - 1
+              ? (wDone ? `<button class="btn primary" id="wkWNextBtn">${esc(nextWLabel)}</button>` : `<button class="btn" id="wkStepNextBtn">${skipLbl}</button>`)
+              : (allWarmupsDone || wDone || !curW
+                ? `<button class="btn primary" id="wkStepNextBtn">${t().next}</button>`
+                : `<button class="btn" id="wkStepNextBtn">${skipLbl}</button>`)}
           </div>
         </div>
       `;
@@ -2438,11 +2543,123 @@
           </div>
         </div>
       `;
+    } else if (step === 3) {
+      const prUi = {
+        ru: {
+          title: "4. Практика вслух и закрепление",
+          phonSub: "Послушайте медленно (0.75x) и обычно (1.0x), затем запишите свой голос и сравните.",
+          fixSub: "Исправьте частую ошибку, выбрав естественный вариант, и повторите вслух.",
+          slow: "▶ 0.75x Медленно", normal: "▶ 1.0x Обычно",
+          recStart: "● Записать голос", recStop: "■ Стоп", playMine: "▶ Моя запись",
+          wrongLbl: "Частая ошибка", fixPrompt: "Выберите естественную фразу:",
+          fixedOk: "Отлично! Теперь повторите фразу вслух.",
+          nextPr: "Следующий →"
+        },
+        uk: {
+          title: "4. Практика вголос і закріплення",
+          phonSub: "Послухайте повільно (0.75x) і звичайно (1.0x), потім запишіть свій голос і порівняйте.",
+          fixSub: "Виправте часту помилку, обравши природний варіант, і повторіть уголос.",
+          slow: "▶ 0.75x Повільно", normal: "▶ 1.0x Звичайно",
+          recStart: "● Записати голос", recStop: "■ Стоп", playMine: "▶ Мій запис",
+          wrongLbl: "Часта помилка", fixPrompt: "Оберіть природну фразу:",
+          fixedOk: "Чудово! Тепер повторіть фразу вголос.",
+          nextPr: "Далі →"
+        },
+        en: {
+          title: "4. Active Speaking Practice",
+          phonSub: "Listen slow (0.75x) and normal (1.0x), then record your own voice to compare.",
+          fixSub: "Fix the common mistake into natural Korean, then listen and repeat aloud.",
+          slow: "▶ 0.75x Slow", normal: "▶ 1.0x Normal",
+          recStart: "● Record Voice", recStop: "■ Stop", playMine: "▶ My Recording",
+          wrongLbl: "Common Mistake", fixPrompt: "Tap the natural Korean fix:",
+          fixedOk: "Great! Now listen and say it aloud.",
+          nextPr: "Next →"
+        },
+        ko: {
+          title: "4. 직접 말하고 고쳐 보기",
+          phonSub: "천천히(0.75x) · 보통(1.0x) 속도로 듣고, 내 목소리를 녹음해 원어민과 바로 비교해 보세요.",
+          fixSub: "자주 틀리는 문장을 자연스러운 한국어로 고친 뒤, 원어민 소리를 따라 말해 보세요.",
+          slow: "▶ 0.75x 천천히", normal: "▶ 1.0x 보통",
+          recStart: "● 내 목소리 녹음", recStop: "■ 녹음 중지", playMine: "▶ 내 녹음 듣기",
+          wrongLbl: "자주 하는 실수", fixPrompt: "자연스러운 표현으로 고쳐 보세요:",
+          fixedOk: "잘 고쳤어요! 이제 소리를 듣고 따라 말해 보세요.",
+          nextPr: "다음 연습 →"
+        }
+      }[state.lang] || { title: "4. 연습하기", phonSub: "", fixSub: "", slow: "0.75x", normal: "1.0x", recStart: "● 녹음", recStop: "■ 중지", playMine: "▶ 내 녹음", wrongLbl: "실수", fixPrompt: "고쳐 보세요:", fixedOk: "잘했어요!", nextPr: "다음 →" };
+
+      const prSpeakTarget = curPr ? (curPr.speak || String(curPr.right || "").replace(/[×○]/g, "").trim()) : "";
+      const prTokens = splitSpeakItems(prSpeakTarget);
+      const isPhon = u.track === "phonology";
+      const isFixed = Boolean(prFixedMap[prIdx]);
+      const cleanL = curPr ? String(curPr.left || "").replace(/[×○]/g, "").trim() : "";
+      const cleanR = curPr ? String(curPr.right || "").replace(/[×○]/g, "").trim() : "";
+      const fixOpts = (prIdx % 2 === 0) ? [cleanR, cleanL] : [cleanL, cleanR];
+
+      stepBody = `
+        <div class="card wk-section-card wk-step-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div class="wk-step-title" style="margin:0;">${esc(prUi.title)}</div>
+            <span class="pill">${prIdx + 1} / ${Math.max(1, pracItems.length)}</span>
+          </div>
+          <p style="font-size:13px;color:var(--text-muted);margin:0 0 14px;">${esc(isPhon ? prUi.phonSub : prUi.fixSub)}</p>
+
+          ${curPr ? (isPhon ? `
+            <div class="wk-prac-stage">
+              <div class="wk-prac-tag">${esc(curPr.tag)}</div>
+              <div class="wk-prac-main">${esc(curPr.left)} <span class="wk-pair-arr">→</span> ${esc(curPr.right)}</div>
+              <div class="wk-prac-tr">${esc(L(curPr.tr))}</div>
+              ${prTokens.length > 1 ? renderAudioPills(prTokens) : ""}
+              <div class="wk-prac-controls">
+                <button type="button" class="mini-btn" id="wkPrSlowBtn">${esc(prUi.slow)}</button>
+                <button type="button" class="btn primary" id="wkPrNormBtn" style="padding:8px 14px;font-size:13px;">${esc(prUi.normal)}</button>
+                <button type="button" class="mini-btn ${wkRecActive ? "active" : ""}" id="wkPrRecBtn">${esc(wkRecActive ? prUi.recStop : prUi.recStart)}</button>
+                ${wkRecUrl ? `<button type="button" class="mini-btn" id="wkPrPlayMineBtn">${esc(prUi.playMine)}</button>` : ""}
+              </div>
+            </div>
+          ` : `
+            <div class="wk-prac-stage">
+              <div class="wk-diag-box bad" style="margin-bottom:12px;">
+                <div class="wk-diag-tag">× ${esc(prUi.wrongLbl)}</div>
+                <div class="wk-diag-ko">${esc(cleanL)}</div>
+              </div>
+              <div style="font-size:12.5px;font-weight:800;color:var(--text-muted);margin-bottom:8px;">${esc(prUi.fixPrompt)}</div>
+              <div class="wk-quiz-opts">
+                ${fixOpts.map(opt => {
+                  const okChoice = opt === cleanR;
+                  const cls = isFixed ? (okChoice ? "ok" : "") : "";
+                  return `<button type="button" class="wk-opt-btn ${cls}" data-wk-fix="${okChoice ? "1" : "0"}" ${isFixed ? "disabled" : ""}>${esc(opt)}</button>`;
+                }).join("")}
+              </div>
+              ${isFixed ? `
+                <div class="wk-quiz-exp ok" style="margin-top:12px;">
+                  <div><strong>${esc(prUi.fixedOk)}</strong> (${esc(L(curPr.tr))})</div>
+                </div>
+                <div class="wk-prac-controls" style="margin-top:10px;">
+                  <button type="button" class="mini-btn" id="wkPrSlowBtn">${esc(prUi.slow)}</button>
+                  <button type="button" class="btn primary" id="wkPrNormBtn" style="padding:8px 14px;font-size:13px;">${esc(prUi.normal)}</button>
+                  <button type="button" class="mini-btn ${wkRecActive ? "active" : ""}" id="wkPrRecBtn">${esc(wkRecActive ? prUi.recStop : prUi.recStart)}</button>
+                  ${wkRecUrl ? `<button type="button" class="mini-btn" id="wkPrPlayMineBtn">${esc(prUi.playMine)}</button>` : ""}
+                </div>
+              ` : ""}
+            </div>
+          `) : ""}
+
+          ${u.linkVowelLab ? `<div style="margin-top:12px;"><button class="mini-btn" id="wkOpenVowelBtn">${t().wkOpenVowel}</button></div>` : ""}
+          ${u.id === "ru_p1" ? `<div style="margin-top:12px;"><button class="mini-btn" id="wkOpenConsBtn">${t().wkOpenCons}</button></div>` : ""}
+
+          <div class="wk-step-nav">
+            ${prIdx > 0 ? `<button class="btn" id="wkPrPrevBtn">${prevLbl}</button>` : `<button class="btn" id="wkStepPrevBtn">${prevLbl}</button>`}
+            ${prIdx < pracItems.length - 1
+              ? `<button class="btn primary" id="wkPrNextBtn">${esc(prUi.nextPr)}</button>`
+              : `<button class="btn primary" id="wkStepNextBtn">${stepLbls[4]} →</button>`}
+          </div>
+        </div>
+      `;
     } else {
       stepBody = `
         <div class="card wk-section-card wk-step-card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <div class="wk-step-title" style="margin:0;">${t().wkStep4}</div>
+            <div class="wk-step-title" style="margin:0;">${stepLbls[4]}</div>
             <span class="pill">${qi + 1} / ${quizzes.length}</span>
           </div>
           <div class="wk-q-progress"><div class="wk-q-progress-fill" style="width:${Math.round(((qi + (isQAnswered ? 1 : 0)) / Math.max(1, quizzes.length)) * 100)}%"></div></div>
@@ -2513,7 +2730,7 @@
       render();
     };
     const stepNextBtn = document.getElementById("wkStepNextBtn");
-    if (stepNextBtn) stepNextBtn.onclick = () => { state.wkStep = Math.min(3, step + 1); render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    if (stepNextBtn) stepNextBtn.onclick = () => { stopWkRecorder(); state.wkStep = Math.min(4, step + 1); render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
     const detBtn = document.getElementById("wkDetailToggleBtn");
     if (detBtn) detBtn.onclick = () => { state.wkDetailOpen = !state.wkDetailOpen; render(); };
@@ -2522,15 +2739,84 @@
     if (diagSpeak) diagSpeak.onclick = () => speakText(u.diagnosis.speak || u.diagnosis.rightKo);
 
     const wSpeak = document.getElementById("wkWarmupSpeakBtn");
-    if (wSpeak && u.warmup && u.warmup.speak) wSpeak.onclick = () => speakText(u.warmup.speak);
+    if (wSpeak && curW && curW.speak) wSpeak.onclick = () => speakText(curW.speak);
 
     root.querySelectorAll("[data-wk-wopt]").forEach(btn => {
       btn.onclick = () => {
-        if (state.wkQuizState.warmup !== undefined) return;
-        state.wkQuizState.warmup = Number(btn.dataset.wkWopt);
+        if (!state.wkQuizState.warmups) state.wkQuizState.warmups = {};
+        if (state.wkQuizState.warmups[wi] !== undefined) return;
+        state.wkQuizState.warmups[wi] = Number(btn.dataset.wkWopt);
         render();
       };
     });
+    const wPrevBtn = document.getElementById("wkWPrevBtn");
+    if (wPrevBtn) wPrevBtn.onclick = () => { state.wkWIdx = Math.max(0, wi - 1); render(); };
+    const wNextBtn = document.getElementById("wkWNextBtn");
+    if (wNextBtn) wNextBtn.onclick = () => { state.wkWIdx = Math.min(warmups.length - 1, wi + 1); render(); };
+
+    // Step 4 Practice bindings
+    const prTargetSay = curPr ? (curPr.speak || String(curPr.right || "").replace(/[×○]/g, "").trim()) : "";
+    const prSlowBtn = document.getElementById("wkPrSlowBtn");
+    if (prSlowBtn && prTargetSay) prSlowBtn.onclick = () => speakText(prTargetSay, null, 0.75);
+    const prNormBtn = document.getElementById("wkPrNormBtn");
+    if (prNormBtn && prTargetSay) prNormBtn.onclick = () => speakText(prTargetSay, null, 1.0);
+    const prRecBtn = document.getElementById("wkPrRecBtn");
+    if (prRecBtn) {
+      prRecBtn.onclick = async () => {
+        if (wkRecActive) {
+          stopWkRecorder();
+          render();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+          showToast(state.lang === "ko" ? "이 브라우저에서는 녹음을 지원하지 않아요. 원어민 소리를 따라 말해 보세요." : "Recording not supported on this browser.");
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          wkRecChunks = [];
+          wkMediaRec = new MediaRecorder(stream);
+          wkMediaRec.ondataavailable = (e) => { if (e.data && e.data.size > 0) wkRecChunks.push(e.data); };
+          wkMediaRec.onstop = () => {
+            stream.getTracks().forEach(tr => tr.stop());
+            if (wkRecUrl) { try { URL.revokeObjectURL(wkRecUrl); } catch (_) {} }
+            if (wkRecChunks.length) wkRecUrl = URL.createObjectURL(new Blob(wkRecChunks, { type: wkMediaRec.mimeType || "audio/webm" }));
+            wkRecActive = false;
+            render();
+          };
+          wkMediaRec.start();
+          wkRecActive = true;
+          render();
+        } catch (_) {
+          showToast(state.lang === "ko" ? "마이크 권한이 필요합니다." : "Microphone permission required.");
+        }
+      };
+    }
+    const prPlayMineBtn = document.getElementById("wkPrPlayMineBtn");
+    if (prPlayMineBtn && wkRecUrl) {
+      prPlayMineBtn.onclick = () => {
+        stopAudio();
+        const a = new Audio(wkRecUrl);
+        currentAudio = a;
+        a.play().catch(() => {});
+      };
+    }
+    root.querySelectorAll("[data-wk-fix]").forEach(btn => {
+      btn.onclick = () => {
+        if (btn.dataset.wkFix === "1") {
+          if (!state.wkQuizState.pracFixed) state.wkQuizState.pracFixed = {};
+          state.wkQuizState.pracFixed[prIdx] = true;
+          if (prTargetSay) speakText(prTargetSay, null, 1.0);
+          render();
+        } else {
+          showToast(state.lang === "ko" ? "다시 한 번 자연스러운 표현을 골라 보세요!" : "Try the other natural Korean option!");
+        }
+      };
+    });
+    const prPrevBtn = document.getElementById("wkPrPrevBtn");
+    if (prPrevBtn) prPrevBtn.onclick = () => { stopWkRecorder(); wkRecUrl = null; state.wkPIdx = Math.max(0, prIdx - 1); render(); };
+    const prNextBtn = document.getElementById("wkPrNextBtn");
+    if (prNextBtn) prNextBtn.onclick = () => { stopWkRecorder(); wkRecUrl = null; state.wkPIdx = Math.min(pracItems.length - 1, prIdx + 1); render(); };
 
     const vowelBtn = document.getElementById("wkOpenVowelBtn");
     if (vowelBtn) vowelBtn.onclick = () => { window.location.href = "vowels/index.html"; };

@@ -4275,3 +4275,36 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   color: var(--text-muted);
   line-height: 1.35;
 }
+
+/* ==================== WEAKNESS STEP 4 ACTIVE PRACTICE (v100) ==================== */
+.wk-prac-stage {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+.wk-prac-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.wk-prac-main {
+  font-family: var(--font-ko);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.wk-prac-tr {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.wk-prac-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
