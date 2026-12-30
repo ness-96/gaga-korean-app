@@ -2348,15 +2348,6 @@
     const prevLbl = { ru: "← Назад", uk: "← Назад", en: "← Back", ko: "← 이전" }[state.lang] || "← Back";
     const skipLbl = { ru: "Пропустить →", uk: "Пропустити →", en: "Skip →", ko: "건너뛰기 →" }[state.lang] || "Skip →";
 
-    const quizzes = u.quiz || [];
-    const qi = Math.max(0, Math.min(quizzes.length - 1, state.wkQIdx || 0));
-    const curQ = quizzes[qi];
-    const picked = qState[qi];
-    const isQAnswered = picked !== undefined;
-    const answeredCount = quizzes.filter((_, i) => qState[i] !== undefined).length;
-    const correctCount = quizzes.filter((q, i) => qState[i] === q.ans).length;
-    const allAnswered = quizzes.length > 0 && answeredCount === quizzes.length;
-
     const splitSpeakItems = (raw) => String(raw || "")
       .split(/[,/·]/)
       .map(s => s.replace(/[×○]/g, "").trim())
@@ -2366,67 +2357,251 @@
       if (!list.length) return "";
       return `<div class="wk-audio-pills">${list.map(w => `<button type="button" class="wk-audio-pill" data-wk-say="${esc(w)}">▶ ${esc(w)}</button>`).join("")}</div>`;
     };
+    const unitSeed = String(u.id || "").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const cleanExpr = (raw) => String(raw || "").replace(/[×○]/g, "").replace(/\([^)]*\)/g, "").trim();
+    const oxLabels = {
+      ru: ["○ Верно / Естественно", "× Ошибка / Неверно"],
+      uk: ["○ Вірно / Природно", "× Помилка / Невірно"],
+      en: ["○ Correct / Natural", "× Awkward / Wrong"],
+      ko: ["○ 맞아요 (자연스러움)", "× 아니에요 (어색함)"]
+    }[state.lang] || ["○ O", "× X"];
+    const typeBadgeLabel = (kind) => ({
+      choice: { ru: "Выбор на слух", uk: "Вибір на слух", en: "Listen & Pick", ko: "소리·표현 고르기" },
+      ox: { ru: "Проверка O / X", uk: "Перевірка O / X", en: "O / X Quick Check", ko: "O / X 감각 판별" },
+      match: { ru: "Найди пару", uk: "Знайди пару", en: "Tap to Match", ko: "짝 맞추기 게임" },
+      mc: { ru: "Выбор ответа", uk: "Вибір відповіді", en: "Multiple Choice", ko: "객관식 퀴즈" },
+      order: { ru: "Собери фразу", uk: "Склади фразу", en: "Build the Phrase", ko: "조각 배열 퀴즈" }
+    }[kind]?.[state.lang] || "");
 
-    // Build 3 interactive warmup experiences per unit (1 authored + 2 derived from unit pairs)
+    // Build 3 distinct interactive warmup experiences per unit: 1) Choice, 2) O/X, 3) Tap-to-Match
     const warmups = [];
-    if (u.warmup) warmups.push(u.warmup);
+    if (u.warmup) warmups.push({ ...u.warmup, type: "choice" });
     const pairPool = (u.pairs || []).slice(0, 4);
-    for (let pi = 0; pi < pairPool.length && warmups.length < 3; pi++) {
-      const p = pairPool[pi];
-      const pCleanLeft = String(p.left || "").replace(/[×○]/g, "").trim();
-      const pCleanRight = String(p.right || "").replace(/[×○]/g, "").trim();
+
+    // Warmup 2: O / X Quick Check
+    const pOx1 = pairPool[0];
+    if (pOx1) {
+      const pL = cleanExpr(pOx1.left);
+      const pR = cleanExpr(pOx1.right);
       if (u.track === "phonology") {
-        const toks = splitSpeakItems(p.speak || `${pCleanLeft}, ${pCleanRight}`);
+        const toks = splitSpeakItems(pOx1.speak || `${pL}, ${pR}`);
         if (toks.length >= 2) {
-          const targetIdx = (pi + 1) % toks.length;
-          const targetSay = toks[targetIdx];
+          const isMatch = (unitSeed % 2 === 0);
+          const shownW = toks[0];
+          const playW = isMatch ? toks[0] : toks[1];
           warmups.push({
+            type: "ox",
             prompt: {
-              ru: "Послушайте и выберите, какое слово прозвучало:",
-              uk: "Послухайте та оберіть, яке слово пролунало:",
-              en: "Listen closely and pick the exact word you heard:",
-              ko: "소리를 잘 듣고 어떤 단어인지 골라 보세요:"
+              ru: `Послушайте запись. Прозвучало ли слово «${shownW}»?`,
+              uk: `Послухайте запис. Чи пролунало слово «${shownW}»?`,
+              en: `Listen to the audio. Did you hear '${shownW}'?`,
+              ko: `소리를 들어 보세요. 방금 들린 소리가 '${shownW}'가 맞나요?`
             },
-            speak: targetSay,
-            opts: toks,
-            ans: targetIdx,
+            speak: playW,
+            opts: oxLabels,
+            ans: isMatch ? 0 : 1,
+            audioAfter: toks,
             aha: {
-              ru: `Верно: «${targetSay}». ${L(p.tr)}`,
-              uk: `Вірно: «${targetSay}». ${L(p.tr)}`,
-              en: `It was '${targetSay}'. ${L(p.tr)}`,
-              ko: `방금 들은 소리는 '${targetSay}'예요. (${L(p.tr)})`
+              ru: isMatch ? `Верно! Это было «${playW}». (${L(pOx1.tr)})` : `Нет, прозвучало «${playW}», а не «${shownW}». (${L(pOx1.tr)})`,
+              uk: isMatch ? `Вірно! Це було «${playW}». (${L(pOx1.tr)})` : `Ні, пролунало «${playW}», а не «${shownW}». (${L(pOx1.tr)})`,
+              en: isMatch ? `Yes! It was '${playW}'. (${L(pOx1.tr)})` : `No, you heard '${playW}', not '${shownW}'. (${L(pOx1.tr)})`,
+              ko: isMatch ? `맞아요! 방금 소리는 '${playW}'였어요. (${L(pOx1.tr)})` : `아니에요! 방금 소리는 '${shownW}'가 아니라 '${playW}'였어요. (${L(pOx1.tr)})`
             }
           });
         }
-      } else if (pCleanLeft && pCleanRight && pCleanLeft !== pCleanRight) {
-        const flip = (pi % 2 === 1);
-        const opts = flip ? [pCleanRight, pCleanLeft] : [pCleanLeft, pCleanRight];
-        const ansIdx = flip ? 0 : 1;
+      } else if (pL && pR && pL !== pR) {
+        const showRight = (unitSeed % 2 === 0);
+        const shownExpr = showRight ? pR : pL;
         warmups.push({
+          type: "ox",
           prompt: {
-            ru: "Какой вариант звучит естественно по-корейски?",
-            uk: "Який варіант звучить природно корейською?",
-            en: "Which expression sounds natural in Korean?",
-            ko: "어느 표현이 자연스러운 한국어일까요?"
+            ru: `Звучит ли эта фраза естественно по-корейски? «${shownExpr}»`,
+            uk: `Чи звучить ця фраза природно корейською? «${shownExpr}»`,
+            en: `Does this sound natural in Korean? '${shownExpr}'`,
+            ko: `다음 표현이 자연스러운 한국어인가요? 「${shownExpr}」`
           },
-          speak: p.speak || pCleanRight,
-          opts,
-          ans: ansIdx,
+          speak: showRight ? pR : "",
+          opts: oxLabels,
+          ans: showRight ? 0 : 1,
+          audioAfter: [pR],
           aha: {
-            ru: `Естественно: «${pCleanRight}» (${L(p.tr)})`,
-            uk: `Природно: «${pCleanRight}» (${L(p.tr)})`,
-            en: `Natural Korean: '${pCleanRight}' (${L(p.tr)})`,
-            ko: `자연스러운 표현은 '${pCleanRight}'예요. (${L(p.tr)})`
+            ru: showRight ? `Верно! «${pR}» — естественный вариант. (${L(pOx1.tr)})` : `Нет, «${pL}» звучит неестественно. Правильно: «${pR}» (${L(pOx1.tr)})`,
+            uk: showRight ? `Вірно! «${pR}» — природний варіант. (${L(pOx1.tr)})` : `Ні, «${pL}» звучить неприродно. Правильно: «${pR}» (${L(pOx1.tr)})`,
+            en: showRight ? `Yes! '${pR}' is natural Korean. (${L(pOx1.tr)})` : `Not quite — say '${pR}' instead. (${L(pOx1.tr)})`,
+            ko: showRight ? `맞아요! '${pR}'은(는) 자연스러운 표현이에요. (${L(pOx1.tr)})` : `아니에요! '${pL}' 대신 '${pR}'(으)로 말해요. (${L(pOx1.tr)})`
           }
         });
       }
     }
+
+    // Warmup 3: Tap-to-Match Mini-Game (Korean chip <-> meaning)
+    const matchItems = [];
+    const seenKo = new Set();
+    const seenTr = new Set();
+    for (const p of (u.pairs || [])) {
+      if (matchItems.length >= 3) break;
+      const ko = u.track === "phonology"
+        ? (splitSpeakItems(p.speak || p.right || p.left)[0] || cleanExpr(p.right))
+        : cleanExpr(p.right);
+      const tr = String(L(p.tr) || "").trim();
+      if (ko && tr && !seenKo.has(ko) && !seenTr.has(tr)) {
+        seenKo.add(ko);
+        seenTr.add(tr);
+        matchItems.push({ ko, tr });
+      }
+    }
+    if (matchItems.length >= 2) {
+      const rightOrder = matchItems.map((_, idx) => (idx + 1) % matchItems.length);
+      warmups.push({
+        type: "match",
+        prompt: {
+          ru: "Соедините корейское выражение слева с его значением справа:",
+          uk: "З'єднайте корейський вираз ліворуч із його значенням праворуч:",
+          en: "Tap a Korean card on the left, then match its meaning on the right:",
+          ko: "왼쪽 한국어 카드를 눌러 소리를 듣고, 오른쪽의 알맞은 뜻과 짝을 맞춰 보세요:"
+        },
+        items: matchItems,
+        rightOrder,
+        ans: "matched",
+        aha: {
+          ru: "Все пары найдены! Вы уже чувствуете разницу.",
+          uk: "Усі пари знайдено! Ви вже відчуваєте різницю.",
+          en: "All pairs matched! You're already picking up the pattern.",
+          ko: "모든 짝을 맞췄어요! 이제 핵심 원리를 확인해 볼까요?"
+        }
+      });
+    }
+
     const wi = Math.max(0, Math.min(Math.max(0, warmups.length - 1), state.wkWIdx || 0));
     const curW = warmups[wi];
     const wAnsMap = qState.warmups || {};
     const wPicked = wAnsMap[wi];
     const wDone = wPicked !== undefined;
     const allWarmupsDone = warmups.length > 0 && warmups.every((_, i) => wAnsMap[i] !== undefined);
+
+    // Build 6 varied Step 5 quizzes: MC (Q1-2) -> O/X Trap (Q3) -> MC (Q4-5) -> Word-Order Assembly (Q6)
+    const baseQuizzes = (u.quiz || []).map(q => ({ ...q, type: "mc" }));
+    const quizzes = [];
+    baseQuizzes.slice(0, 2).forEach(q => quizzes.push(q));
+
+    // Q3: O / X Trap Check (uses pair[1] or pair[0] with opposite polarity from Step 1)
+    const pOx2 = pairPool[1] || pairPool[0];
+    if (pOx2) {
+      const pL = cleanExpr(pOx2.left);
+      const pR = cleanExpr(pOx2.right);
+      if (u.track === "phonology") {
+        const toks = splitSpeakItems(pOx2.speak || `${pL}, ${pR}`);
+        if (toks.length >= 2) {
+          const isMatch = (unitSeed % 2 === 1);
+          const shownW = toks[toks.length - 1];
+          const playW = isMatch ? shownW : toks[0];
+          quizzes.push({
+            type: "ox",
+            prompt: {
+              ru: `Послушайте и проверьте: это слово «${shownW}»?`,
+              uk: `Послухайте та перевірте: це слово «${shownW}»?`,
+              en: `Listen and check: is this word '${shownW}'?`,
+              ko: `소리를 듣고 확인하세요. 방금 들린 단어가 '${shownW}'인가요?`
+            },
+            speak: playW,
+            opts: oxLabels,
+            ans: isMatch ? 0 : 1,
+            audioAfter: toks,
+            exp: {
+              ru: `Прозвучало слово «${playW}». (${L(pOx2.tr)})`,
+              uk: `Пролунало слово «${playW}». (${L(pOx2.tr)})`,
+              en: `The audio played '${playW}'. (${L(pOx2.tr)})`,
+              ko: `방금 들린 단어는 '${playW}'예요. (${L(pOx2.tr)})`
+            }
+          });
+        }
+      } else if (pL && pR && pL !== pR) {
+        const showRight = (unitSeed % 2 === 1);
+        const shownExpr = showRight ? pR : pL;
+        quizzes.push({
+          type: "ox",
+          prompt: {
+            ru: `Проверьте фразу (O/X): «${shownExpr}»`,
+            uk: `Перевірте фразу (O/X): «${shownExpr}»`,
+            en: `Quick O/X check: is '${shownExpr}' natural Korean?`,
+            ko: `O / X 판별: 「${shownExpr}」 — 자연스러운 한국어인가요?`
+          },
+          speak: showRight ? pR : "",
+          opts: oxLabels,
+          ans: showRight ? 0 : 1,
+          audioAfter: [pR],
+          exp: {
+            ru: showRight ? `Верно! «${pR}» (${L(pOx2.tr)})` : `Ошибка! Естественно сказать: «${pR}» (${L(pOx2.tr)})`,
+            uk: showRight ? `Вірно! «${pR}» (${L(pOx2.tr)})` : `Помилка! Природно сказати: «${pR}» (${L(pOx2.tr)})`,
+            en: showRight ? `Correct! '${pR}' (${L(pOx2.tr)})` : `Natural Korean is '${pR}' (${L(pOx2.tr)})`,
+            ko: showRight ? `맞아요! '${pR}'은(는) 자연스러운 표현이에요. (${L(pOx2.tr)})` : `어색해요! 자연스럽게는 '${pR}'라고 말해요. (${L(pOx2.tr)})`
+          }
+        });
+      }
+    }
+
+    baseQuizzes.slice(2).forEach(q => quizzes.push(q));
+
+    // Q6: Word/Syllable Tile Assembly (Duolingo-style production boss)
+    const ordCandidates = [pairPool[2], pairPool[1], pairPool[0], ...(u.pairs || []).slice(3), { right: u.diagnosis && u.diagnosis.rightKo, tr: u.diagnosis && u.diagnosis.rightNote }].filter(Boolean);
+    let pOrd = null;
+    let ordRaw = "";
+    let ordTokens = [];
+    let ordJoiner = " ";
+    for (const cand of ordCandidates) {
+      const raw = cleanExpr(cand.right || "").replace(/[.?!,~]/g, "").trim();
+      if (!raw) continue;
+      const words = raw.split(/\s+/).filter(Boolean);
+      if (words.length >= 2 && words.length <= 7) {
+        pOrd = cand; ordRaw = raw; ordTokens = words; ordJoiner = " "; break;
+      }
+      const chars = Array.from(raw.replace(/\s+/g, ""));
+      if (chars.length >= 2 && chars.length <= 8) {
+        pOrd = cand; ordRaw = raw; ordTokens = chars; ordJoiner = ""; break;
+      }
+    }
+    if (ordTokens.length >= 2) {
+      const targetStr = ordTokens.join(ordJoiner);
+      const bank = ordTokens.map((text, idx) => ({ text, idx }));
+      // Deterministic permutation so bank order stays stable across re-renders
+      const shift = Math.max(1, (unitSeed % (bank.length - 1)) + 1);
+      const shuffledBank = bank.map((_, i) => bank[(i + shift) % bank.length]);
+      if (shuffledBank.map(x => x.text).join(ordJoiner) === targetStr && shuffledBank.length >= 2) {
+        const tmp = shuffledBank[0];
+        shuffledBank[0] = shuffledBank[shuffledBank.length - 1];
+        shuffledBank[shuffledBank.length - 1] = tmp;
+      }
+      const ordHint = pOrd ? L(pOrd.tr) : L(u.diagnosis.rightNote);
+      quizzes.push({
+        type: "order",
+        prompt: {
+          ru: `Соберите правильное выражение по порядку (${ordHint}):`,
+          uk: `Складіть правильний вираз по порядку (${ordHint}):`,
+          en: `Assemble the natural Korean expression in order (${ordHint}):`,
+          ko: `뜻과 소리에 맞게 조각을 순서대로 눌러 완성하세요 (${ordHint}):`
+        },
+        speak: ordRaw,
+        targetStr,
+        joiner: ordJoiner,
+        tokens: ordTokens,
+        bank: shuffledBank,
+        ans: 1,
+        exp: {
+          ru: `Правильный ответ: «${targetStr}» (${ordHint})`,
+          uk: `Правильна відповідь: «${targetStr}» (${ordHint})`,
+          en: `Correct expression: '${targetStr}' (${ordHint})`,
+          ko: `정답 표현은 '${targetStr}'예요. (${ordHint})`
+        }
+      });
+    }
+
+    const qi = Math.max(0, Math.min(Math.max(0, quizzes.length - 1), state.wkQIdx || 0));
+    const curQ = quizzes[qi];
+    const picked = qState[qi];
+    const isQAnswered = picked !== undefined;
+    const answeredCount = quizzes.filter((_, i) => qState[i] !== undefined).length;
+    const correctCount = quizzes.filter((q, i) => qState[i] === q.ans).length;
+    const allAnswered = quizzes.length > 0 && answeredCount === quizzes.length;
 
     // Practice items for Step 4 (Track-tailored active output)
     const pracItems = (u.pairs || []).slice(0, 3);
@@ -2437,10 +2612,15 @@
     let stepBody = "";
     if (step === 0) {
       const nextWLabel = { ru: "Следующий пример →", uk: "Наступний приклад →", en: "Next Try →", ko: "다음 체험 →" }[state.lang] || "Next →";
+      const matchSt = (qState.matchState && qState.matchState[wi]) || { selL: null, matched: [] };
+      const wTypeBadge = curW ? typeBadgeLabel(curW.type || "choice") : "";
       stepBody = `
         <div class="card wk-section-card wk-step-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <div class="wk-step-title" style="margin:0;">${t().wkStep1}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="wk-step-title" style="margin:0;">${t().wkStep1}</div>
+              ${wTypeBadge ? `<span class="pill">${esc(wTypeBadge)}</span>` : ""}
+            </div>
             <span class="pill">${wi + 1} / ${Math.max(1, warmups.length)}</span>
           </div>
           <div class="wk-q-progress" style="margin-bottom:12px;"><div class="wk-q-progress-fill" style="width:${Math.round(((wi + (wDone ? 1 : 0)) / Math.max(1, warmups.length)) * 100)}%"></div></div>
@@ -2450,17 +2630,36 @@
                 <span style="font-size:15px;">${esc(L(curW.prompt))}</span>
                 ${curW.speak ? `<button class="btn primary" id="wkWarmupSpeakBtn" style="padding:7px 14px;font-size:13px;">▶ ${state.lang === "ko" ? "소리 듣기" : state.lang === "en" ? "Listen" : "Слушать"}</button>` : ""}
               </div>
-              <div class="wk-quiz-opts">
-                ${(curW.opts || []).map((opt, oi) => {
-                  let cls = "";
-                  if (wDone) {
-                    if (oi === curW.ans) cls = "ok";
-                    else if (oi === wPicked) cls = "no";
-                  }
-                  return `<button class="wk-opt-btn ${cls}" data-wk-wopt="${oi}" ${wDone ? "disabled" : ""}>${esc(opt)}</button>`;
-                }).join("")}
-              </div>
-              ${wDone ? renderAudioPills(curW.opts) : ""}
+              ${curW.type === "match" ? `
+                <div class="wk-match-grid">
+                  <div class="wk-match-col">
+                    ${curW.items.map((it, idx) => {
+                      const isOk = matchSt.matched.includes(idx);
+                      const isSel = matchSt.selL === idx;
+                      return `<button type="button" class="wk-match-btn ${isOk ? "ok" : (isSel ? "sel" : "")}" data-wk-ml="${idx}" ${isOk ? "disabled" : ""}>▶ ${esc(it.ko)}</button>`;
+                    }).join("")}
+                  </div>
+                  <div class="wk-match-col">
+                    ${curW.rightOrder.map(origIdx => {
+                      const it = curW.items[origIdx];
+                      const isOk = matchSt.matched.includes(origIdx);
+                      return `<button type="button" class="wk-match-btn tr ${isOk ? "ok" : ""}" data-wk-mr="${origIdx}" ${isOk ? "disabled" : ""}>${esc(it.tr)}</button>`;
+                    }).join("")}
+                  </div>
+                </div>
+              ` : `
+                <div class="wk-quiz-opts ${curW.type === "ox" ? "ox-grid" : ""}">
+                  ${(curW.opts || []).map((opt, oi) => {
+                    let cls = curW.type === "ox" ? "ox-btn " : "";
+                    if (wDone) {
+                      if (oi === curW.ans) cls += "ok";
+                      else if (oi === wPicked) cls += "no";
+                    }
+                    return `<button class="wk-opt-btn ${cls}" data-wk-wopt="${oi}" ${wDone ? "disabled" : ""}>${esc(opt)}</button>`;
+                  }).join("")}
+                </div>
+              `}
+              ${wDone ? renderAudioPills(curW.audioAfter || curW.opts) : ""}
               ${wDone ? `
                 <div class="wk-quiz-exp ${wPicked === curW.ans ? "ok" : "no"}" style="margin-top:12px;">
                   <div>${esc(L(curW.aha))}</div>
@@ -2658,10 +2857,21 @@
         </div>
       `;
     } else {
+      const qTypeBadge = curQ ? typeBadgeLabel(curQ.type || "mc") : "";
+      const ordPick = (qState.ordPicks && qState.ordPicks[qi]) || [];
+      const ordUi = {
+        ru: { ph: "Нажимайте на плитки ниже по порядку...", clear: "Сбросить", check: "Проверить" },
+        uk: { ph: "Натискайте на плитки нижче по порядку...", clear: "Скинути", check: "Перевірити" },
+        en: { ph: "Tap tiles below in order...", clear: "Clear", check: "Check Answer" },
+        ko: { ph: "아래 조각을 순서대로 눌러 문장을 완성하세요...", clear: "지우기", check: "정답 확인" }
+      }[state.lang] || { ph: "Tap tiles below...", clear: "Clear", check: "Check" };
       stepBody = `
         <div class="card wk-section-card wk-step-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <div class="wk-step-title" style="margin:0;">${stepLbls[4]}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="wk-step-title" style="margin:0;">${stepLbls[4]}</div>
+              ${qTypeBadge ? `<span class="pill">${esc(qTypeBadge)}</span>` : ""}
+            </div>
             <span class="pill">${qi + 1} / ${quizzes.length}</span>
           </div>
           <div class="wk-q-progress"><div class="wk-q-progress-fill" style="width:${Math.round(((qi + (isQAnswered ? 1 : 0)) / Math.max(1, quizzes.length)) * 100)}%"></div></div>
@@ -2671,17 +2881,37 @@
                 <span style="font-size:15px;">Q${qi + 1}. ${esc(L(curQ.prompt))}</span>
                 ${curQ.speak ? `<button class="btn primary" data-wk-qspeak="${qi}" style="padding:6px 12px;font-size:12.5px;">▶ ${state.lang === "ko" ? "듣기" : state.lang === "en" ? "Listen" : "Слушать"}</button>` : ""}
               </div>
-              <div class="wk-quiz-opts">
-                ${(curQ.opts || []).map((opt, oi) => {
-                  let cls = "";
-                  if (isQAnswered) {
-                    if (oi === curQ.ans) cls = "ok";
-                    else if (oi === picked) cls = "no";
-                  }
-                  return `<button class="wk-opt-btn ${cls}" data-wk-qi="${qi}" data-wk-oi="${oi}" ${isQAnswered ? "disabled" : ""}>${esc(opt)}</button>`;
-                }).join("")}
-              </div>
-              ${isQAnswered ? renderAudioPills(curQ.opts) : ""}
+              ${curQ.type === "order" ? `
+                <div class="wk-order-slot ${isQAnswered ? (picked === curQ.ans ? "ok" : "no") : ""}">
+                  ${ordPick.length === 0
+                    ? `<span class="wk-order-ph">${esc(ordUi.ph)}</span>`
+                    : ordPick.map((bIdx, pos) => `<button type="button" class="wk-order-chip placed" data-wk-ord-rm="${pos}" ${isQAnswered ? "disabled" : ""}>${esc(curQ.bank[bIdx].text)}</button>`).join("")}
+                </div>
+                <div class="wk-order-bank">
+                  ${curQ.bank.map((item, bIdx) => {
+                    const used = ordPick.includes(bIdx);
+                    return `<button type="button" class="wk-order-chip ${used ? "used" : ""}" data-wk-ord-add="${bIdx}" ${used || isQAnswered ? "disabled" : ""}>${esc(item.text)}</button>`;
+                  }).join("")}
+                </div>
+                ${!isQAnswered ? `
+                  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                    <button type="button" class="btn" id="wkOrdClearBtn" ${ordPick.length === 0 ? "disabled" : ""}>${esc(ordUi.clear)}</button>
+                    <button type="button" class="btn primary" id="wkOrdCheckBtn" ${ordPick.length < curQ.tokens.length ? "disabled" : ""}>${esc(ordUi.check)}</button>
+                  </div>
+                ` : ""}
+              ` : `
+                <div class="wk-quiz-opts ${curQ.type === "ox" ? "ox-grid" : ""}">
+                  ${(curQ.opts || []).map((opt, oi) => {
+                    let cls = curQ.type === "ox" ? "ox-btn " : "";
+                    if (isQAnswered) {
+                      if (oi === curQ.ans) cls += "ok";
+                      else if (oi === picked) cls += "no";
+                    }
+                    return `<button class="wk-opt-btn ${cls}" data-wk-qi="${qi}" data-wk-oi="${oi}" ${isQAnswered ? "disabled" : ""}>${esc(opt)}</button>`;
+                  }).join("")}
+                </div>
+              `}
+              ${isQAnswered ? renderAudioPills(curQ.audioAfter || curQ.opts || (curQ.speak ? [curQ.speak] : [])) : ""}
               ${isQAnswered ? `
                 <div class="wk-quiz-exp ${picked === curQ.ans ? "ok" : "no"}">
                   <strong>${picked === curQ.ans ? t().correctMsg : t().wrongSrs}</strong>
@@ -2727,7 +2957,7 @@
     });
     const prevBtn = document.getElementById("wkStepPrevBtn");
     if (prevBtn) prevBtn.onclick = () => {
-      if (step === 3 && state.wkQIdx > 0) { state.wkQIdx--; }
+      if (step === 4 && state.wkQIdx > 0) { state.wkQIdx--; }
       else { state.wkStep = Math.max(0, step - 1); }
       render();
     };
@@ -2751,6 +2981,46 @@
         render();
       };
     });
+
+    // Step 1 Tap-to-Match mini-game bindings
+    root.querySelectorAll("[data-wk-ml]").forEach(btn => {
+      btn.onclick = () => {
+        if (!curW || curW.type !== "match") return;
+        const idx = Number(btn.dataset.wkMl);
+        if (!state.wkQuizState.matchState) state.wkQuizState.matchState = {};
+        if (!state.wkQuizState.matchState[wi]) state.wkQuizState.matchState[wi] = { selL: null, matched: [] };
+        state.wkQuizState.matchState[wi].selL = idx;
+        if (curW.items[idx] && curW.items[idx].ko) speakText(curW.items[idx].ko);
+        render();
+      };
+    });
+    root.querySelectorAll("[data-wk-mr]").forEach(btn => {
+      btn.onclick = () => {
+        if (!curW || curW.type !== "match") return;
+        const origIdx = Number(btn.dataset.wkMr);
+        if (!state.wkQuizState.matchState) state.wkQuizState.matchState = {};
+        if (!state.wkQuizState.matchState[wi]) state.wkQuizState.matchState[wi] = { selL: null, matched: [] };
+        const ms = state.wkQuizState.matchState[wi];
+        if (ms.selL === null) {
+          showToast(state.lang === "ko" ? "먼저 왼쪽 한국어 카드를 눌러 주세요." : "Tap a Korean card on the left first.");
+          return;
+        }
+        if (ms.selL === origIdx) {
+          if (!ms.matched.includes(origIdx)) ms.matched.push(origIdx);
+          ms.selL = null;
+          if (ms.matched.length === curW.items.length) {
+            if (!state.wkQuizState.warmups) state.wkQuizState.warmups = {};
+            state.wkQuizState.warmups[wi] = "matched";
+          }
+          render();
+        } else {
+          ms.selL = null;
+          showToast(state.lang === "ko" ? "뜻이 맞지 않아요. 다시 짝을 찾아 보세요!" : "Not a match — try another pair!");
+          render();
+        }
+      };
+    });
+
     const wPrevBtn = document.getElementById("wkWPrevBtn");
     if (wPrevBtn) wPrevBtn.onclick = () => { state.wkWIdx = Math.max(0, wi - 1); render(); };
     const wNextBtn = document.getElementById("wkWNextBtn");
@@ -2860,16 +3130,37 @@
     root.querySelectorAll("[data-wk-qspeak]").forEach(btn => {
       btn.onclick = (e) => {
         e.stopPropagation();
-        const q = u.quiz[Number(btn.dataset.wkQspeak)];
+        const q = quizzes[Number(btn.dataset.wkQspeak)];
         if (q && q.speak) speakText(q.speak);
       };
     });
+
+    const finalizeWeaknessQuizCheck = () => {
+      const nowDone = quizzes.every((_, i) => state.wkQuizState[i] !== undefined);
+      if (nowDone) {
+        state.weaknessDone[u.id] = true;
+        saveStore();
+      }
+      render();
+      if (nowDone) {
+        const okCnt = quizzes.filter((qq, i) => state.wkQuizState[i] === qq.ans).length;
+        showCompleteModal({
+          unitTitle: L(u.title),
+          scoreText: `${okCnt} / ${quizzes.length}`,
+          onList: () => { state.nav = "weakness"; state.subView = null; render(); },
+          onReview: () => {
+            state.wkQuizState = {}; state.wkStep = 0; state.wkWIdx = 0; state.wkPIdx = 0; state.wkQIdx = 0; state.wkDetailOpen = false;
+            render(); window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      }
+    };
 
     root.querySelectorAll("[data-wk-qi]").forEach(btn => {
       btn.onclick = () => {
         const qIdx = Number(btn.dataset.wkQi);
         const oi = Number(btn.dataset.wkOi);
-        const q = u.quiz[qIdx];
+        const q = quizzes[qIdx];
         if (!q || state.wkQuizState[qIdx] !== undefined) return;
         state.wkQuizState[qIdx] = oi;
         if (oi !== q.ans) {
@@ -2879,32 +3170,59 @@
           recordMistake({
             id: `wk_${u.id}_${qIdx}`,
             source: L(u.title),
-            prompt: q.q,
+            prompt: q.prompt || q.q,
             opts: q.opts,
             ans: q.ans,
             speak: q.speak || ""
           });
         }
-        const nowDone = u.quiz.every((_, i) => state.wkQuizState[i] !== undefined);
-        if (nowDone) {
-          state.weaknessDone[u.id] = true;
-          saveStore();
-        }
-        render();
-        if (nowDone) {
-          const okCnt = u.quiz.filter((qq, i) => state.wkQuizState[i] === qq.ans).length;
-          showCompleteModal({
-            unitTitle: L(u.title),
-            scoreText: `${okCnt} / ${u.quiz.length}`,
-            onList: () => { state.nav = "weakness"; state.subView = null; render(); },
-            onReview: () => {
-              state.wkQuizState = {}; state.wkStep = 0; state.wkQIdx = 0; state.wkDetailOpen = false;
-              render(); window.scrollTo({ top: 0, behavior: "smooth" });
-            }
-          });
+        finalizeWeaknessQuizCheck();
+      };
+    });
+
+    // Step 5 Word-Order Tile Assembly bindings
+    root.querySelectorAll("[data-wk-ord-add]").forEach(btn => {
+      btn.onclick = () => {
+        if (!curQ || curQ.type !== "order" || isQAnswered) return;
+        const bIdx = Number(btn.dataset.wkOrdAdd);
+        if (!state.wkQuizState.ordPicks) state.wkQuizState.ordPicks = {};
+        if (!state.wkQuizState.ordPicks[qi]) state.wkQuizState.ordPicks[qi] = [];
+        if (!state.wkQuizState.ordPicks[qi].includes(bIdx)) {
+          state.wkQuizState.ordPicks[qi].push(bIdx);
+          render();
         }
       };
     });
+    root.querySelectorAll("[data-wk-ord-rm]").forEach(btn => {
+      btn.onclick = () => {
+        if (!curQ || curQ.type !== "order" || isQAnswered) return;
+        const pos = Number(btn.dataset.wkOrdRm);
+        if (state.wkQuizState.ordPicks && state.wkQuizState.ordPicks[qi]) {
+          state.wkQuizState.ordPicks[qi].splice(pos, 1);
+          render();
+        }
+      };
+    });
+    const ordClearBtn = document.getElementById("wkOrdClearBtn");
+    if (ordClearBtn) {
+      ordClearBtn.onclick = () => {
+        if (state.wkQuizState.ordPicks) state.wkQuizState.ordPicks[qi] = [];
+        render();
+      };
+    }
+    const ordCheckBtn = document.getElementById("wkOrdCheckBtn");
+    if (ordCheckBtn) {
+      ordCheckBtn.onclick = () => {
+        if (!curQ || curQ.type !== "order" || isQAnswered) return;
+        const picks = (state.wkQuizState.ordPicks && state.wkQuizState.ordPicks[qi]) || [];
+        if (picks.length < curQ.tokens.length) return;
+        const built = picks.map(bIdx => curQ.bank[bIdx].text).join(curQ.joiner);
+        const ok = built === curQ.targetStr;
+        state.wkQuizState[qi] = ok ? 1 : 0;
+        if (curQ.speak) speakText(curQ.speak);
+        finalizeWeaknessQuizCheck();
+      };
+    }
 
     const nextQBtn = document.getElementById("wkNextQBtn");
     if (nextQBtn) nextQBtn.onclick = () => { state.wkQIdx = Math.min(quizzes.length - 1, qi + 1); render(); };
@@ -2914,6 +3232,8 @@
       nextBtn.onclick = () => {
         state.wkQuizState = {};
         state.wkStep = 0;
+        state.wkWIdx = 0;
+        state.wkPIdx = 0;
         state.wkDetailOpen = false;
         state.wkQIdx = 0;
         state.subView = { type: "weaknessUnit", l1: l1.id, unitId: nextUnit.id };
