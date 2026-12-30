@@ -75,35 +75,38 @@ window.GAGA_HANGUL = [
       ko: "자음과 모음을 합쳐 글자를 만들어요. 입 모양 그림을 보며 가·까·카처럼 비슷한 소리도 함께 비교해 보세요."
     },
     builderMode: "basic",
+    partTabs: true,
     missionPool: ["가", "까", "나", "다", "따", "라", "마", "바", "빠", "사", "싸", "자", "짜", "고", "노", "두", "무", "보", "커", "파", "하"],
     sections: [
       {
-        heading: { ru: "PART 1 · Базовые согласные (14)", uk: "PART 1 · Базові приголосні (14)", en: "PART 1 · 14 Basic Consonants (기본 자음)", ko: "PART 1 · 기본 자음 14개 (ㄱ~ㅎ)" },
+        tabLabel: { ru: "Базовые (14)", uk: "Базові (14)", en: "Basic (14)", ko: "기본 자음 (14)" },
+        heading: { ru: "Базовые согласные (14)", uk: "Базові приголосні (14)", en: "14 Basic Consonants", ko: "기본 자음 14개" },
         items: [
-          { char: "ㄱ", read: "가", ipa: "[k ~ ɡ]", rom: "g / k", tip: { ru: "В начале слова глухой ненапряжённый [k], между звонкими озвончается в [ɡ]", uk: "На початку слова глухий ненапружений [k], між дзвінкими одзвінчується у [ɡ]", en: "Voiceless lax [k] initially, voiced [ɡ] between voiced sounds", ko: "어두 [k], 유성음 사이 [ɡ]" }, ex: "가구 [ka.ɡu]" },
-          { char: "ㄴ", read: "나", ipa: "[n]", rom: "n", tip: { ru: "Альвеолярный носовой [n]", uk: "Альвеолярний носовий [n]", en: "Alveolar nasal [n]", ko: "치조 비음 [n]" }, ex: "나라 [na.ɾa]" },
-          { char: "ㄷ", read: "다", ipa: "[t ~ d]", rom: "d / t", tip: { ru: "В начале слова [t], между гласными озвончается в [d]", uk: "На початку слова [t], між голосними одзвінчується у [d]", en: "Voiceless lax [t] initially, voiced [d] intervocalically", ko: "어두 [t], 유성음 사이 [d]" }, ex: "다리 [ta.ɾi]" },
-          { char: "ㄹ", read: "라", ipa: "[ɾ ~ l]", rom: "r / l", tip: { ru: "Между гласными одноударный [ɾ], в конце слога (патчим) боковой [l]", uk: "Між голосними одноударний [ɾ], у кінці складу (патчим) боковий [l]", en: "Alveolar tap [ɾ] intervocalically, lateral [l] in coda", ko: "모음 사이 탄설음 [ɾ], 받침 설측음 [l]" }, ex: "라디오 [ɾa.di.o]" },
-          { char: "ㅁ", read: "마", ipa: "[m]", rom: "m", tip: { ru: "Губно-губной носовой [m]", uk: "Губно-губний носовий [m]", en: "Bilabial nasal [m]", ko: "양순 비음 [m]" }, ex: "마음 [ma.ɯm]" },
-          { char: "ㅂ", read: "바", ipa: "[p ~ b]", rom: "b / p", tip: { ru: "В начале слова [p], между гласными озвончается в [b]", uk: "На початку слова [p], між голосними одзвінчується у [b]", en: "Voiceless lax [p] initially, voiced [b] intervocalically", ko: "어두 [p], 유성음 사이 [b]" }, ex: "바다 [pa.da]" },
-          { char: "ㅅ", read: "사", ipa: "[s ~ ɕ]", rom: "s / sh", tip: { ru: "Альвеолярный [s], перед [i, j] палатализуется в [ɕ]", uk: "Альвеолярний [s], перед [i, j] палаталізується у [ɕ]", en: "Alveolar [s], palatalized [ɕ] before [i, j]", ko: "기본 [s], ㅣ/반모음 j 앞에서 구개음화 [ɕ]" }, ex: "사람 [sa.ɾam], 시간 [ɕi.ɡan]" },
-          { char: "ㅇ", read: "아", ipa: "[∅ / -ŋ]", rom: "silent / ng", tip: { ru: "В начале слога немой [∅], в патчиме велярный носовой [ŋ]", uk: "На початку складу німий [∅], у патчимі велярний носовий [ŋ]", en: "Silent [∅] in onset, velar nasal [ŋ] in coda", ko: "초성 무음 [∅], 종성 연구개 비음 [ŋ]" }, ex: "안녕 [an.njʌŋ]" },
-          { char: "ㅈ", read: "자", ipa: "[tɕ ~ dʑ]", rom: "j / ch", tip: { ru: "В начале слова [tɕ], между гласными озвончается в [dʑ]", uk: "На початку слова [tɕ], між голосними одзвінчується у [dʑ]", en: "Alveolo-palatal affricate: [tɕ] initially, [dʑ] intervocalically", ko: "어두 [tɕ], 유성음 사이 [dʑ]" }, ex: "자주 [tɕa.dʑu]" },
-          { char: "ㅊ", read: "차", ipa: "[tɕʰ]", rom: "ch", tip: { ru: "Сильно придыхательная аффриката [tɕʰ] (сильный поток воздуха)", uk: "Сильно придихова африката [tɕʰ] (сильний потік повітря)", en: "Strongly aspirated affricate [tɕʰ]", ko: "거센소리 파찰음 [tɕʰ]" }, ex: "차 [tɕʰa]" },
-          { char: "ㅋ", read: "카", ipa: "[kʰ]", rom: "k", tip: { ru: "Сильно придыхательный велярный [kʰ]", uk: "Сильно придиховий велярний [kʰ]", en: "Strongly aspirated velar stop [kʰ]", ko: "거센소리 연구개음 [kʰ]" }, ex: "카메라 [kʰa.me.ɾa]" },
-          { char: "ㅌ", read: "타", ipa: "[tʰ]", rom: "t", tip: { ru: "Сильно придыхательный альвеолярный [tʰ]", uk: "Сильно придиховий альвеолярний [tʰ]", en: "Strongly aspirated alveolar stop [tʰ]", ko: "거센소리 치조음 [tʰ]" }, ex: "타조 [tʰa.dʑo]" },
-          { char: "ㅍ", read: "파", ipa: "[pʰ]", rom: "p", tip: { ru: "Сильно придыхательный губно-губной [pʰ]", uk: "Сильно придиховий губно-губний [pʰ]", en: "Strongly aspirated bilabial stop [pʰ]", ko: "거센소리 양순음 [pʰ]" }, ex: "포도 [pʰo.do]" },
-          { char: "ㅎ", read: "하", ipa: "[h ~ ɦ]", rom: "h", tip: { ru: "Глоттальный щелевой [h], между гласными ослабляется до [ɦ]", uk: "Глотальний щілинний [h], між голосними послаблюється до [ɦ]", en: "Glottal fricative [h], weakened to [ɦ] intervocalically", ko: "성문 마찰음 [h], 모음 사이 약화 [ɦ]" }, ex: "하늘 [ha.nɯl]" }
+          { char: "ㄱ", read: "가", ipa: "[k/ɡ]", rom: "g / k", tip: { ru: "Мягкое «к» в начале, как «г» между гласными", uk: "М'яке «к» на початку, як «г» між голосними", en: "Soft 'k' at start, gentle 'g' between vowels", ko: "혀 뒤를 살짝 올려 가볍게 '그'" }, ex: "가구" },
+          { char: "ㄴ", read: "나", ipa: "[n]", rom: "n", tip: { ru: "Кончик языка у верхних зубов — «н»", uk: "Кінчик язика біля верхніх зубів — «н»", en: "Tongue tip behind upper teeth — 'n'", ko: "혀끝을 윗잇몸에 대고 '느'" }, ex: "나라" },
+          { char: "ㄷ", read: "다", ipa: "[t/d]", rom: "d / t", tip: { ru: "Мягкое «т» в начале, как «д» между гласными", uk: "М'яке «т» на початку, як «д» між голосними", en: "Soft 't' at start, gentle 'd' between vowels", ko: "혀끝을 윗잇몸에 대고 가볍게 '드'" }, ex: "다리" },
+          { char: "ㄹ", read: "라", ipa: "[ɾ/l]", rom: "r / l", tip: { ru: "Лёгкое касание языком (не раскатистое «р»)", uk: "Легкий дотик язиком (без вібрації «р»)", en: "Quick light tap of the tongue (like 'r'/'l')", ko: "혀끝을 윗잇몸에 가볍게 한 번 톡 '르'" }, ex: "라디오" },
+          { char: "ㅁ", read: "마", ipa: "[m]", rom: "m", tip: { ru: "Сомкните губы и скажите «м»", uk: "Зімкніть губи й скажіть «м»", en: "Close both lips gently — 'm'", ko: "두 입술을 붙였다 떼며 '므'" }, ex: "마음" },
+          { char: "ㅂ", read: "바", ipa: "[p/b]", rom: "b / p", tip: { ru: "Мягкое «п» в начале, как «б» между гласными", uk: "М'яке «п» на початку, як «б» між голосними", en: "Soft 'p' at start, gentle 'b' between vowels", ko: "두 입술을 가볍게 붙였다 떼며 '브'" }, ex: "바다" },
+          { char: "ㅅ", read: "사", ipa: "[s/ɕ]", rom: "s / sh", tip: { ru: "Лёгкое «с», перед ㅣ звучит мягче («си»)", uk: "Легке «с», перед ㅣ звучить м'якше («сі»)", en: "Gentle 's'; softer 'sh' before ㅣ", ko: "가볍게 '스', ㅣ 앞에서는 부드럽게 '시'" }, ex: "사람, 시간" },
+          { char: "ㅇ", read: "아", ipa: "[∅/ŋ]", rom: "silent / ng", tip: { ru: "В начале не читается, внизу слога — «нг»", uk: "На початку не читається, внизу складу — «нг»", en: "Silent at the start, 'ng' at the bottom", ko: "앞에서는 소리 없음, 받침에서는 '응'" }, ex: "안녕" },
+          { char: "ㅈ", read: "자", ipa: "[tɕ/dʑ]", rom: "j / ch", tip: { ru: "Мягкое «ч» в начале, «дж» между гласными", uk: "М'яке «ч» на початку, «дж» між голосними", en: "Soft 'ch' at start, 'j' between vowels", ko: "혀를 입천장에 가볍게 대고 '즈'" }, ex: "자주" },
+          { char: "ㅊ", read: "차", ipa: "[tɕʰ]", rom: "ch", tip: { ru: "Как ㅈ, но с сильным выдохом", uk: "Як ㅈ, але з сильним видихом", en: "Like ㅈ with a strong puff of air", ko: "바람을 세게 내뿜으며 '츠'" }, ex: "차" },
+          { char: "ㅋ", read: "카", ipa: "[kʰ]", rom: "k", tip: { ru: "Как ㄱ, но с сильным выдохом", uk: "Як ㄱ, але з сильним видихом", en: "Like ㄱ with a strong puff of air", ko: "바람을 세게 내뿜으며 '크'" }, ex: "카메라" },
+          { char: "ㅌ", read: "타", ipa: "[tʰ]", rom: "t", tip: { ru: "Как ㄷ, но с сильным выдохом", uk: "Як ㄷ, але з сильним видихом", en: "Like ㄷ with a strong puff of air", ko: "바람을 세게 내뿜으며 '트'" }, ex: "타조" },
+          { char: "ㅍ", read: "파", ipa: "[pʰ]", rom: "p", tip: { ru: "Как ㅂ, но с сильным выдохом", uk: "Як ㅂ, але з сильним видихом", en: "Like ㅂ with a strong puff of air", ko: "입술에서 바람을 세게 내뿜으며 '프'" }, ex: "포도" },
+          { char: "ㅎ", read: "하", ipa: "[h]", rom: "h", tip: { ru: "Лёгкий выдох из горла — «х»", uk: "Легкий видих із горла — «х»", en: "Soft breath from the throat — 'h'", ko: "목에서 숨을 가볍게 내쉬며 '흐'" }, ex: "하늘" }
         ]
       },
       {
-        heading: { ru: "PART 2 · 쌍자음 — Двойные согласные (5)", uk: "PART 2 · 쌍자음 — Подвійні приголосні (5)", en: "PART 2 · 5 Tense Consonants (쌍자음)", ko: "PART 2 · 쌍자음 5개 (가·까·카 비교)" },
+        tabLabel: { ru: "Двойные (5)", uk: "Подвійні (5)", en: "Double (5)", ko: "쌍자음 (5)" },
+        heading: { ru: "Двойные согласные (5)", uk: "Подвійні приголосні (5)", en: "5 Double Consonants", ko: "쌍자음 5개 (단단한 소리)" },
         items: [
-          { char: "ㄲ", read: "까", ipa: "[k͈]", rom: "kk", tip: { ru: "Твёрдый звук без сильного выдоха: 가 · 까 · 카", uk: "Твердий звук без сильного видиху: 가 · 까 · 카", en: "Tight sound without a breath puff: 가 · 까 · 카", ko: "된소리 [k͈]: 가 · 까 · 카" }, ex: "까치 [k͈a.tɕʰi]" },
-          { char: "ㄸ", read: "따", ipa: "[t͈]", rom: "tt", tip: { ru: "Твёрдый звук без сильного выдоха: 달 · 딸 · 탈", uk: "Твердий звук без сильного видиху: 달 · 딸 · 탈", en: "Tight sound without a breath puff: 달 · 딸 · 탈", ko: "된소리 [t͈]: 달 · 딸 · 탈" }, ex: "딸기 [t͈al.ɡi]" },
-          { char: "ㅃ", read: "빠", ipa: "[p͈]", rom: "pp", tip: { ru: "Твёрдый звук без сильного выдоха: 불 · 뿔 · 풀", uk: "Твердий звук без сильного видиху: 불 · 뿔 · 풀", en: "Tight sound without a breath puff: 불 · 뿔 · 풀", ko: "된소리 [p͈]: 불 · 뿔 · 풀" }, ex: "빵 [p͈aŋ]" },
-          { char: "ㅆ", read: "싸", ipa: "[s͈ ~ ɕ͈]", rom: "ss", tip: { ru: "Напряжённый «с», перед ㅣ становится мягче: 사다 vs 싸다", uk: "Напружений «с», перед ㅣ стає м'якшим: 사다 vs 싸다", en: "Tight crisp 's': 사다 vs 싸다", ko: "된소리 [s͈ ~ ɕ͈]: 사다 vs 싸다" }, ex: "쓰다 [s͈ɯ.da]" },
-          { char: "ㅉ", read: "짜", ipa: "[tɕ͈]", rom: "jj", tip: { ru: "Твёрдый звук без сильного выдоха: 자 · 짜 · 차", uk: "Твердий звук без сильного видиху: 자 · 짜 · 차", en: "Tight sound without a breath puff: 자다 · 짜다 · 차다", ko: "된소리 [tɕ͈]: 자다 · 짜다 · 차다" }, ex: "찌개 [tɕ͈i.ɡɛ]" }
+          { char: "ㄲ", read: "까", ipa: "[k͈]", rom: "kk", tip: { ru: "Твёрдый звук без выдоха: 가 · 까 · 카", uk: "Твердий звук без видиху: 가 · 까 · 카", en: "Crisp, tight sound without a breath puff", ko: "바람 빼지 않고 단단하게 '끄'" }, ex: "까치" },
+          { char: "ㄸ", read: "따", ipa: "[t͈]", rom: "tt", tip: { ru: "Твёрдый звук без выдоха: 달 · 딸 · 탈", uk: "Твердий звук без видиху: 달 · 딸 · 탈", en: "Crisp, tight sound without a breath puff", ko: "바람 빼지 않고 단단하게 '뜨'" }, ex: "딸기" },
+          { char: "ㅃ", read: "빠", ipa: "[p͈]", rom: "pp", tip: { ru: "Твёрдый звук без выдоха: 불 · 뿔 · 풀", uk: "Твердий звук без видиху: 불 · 뿔 · 풀", en: "Crisp, tight sound without a breath puff", ko: "입술에 힘을 주고 단단하게 '쁘'" }, ex: "빵" },
+          { char: "ㅆ", read: "싸", ipa: "[s͈]", rom: "ss", tip: { ru: "Чёткое напряжённое «с»: 사다 vs 싸다", uk: "Чітке напружене «с»: 사다 vs 싸다", en: "Sharp, tight 's' sound: 사다 vs 싸다", ko: "힘을 주어 또렷하고 날카롭게 '쓰'" }, ex: "쓰다" },
+          { char: "ㅉ", read: "짜", ipa: "[tɕ͈]", rom: "jj", tip: { ru: "Твёрдый звук без выдоха: 자 · 짜 · 차", uk: "Твердий звук без видиху: 자 · 짜 · 차", en: "Crisp, tight sound without a breath puff", ko: "바람 빼지 않고 단단하게 '쯔'" }, ex: "찌개" }
         ]
       }
     ],

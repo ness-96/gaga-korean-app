@@ -3591,7 +3591,7 @@
                 <div class="hg-glyph" style="${it.spoken ? "font-size:20px;" : ""}" data-hg-speak="${esc(it.read)}">${esc(it.char)}</div>
                 <div style="flex:1;">
                   ${it.spoken ? `<div style="font-family:var(--font-ko);font-size:15px;font-weight:900;color:var(--primary);">→ ${esc(it.spoken)}</div>` : ""}
-                  <div class="hg-phon">${esc(it.ipa)} · ${esc(it.rom)}</div>
+                  <div class="hg-phon">${mod.id === "hg_consonants" ? esc(it.rom) : `${esc(it.ipa)} · ${esc(it.rom)}`}</div>
                   ${!it.spoken ? `<div style="font-size:12px;color:var(--text-light);font-family:var(--font-ko);">${esc(it.read)}</div>` : ""}
                 </div>
                 <button class="mini-btn" data-hg-speak="${esc(it.read)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
@@ -3635,8 +3635,24 @@
 
       const hgDiagKind = mod.id === "hg_vowels" ? "vowel" : (mod.id === "hg_consonants" ? "plosive" : null);
       const renderHgDiagSlot = () => hgDiagKind === "vowel" ? renderVowelDiagHtml() : (hgDiagKind === "plosive" ? renderPlosiveDiagHtml("all") : "");
+      const isConsCollapsible = hgDiagKind === "plosive";
+      const diagOpen = !isConsCollapsible || Boolean(state.hgDiagOpen);
+      const diagToggleLbl = diagOpen
+        ? ({ ru: "Скрыть схему рта ▲", uk: "Сховати схему рота ▲", en: "Hide Mouth Diagram ▲", ko: "입 모양 그림 접기 ▲" }[state.lang] || "Hide ▲")
+        : ({ ru: "Показать схему рта (입 모양 그림) ▼", uk: "Показати схему рота (입 모양 그림) ▼", en: "Show Mouth Diagram ▼", ko: "입 모양 그림으로 비교하기 ▼" }[state.lang] || "Show ▼");
 
-      body.innerHTML = `${hgDiagKind ? `<div id="hgDiagSlot" style="margin-bottom:14px;">${renderHgDiagSlot()}</div>` : ""}${sectionsHtml}`;
+      body.innerHTML = `
+        ${isConsCollapsible ? `<button type="button" class="wk-detail-toggle" id="hgDiagToggleBtn" style="margin-bottom:${diagOpen ? "10px" : "12px"};">${esc(diagToggleLbl)}</button>` : ""}
+        ${hgDiagKind && diagOpen ? `<div id="hgDiagSlot" style="margin-bottom:14px;">${renderHgDiagSlot()}</div>` : ""}
+        ${sectionsHtml}
+      `;
+      const hgDiagToggle = document.getElementById("hgDiagToggleBtn");
+      if (hgDiagToggle) {
+        hgDiagToggle.onclick = () => {
+          state.hgDiagOpen = !state.hgDiagOpen;
+          renderHangulLesson(root, hgId);
+        };
+      }
       const refreshHgDiag = () => {
         const slot = document.getElementById("hgDiagSlot");
         if (!slot) return;
@@ -3644,7 +3660,7 @@
         if (hgDiagKind === "vowel") bindVowelDiag(slot, refreshHgDiag);
         if (hgDiagKind === "plosive") bindPlosiveDiag(slot, refreshHgDiag);
       };
-      if (hgDiagKind) {
+      if (hgDiagKind && diagOpen) {
         const slot = document.getElementById("hgDiagSlot");
         if (slot) {
           if (hgDiagKind === "vowel") bindVowelDiag(slot, refreshHgDiag);
@@ -3919,6 +3935,32 @@
     }
     const curItem = traceable.find(x => x.char === state.hgTraceChar) || traceable[0];
     const info = strokesMap[curItem.char];
+    const consSyncMap = {
+      "ㅂ": ["bilabial", "lax"], "ㅃ": ["bilabial", "tense"], "ㅍ": ["bilabial", "asp"],
+      "ㄷ": ["alveolar", "lax"], "ㄸ": ["alveolar", "tense"], "ㅌ": ["alveolar", "asp"],
+      "ㄱ": ["velar", "lax"], "ㄲ": ["velar", "tense"], "ㅋ": ["velar", "asp"],
+      "ㅈ": ["palatal", "lax"], "ㅉ": ["palatal", "tense"], "ㅊ": ["palatal", "asp"],
+      "ㅁ": ["nasal", "m"], "ㄴ": ["nasal", "n"], "ㅇ": ["nasal", "ng"],
+      "ㅅ": ["fricative", "s"], "ㅆ": ["fricative", "ss"],
+      "ㄹ": ["liquid", "r"], "ㅎ": ["glottal", "h"]
+    };
+    const vowelSyncSet = new Set(["ㅏ", "ㅓ", "ㅗ", "ㅜ", "ㅡ", "ㅣ", "ㅐ", "ㅔ"]);
+    const traceDiagKind = (mod.id === "hg_vowels" && vowelSyncSet.has(curItem.char))
+      ? "vowel"
+      : (mod.id === "hg_consonants" && consSyncMap[curItem.char] ? "plosive" : null);
+    if (traceDiagKind === "vowel") state.hgVowelDiag = curItem.char;
+    if (traceDiagKind === "plosive") {
+      state.wkDiagPlace = consSyncMap[curItem.char][0];
+      state.wkDiagType = consSyncMap[curItem.char][1];
+    }
+    const traceExWord = curItem.ex ? curItem.ex.split("(")[0].split("[")[0].trim() : "";
+    const traceDiagOpen = Boolean(state.hgTraceDiagOpen);
+    const traceUi = {
+      ru: { sound: "Произношение", listen: "Слушать", ex: "Пример", showDiag: "Схема рта ▼", hideDiag: "Скрыть схему ▲" },
+      uk: { sound: "Вимова", listen: "Слухати", ex: "Приклад", showDiag: "Схема рота ▼", hideDiag: "Сховати схему ▲" },
+      en: { sound: "Pronunciation", listen: "Listen", ex: "Example", showDiag: "Mouth Diagram ▼", hideDiag: "Hide Diagram ▲" },
+      ko: { sound: "소리 · 발음", listen: "소리 듣기", ex: "예시 단어", showDiag: "입 모양 그림 보기 ▼", hideDiag: "입 모양 그림 접기 ▲" }
+    }[state.lang] || { sound: "발음", listen: "듣기", ex: "예시", showDiag: "입 모양 ▼", hideDiag: "접기 ▲" };
 
     body.innerHTML = `
       <div class="trace-wrap">
@@ -3933,10 +3975,26 @@
           </div>
           <div class="trace-actions">
             <button class="play-main-btn" id="traceAnimBtn">${t().hgAnimBtn}</button>
-            <button class="mini-btn" id="traceSpeakBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(curItem.char)}</button>
+            <button class="mini-btn" id="traceSpeakBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(curItem.read || curItem.char)}</button>
             <button class="mini-btn ${state.hgShowGuide ? "active" : ""}" id="traceGuideBtn">${t().hgGuideBtn}</button>
             <button class="mini-btn" id="traceClearBtn">${t().hgClearBtn}</button>
           </div>
+        </div>
+        <div class="trace-phon-card">
+          <div class="trace-phon-head">
+            <div class="trace-phon-left">
+              <span class="trace-phon-badge">${esc(traceUi.sound)}</span>
+              <span class="trace-phon-read">${esc(curItem.read || curItem.char)}</span>
+              ${curItem.rom ? `<span class="trace-phon-rom">${esc(curItem.rom)}</span>` : ""}
+            </div>
+            <button type="button" class="mini-btn active" id="tracePhonSpeakBtn">▶ ${esc(traceUi.listen)}</button>
+          </div>
+          ${curItem.tip ? `<div class="trace-phon-tip">${esc(L(curItem.tip))}</div>` : ""}
+          <div class="trace-phon-foot">
+            ${traceExWord ? `<button type="button" class="wk-audio-pill" id="traceExSpeakBtn">▶ ${esc(traceUi.ex)}: ${esc(traceExWord)}</button>` : ""}
+            ${traceDiagKind ? `<button type="button" class="mini-btn" id="traceDiagToggleBtn">${esc(traceDiagOpen ? traceUi.hideDiag : traceUi.showDiag)}</button>` : ""}
+          </div>
+          ${traceDiagKind && traceDiagOpen ? `<div id="traceDiagSlot" style="margin-top:12px;">${traceDiagKind === "vowel" ? renderVowelDiagHtml() : renderPlosiveDiagHtml("all")}</div>` : ""}
         </div>
       </div>
     `;
@@ -4060,6 +4118,31 @@
       animTimers.push(setTimeout(() => renderGuide(), info.strokes.length * 650 + 300));
     };
     document.getElementById("traceSpeakBtn").onclick = () => speakText(curItem.read || curItem.char);
+    const tracePhonBtn = document.getElementById("tracePhonSpeakBtn");
+    if (tracePhonBtn) tracePhonBtn.onclick = () => speakText(curItem.read || curItem.char);
+    const traceExBtn = document.getElementById("traceExSpeakBtn");
+    if (traceExBtn && traceExWord) traceExBtn.onclick = () => speakText(traceExWord);
+    const traceDiagToggle = document.getElementById("traceDiagToggleBtn");
+    if (traceDiagToggle) {
+      traceDiagToggle.onclick = () => {
+        state.hgTraceDiagOpen = !state.hgTraceDiagOpen;
+        renderHangulTracer(body, mod);
+      };
+    }
+    const refreshTraceDiag = () => {
+      const slot = document.getElementById("traceDiagSlot");
+      if (!slot || !traceDiagKind) return;
+      slot.innerHTML = traceDiagKind === "vowel" ? renderVowelDiagHtml() : renderPlosiveDiagHtml("all");
+      if (traceDiagKind === "vowel") bindVowelDiag(slot, refreshTraceDiag);
+      if (traceDiagKind === "plosive") bindPlosiveDiag(slot, refreshTraceDiag);
+    };
+    if (traceDiagKind && traceDiagOpen) {
+      const slot = document.getElementById("traceDiagSlot");
+      if (slot) {
+        if (traceDiagKind === "vowel") bindVowelDiag(slot, refreshTraceDiag);
+        if (traceDiagKind === "plosive") bindPlosiveDiag(slot, refreshTraceDiag);
+      }
+    }
     document.getElementById("traceGuideBtn").onclick = () => {
       state.hgShowGuide = !state.hgShowGuide;
       renderHangulTracer(body, mod);
@@ -4068,6 +4151,8 @@
     body.querySelectorAll("[data-tchar]").forEach(btn => {
       btn.onclick = () => {
         state.hgTraceChar = btn.dataset.tchar;
+        const nextIt = traceable.find(x => x.char === state.hgTraceChar);
+        if (nextIt) speakText(nextIt.read || nextIt.char);
         renderHangulTracer(body, mod);
       };
     });

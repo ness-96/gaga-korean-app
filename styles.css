@@ -4383,3 +4383,59 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
 .wk-order-chip:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
 .wk-order-chip.placed { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
 .wk-order-chip.used { opacity: 0.35; }
+
+/* ==================== TRACER PRONUNCIATION CARD (v105) ==================== */
+.trace-phon-card {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.trace-phon-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.trace-phon-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.trace-phon-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.trace-phon-read {
+  font-family: var(--font-ko);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--text);
+}
+.trace-phon-rom {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.trace-phon-tip {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.trace-phon-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
