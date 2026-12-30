@@ -2373,75 +2373,339 @@
       order: { ru: "Собери фразу", uk: "Склади фразу", en: "Build the Phrase", ko: "조각 배열 퀴즈" }
     }[kind]?.[state.lang] || "");
 
-    // Build 3 distinct interactive warmup experiences per unit: 1) Choice, 2) O/X, 3) Tap-to-Match
-    const warmups = [];
-    if (u.warmup) warmups.push({ ...u.warmup, type: "choice" });
-    const pairPool = (u.pairs || []).slice(0, 4);
-
-    // Warmup 2: O / X Quick Check
-    const pOx1 = pairPool[0];
-    if (pOx1) {
-      const pL = cleanExpr(pOx1.left);
-      const pR = cleanExpr(pOx1.right);
-      if (u.track === "phonology") {
-        const toks = splitSpeakItems(pOx1.speak || `${pL}, ${pR}`);
-        if (toks.length >= 2) {
-          const isMatch = (unitSeed % 2 === 0);
-          const shownW = toks[0];
-          const playW = isMatch ? toks[0] : toks[1];
-          warmups.push({
-            type: "ox",
-            prompt: {
-              ru: `Послушайте запись. Прозвучало ли слово «${shownW}»?`,
-              uk: `Послухайте запис. Чи пролунало слово «${shownW}»?`,
-              en: `Listen to the audio. Did you hear '${shownW}'?`,
-              ko: `소리를 들어 보세요. 방금 들린 소리가 '${shownW}'가 맞나요?`
-            },
-            speak: playW,
-            opts: oxLabels,
-            ans: isMatch ? 0 : 1,
-            audioAfter: toks,
-            aha: {
-              ru: isMatch ? `Верно! Это было «${playW}». (${L(pOx1.tr)})` : `Нет, прозвучало «${playW}», а не «${shownW}». (${L(pOx1.tr)})`,
-              uk: isMatch ? `Вірно! Це було «${playW}». (${L(pOx1.tr)})` : `Ні, пролунало «${playW}», а не «${shownW}». (${L(pOx1.tr)})`,
-              en: isMatch ? `Yes! It was '${playW}'. (${L(pOx1.tr)})` : `No, you heard '${playW}', not '${shownW}'. (${L(pOx1.tr)})`,
-              ko: isMatch ? `맞아요! 방금 소리는 '${playW}'였어요. (${L(pOx1.tr)})` : `아니에요! 방금 소리는 '${shownW}'가 아니라 '${playW}'였어요. (${L(pOx1.tr)})`
-            }
-          });
-        }
-      } else if (pL && pR && pL !== pR) {
-        const showRight = (unitSeed % 2 === 0);
-        const shownExpr = showRight ? pR : pL;
-        warmups.push({
-          type: "ox",
-          prompt: {
-            ru: `Звучит ли эта фраза естественно по-корейски? «${shownExpr}»`,
-            uk: `Чи звучить ця фраза природно корейською? «${shownExpr}»`,
-            en: `Does this sound natural in Korean? '${shownExpr}'`,
-            ko: `다음 표현이 자연스러운 한국어인가요? 「${shownExpr}」`
-          },
-          speak: showRight ? pR : "",
-          opts: oxLabels,
-          ans: showRight ? 0 : 1,
-          audioAfter: [pR],
-          aha: {
-            ru: showRight ? `Верно! «${pR}» — естественный вариант. (${L(pOx1.tr)})` : `Нет, «${pL}» звучит неестественно. Правильно: «${pR}» (${L(pOx1.tr)})`,
-            uk: showRight ? `Вірно! «${pR}» — природний варіант. (${L(pOx1.tr)})` : `Ні, «${pL}» звучить неприродно. Правильно: «${pR}» (${L(pOx1.tr)})`,
-            en: showRight ? `Yes! '${pR}' is natural Korean. (${L(pOx1.tr)})` : `Not quite — say '${pR}' instead. (${L(pOx1.tr)})`,
-            ko: showRight ? `맞아요! '${pR}'은(는) 자연스러운 표현이에요. (${L(pOx1.tr)})` : `아니에요! '${pL}' 대신 '${pR}'(으)로 말해요. (${L(pOx1.tr)})`
-          }
-        });
+    const allPairs = u.pairs || [];
+    const pairPool = allPairs.slice(0, 4);
+    const isPhonTrack = u.track === "phonology";
+    const allPhonWords = [];
+    for (const p of allPairs) {
+      const toks = splitSpeakItems(p.speak || "").concat(
+        String(p.right || "").includes("×") || String(p.right || "").startsWith("[") ? [cleanExpr(p.left)] : [cleanExpr(p.left), cleanExpr(p.right)]
+      );
+      for (const w of toks) {
+        if (w && /[가-힣]/.test(w) && !allPhonWords.includes(w)) allPhonWords.push(w);
       }
     }
 
-    // Warmup 3: Tap-to-Match Mini-Game (Korean chip <-> meaning)
+    const extractPhonPair = (p) => {
+      if (!p) return null;
+      const rawR = String(p.right || "").trim();
+      const rawL = String(p.left || "").trim();
+      const pL = cleanExpr(rawL);
+      const pR = cleanExpr(rawR);
+      // Case A: sound-change unit (e.g. 국물 -> [궁물])
+      if (rawR.startsWith("[")) {
+        const rightSound = rawR;
+        const literalSound = `[${pL}]`;
+        return { kind: "soundChange", word: pL, rightSound, literalSound, speak: p.speak || pL, tr: p.tr };
+      }
+      // Case B: wrong-form contrast (e.g. 바보 -> × 바바)
+      if (rawR.includes("×")) {
+        return { kind: "correctForm", rightW: pL, wrongW: pR, speak: p.speak || pL, tr: p.tr };
+      }
+      // Case C: multi-token contrast (e.g. 가, 까, 카 / 커피, 코피 / 의사. 이사.)
+      let toks = splitSpeakItems(p.speak || "");
+      if (toks.length < 2 && p.speak && p.speak.includes(".")) {
+        toks = String(p.speak).split(/[.,/·]/).map(s => s.trim()).filter(s => s && /[가-힣]/.test(s));
+      }
+      if (toks.length < 2 && pL && pR && pL !== pR && !pR.includes("+")) {
+        toks = [pL, pR];
+      }
+      if (toks.length >= 2) {
+        return { kind: "contrast", toks: toks.slice(0, 3), tr: p.tr };
+      }
+      // Case D: single-word pronunciation unit (e.g. ru_p4 나라, 사람, 우리...)
+      const target = splitSpeakItems(p.speak || pL)[0] || pL;
+      const distractors = allPhonWords.filter(w => w !== target).slice(0, 2);
+      if (target && distractors.length >= 1) {
+        return { kind: "single", target, opts: [target, ...distractors], tr: p.tr };
+      }
+      return null;
+    };
+
+    const makePhonChoice = (p, offset, isQuiz) => {
+      const info = extractPhonPair(p);
+      if (!info) return null;
+      const qType = isQuiz ? "mc" : "choice";
+      const noteKey = isQuiz ? "exp" : "aha";
+      if (info.kind === "soundChange") {
+        const flip = ((unitSeed + offset) % 2 === 1);
+        const opts = flip ? [info.literalSound, info.rightSound] : [info.rightSound, info.literalSound];
+        const ans = flip ? 1 : 0;
+        return {
+          type: qType,
+          prompt: {
+            ru: `Послушайте и выберите, как на самом деле звучит слово «${info.word}»:`,
+            uk: `Послухайте та оберіть, як насправді звучить слово «${info.word}»:`,
+            en: `Listen and choose how '${info.word}' is actually pronounced:`,
+            ko: `소리를 듣고 '${info.word}'의 실제 발음을 골라 보세요:`
+          },
+          speak: info.speak,
+          opts,
+          ans,
+          audioAfter: [info.speak],
+          [noteKey]: {
+            ru: `«${info.word}» произносится как ${info.rightSound}. (${L(info.tr)})`,
+            uk: `«${info.word}» вимовляється як ${info.rightSound}. (${L(info.tr)})`,
+            en: `'${info.word}' is pronounced ${info.rightSound}. (${L(info.tr)})`,
+            ko: `'${info.word}'은(는) 실제로 ${info.rightSound}(으)로 소리 나요. (${L(info.tr)})`
+          }
+        };
+      }
+      if (info.kind === "correctForm") {
+        const flip = ((unitSeed + offset) % 2 === 1);
+        const opts = flip ? [info.wrongW, info.rightW] : [info.rightW, info.wrongW];
+        const ans = flip ? 1 : 0;
+        return {
+          type: qType,
+          prompt: {
+            ru: "Послушайте четкое произношение гласных и выберите правильное слово:",
+            uk: "Послухайте чітку вимову голосних і оберіть правильне слово:",
+            en: "Listen to the clear vowel sound and pick the exact Korean word:",
+            ko: "모음 소리를 잘 듣고 정확하게 들린 단어를 골라 보세요:"
+          },
+          speak: info.speak,
+          opts,
+          ans,
+          audioAfter: [info.rightW],
+          [noteKey]: {
+            ru: `Правильно: «${info.rightW}» (не «${info.wrongW}»). (${L(info.tr)})`,
+            uk: `Правильно: «${info.rightW}» (не «${info.wrongW}»). (${L(info.tr)})`,
+            en: `Correct word: '${info.rightW}' (not '${info.wrongW}'). (${L(info.tr)})`,
+            ko: `정확한 단어는 '${info.rightW}'예요. (${L(info.tr)})`
+          }
+        };
+      }
+      if (info.kind === "contrast") {
+        const targetIdx = (unitSeed + offset) % info.toks.length;
+        const targetSay = info.toks[targetIdx];
+        return {
+          type: qType,
+          prompt: {
+            ru: "Послушайте внимательно и выберите слово, которое прозвучало:",
+            uk: "Послухайте уважно та оберіть слово, яке пролунало:",
+            en: "Listen closely and pick the exact word you heard:",
+            ko: "소리를 잘 듣고 방금 들린 단어를 골라 보세요:"
+          },
+          speak: targetSay,
+          opts: info.toks,
+          ans: targetIdx,
+          audioAfter: info.toks,
+          [noteKey]: {
+            ru: `Прозвучало: «${targetSay}». (${L(info.tr)})`,
+            uk: `Пролунало: «${targetSay}». (${L(info.tr)})`,
+            en: `You heard '${targetSay}'. (${L(info.tr)})`,
+            ko: `방금 들린 소리는 '${targetSay}'예요. (${L(info.tr)})`
+          }
+        };
+      }
+      // single word with peer distractors
+      const rot = (unitSeed + offset) % info.opts.length;
+      const opts = info.opts.map((_, i) => info.opts[(i + rot) % info.opts.length]);
+      const ans = opts.indexOf(info.target);
+      return {
+        type: qType,
+        prompt: {
+          ru: "Послушайте плавное произношение и выберите слово, которое вы услышали:",
+          uk: "Послухайте плавну вимову та оберіть слово, яке ви почули:",
+          en: "Listen to the smooth pronunciation and pick the word you heard:",
+          ko: "부드러운 발음을 듣고 어떤 단어인지 골라 보세요:"
+        },
+        speak: info.target,
+        opts,
+        ans,
+        audioAfter: opts,
+        [noteKey]: {
+          ru: `Это было слово «${info.target}». (${L(info.tr)})`,
+          uk: `Це було слово «${info.target}». (${L(info.tr)})`,
+          en: `It was '${info.target}'. (${L(info.tr)})`,
+          ko: `방금 들린 단어는 '${info.target}'예요. (${L(info.tr)})`
+        }
+      };
+    };
+
+    const makePhonOx = (p, offset, isQuiz) => {
+      const info = extractPhonPair(p);
+      if (!info) return null;
+      const isMatch = ((unitSeed + offset) % 2 === 0);
+      const noteKey = isQuiz ? "exp" : "aha";
+      if (info.kind === "soundChange") {
+        const shownSound = isMatch ? info.rightSound : info.literalSound;
+        return {
+          type: "ox",
+          prompt: {
+            ru: `Послушайте: слово «${info.word}» звучит как ${shownSound}?`,
+            uk: `Послухайте: слово «${info.word}» звучить як ${shownSound}?`,
+            en: `Listen: is '${info.word}' pronounced ${shownSound}?`,
+            ko: `소리를 들어 보세요. '${info.word}'의 실제 발음이 ${shownSound}가 맞나요?`
+          },
+          speak: info.speak,
+          opts: oxLabels,
+          ans: isMatch ? 0 : 1,
+          audioAfter: [info.speak],
+          [noteKey]: {
+            ru: `«${info.word}» звучит как ${info.rightSound}. (${L(info.tr)})`,
+            uk: `«${info.word}» звучить як ${info.rightSound}. (${L(info.tr)})`,
+            en: `'${info.word}' sounds like ${info.rightSound}. (${L(info.tr)})`,
+            ko: `'${info.word}'은(는) ${info.rightSound}(으)로 소리 나요. (${L(info.tr)})`
+          }
+        };
+      }
+      if (info.kind === "correctForm") {
+        const shownW = isMatch ? info.rightW : info.wrongW;
+        return {
+          type: "ox",
+          prompt: {
+            ru: `Послушайте запись. Прозвучало ли слово «${shownW}»?`,
+            uk: `Послухайте запис. Чи пролунало слово «${shownW}»?`,
+            en: `Listen to the audio. Did you hear '${shownW}'?`,
+            ko: `소리를 들어 보세요. 방금 들린 단어가 '${shownW}'가 맞나요?`
+          },
+          speak: info.speak,
+          opts: oxLabels,
+          ans: isMatch ? 0 : 1,
+          audioAfter: [info.rightW],
+          [noteKey]: {
+            ru: `Прозвучало «${info.rightW}». (${L(info.tr)})`,
+            uk: `Пролунало «${info.rightW}». (${L(info.tr)})`,
+            en: `You heard '${info.rightW}'. (${L(info.tr)})`,
+            ko: `방금 들린 단어는 '${info.rightW}'예요. (${L(info.tr)})`
+          }
+        };
+      }
+      const list = info.kind === "contrast" ? info.toks : info.opts;
+      const shownW = list[0];
+      const altW = list[list.length - 1];
+      const playW = isMatch ? shownW : altW;
+      return {
+        type: "ox",
+        prompt: {
+          ru: `Послушайте запись. Прозвучало ли слово «${shownW}»?`,
+          uk: `Послухайте запис. Чи пролунало слово «${shownW}»?`,
+          en: `Listen to the audio. Did you hear '${shownW}'?`,
+          ko: `소리를 들어 보세요. 방금 들린 소리가 '${shownW}'가 맞나요?`
+        },
+        speak: playW,
+        opts: oxLabels,
+        ans: isMatch ? 0 : 1,
+        audioAfter: list,
+        [noteKey]: {
+          ru: isMatch ? `Верно! Это было «${playW}». (${L(info.tr)})` : `Нет, прозвучало «${playW}», а не «${shownW}». (${L(info.tr)})`,
+          uk: isMatch ? `Вірно! Це було «${playW}». (${L(info.tr)})` : `Ні, пролунало «${playW}», а не «${shownW}». (${L(info.tr)})`,
+          en: isMatch ? `Yes! It was '${playW}'. (${L(info.tr)})` : `No, you heard '${playW}', not '${shownW}'. (${L(info.tr)})`,
+          ko: isMatch ? `맞아요! 방금 소리는 '${playW}'였어요. (${L(info.tr)})` : `아니에요! '${shownW}'가 아니라 '${playW}'였어요. (${L(info.tr)})`
+        }
+      };
+    };
+
+    const makeOrderQuiz = (cand, seedOffset) => {
+      if (!cand) return null;
+      const rawR = String(cand.right || "").trim();
+      const rawL = String(cand.left || "").trim();
+      let sourceStr = "";
+      if (rawR.startsWith("[")) sourceStr = String(cand.speak || rawL);
+      else if (rawR.includes("×")) sourceStr = String(cand.speak || rawL);
+      else sourceStr = rawR || rawL;
+      const ordRaw = cleanExpr(sourceStr).replace(/[.?!,~+]/g, " ").replace(/\s+/g, " ").trim();
+      if (!ordRaw) return null;
+      const words = ordRaw.split(/\s+/).filter(Boolean);
+      let ordTokens = [];
+      let ordJoiner = " ";
+      if (words.length >= 2 && words.length <= 7) {
+        ordTokens = words; ordJoiner = " ";
+      } else {
+        const chars = Array.from(ordRaw.replace(/\s+/g, ""));
+        if (chars.length >= 2 && chars.length <= 8) {
+          ordTokens = chars; ordJoiner = "";
+        }
+      }
+      if (ordTokens.length < 2) return null;
+      const targetStr = ordTokens.join(ordJoiner);
+      const bank = ordTokens.map((text, idx) => ({ text, idx }));
+      const shift = Math.max(1, ((unitSeed + seedOffset) % (bank.length - 1)) + 1);
+      const shuffledBank = bank.map((_, i) => bank[(i + shift) % bank.length]);
+      if (shuffledBank.map(x => x.text).join(ordJoiner) === targetStr && shuffledBank.length >= 2) {
+        const tmp = shuffledBank[0];
+        shuffledBank[0] = shuffledBank[shuffledBank.length - 1];
+        shuffledBank[shuffledBank.length - 1] = tmp;
+      }
+      const ordHint = L(cand.tr) || L(u.diagnosis && u.diagnosis.rightNote) || "";
+      return {
+        type: "order",
+        prompt: {
+          ru: `Соберите правильное выражение по порядку (${ordHint}):`,
+          uk: `Складіть правильний вираз по порядку (${ordHint}):`,
+          en: `Assemble the natural Korean expression in order (${ordHint}):`,
+          ko: `뜻과 소리에 맞게 조각을 순서대로 눌러 완성하세요 (${ordHint}):`
+        },
+        speak: ordRaw,
+        targetStr,
+        joiner: ordJoiner,
+        tokens: ordTokens,
+        bank: shuffledBank,
+        ans: 1,
+        exp: {
+          ru: `Правильный ответ: «${targetStr}» (${ordHint})`,
+          uk: `Правильна відповідь: «${targetStr}» (${ordHint})`,
+          en: `Correct expression: '${targetStr}' (${ordHint})`,
+          ko: `정답 표현은 '${targetStr}'예요. (${ordHint})`
+        }
+      };
+    };
+
+    // Build interactive warmup experiences (Phonology: 6 varied warmups; Others: 3 varied warmups)
+    const warmups = [];
+    if (u.warmup) warmups.push({ ...u.warmup, type: "choice" });
+
+    if (isPhonTrack) {
+      const wChoice1 = makePhonChoice(allPairs[1] || allPairs[0], 1, false);
+      if (wChoice1) warmups.push(wChoice1);
+      const wOx1 = makePhonOx(allPairs[0], 0, false);
+      if (wOx1) warmups.push(wOx1);
+      const wChoice2 = makePhonChoice(allPairs[2] || allPairs[0], 2, false);
+      if (wChoice2) warmups.push(wChoice2);
+      const wOx2 = makePhonOx(allPairs[3] || allPairs[1], 1, false);
+      if (wOx2) warmups.push(wOx2);
+    } else {
+      const pOx1 = pairPool[0];
+      if (pOx1) {
+        const pL = cleanExpr(pOx1.left);
+        const pR = cleanExpr(pOx1.right);
+        if (pL && pR && pL !== pR) {
+          const showRight = (unitSeed % 2 === 0);
+          const shownExpr = showRight ? pR : pL;
+          warmups.push({
+            type: "ox",
+            prompt: {
+              ru: `Звучит ли эта фраза естественно по-корейски? «${shownExpr}»`,
+              uk: `Чи звучить ця фраза природно корейською? «${shownExpr}»`,
+              en: `Does this sound natural in Korean? '${shownExpr}'`,
+              ko: `다음 표현이 자연스러운 한국어인가요? 「${shownExpr}」`
+            },
+            speak: showRight ? pR : "",
+            opts: oxLabels,
+            ans: showRight ? 0 : 1,
+            audioAfter: [pR],
+            aha: {
+              ru: showRight ? `Верно! «${pR}» — естественный вариант. (${L(pOx1.tr)})` : `Нет, «${pL}» звучит неестественно. Правильно: «${pR}» (${L(pOx1.tr)})`,
+              uk: showRight ? `Вірно! «${pR}» — природний варіант. (${L(pOx1.tr)})` : `Ні, «${pL}» звучить неприродно. Правильно: «${pR}» (${L(pOx1.tr)})`,
+              en: showRight ? `Yes! '${pR}' is natural Korean. (${L(pOx1.tr)})` : `Not quite — say '${pR}' instead. (${L(pOx1.tr)})`,
+              ko: showRight ? `맞아요! '${pR}'은(는) 자연스러운 표현이에요. (${L(pOx1.tr)})` : `아니에요! '${pL}' 대신 '${pR}'(으)로 말해요. (${L(pOx1.tr)})`
+            }
+          });
+        }
+      }
+    }
+
+    // Final Warmup: Tap-to-Match Mini-Game (4 pairs for phonology, 3 for others)
+    const matchLimit = isPhonTrack ? 4 : 3;
     const matchItems = [];
     const seenKo = new Set();
     const seenTr = new Set();
-    for (const p of (u.pairs || [])) {
-      if (matchItems.length >= 3) break;
-      const ko = u.track === "phonology"
-        ? (splitSpeakItems(p.speak || p.right || p.left)[0] || cleanExpr(p.right))
+    for (const p of allPairs) {
+      if (matchItems.length >= matchLimit) break;
+      const rawR = String(p.right || "").trim();
+      const ko = isPhonTrack
+        ? (rawR.includes("×") || rawR.startsWith("[") ? cleanExpr(p.left) : (splitSpeakItems(p.speak || p.right || p.left)[0] || cleanExpr(p.left)))
         : cleanExpr(p.right);
       const tr = String(L(p.tr) || "").trim();
       if (ko && tr && !seenKo.has(ko) && !seenTr.has(tr)) {
@@ -2479,120 +2743,76 @@
     const wDone = wPicked !== undefined;
     const allWarmupsDone = warmups.length > 0 && warmups.every((_, i) => wAnsMap[i] !== undefined);
 
-    // Build 6 varied Step 5 quizzes: MC (Q1-2) -> O/X Trap (Q3) -> MC (Q4-5) -> Word-Order Assembly (Q6)
+    // Build Step 5 quizzes (Phonology: 10 varied items; Others: 6 varied items)
     const baseQuizzes = (u.quiz || []).map(q => ({ ...q, type: "mc" }));
     const quizzes = [];
-    baseQuizzes.slice(0, 2).forEach(q => quizzes.push(q));
 
-    // Q3: O / X Trap Check (uses pair[1] or pair[0] with opposite polarity from Step 1)
-    const pOx2 = pairPool[1] || pairPool[0];
-    if (pOx2) {
-      const pL = cleanExpr(pOx2.left);
-      const pR = cleanExpr(pOx2.right);
-      if (u.track === "phonology") {
-        const toks = splitSpeakItems(pOx2.speak || `${pL}, ${pR}`);
-        if (toks.length >= 2) {
-          const isMatch = (unitSeed % 2 === 1);
-          const shownW = toks[toks.length - 1];
-          const playW = isMatch ? shownW : toks[0];
+    if (isPhonTrack) {
+      // Collect up to 2 distinct Order quizzes from phonology pairs
+      const ordList = [];
+      const usedOrdTargets = new Set();
+      const ordCands = [...allPairs.slice().reverse(), { right: u.diagnosis && u.diagnosis.rightKo, tr: u.diagnosis && u.diagnosis.rightNote }];
+      for (let ci = 0; ci < ordCands.length && ordList.length < 2; ci++) {
+        const oq = makeOrderQuiz(ordCands[ci], ci + 1);
+        if (oq && !usedOrdTargets.has(oq.targetStr)) {
+          usedOrdTargets.add(oq.targetStr);
+          ordList.push(oq);
+        }
+      }
+      if (baseQuizzes[0]) quizzes.push(baseQuizzes[0]);
+      const qListen1 = makePhonChoice(allPairs[4] || allPairs[1], 4, true);
+      if (qListen1) quizzes.push(qListen1);
+      const qOx1 = makePhonOx(allPairs[1] || allPairs[0], 1, true);
+      if (qOx1) quizzes.push(qOx1);
+      if (baseQuizzes[1]) quizzes.push(baseQuizzes[1]);
+      if (ordList[0]) quizzes.push(ordList[0]);
+      if (baseQuizzes[2]) quizzes.push(baseQuizzes[2]);
+      const qOx2 = makePhonOx(allPairs[4] || allPairs[2], 2, true);
+      if (qOx2) quizzes.push(qOx2);
+      const qListen2 = makePhonChoice(allPairs[5] || allPairs[3], 5, true);
+      if (qListen2) quizzes.push(qListen2);
+      if (baseQuizzes[3]) quizzes.push(baseQuizzes[3]);
+      if (ordList[1]) quizzes.push(ordList[1]);
+      else {
+        const qListenExtra = makePhonChoice(allPairs[2] || allPairs[0], 6, true);
+        if (qListenExtra) quizzes.push(qListenExtra);
+      }
+    } else {
+      baseQuizzes.slice(0, 2).forEach(q => quizzes.push(q));
+      const pOx2 = pairPool[1] || pairPool[0];
+      if (pOx2) {
+        const pL = cleanExpr(pOx2.left);
+        const pR = cleanExpr(pOx2.right);
+        if (pL && pR && pL !== pR) {
+          const showRight = (unitSeed % 2 === 1);
+          const shownExpr = showRight ? pR : pL;
           quizzes.push({
             type: "ox",
             prompt: {
-              ru: `Послушайте и проверьте: это слово «${shownW}»?`,
-              uk: `Послухайте та перевірте: це слово «${shownW}»?`,
-              en: `Listen and check: is this word '${shownW}'?`,
-              ko: `소리를 듣고 확인하세요. 방금 들린 단어가 '${shownW}'인가요?`
+              ru: `Проверьте фразу (O/X): «${shownExpr}»`,
+              uk: `Перевірте фразу (O/X): «${shownExpr}»`,
+              en: `Quick O/X check: is '${shownExpr}' natural Korean?`,
+              ko: `O / X 판별: 「${shownExpr}」 — 자연스러운 한국어인가요?`
             },
-            speak: playW,
+            speak: showRight ? pR : "",
             opts: oxLabels,
-            ans: isMatch ? 0 : 1,
-            audioAfter: toks,
+            ans: showRight ? 0 : 1,
+            audioAfter: [pR],
             exp: {
-              ru: `Прозвучало слово «${playW}». (${L(pOx2.tr)})`,
-              uk: `Пролунало слово «${playW}». (${L(pOx2.tr)})`,
-              en: `The audio played '${playW}'. (${L(pOx2.tr)})`,
-              ko: `방금 들린 단어는 '${playW}'예요. (${L(pOx2.tr)})`
+              ru: showRight ? `Верно! «${pR}» (${L(pOx2.tr)})` : `Ошибка! Естественно сказать: «${pR}» (${L(pOx2.tr)})`,
+              uk: showRight ? `Вірно! «${pR}» (${L(pOx2.tr)})` : `Помилка! Природно сказати: «${pR}» (${L(pOx2.tr)})`,
+              en: showRight ? `Correct! '${pR}' (${L(pOx2.tr)})` : `Natural Korean is '${pR}' (${L(pOx2.tr)})`,
+              ko: showRight ? `맞아요! '${pR}'은(는) 자연스러운 표현이에요. (${L(pOx2.tr)})` : `어색해요! 자연스럽게는 '${pR}'라고 말해요. (${L(pOx2.tr)})`
             }
           });
         }
-      } else if (pL && pR && pL !== pR) {
-        const showRight = (unitSeed % 2 === 1);
-        const shownExpr = showRight ? pR : pL;
-        quizzes.push({
-          type: "ox",
-          prompt: {
-            ru: `Проверьте фразу (O/X): «${shownExpr}»`,
-            uk: `Перевірте фразу (O/X): «${shownExpr}»`,
-            en: `Quick O/X check: is '${shownExpr}' natural Korean?`,
-            ko: `O / X 판별: 「${shownExpr}」 — 자연스러운 한국어인가요?`
-          },
-          speak: showRight ? pR : "",
-          opts: oxLabels,
-          ans: showRight ? 0 : 1,
-          audioAfter: [pR],
-          exp: {
-            ru: showRight ? `Верно! «${pR}» (${L(pOx2.tr)})` : `Ошибка! Естественно сказать: «${pR}» (${L(pOx2.tr)})`,
-            uk: showRight ? `Вірно! «${pR}» (${L(pOx2.tr)})` : `Помилка! Природно сказати: «${pR}» (${L(pOx2.tr)})`,
-            en: showRight ? `Correct! '${pR}' (${L(pOx2.tr)})` : `Natural Korean is '${pR}' (${L(pOx2.tr)})`,
-            ko: showRight ? `맞아요! '${pR}'은(는) 자연스러운 표현이에요. (${L(pOx2.tr)})` : `어색해요! 자연스럽게는 '${pR}'라고 말해요. (${L(pOx2.tr)})`
-          }
-        });
       }
-    }
-
-    baseQuizzes.slice(2).forEach(q => quizzes.push(q));
-
-    // Q6: Word/Syllable Tile Assembly (Duolingo-style production boss)
-    const ordCandidates = [pairPool[2], pairPool[1], pairPool[0], ...(u.pairs || []).slice(3), { right: u.diagnosis && u.diagnosis.rightKo, tr: u.diagnosis && u.diagnosis.rightNote }].filter(Boolean);
-    let pOrd = null;
-    let ordRaw = "";
-    let ordTokens = [];
-    let ordJoiner = " ";
-    for (const cand of ordCandidates) {
-      const raw = cleanExpr(cand.right || "").replace(/[.?!,~]/g, "").trim();
-      if (!raw) continue;
-      const words = raw.split(/\s+/).filter(Boolean);
-      if (words.length >= 2 && words.length <= 7) {
-        pOrd = cand; ordRaw = raw; ordTokens = words; ordJoiner = " "; break;
+      baseQuizzes.slice(2).forEach(q => quizzes.push(q));
+      const ordCands = [pairPool[2], pairPool[1], pairPool[0], ...allPairs.slice(3), { right: u.diagnosis && u.diagnosis.rightKo, tr: u.diagnosis && u.diagnosis.rightNote }].filter(Boolean);
+      for (const cand of ordCands) {
+        const oq = makeOrderQuiz(cand, 0);
+        if (oq) { quizzes.push(oq); break; }
       }
-      const chars = Array.from(raw.replace(/\s+/g, ""));
-      if (chars.length >= 2 && chars.length <= 8) {
-        pOrd = cand; ordRaw = raw; ordTokens = chars; ordJoiner = ""; break;
-      }
-    }
-    if (ordTokens.length >= 2) {
-      const targetStr = ordTokens.join(ordJoiner);
-      const bank = ordTokens.map((text, idx) => ({ text, idx }));
-      // Deterministic permutation so bank order stays stable across re-renders
-      const shift = Math.max(1, (unitSeed % (bank.length - 1)) + 1);
-      const shuffledBank = bank.map((_, i) => bank[(i + shift) % bank.length]);
-      if (shuffledBank.map(x => x.text).join(ordJoiner) === targetStr && shuffledBank.length >= 2) {
-        const tmp = shuffledBank[0];
-        shuffledBank[0] = shuffledBank[shuffledBank.length - 1];
-        shuffledBank[shuffledBank.length - 1] = tmp;
-      }
-      const ordHint = pOrd ? L(pOrd.tr) : L(u.diagnosis.rightNote);
-      quizzes.push({
-        type: "order",
-        prompt: {
-          ru: `Соберите правильное выражение по порядку (${ordHint}):`,
-          uk: `Складіть правильний вираз по порядку (${ordHint}):`,
-          en: `Assemble the natural Korean expression in order (${ordHint}):`,
-          ko: `뜻과 소리에 맞게 조각을 순서대로 눌러 완성하세요 (${ordHint}):`
-        },
-        speak: ordRaw,
-        targetStr,
-        joiner: ordJoiner,
-        tokens: ordTokens,
-        bank: shuffledBank,
-        ans: 1,
-        exp: {
-          ru: `Правильный ответ: «${targetStr}» (${ordHint})`,
-          uk: `Правильна відповідь: «${targetStr}» (${ordHint})`,
-          en: `Correct expression: '${targetStr}' (${ordHint})`,
-          ko: `정답 표현은 '${targetStr}'예요. (${ordHint})`
-        }
-      });
     }
 
     const qi = Math.max(0, Math.min(Math.max(0, quizzes.length - 1), state.wkQIdx || 0));
