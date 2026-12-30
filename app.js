@@ -3621,7 +3621,7 @@
                 <div class="hg-glyph" style="${it.spoken ? "font-size:20px;" : ""}" data-hg-speak="${esc(it.read)}">${esc(it.char)}</div>
                 <div style="flex:1;">
                   ${it.spoken ? `<div style="font-family:var(--font-ko);font-size:15px;font-weight:900;color:var(--primary);">→ ${esc(it.spoken)}</div>` : ""}
-                  <div class="hg-phon">${mod.id === "hg_consonants" ? esc(it.rom) : `${esc(it.ipa)} · ${esc(it.rom)}`}</div>
+                  <div class="hg-phon">${["hg_vowels", "hg_consonants", "hg_double", "hg_batchim"].includes(mod.id) ? esc(it.rom) : `${esc(it.ipa)} · ${esc(it.rom)}`}</div>
                   ${!it.spoken ? `<div style="font-size:12px;color:var(--text-light);font-family:var(--font-ko);">${esc(it.read)}</div>` : ""}
                 </div>
                 <button class="mini-btn" data-hg-speak="${esc(it.read)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
