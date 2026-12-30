@@ -1103,7 +1103,16 @@ window.GAGA_CULTURE = [
         ],
         "answer": 1
       }
-    ]
+    ],
+    "glossary": {
+      "의사가": {
+        "base": "의사",
+        "ru": "намерение, желание (подл.)",
+        "uk": "намір, бажання (підм.)",
+        "en": "intention, willingness (subj.)",
+        "ko": "어떤 일을 하려는 생각이나 뜻이"
+      }
+    }
   },
   {
     "id": "cul_10",
