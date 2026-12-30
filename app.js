@@ -1075,9 +1075,10 @@
     const meta = lr.kind === "book" && typeof lr.pageIdx === "number"
       ? `${lr.level || ""} · ${lr.pageIdx + 1}${copy.page}`
       : (lr.level || "");
+    const lrArt = (lr.kind === "culture" ? CULTURE_ART[lr.id] : BOOK_COVERS[lr.id]) || lr.art || "";
     return `
       <div class="last-read-card clickable" id="${btnId}">
-        ${lr.art ? `<div class="lr-thumb"><img src="${esc(lr.art)}" alt="${esc(lr.titleKo)}" /></div>` : `<div class="lr-thumb lr-thumb-fallback"><span>${esc((lr.titleKo || "글").slice(0, 2))}</span></div>`}
+        ${lrArt ? `<div class="lr-thumb"><img src="${esc(lrArt)}" alt="${esc(lr.titleKo)}" /></div>` : `<div class="lr-thumb lr-thumb-fallback"><span>${esc((lr.titleKo || "글").slice(0, 2))}</span></div>`}
         <div class="lr-info">
           <div class="lr-eyebrow">${esc(copy.eyebrow)}</div>
           <div class="lr-title">${esc(lr.titleKo)}</div>
@@ -1169,13 +1170,14 @@
     const lrCopy = LAST_READ_UI[state.lang] || LAST_READ_UI.ko;
     let feat = null;
     if (state.lastRead && state.lastRead.id) {
+      const liveArt = (state.lastRead.kind === "culture" ? CULTURE_ART[state.lastRead.id] : BOOK_COVERS[state.lastRead.id]) || state.lastRead.art || "";
       feat = {
         isLast: true,
         kind: state.lastRead.kind,
         id: state.lastRead.id,
         titleKo: state.lastRead.titleKo,
         level: state.lastRead.level || "",
-        art: state.lastRead.art || "",
+        art: liveArt,
         pageIdx: state.lastRead.pageIdx,
         eyebrow: lrCopy.eyebrow,
         cta: lrCopy.btn
@@ -4863,7 +4865,8 @@
     cul_08: "images/culture/cul_08.jpg",
     cul_09: "images/culture/cul_09.jpg",
     cul_10: "images/culture/cul_10.jpg",
-    cul_11: "images/culture/cul_11.jpg"
+    cul_11: "images/culture/cul_11.jpg",
+    cul_12: "images/culture/cul_12.jpg"
   };
 
   function getBookPageArt(bookId, pageIdx) {
