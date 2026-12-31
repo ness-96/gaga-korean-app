@@ -267,8 +267,8 @@
       micStart: " Включить микрофон",
       micStop: "⏹ Пауза",
       micLevel: "Уровень голоса",
-      micReady: "Выберите гласную, нажмите «Включить микрофон» и тяните звук ровно 1–2 секунды.",
-      micListening: "Слушаю… Тяните гласную ровно и спокойно 1–2 секунды.",
+      micReady: "Выберите гласную, нажмите «Включить микрофон» и тяните звук ровно 2–3 секунды.",
+      micListening: "Слушаю… Тяните гласную ровно и спокойно 2–3 секунды.",
       micWaking: "Ожидание стабильного участка / подключение сервера Praat…",
       micDenied: "Нет доступа к микрофону. Разрешите микрофон в настройках браузера.",
       scoreLabel: "Точность произношения",
@@ -321,8 +321,8 @@
       micStart: " Увімкнути мікрофон",
       micStop: "⏹ Пауза",
       micLevel: "Рівень голосу",
-      micReady: "Оберіть голосну, натисніть «Увімкнути мікрофон» і тягніть звук рівно 1–2 секунди.",
-      micListening: "Слухаю… Тягніть голосну рівно й спокійно 1–2 секунди.",
+      micReady: "Оберіть голосну, натисніть «Увімкнути мікрофон» і тягніть звук рівно 2–3 секунди.",
+      micListening: "Слухаю… Тягніть голосну рівно й спокійно 2–3 секунди.",
       micWaking: "Очікування стабільного звуку / підключення сервера Praat…",
       micDenied: "Немає доступу до мікрофона. Дозвольте мікрофон у браузері.",
       scoreLabel: "Точність вимови",
@@ -375,8 +375,8 @@
       micStart: " Start Microphone",
       micStop: "⏹ Pause",
       micLevel: "Voice Level",
-      micReady: "Pick a vowel, click Start Microphone, and hold the vowel sound steadily for 1–2 seconds.",
-      micListening: "Listening… Hold the vowel steadily for 1–2 seconds.",
+      micReady: "Pick a vowel, click Start Microphone, and hold the vowel sound steadily for 2–3 seconds.",
+      micListening: "Listening… Hold the vowel steadily for 2–3 seconds.",
       micWaking: "Waiting for steady vowel / connecting to Praat server…",
       micDenied: "Microphone access denied. Please allow microphone permission in your browser.",
       scoreLabel: "Pronunciation Match",
@@ -425,12 +425,12 @@
       listenVowel: "모음 발음 듣기",
       examplesTitle: "이 모음이 들어간 대표 단어",
       voiceLabel: "기준 화자:",
-      listenFirst: " 원어민 발음 듣기",
+      listenFirst: "발음 듣기",
       micStart: " 마이크 켜기",
       micStop: "⏹ 마이크 일시정지",
       micLevel: "마이크 입력",
-      micReady: "모음을 고르고 '마이크 켜기'를 누른 뒤, 선택한 모음을 1~2초간 일정하게 길게 발음하세요.",
-      micListening: "듣는 중… 선택한 모음을 1~2초간 일정하게 길게 발음하세요.",
+      micReady: "모음을 고르고 '마이크 켜기'를 누른 뒤, 선택한 모음을 2~3초간 일정하게 길게 발음하세요.",
+      micListening: "듣는 중… 선택한 모음을 2~3초간 일정하게 길게 발음하세요.",
       micWaking: "안정적인 발음 구간을 기다리는 중입니다 (서버 첫 연결은 5~15초 걸릴 수 있어요)…",
       micDenied: "마이크 권한이 거부되었습니다. 브라우저 설정에서 마이크를 허용해 주세요.",
       scoreLabel: "원어민 일치도",
@@ -1048,7 +1048,7 @@
 
   async function sendAnalysisWindow() {
     if (!micStream || !state.micOn || serverBusy || !pcmSampleRate) return;
-    const samples = getRecentMicPcmWindow(1.8);
+    const samples = getRecentMicPcmWindow(2.4);
     if (!samples) return;
     const steady = extractSteadyVowelWindow(samples, pcmSampleRate);
     if (!steady) return;
