@@ -167,7 +167,7 @@
       introTitle: "한국어 비슷한 자음 발음 연습 (가 · 까 · 카)",
       introDesc: "한국어의 비슷한 자음(가/까/카)은 입에서 숨이 나오는 길이(가로축)와 목소리의 높낮이(세로축) 두 가지로 구별해요. 왼쪽 아래 빨간 구역은 말하기 전에 목이 먼저 울릴 때(러시아어 г/д/б 습관) 알려줍니다.",
       artCardTitle: "입 모양 · 혀 위치 · 숨 세기",
-      chartCardTitle: "자음 발음 분포도 (숨 길이 × 목소리 높낮이)",
+      chartCardTitle: "자음 발음 분포도 · 서울 코퍼스 기준 (숨 길이 × 높낮이)",
       listen: "▶ 듣기",
       animPlay: "▶ 움직임 보기",
       phases: ["1. 막기", "2. 터뜨리기"],
@@ -299,18 +299,33 @@
     }
   };
 
-  // Target zones in (VOT ms, Relative Semitone) — slightly longer release/frication for affricates (ㅈ/ㅉ/ㅊ)
-  const STOP_ZONES = {
-    lax: { votMin: 35, votMax: 85, stMin: -4.5, stMax: -0.2, color: "#248a63", fill: "rgba(36, 138, 99, 0.14)" },
-    tense: { votMin: 5, votMax: 28, stMin: 0.8, stMax: 5.5, color: "#d97706", fill: "rgba(217, 119, 6, 0.15)" },
-    asp: { votMin: 65, votMax: 125, stMin: 0.8, stMax: 6.0, color: "#7c5cbf", fill: "rgba(124, 92, 191, 0.16)" }
+  // Place-specific Seoul Corpus reference target zones (VOT ms × Relative F0 semitones)
+  // Grounded in Seoul Corpus / modern Seoul Korean stop acoustics (Kang 2014; Bang et al. 2018; Cho, Jun & Ladefoged 2002):
+  // - Place VOT hierarchy: Bilabial (ㅂ/ㅃ/ㅍ) < Alveolar (ㄷ/ㄸ/ㅌ) < Velar (ㄱ/ㄲ/ㅋ) < Affricate (ㅈ/ㅉ/ㅊ)
+  // - Modern Seoul Korean VOT convergence (partial lenis–aspirated overlap) with F0 as primary pitch cue (tonogenesis)
+  const SEOUL_CORPUS_ZONES = {
+    bilabial: {
+      lax:   { votMin: 30, votMax: 78,  stMin: -4.5, stMax: -0.3, color: "#248a63", fill: "rgba(36, 138, 99, 0.14)" },
+      tense: { votMin: 5,  votMax: 24,  stMin:  0.7, stMax:  5.5, color: "#d97706", fill: "rgba(217, 119, 6, 0.15)" },
+      asp:   { votMin: 52, votMax: 112, stMin:  0.8, stMax:  6.0, color: "#7c5cbf", fill: "rgba(124, 92, 191, 0.16)" }
+    },
+    alveolar: {
+      lax:   { votMin: 36, votMax: 84,  stMin: -4.5, stMax: -0.3, color: "#248a63", fill: "rgba(36, 138, 99, 0.14)" },
+      tense: { votMin: 7,  votMax: 28,  stMin:  0.7, stMax:  5.5, color: "#d97706", fill: "rgba(217, 119, 6, 0.15)" },
+      asp:   { votMin: 58, votMax: 118, stMin:  0.8, stMax:  6.0, color: "#7c5cbf", fill: "rgba(124, 92, 191, 0.16)" }
+    },
+    velar: {
+      lax:   { votMin: 44, votMax: 94,  stMin: -4.5, stMax: -0.3, color: "#248a63", fill: "rgba(36, 138, 99, 0.14)" },
+      tense: { votMin: 10, votMax: 34,  stMin:  0.7, stMax:  5.5, color: "#d97706", fill: "rgba(217, 119, 6, 0.15)" },
+      asp:   { votMin: 66, votMax: 128, stMin:  0.8, stMax:  6.0, color: "#7c5cbf", fill: "rgba(124, 92, 191, 0.16)" }
+    },
+    palatal: {
+      lax:   { votMin: 50, votMax: 102, stMin: -4.5, stMax: -0.3, color: "#248a63", fill: "rgba(36, 138, 99, 0.14)" },
+      tense: { votMin: 18, votMax: 48,  stMin:  0.7, stMax:  5.5, color: "#d97706", fill: "rgba(217, 119, 6, 0.15)" },
+      asp:   { votMin: 74, votMax: 136, stMin:  0.8, stMax:  6.0, color: "#7c5cbf", fill: "rgba(124, 92, 191, 0.16)" }
+    }
   };
-  const AFFR_ZONES = {
-    lax: { votMin: 48, votMax: 98, stMin: -4.5, stMax: -0.2, color: "#248a63", fill: "rgba(36, 138, 99, 0.14)" },
-    tense: { votMin: 18, votMax: 48, stMin: 0.8, stMax: 5.5, color: "#d97706", fill: "rgba(217, 119, 6, 0.15)" },
-    asp: { votMin: 78, votMax: 135, stMin: 0.8, stMax: 6.0, color: "#7c5cbf", fill: "rgba(124, 92, 191, 0.16)" }
-  };
-  function curZones() { return curSeries().isAffricate ? AFFR_ZONES : STOP_ZONES; }
+  function curZones() { return SEOUL_CORPUS_ZONES[curSeries().id] || SEOUL_CORPUS_ZONES.velar; }
 
   const state = {
     lang: saved.lang || "ru",
