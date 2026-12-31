@@ -727,6 +727,222 @@
   let serverBusy = false;
   let micGeneration = 0;
   let recentReadings = []; // sliding window (max 3) for spike-free median smoothing
+  let apiCooldownUntil = 0; // avoids repeated failed fetches when offline or Render is sleeping
+
+  // ==================== SMART VOICED STEADY-STATE VAD + IN-BROWSER LPC (OFFLINE ENGINE) ====================
+  function isVoicedFrame(buf, start, len, sr) {
+    let mean = 0;
+    for (let i = 0; i < len; i++) mean += buf[start + i];
+    mean /= len;
+    let energy = 0;
+    for (let i = 0; i < len; i++) {
+      const v = buf[start + i] - mean;
+      energy += v * v;
+    }
+    const rms = Math.sqrt(energy / len);
+    if (rms < 0.004 || energy < 1e-8) return { voiced: false, rms };
+
+    const minLag = Math.max(2, Math.floor(sr / 430));
+    const maxLag = Math.min(Math.floor(len / 2), Math.floor(sr / 75));
+    let bestR = 0;
+    for (let lag = minLag; lag <= maxLag; lag++) {
+      let num = 0, d1 = 0, d2 = 0;
+      const lim = len - lag;
+      for (let i = 0; i < lim; i++) {
+        const a = buf[start + i] - mean;
+        const b = buf[start + i + lag] - mean;
+        num += a * b; d1 += a * a; d2 += b * b;
+      }
+      const denom = Math.sqrt(d1 * d2);
+      if (denom > 1e-9) {
+        const r = num / denom;
+        if (r > bestR) bestR = r;
+      }
+    }
+    return { voiced: bestR >= 0.42, rms, periodicity: bestR };
+  }
+
+  function extractSteadyVowelWindow(raw, sr) {
+    if (!raw || raw.length < Math.round(sr * 0.25)) return null;
+    const fLen = Math.max(128, Math.round(sr * 0.03));
+    const hop = Math.max(64, Math.round(sr * 0.015));
+    const frames = [];
+    for (let s = 0; s + fLen <= raw.length; s += hop) {
+      const info = isVoicedFrame(raw, s, fLen, sr);
+      frames.push({ s, rms: info.rms, voiced: info.voiced });
+    }
+    if (!frames.length) return null;
+    const sortedRms = frames.map(f => f.rms).sort((a, b) => a - b);
+    const p15 = sortedRms[Math.floor(sortedRms.length * 0.15)] || 0.002;
+    const p85 = sortedRms[Math.floor(sortedRms.length * 0.85)] || 0.01;
+    // Only scale threshold by noiseFloor when silence is present in the window (avoid rejecting continuous vowels)
+    const rmsThresh = p15 < p85 * 0.45 ? Math.min(0.025, Math.max(0.0045, p15 * 1.8)) : 0.0045;
+
+    // Find the most recent contiguous voiced run >= 140ms
+    let runEnd = -1, runStart = -1;
+    for (let i = frames.length - 1; i >= 0; i--) {
+      if (frames[i].voiced && frames[i].rms >= rmsThresh) {
+        if (runEnd < 0) runEnd = i;
+        runStart = i;
+      } else if (runEnd >= 0) {
+        if ((runEnd - runStart + 1) * hop >= sr * 0.14) break;
+        runEnd = -1; runStart = -1;
+      }
+    }
+    if (runEnd < 0 || (runEnd - runStart + 1) * hop < sr * 0.14) return null;
+
+    // Trim edges slightly (drop consonant onset / trailing breath) and keep up to 0.65s steady core
+    const totalFrames = runEnd - runStart + 1;
+    const trim = totalFrames >= 10 ? 2 : 0;
+    const coreStartSample = frames[runStart + trim].s;
+    const coreEndSample = Math.min(raw.length, frames[runEnd - trim].s + fLen);
+    const maxCore = Math.round(sr * 0.65);
+    const startIdx = coreEndSample - coreStartSample > maxCore ? coreEndSample - maxCore : coreStartSample;
+    const core = raw.subarray(startIdx, coreEndSample);
+    return core.length >= Math.round(sr * 0.12) ? core : null;
+  }
+
+  function resampleWithLPF(samples, srcSr, dstSr) {
+    if (Math.abs(srcSr - dstSr) < 50) return Float32Array.from(samples);
+    const ratio = srcSr / dstSr;
+    const fc = 0.45 / ratio; // anti-aliasing cutoff below dstSr/2
+    const halfTaps = 12;
+    const kernel = new Float32Array(halfTaps * 2 + 1);
+    let sum = 0;
+    for (let i = -halfTaps; i <= halfTaps; i++) {
+      const sinc = i === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * i) / (Math.PI * i);
+      const win = 0.54 + 0.46 * Math.cos((Math.PI * i) / halfTaps);
+      kernel[i + halfTaps] = sinc * win;
+      sum += kernel[i + halfTaps];
+    }
+    for (let i = 0; i < kernel.length; i++) kernel[i] /= sum;
+
+    const filtered = new Float32Array(samples.length);
+    for (let n = 0; n < samples.length; n++) {
+      let acc = 0;
+      for (let k = -halfTaps; k <= halfTaps; k++) {
+        const idx = n + k;
+        if (idx >= 0 && idx < samples.length) acc += samples[idx] * kernel[k + halfTaps];
+      }
+      filtered[n] = acc;
+    }
+
+    const outLen = Math.max(1, Math.floor(samples.length / ratio));
+    const out = new Float32Array(outLen);
+    for (let i = 0; i < outLen; i++) {
+      const pos = i * ratio;
+      const i0 = Math.floor(pos);
+      const frac = pos - i0;
+      const s0 = filtered[i0] || 0;
+      const s1 = filtered[Math.min(filtered.length - 1, i0 + 1)] || s0;
+      out[i] = s0 + (s1 - s0) * frac;
+    }
+    return out;
+  }
+
+  function levinsonDurbin(r, order) {
+    const a = new Float64Array(order + 1);
+    const aPrev = new Float64Array(order + 1);
+    a[0] = 1;
+    let err = r[0];
+    if (err <= 1e-12) return null;
+    for (let k = 1; k <= order; k++) {
+      let lambda = 0;
+      for (let j = 1; j < k; j++) lambda += a[j] * r[k - j];
+      const refl = -(r[k] + lambda) / err;
+      if (!Number.isFinite(refl) || Math.abs(refl) >= 0.999) return null;
+      for (let j = 1; j < k; j++) aPrev[j] = a[j];
+      for (let j = 1; j < k; j++) a[j] = aPrev[j] + refl * aPrev[k - j];
+      a[k] = refl;
+      err *= (1 - refl * refl);
+      if (err <= 1e-12) break;
+    }
+    return a;
+  }
+
+  function estimateFrameFormantsLPC(frame, fs, order) {
+    const N = frame.length;
+    const x = new Float64Array(N);
+    // Pre-emphasis (0.97) + Hamming window
+    for (let i = 0; i < N; i++) {
+      const pre = i === 0 ? frame[0] : frame[i] - 0.97 * frame[i - 1];
+      const w = 0.54 - 0.46 * Math.cos((2 * Math.PI * i) / (N - 1));
+      x[i] = pre * w;
+    }
+    const r = new Float64Array(order + 1);
+    for (let lag = 0; lag <= order; lag++) {
+      let sum = 0;
+      for (let i = 0; i < N - lag; i++) sum += x[i] * x[i + lag];
+      r[lag] = sum;
+    }
+    const a = levinsonDurbin(r, order);
+    if (!a) return null;
+
+    // Evaluate LPC log-magnitude spectrum on 10Hz grid (160Hz .. 3300Hz)
+    const stepHz = 10;
+    const fStart = 160;
+    const fEnd = Math.min(3300, Math.floor(fs * 0.46));
+    const nBins = Math.floor((fEnd - fStart) / stepHz) + 1;
+    const env = new Float64Array(nBins);
+    for (let bi = 0; bi < nBins; bi++) {
+      const freq = fStart + bi * stepHz;
+      const w = (2 * Math.PI * freq) / fs;
+      let re = 1, im = 0;
+      for (let k = 1; k <= order; k++) {
+        re += a[k] * Math.cos(k * w);
+        im -= a[k] * Math.sin(k * w);
+      }
+      const mag2 = re * re + im * im;
+      env[bi] = -10 * Math.log10(Math.max(1e-12, mag2));
+    }
+
+    // Local peak picking with parabolic refinement + prominence filter
+    const peaks = [];
+    for (let bi = 2; bi < nBins - 2; bi++) {
+      if (env[bi] > env[bi - 1] && env[bi] >= env[bi + 1]) {
+        const y0 = env[bi - 1], y1 = env[bi], y2 = env[bi + 1];
+        const denom = y0 - 2 * y1 + y2;
+        const delta = Math.abs(denom) > 1e-9 ? 0.5 * (y0 - y2) / denom : 0;
+        const freq = fStart + (bi + Math.max(-0.5, Math.min(0.5, delta))) * stepHz;
+        const localMin = Math.min(env[Math.max(0, bi - 6)], env[Math.min(nBins - 1, bi + 6)]);
+        const prom = y1 - localMin;
+        if (prom >= 1.5 && freq >= 190 && freq <= 3150) {
+          peaks.push({ freq, amp: y1, prom });
+        }
+      }
+    }
+    if (peaks.length < 2) return null;
+
+    // Pick F1 (190..1120Hz) and F2 (550..3150Hz, F2 - F1 >= 160Hz)
+    const f1Cand = peaks.find(p => p.freq >= 190 && p.freq <= 1120);
+    if (!f1Cand) return null;
+    const f2Cand = peaks.find(p => p.freq >= Math.max(550, f1Cand.freq + 160) && p.freq <= 3150);
+    if (!f2Cand) return null;
+    return { f1: Math.round(f1Cand.freq), f2: Math.round(f2Cand.freq) };
+  }
+
+  function estimateFormantsLocalLPC(steadySamples, sampleRate, gender) {
+    if (!steadySamples || steadySamples.length < Math.round(sampleRate * 0.10)) return null;
+    // Match Praat's exact gender ceiling: 5000Hz (male -> 10kHz fs) / 5500Hz (female -> 11kHz fs)
+    const targetFs = gender === "male" ? 10000 : 11000;
+    const ds = resampleWithLPF(steadySamples, sampleRate, targetFs);
+    const frameLen = Math.round(targetFs * 0.04); // 40ms frame
+    if (ds.length < frameLen) return null;
+    const hop = Math.max(1, Math.floor((ds.length - frameLen) / 4));
+    const order = 12;
+    const ests = [];
+    for (let s = 0; s + frameLen <= ds.length && ests.length < 5; s += hop) {
+      const res = estimateFrameFormantsLPC(ds.subarray(s, s + frameLen), targetFs, order);
+      if (res) ests.push(res);
+    }
+    if (!ests.length) return null;
+    const f1s = ests.map(e => e.f1).sort((a, b) => a - b);
+    const f2s = ests.map(e => e.f2).sort((a, b) => a - b);
+    const mid = Math.floor(ests.length / 2);
+    const f1 = f1s[mid], f2 = f2s[mid];
+    if (f1 < 180 || f2 > 3150 || f2 - f1 < 140) return null;
+    return { f1, f2, engine: "local-lpc" };
+  }
 
   function pickGenderMatchedFormants(payload, gender) {
     const wantCeiling = gender === "male" ? 5000 : 5500;
@@ -738,7 +954,7 @@
     const f1 = matched ? Number(matched.f1) : Number(payload.f1);
     const f2 = matched ? Number(matched.f2) : Number(payload.f2);
     if (!Number.isFinite(f1) || !Number.isFinite(f2) || f1 < 180 || f2 > 3150 || f2 - f1 < 140) return null;
-    return { f1, f2 };
+    return { f1, f2, engine: "praat" };
   }
 
   function encodeMonoWav(samples, sampleRate) {
@@ -809,19 +1025,55 @@
     meterRaf = requestAnimationFrame(updateVoiceMeter);
   }
 
+  function applyFormantReading(picked, target, isOfflineEngine) {
+    if (!picked) return;
+    recentReadings.push(picked);
+    if (recentReadings.length > 3) recentReadings.shift();
+    const f1s = recentReadings.map(r => r.f1).sort((a, b) => a - b);
+    const f2s = recentReadings.map(r => r.f2).sort((a, b) => a - b);
+    const mid = Math.floor(recentReadings.length / 2);
+    state.lastResult = { f1: f1s[mid], f2: f2s[mid], vowel: target, engine: picked.engine || "praat" };
+    if (isOfflineEngine) {
+      state.micStatus = {
+        ru: "Локальный анализ (офлайн · LPC)",
+        uk: "Локальний аналіз (офлайн · LPC)",
+        en: "Local LPC Analysis (Offline Ready)",
+        ko: "기기 내장 정밀 측정 (오프라인 가능)"
+      }[state.lang] || t().micListening;
+    } else {
+      state.micStatus = t().micListening;
+    }
+    if (state.tab === "coach") renderCoachDynamic();
+  }
+
   async function sendAnalysisWindow() {
     if (!micStream || !state.micOn || serverBusy || !pcmSampleRate) return;
     const samples = getRecentMicPcmWindow(1.8);
     if (!samples) return;
+    const steady = extractSteadyVowelWindow(samples, pcmSampleRate);
+    if (!steady) return;
     const gen = micGeneration;
     const target = state.vowel;
     serverBusy = true;
     let to = null;
+
+    // Fast path: offline or server in cooldown -> run instant in-browser LPC
+    if (!navigator.onLine || Date.now() < apiCooldownUntil) {
+      try {
+        const localEst = estimateFormantsLocalLPC(steady, pcmSampleRate, state.gender);
+        if (gen === micGeneration && micStream && localEst) {
+          applyFormantReading(localEst, target, true);
+        }
+      } finally {
+        serverBusy = false;
+      }
+      return;
+    }
+
     try {
       const fd = new FormData();
-      fd.append("audio", encodeMonoWav(samples, pcmSampleRate), "continuous-window.wav");
+      fd.append("audio", encodeMonoWav(steady, pcmSampleRate), "continuous-window.wav");
       fd.append("target_vowel", target);
-      // Send exact same reference_averages structure as KoreanVowel
       const refs = REF_SERIES.map(s => ({
         gender: s.gender,
         vowel: target,
@@ -831,7 +1083,7 @@
       fd.append("reference_averages", JSON.stringify(refs));
 
       const ctrl = new AbortController();
-      to = setTimeout(() => ctrl.abort(), 15000);
+      to = setTimeout(() => ctrl.abort(), 4500);
       const res = await fetch(`${FORMANT_API_URL.replace(/\/$/, "")}/analyze`, { method: "POST", body: fd, signal: ctrl.signal });
       clearTimeout(to);
       const payload = await res.json().catch(() => ({}));
@@ -840,19 +1092,21 @@
       }
       if (gen !== micGeneration || !micStream) return;
       const picked = pickGenderMatchedFormants(payload, state.gender);
-      if (!picked) return;
-      recentReadings.push(picked);
-      if (recentReadings.length > 3) recentReadings.shift();
-      const f1s = recentReadings.map(r => r.f1).sort((a, b) => a - b);
-      const f2s = recentReadings.map(r => r.f2).sort((a, b) => a - b);
-      const mid = Math.floor(recentReadings.length / 2);
-      state.lastResult = { f1: f1s[mid], f2: f2s[mid], vowel: target };
-      state.micStatus = t().micListening;
-      if (state.tab === "coach") renderCoachDynamic();
+      if (picked) {
+        applyFormantReading(picked, target, false);
+      } else {
+        const localEst = estimateFormantsLocalLPC(steady, pcmSampleRate, state.gender);
+        if (localEst) applyFormantReading(localEst, target, true);
+      }
     } catch (_) {
       if (to) clearTimeout(to);
       if (gen !== micGeneration || !micStream) return;
-      if (!state.lastResult) {
+      // Seamless fallback to in-browser LPC when Praat API is sleeping or unreachable
+      apiCooldownUntil = Date.now() + 20000;
+      const localEst = estimateFormantsLocalLPC(steady, pcmSampleRate, state.gender);
+      if (localEst) {
+        applyFormantReading(localEst, target, true);
+      } else if (!state.lastResult) {
         state.micStatus = t().micWaking;
         if (state.tab === "coach") renderCoachDynamic();
       }
