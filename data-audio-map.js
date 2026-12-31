@@ -1,4 +1,4 @@
-// Gaga Korean v1.0 — Studio Neural Korean MP3 Audio Map (ko-KR-SunHiNeural / InJoonNeural + Human Jamo)
+// Gaga Korean v1.0 — Studio Neural Korean MP3 Audio Map (ko-KR-SunHiNeural / InJoonNeural)
 // Total clips: 2361
 window.GAGA_AUDIO_MAP = {
   "아이": "vowels/audio/f/w_ai.mp3",
