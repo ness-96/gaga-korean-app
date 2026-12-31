@@ -4498,6 +4498,30 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   background: var(--primary);
   color: #ffffff;
 }
+.sp-utility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.sp-util-btn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  min-height: 38px;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+.sp-util-btn.full {
+  width: 100%;
+}
+.sp-util-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
 .pwa-bar {
   position: fixed;
   left: 50%;

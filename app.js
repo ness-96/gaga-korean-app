@@ -7537,6 +7537,217 @@
     setTimeout(updateVisibility, 300);
   })();
 
+  // ==================== BETA ESSENTIALS: JSON BACKUP/MERGE & FEEDBACK ====================
+  (function initBetaUtilities() {
+    const expBtn = document.getElementById("exportDataBtn");
+    const impBtn = document.getElementById("importDataBtn");
+    const impInput = document.getElementById("importDataInput");
+    const fbBtn = document.getElementById("feedbackBtn");
+    const dataLbl = document.querySelector('[data-set-lbl="data"]');
+
+    const uTxt = () => ({
+      ru: {
+        sec: "Данные и отзывы", exp: "Сохранить", imp: "Загрузить", fb: "Сообщить об ошибке / отзыв",
+        expOk: "Резервная копия сохранена (JSON).",
+        impOk: "Данные объединены без потерь!",
+        impErr: "Неверный формат файла резервной копии.",
+        fbTitle: "Сообщить об ошибке или идее",
+        fbBody: "Нашли опечатку, неточный перевод или баг? Скопируйте данные текущего экрана или сразу откройте форму на GitHub.",
+        copyBtn: "Скопировать данные экрана",
+        openBtn: "Открыть форму (GitHub)",
+        copied: "Данные экрана скопированы!",
+        close: "Закрыть"
+      },
+      uk: {
+        sec: "Дані та відгуки", exp: "Зберегти", imp: "Завантажити", fb: "Повідомити про помилку / відгук",
+        expOk: "Резервну копію збережено (JSON).",
+        impOk: "Дані об'єднано без втрат!",
+        impErr: "Невірний формат файлу резервної копії.",
+        fbTitle: "Повідомити про помилку або ідею",
+        fbBody: "Знайшли помилку чи неточний переклад? Скопіюйте дані поточного екрана або відкрийте форму на GitHub.",
+        copyBtn: "Скопіювати дані екрана",
+        openBtn: "Відкрити форму (GitHub)",
+        copied: "Дані екрана скопійовано!",
+        close: "Закрити"
+      },
+      en: {
+        sec: "Backup & Feedback", exp: "Export JSON", imp: "Import & Merge", fb: "Report Bug / Send Feedback",
+        expOk: "Backup file downloaded (JSON).",
+        impOk: "Progress merged safely without overwriting!",
+        impErr: "Invalid backup JSON file.",
+        fbTitle: "Report a Bug or Suggestion",
+        fbBody: "Spotted a translation issue or bug? Copy your current screen info or open the quick feedback page on GitHub.",
+        copyBtn: "Copy Screen Info",
+        openBtn: "Open Feedback (GitHub)",
+        copied: "Screen info copied!",
+        close: "Close"
+      },
+      ko: {
+        sec: "백업 · 의견", exp: "백업 저장", imp: "불러오기", fb: "오류 · 의견 보내기",
+        expOk: "학습 기록 백업 파일(JSON)을 저장했어요.",
+        impOk: "기존 기록과 합쳐서 안전하게 복원했어요!",
+        impErr: "올바른 백업 JSON 파일이 아니에요.",
+        fbTitle: "오류 · 오역 · 의견 보내기",
+        fbBody: "오역이나 화면 오류, 개선 아이디어를 발견하셨나요? 현재 화면 정보를 복사하거나 GitHub 제보 창에서 바로 남길 수 있어요.",
+        copyBtn: "현재 화면 정보 복사",
+        openBtn: "GitHub로 제보하기",
+        copied: "화면 정보가 복사되었어요!",
+        close: "닫기"
+      }
+    }[state.lang] || {
+      sec: "백업 · 의견", exp: "백업 저장", imp: "불러오기", fb: "오류 · 의견 보내기",
+      expOk: "백업 저장 완료", impOk: "복원 완료", impErr: "파일 오류",
+      fbTitle: "오류 · 의견 보내기", fbBody: "", copyBtn: "복사", openBtn: "GitHub", copied: "복사됨", close: "닫기"
+    });
+
+    function syncLabels() {
+      const m = uTxt();
+      if (dataLbl) dataLbl.textContent = m.sec;
+      if (expBtn) expBtn.textContent = m.exp;
+      if (impBtn) impBtn.textContent = m.imp;
+      if (fbBtn) fbBtn.textContent = m.fb;
+    }
+
+    const langBtnEl = document.getElementById("langBtn");
+    if (langBtnEl) langBtnEl.addEventListener("click", syncLabels);
+    syncLabels();
+
+    if (expBtn) {
+      expBtn.onclick = () => {
+        if (langMenu) langMenu.classList.add("hidden");
+        const payload = {
+          schema: "gaga-korean-backup-v1",
+          appVersion: "v112",
+          exportedAt: new Date().toISOString(),
+          data: {
+            lang: state.lang,
+            theme: state.theme,
+            rate: state.rate,
+            streak: state.streak,
+            todayCount: state.todayCount,
+            mastered: Array.from(state.mastered || []),
+            srs: state.srs || [],
+            writing: state.writing || {},
+            lastLesson: state.lastLesson || null,
+            lastRead: state.lastRead || null,
+            onboarded: Boolean(state.onboarded),
+            dailyGoal: state.dailyGoal || 10,
+            userStartStage: state.userStartStage || null,
+            mistakes: state.mistakes || [],
+            readerSplit: Boolean(state.readerSplit),
+            lessonProgress: state.lessonProgress || {},
+            fontScale: state.fontScale || 1,
+            weaknessDone: state.weaknessDone || {}
+          }
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `gaga-korean-backup-${todayStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(uTxt().expOk);
+      };
+    }
+
+    if (impBtn && impInput) {
+      impBtn.onclick = () => {
+        if (langMenu) langMenu.classList.add("hidden");
+        impInput.value = "";
+        impInput.click();
+      };
+      impInput.onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            const d = parsed && parsed.schema === "gaga-korean-backup-v1" && parsed.data ? parsed.data : parsed;
+            if (!d || typeof d !== "object") throw new Error("invalid");
+
+            // Union-merge progress so no device's progress is lost
+            if (Array.isArray(d.mastered)) {
+              d.mastered.forEach(w => state.mastered.add(w));
+            }
+            if (d.weaknessDone && typeof d.weaknessDone === "object") {
+              state.weaknessDone = { ...(state.weaknessDone || {}), ...d.weaknessDone };
+            }
+            if (d.writing && typeof d.writing === "object") {
+              state.writing = { ...(state.writing || {}), ...d.writing };
+            }
+            if (d.lessonProgress && typeof d.lessonProgress === "object") {
+              const curLp = state.lessonProgress || {};
+              for (const [lid, val] of Object.entries(d.lessonProgress)) {
+                if (val && typeof val === "object") curLp[lid] = { ...(curLp[lid] || {}), ...val };
+              }
+              state.lessonProgress = curLp;
+            }
+            if (Array.isArray(d.srs)) {
+              const byWord = new Map((state.srs || []).map(x => [x.word, x]));
+              for (const it of d.srs) {
+                if (!it || !it.word) continue;
+                const prev = byWord.get(it.word);
+                if (!prev || (it.reps || 0) > (prev.reps || 0)) byWord.set(it.word, it);
+              }
+              state.srs = Array.from(byWord.values());
+            }
+            if (Array.isArray(d.mistakes)) {
+              const byId = new Map((state.mistakes || []).map(x => [x.id, x]));
+              for (const m of d.mistakes) {
+                if (m && m.id && !byId.has(m.id)) byId.set(m.id, m);
+              }
+              state.mistakes = Array.from(byId.values());
+            }
+            if (typeof d.streak === "number") state.streak = Math.max(state.streak || 1, d.streak);
+            if (typeof d.todayCount === "number") state.todayCount = Math.max(state.todayCount || 0, d.todayCount);
+            if (!state.lastLesson && d.lastLesson) state.lastLesson = d.lastLesson;
+            if (!state.lastRead && d.lastRead) state.lastRead = d.lastRead;
+
+            saveStore();
+            render();
+            showToast(uTxt().impOk);
+          } catch (_) {
+            showToast(uTxt().impErr);
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      };
+    }
+
+    if (fbBtn) {
+      fbBtn.onclick = () => {
+        if (langMenu) langMenu.classList.add("hidden");
+        const m = uTxt();
+        const viewDesc = state.subView ? `${state.subView.type}:${state.subView.id || state.subView.unitId || ""}` : state.nav;
+        const diagText = `Gaga Korean Beta (v112)\nLang: ${state.lang}\nScreen: ${viewDesc}\nTheme: ${state.theme}\nURL: ${window.location.href}`;
+        const ghUrl = `https://github.com/ness-96/gaga-korean-app/issues/new?title=${encodeURIComponent(`[Beta Feedback] ${viewDesc}`)}&body=${encodeURIComponent(`### 내용 / Description\n\n\n---\n${diagText}`)}`;
+        showAppModal({
+          title: m.fbTitle,
+          body: m.fbBody,
+          buttons: [
+            {
+              label: m.copyBtn,
+              onClick: () => {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(diagText).then(() => showToast(m.copied)).catch(() => {});
+                }
+              }
+            },
+            {
+              label: m.openBtn,
+              primary: true,
+              onClick: () => window.open(ghUrl, "_blank", "noopener")
+            }
+          ]
+        });
+      };
+    }
+  })();
+
   applyTheme();
   render();
 })();

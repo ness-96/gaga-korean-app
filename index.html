@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=111" />
+  <link rel="stylesheet" href="styles.css?v=112" />
 </head>
 <body>
   <div class="app-container" id="app">
@@ -55,6 +55,14 @@
               <button data-lang="en"><span class="flag-slot" data-flag="en"></span><span>English</span></button>
               <button data-lang="ko"><span class="flag-slot" data-flag="ko"></span><span>한국어</span></button>
             </div>
+            <div class="sp-divider"></div>
+            <div class="sp-section-lbl" data-set-lbl="data">백업 · 의견</div>
+            <div class="sp-utility-grid">
+              <button type="button" class="sp-util-btn" id="exportDataBtn">백업 저장</button>
+              <button type="button" class="sp-util-btn" id="importDataBtn">불러오기</button>
+            </div>
+            <button type="button" class="sp-util-btn full" id="feedbackBtn" style="margin-top:6px;">오류 · 의견 보내기</button>
+            <input type="file" id="importDataInput" accept=".json,application/json" class="hidden" />
             <div class="sp-divider hidden" id="pwaMenuDivider"></div>
             <button type="button" class="sp-install-btn hidden" id="pwaInstallMenuBtn">홈 화면에 앱 설치</button>
           </div>
@@ -186,6 +194,6 @@
   <script src="data-l1-tips.js?v=63"></script>
   <script src="data-dialogues.js?v=76"></script>
   <script src="data-audio-map.js?v=107"></script>
-  <script src="app.js?v=111"></script>
+  <script src="app.js?v=112"></script>
 </body>
 </html>
