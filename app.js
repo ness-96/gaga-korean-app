@@ -7301,6 +7301,216 @@
     if (!e.target.closest("#wordPopover") && !e.target.closest(".tok")) hidePopover();
   });
 
+  // ==================== PWA: INSTALL, OFFLINE STATUS & CONTROLLED UPDATES ====================
+  (function initPWA() {
+    const pwaBar = document.getElementById("pwaBar");
+    const menuBtn = document.getElementById("pwaInstallMenuBtn");
+    const menuDiv = document.getElementById("pwaMenuDivider");
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") && !window.MSStream;
+    let deferredPrompt = null;
+    let waitingWorker = null;
+    let swReloading = false;
+
+    const pwaTxt = () => ({
+      ru: {
+        menuInstall: "Установить на главный экран",
+        installMsg: "Установите Gaga 한국어 на главный экран для быстрого запуска.",
+        installBtn: "Установить",
+        iosMsg: "Добавьте Gaga 한국어 на экран «Домой» (как приложение).",
+        iosBtn: "Как добавить",
+        iosTitle: "Добавление на экран «Домой» (iOS)",
+        iosBody: "1. Нажмите кнопку «Поделиться» (↑) внизу Safari.\n2. Выберите «На экран „Домой“».\n3. Нажмите «Добавить» в правом верхнем углу.",
+        updateMsg: "Доступна новая версия Gaga 한국어.",
+        updateBtn: "Обновить",
+        offlineMsg: "Офлайн-режим · Сохранённые уроки и аудио доступны.",
+        ok: "Понятно"
+      },
+      uk: {
+        menuInstall: "Встановити на головний екран",
+        installMsg: "Встановіть Gaga 한국어 на головний екран для швидкого запуску.",
+        installBtn: "Встановити",
+        iosMsg: "Додайте Gaga 한국어 на початковий екран (як додаток).",
+        iosBtn: "Як додати",
+        iosTitle: "Додавання на початковий екран (iOS)",
+        iosBody: "1. Натисніть кнопку «Поділитися» (↑) внизу Safari.\n2. Оберіть «На початковий екран».\n3. Натисніть «Додати» у правому верхньому куті.",
+        updateMsg: "Доступна нова версія Gaga 한국어.",
+        updateBtn: "Оновити",
+        offlineMsg: "Офлайн-режим · Збережені уроки й аудіо доступні.",
+        ok: "Зрозуміло"
+      },
+      en: {
+        menuInstall: "Install to Home Screen",
+        installMsg: "Add Gaga Korean to your Home Screen for full-screen app access.",
+        installBtn: "Install",
+        iosMsg: "Add Gaga Korean to your iPhone/iPad Home Screen.",
+        iosBtn: "How to Add",
+        iosTitle: "Add to Home Screen (iOS Safari)",
+        iosBody: "1. Tap the Share button (↑) at the bottom of Safari.\n2. Scroll down and tap 'Add to Home Screen'.\n3. Tap 'Add' in the top-right corner.",
+        updateMsg: "A new version of Gaga Korean is ready.",
+        updateBtn: "Update Now",
+        offlineMsg: "Offline mode · Previously opened lessons & audio stay available.",
+        ok: "Got it"
+      },
+      ko: {
+        menuInstall: "홈 화면에 앱 설치",
+        installMsg: "Gaga 한국어를 홈 화면에 설치하면 전체화면 앱처럼 바로 열 수 있어요.",
+        installBtn: "설치",
+        iosMsg: "아이폰·아이패드 홈 화면에 앱으로 추가해 보세요.",
+        iosBtn: "추가 방법",
+        iosTitle: "홈 화면에 추가 방법 (iOS Safari)",
+        iosBody: "1. Safari 하단의 공유 버튼(↑)을 누르세요.\n2. 메뉴에서 '홈 화면에 추가'를 선택하세요.\n3. 오른쪽 위 '추가'를 누르면 앱 아이콘이 생성됩니다.",
+        updateMsg: "새 버전이 준비되었어요. 지금 업데이트할까요?",
+        updateBtn: "업데이트",
+        offlineMsg: "오프라인 모드 · 열어 본 학습 내용과 음성은 계속 이용할 수 있어요.",
+        ok: "확인"
+      }
+    }[state.lang] || {
+      menuInstall: "홈 화면에 앱 설치", installMsg: "홈 화면에 설치", installBtn: "설치",
+      iosMsg: "홈 화면에 추가", iosBtn: "방법 보기", iosTitle: "홈 화면 추가", iosBody: "공유(↑) → 홈 화면에 추가",
+      updateMsg: "새 버전이 준비되었어요.", updateBtn: "업데이트", offlineMsg: "오프라인 모드", ok: "확인"
+    });
+
+    function showIosGuide() {
+      const m = pwaTxt();
+      showAppModal({
+        title: m.iosTitle,
+        body: m.iosBody,
+        buttons: [{ label: m.ok, primary: true }]
+      });
+    }
+
+    function renderPwaBar() {
+      if (!pwaBar) return;
+      const m = pwaTxt();
+      if (menuBtn && menuDiv) {
+        menuBtn.textContent = m.menuInstall;
+        const canInstall = !isStandalone && (Boolean(deferredPrompt) || isIos);
+        menuBtn.classList.toggle("hidden", !canInstall);
+        menuDiv.classList.toggle("hidden", !canInstall);
+      }
+
+      // Priority 1: Controlled Update Banner
+      if (waitingWorker) {
+        pwaBar.className = "pwa-bar";
+        pwaBar.innerHTML = `
+          <span class="pwa-bar-msg">${esc(m.updateMsg)}</span>
+          <div class="pwa-bar-actions">
+            <button type="button" class="pwa-bar-btn" id="pwaUpdateNowBtn">${esc(m.updateBtn)}</button>
+            <button type="button" class="pwa-bar-close" id="pwaDismissBtn" aria-label="Close">×</button>
+          </div>
+        `;
+        document.getElementById("pwaUpdateNowBtn").onclick = () => {
+          waitingWorker.postMessage({ type: "SKIP_WAITING" });
+        };
+        document.getElementById("pwaDismissBtn").onclick = () => {
+          pwaBar.classList.add("hidden");
+        };
+        return;
+      }
+
+      // Priority 2: Offline Status Notice
+      if (!navigator.onLine) {
+        pwaBar.className = "pwa-bar offline";
+        pwaBar.innerHTML = `
+          <span class="pwa-bar-msg">${esc(m.offlineMsg)}</span>
+          <button type="button" class="pwa-bar-close" id="pwaDismissBtn" aria-label="Close">×</button>
+        `;
+        document.getElementById("pwaDismissBtn").onclick = () => pwaBar.classList.add("hidden");
+        return;
+      }
+
+      // Priority 3: Polite Install Prompt (only if not standalone & not dismissed)
+      const dismissed = localStorage.getItem("gaga_pwa_dismissed") === "1";
+      if (!isStandalone && !dismissed && (deferredPrompt || isIos)) {
+        pwaBar.className = "pwa-bar";
+        pwaBar.innerHTML = `
+          <span class="pwa-bar-msg">${esc(deferredPrompt ? m.installMsg : m.iosMsg)}</span>
+          <div class="pwa-bar-actions">
+            <button type="button" class="pwa-bar-btn" id="pwaInstallNowBtn">${esc(deferredPrompt ? m.installBtn : m.iosBtn)}</button>
+            <button type="button" class="pwa-bar-close" id="pwaDismissBtn" aria-label="Close">×</button>
+          </div>
+        `;
+        document.getElementById("pwaInstallNowBtn").onclick = async () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            try { await deferredPrompt.userChoice; } catch (_) {}
+            deferredPrompt = null;
+            pwaBar.classList.add("hidden");
+            renderPwaBar();
+          } else {
+            showIosGuide();
+          }
+        };
+        document.getElementById("pwaDismissBtn").onclick = () => {
+          localStorage.setItem("gaga_pwa_dismissed", "1");
+          pwaBar.classList.add("hidden");
+        };
+        return;
+      }
+
+      pwaBar.classList.add("hidden");
+    }
+
+    if (menuBtn) {
+      menuBtn.onclick = async () => {
+        if (langMenu) langMenu.classList.add("hidden");
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (_) {}
+          deferredPrompt = null;
+          renderPwaBar();
+        } else if (isIos) {
+          showIosGuide();
+        }
+      };
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      renderPwaBar();
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      localStorage.setItem("gaga_pwa_dismissed", "1");
+      renderPwaBar();
+      showToast(state.lang === "ko" ? "홈 화면에 앱이 설치되었어요!" : "App installed to Home Screen!");
+    });
+    window.addEventListener("online", renderPwaBar);
+    window.addEventListener("offline", renderPwaBar);
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      navigator.serviceWorker.register("./sw.js").then((reg) => {
+        if (reg.waiting) {
+          waitingWorker = reg.waiting;
+          renderPwaBar();
+        }
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              waitingWorker = nw;
+              renderPwaBar();
+            }
+          });
+        });
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") reg.update().catch(() => {});
+        });
+      }).catch(() => {});
+
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (swReloading) return;
+        swReloading = true;
+        window.location.reload();
+      });
+    }
+
+    setTimeout(renderPwaBar, 600);
+  })();
+
   applyTheme();
   render();
 })();

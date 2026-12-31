@@ -4,11 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#7c5cbf" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Gaga 한국어" />
+  <meta property="og:title" content="Gaga Korean — 한국어 학습 앱" />
+  <meta property="og:description" content="기초 한글·발음부터 초·중·고급 회화, 읽기, 언어별 약점 공략까지" />
+  <link rel="manifest" href="manifest.webmanifest?v=109" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <title>Gaga Korean — 자체 커리큘럼 한국어 학습 앱 (v1.0)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=106" />
+  <link rel="stylesheet" href="styles.css?v=109" />
 </head>
 <body>
   <div class="app-container" id="app">
@@ -47,6 +55,8 @@
               <button data-lang="en"><span class="flag-slot" data-flag="en"></span><span>English</span></button>
               <button data-lang="ko"><span class="flag-slot" data-flag="ko"></span><span>한국어</span></button>
             </div>
+            <div class="sp-divider hidden" id="pwaMenuDivider"></div>
+            <button type="button" class="sp-install-btn hidden" id="pwaInstallMenuBtn">홈 화면에 앱 설치</button>
           </div>
         </div>
       </div>
@@ -118,6 +128,9 @@
     <div class="app-modal-card" id="appDialogCard"></div>
   </div>
 
+  <!-- PWA Status / Install / Update Bar -->
+  <div class="pwa-bar hidden" id="pwaBar" role="status" aria-live="polite"></div>
+
   <!-- Toast Notification -->
   <div class="toast hidden" id="toast"></div>
 
@@ -170,6 +183,6 @@
   <script src="data-l1-tips.js?v=63"></script>
   <script src="data-dialogues.js?v=76"></script>
   <script src="data-audio-map.js?v=107"></script>
-  <script src="app.js?v=107"></script>
+  <script src="app.js?v=109"></script>
 </body>
 </html>
