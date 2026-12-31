@@ -4542,13 +4542,85 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   font-weight: 800;
 }
 .pwa-bar-close {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface-soft);
   color: var(--text-muted);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1;
+}
+
+/* ==================== FITTS'S LAW TOUCH TARGETS & SCROLL-TO-TOP (v111) ==================== */
+.icon-btn,
+.back-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+.mini-btn {
+  min-height: 40px;
+  min-width: 40px;
+  padding: 8px 13px;
+}
+.wk-audio-pill {
+  min-height: 38px;
+  padding: 7px 13px;
+}
+.tab-btn,
+.btn,
+.play-main-btn,
+.wk-opt-btn,
+.quiz-opt {
+  min-height: 46px;
+}
+.bottom-nav .nav-item {
+  min-height: 54px;
+}
+.scroll-top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border: 1.5px solid var(--primary);
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(32, 22, 64, 0.22);
+  z-index: 940;
+  transition: transform 0.16s ease, opacity 0.18s ease, background 0.15s ease, color 0.15s ease;
+}
+.scroll-top-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.scroll-top-btn:active {
+  transform: scale(0.94);
+}
+.scroll-top-btn.hidden {
+  display: none;
+}
+@media (max-width: 640px) {
+  .mini-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .wk-step-nav .btn {
+    min-height: 48px;
+    padding: 12px 18px;
+  }
+  .scroll-top-btn {
+    width: 52px;
+    height: 52px;
+    right: 14px;
+  }
 }

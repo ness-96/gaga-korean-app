@@ -7511,6 +7511,32 @@
     setTimeout(renderPwaBar, 600);
   })();
 
+  // ==================== SCROLL-TO-TOP BUTTON (FITTS'S LAW THUMB ZONE) ====================
+  (function initScrollTopBtn() {
+    const btn = document.getElementById("scrollTopBtn");
+    if (!btn) return;
+    const getActiveScroller = () => {
+      const lb = document.getElementById("readingLightbox");
+      const lbBody = document.getElementById("readingLightboxBody");
+      if (lb && !lb.classList.contains("hidden") && lbBody) return lbBody;
+      return window;
+    };
+    const updateVisibility = () => {
+      const scroller = getActiveScroller();
+      const y = scroller === window ? (window.scrollY || document.documentElement.scrollTop || 0) : scroller.scrollTop;
+      btn.classList.toggle("hidden", y < 280);
+    };
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    const lbBody = document.getElementById("readingLightboxBody");
+    if (lbBody) lbBody.addEventListener("scroll", updateVisibility, { passive: true });
+    btn.onclick = () => {
+      const scroller = getActiveScroller();
+      if (scroller === window) window.scrollTo({ top: 0, behavior: "smooth" });
+      else scroller.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    setTimeout(updateVisibility, 300);
+  })();
+
   applyTheme();
   render();
 })();
