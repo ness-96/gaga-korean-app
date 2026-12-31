@@ -3111,21 +3111,23 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
 }
 .brand:active { transform: scale(0.97); }
 .brand-seal {
-  width: 31px;
-  height: 31px;
-  border-radius: 9px;
-  background: var(--seal-ink);
-  color: #fffaf2;
-  font-family: var(--font-editorial);
-  font-weight: 700;
-  font-size: 17px;
-  line-height: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: transparent;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 250, 242, 0.34), 0 2px 8px rgba(209, 68, 47, 0.28);
+  box-shadow: 0 3px 10px rgba(74, 48, 138, 0.28);
   position: relative;
   flex-shrink: 0;
+}
+.brand-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .brand-wordmark {
   display: inline-flex;
