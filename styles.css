@@ -4522,6 +4522,32 @@ h1, h2, h3, .section-title h2, .brand-name { letter-spacing: -0.025em; }
   border-color: var(--primary);
   color: var(--primary);
 }
+.hmh-goal-rule {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.84);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.hmh-goal-pills {
+  display: inline-flex;
+  gap: 5px;
+  margin-top: 6px;
+}
+.hmh-goal-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  min-height: 28px;
+}
+.hmh-goal-pill.active {
+  background: #ffffff;
+  color: var(--primary);
+  border-color: #ffffff;
+}
 .pwa-bar {
   position: fixed;
   left: 50%;

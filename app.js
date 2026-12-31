@@ -1230,7 +1230,13 @@
       return Math.round((doneCnt / stLessons.length) * 100);
     };
 
-    root.innerHTML = `
+      const goalRuleTxt = {
+        ru: "1 балл = 1 решённый тест, слово или шаг",
+        uk: "1 бал = 1 тест, слово або крок",
+        en: "1 pt = 1 quiz answer, word, or practice step",
+        ko: "기준: 퀴즈 정답 · 단어 암기 · 약점 연습 1회 = +1"
+      }[state.lang] || "기준: 퀴즈·단어·연습 1회 = +1";
+      root.innerHTML = `
       <section class="hero-card home-mission-hero">
         <div class="hmh-top">
           <div class="hmh-ring-wrap" aria-label="${pct}%">
@@ -1244,6 +1250,10 @@
             <div class="hero-eyebrow">${esc(nextRec && nextRec.isResume ? t().resumeTitle : hCopy.upNext)}</div>
             <h1 class="hmh-title">${esc(nextRec ? `${nextRec.level} · ${nextRec.titleKo}` : t().heroTitle)}</h1>
             <div class="hmh-goal-sub">${esc(t().dailyGoal)} · ${pct}%</div>
+            <div class="hmh-goal-rule">${esc(goalRuleTxt)}</div>
+            <div class="hmh-goal-pills">
+              ${[5, 10, 20].map(v => `<button type="button" class="hmh-goal-pill ${goalTarget === v ? "active" : ""}" data-home-goal="${v}">${v}</button>`).join("")}
+            </div>
           </div>
         </div>
         ${nextRec ? `
@@ -1342,6 +1352,13 @@
       </button>
     `;
 
+    root.querySelectorAll("[data-home-goal]").forEach(b => {
+      b.onclick = () => {
+        state.dailyGoal = Number(b.dataset.homeGoal) || 10;
+        saveStore();
+        render();
+      };
+    });
     const resumeBtn = document.getElementById("resumeLessonBtn");
     if (resumeBtn && nextRec) {
       resumeBtn.onclick = () => {
@@ -3357,11 +3374,13 @@
     });
 
     const finalizeWeaknessQuizCheck = () => {
+      state.todayCount++;
       const nowDone = quizzes.every((_, i) => state.wkQuizState[i] !== undefined);
       if (nowDone) {
         state.weaknessDone[u.id] = true;
-        saveStore();
       }
+      saveStore();
+      updateHeaderAndNav();
       render();
       if (nowDone) {
         const okCnt = quizzes.filter((qq, i) => state.wkQuizState[i] === qq.ans).length;
