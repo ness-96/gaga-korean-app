@@ -4419,11 +4419,6 @@
         <div class="dlg-ctrl-bar">
           <button type="button" class="play-main-btn" id="dlgPlayAllBtn" style="padding:7px 14px;font-size:12.5px;">${esc(cp.playAll)}</button>
           <button type="button" class="mini-btn ${state.showTrans ? "active" : ""}" id="dlgToggleTrBtn">${t().toggleTr}</button>
-          <div class="dlg-role-seg" role="group">
-            <button type="button" class="dlg-role-btn ${mask === "none" ? "active" : ""}" data-dlg-mask="none">${esc(cp.all)}</button>
-            <button type="button" class="dlg-role-btn ${mask === "A" ? "active" : ""}" data-dlg-mask="A">${esc(cp.hideA)}</button>
-            <button type="button" class="dlg-role-btn ${mask === "B" ? "active" : ""}" data-dlg-mask="B">${esc(cp.hideB)}</button>
-          </div>
         </div>
       </div>
 
@@ -4740,17 +4735,6 @@
     const isPractice = state.grammarView === "practice";
 
     container.innerHTML = `
-      <div class="g-hero">
-        <div>
-          <div class="g-hero-eyebrow">${esc(lesson.level)} · GRAMMAR STUDIO</div>
-          <div class="g-hero-title">${t().grammar} (${grammars.length})</div>
-          <div class="g-hero-chips">
-            ${grammars.map((g, i) => `<span class="g-hero-chip">0${i + 1} ${esc(g.pattern)}</span>`).join("")}
-          </div>
-        </div>
-        <button class="g-hero-cta" id="gToggleViewBtn">${isPractice ? t().gStudyTab : t().gStartBtn}</button>
-      </div>
-
       <div class="g-subtabs">
         <button class="practice-pill ${!isPractice ? "active" : ""}" data-gview="study">${t().gStudyTab}</button>
         <button class="practice-pill ${isPractice ? "active" : ""}" data-gview="practice">${t().gPracticeTab}</button>
@@ -4758,11 +4742,6 @@
       <div id="grammarSuiteBody"></div>
     `;
 
-    document.getElementById("gToggleViewBtn").onclick = () => {
-      state.grammarView = isPractice ? "study" : "practice";
-      state.gIdx = 0; state.gState = {};
-      renderGrammarSuite(container, lesson);
-    };
     container.querySelectorAll("[data-gview]").forEach(btn => {
       btn.onclick = () => {
         state.grammarView = btn.dataset.gview;
