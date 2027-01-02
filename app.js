@@ -4842,6 +4842,7 @@
         stepCloze: "Вставьте слово",
         stepOx: "Верно или нет? (O / X)",
         stepConj: "Выберите форму",
+        conjPrompt: "Соедините эти слова в правильную форму",
         stepDial: "Завершите диалог",
         stepBuild: "Соберите предложение",
         oxPrompt: "Правильно ли написано это выражение?",
@@ -4861,6 +4862,7 @@
         stepCloze: "Вставте слово",
         stepOx: "Правильно чи ні? (O / X)",
         stepConj: "Оберіть форму",
+        conjPrompt: "Поєднайте ці слова у правильну форму",
         stepDial: "Завершіть діалог",
         stepBuild: "Складіть речення",
         oxPrompt: "Чи правильно написано цей вираз?",
@@ -4880,6 +4882,7 @@
         stepCloze: "Fill in the blank",
         stepOx: "True or False (O / X)",
         stepConj: "Pick the right form",
+        conjPrompt: "Combine these into the natural Korean form",
         stepDial: "Complete the dialogue",
         stepBuild: "Build the sentence",
         oxPrompt: "Is this Korean expression natural and correct?",
@@ -4899,6 +4902,7 @@
         stepCloze: "빈칸 채우기",
         stepOx: "O / X 퀴즈",
         stepConj: "알맞은 형태 고르기",
+        conjPrompt: "아래 말들을 자연스럽게 합쳐 보세요",
         stepDial: "실전 대화 완성",
         stepBuild: "문장 만들기",
         oxPrompt: "이 표현이 자연스럽고 맞을까요?",
@@ -5231,9 +5235,47 @@
             </div>
           `;
         } else if (cur.type === "conj") {
+          const rawStem = String(item.stem || "");
+          // Extract parenthetical hints like (있다 예외), (ㄷ 불규칙), (현재), (прош.)
+          const hintTags = [];
+          const cleanStem = rawStem.replace(/\s*\(([^()]+)\)/g, (full, inner) => {
+            const s = inner.trim();
+            // Keep grammar notation like (으)ㄴ, (으)ㄹ, (이)나, (에?) inside the formula
+            if (/^[으이아어에][?]?$/.test(s)) return full;
+            const tagMap = {
+              "현재": { ko: "현재", ru: "Наст. время", uk: "Теп. час", en: "Present" },
+              "과거": { ko: "과거", ru: "Прош. время", uk: "Мин. час", en: "Past" },
+              "прош.": { ko: "과거", ru: "Прош. время", uk: "Мин. час", en: "Past" },
+              "축약형": { ko: "줄임말", ru: "Краткая форма", uk: "Коротка форма", en: "Short form" },
+              "있다 예외": { ko: "예외 주의", ru: "Особая форма", uk: "Особлива форма", en: "Special form" },
+              "주격": null
+            };
+            if (s in tagMap) {
+              if (tagMap[s]) hintTags.push(L(tagMap[s]));
+              return "";
+            }
+            if (/불규칙|예외/.test(s)) {
+              hintTags.push(L({ ko: "모양 바뀜 주의", ru: "Меняется основа", uk: "Змінюється основа", en: "Stem changes" }));
+              return "";
+            }
+            // Keep helpful situational hints (e.g., "далеко от обоих", "перед уроком") cleanly as a tag
+            hintTags.push(s);
+            return "";
+          }).trim();
+          const blocks = cleanStem.split(/\s*\+\s*/).map(b => b.trim()).filter(Boolean);
+          const isGramChip = (b) => /^-|\/|\(으\)|\(이\)|아요|어요|은\/는|이\/가|을\/를|이에요|예요|에서|부터|까지|처럼|보다|도$|에$|의$/.test(b);
           promptHtml = `
-            <div class="g-conj-card" id="gPromptSpeak" style="cursor:pointer;">
-              <div class="g-conj-formula">${esc(item.stem)}</div>
+            <div class="g-conj-card g-conj-friendly" id="gPromptSpeak" style="cursor:pointer;">
+              <div class="g-conj-top-row">
+                <span class="g-conj-sub">${esc(gUi.conjPrompt || "")}</span>
+                ${hintTags.map(tg => `<span class="g-conj-tag">${esc(tg)}</span>`).join("")}
+              </div>
+              <div class="g-conj-blocks">
+                ${blocks.map((b, bi) => `
+                  ${bi > 0 ? `<span class="g-conj-plus">+</span>` : ""}
+                  <span class="${isGramChip(b) ? "g-conj-gram" : "g-conj-word"}">${esc(b)}</span>
+                `).join("")}
+              </div>
               <div class="g-conj-arrow">→ <span class="g-conj-res">${answered ? esc(ans) : "?"}</span></div>
             </div>
           `;
