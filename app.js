@@ -1617,28 +1617,10 @@
       ko: { cur: "지금 학습", done: "완료", wkTag: "언어별 약점 체크포인트", readTag: "수채화 읽기 마일스톤", open: "열기 →" }
     }[state.lang] || { cur: "지금 학습", done: "완료", wkTag: "약점 체크포인트", readTag: "읽기 마일스톤", open: "열기 →" };
 
-    // Pick matched L1 weakness unit & Watercolor Reading milestone for this sub-level
+    // Pick matched L1 weakness unit for this sub-level
     const ruUnits = (window.GAGA_WEAKNESS_RU && window.GAGA_WEAKNESS_RU.units) || [];
     const tierUnits = ruUnits.filter(u => u.tier === stageId);
     const wkMilestone = tierUnits[subNum === 2 ? Math.min(3, tierUnits.length - 1) : 0] || ruUnits[0] || null;
-
-    const readMap = {
-      "beginner_1": { kind: "culture", id: "cul_01" },
-      "beginner_2": { kind: "book", id: "story_tiger_persimmon" },
-      "intermediate_1": { kind: "book", id: "rd_sejong" },
-      "intermediate_2": { kind: "culture", id: "cul_08" },
-      "advanced_1": { kind: "culture", id: "cul_10" },
-      "advanced_2": { kind: "book", id: "rd_jeong" }
-    };
-    const rSpec = readMap[`${stageId}_${subNum}`] || { kind: "culture", id: "cul_01" };
-    let readMilestone = null;
-    if (rSpec.kind === "culture") {
-      const c = (window.GAGA_CULTURE || []).find(x => x.id === rSpec.id);
-      if (c) readMilestone = { kind: "culture", id: c.id, title: c.titleKo || L(c.title), art: CULTURE_ART[c.id] || "" };
-    } else {
-      const b = (window.GAGA_MEDIA || []).find(x => x.id === rSpec.id);
-      if (b) readMilestone = { kind: "book", id: b.id, title: b.titleKo, art: BOOK_COVERS[b.id] || "" };
-    }
 
     const activeIdx = lessons.findIndex(l => getLessonProgressPct(l.id) < 100);
     const doneTotal = lessons.filter(l => getLessonProgressPct(l.id) >= 100).length;
@@ -1685,24 +1667,6 @@
         `;
       }
 
-      // Insert Watercolor Reading Milestone after Lesson 8 (index 7)
-      if (i === 7 && readMilestone) {
-        chunk += `
-          <div class="path-node is-milestone-read">
-            <div class="path-rail">
-              <div class="path-dot milestone-read"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg></div>
-            </div>
-            <button type="button" class="path-card path-milestone-card read" data-open-mread="${readMilestone.kind}:${readMilestone.id}">
-              ${readMilestone.art ? `<span class="pm-thumb"><img src="${esc(readMilestone.art)}" alt="${esc(readMilestone.title)}" loading="lazy" /></span>` : ""}
-              <div class="path-card-main">
-                <div class="pm-eyebrow read">${esc(pCopy.readTag)}</div>
-                <div class="lesson-title">${esc(readMilestone.title)}</div>
-              </div>
-              <span class="pill green">${esc(pCopy.open)}</span>
-            </button>
-          </div>
-        `;
-      }
       return chunk;
     }).join("");
 
@@ -4676,6 +4640,8 @@
     state.lastLesson = { id: lesson.id, level: lesson.level, titleKo: lesson.titleKo, tab: state.lessonTab };
     markLessonProgress(lesson.id, state.lessonTab === "fc" || state.lessonTab === "dialogue" ? "words" : state.lessonTab);
 
+    const hasLessonCulture = Boolean(window.GAGA_LESSON_CULTURE && window.GAGA_LESSON_CULTURE[lesson.id]);
+    const cultureTabLbl = { ru: "Культура", uk: "Культура", en: "Culture", ko: "문화" }[state.lang] || "문화";
     root.innerHTML = `
       <div class="section-title"><h2>${esc(L(lesson.title))}</h2></div>
       ${renderL1TipCardHtml(lesson.id)}
@@ -4686,6 +4652,7 @@
         <button class="tab-btn ${state.lessonTab === "fc" ? "active" : ""}" data-ltab="fc">${t().fcTab}</button>
         <button class="tab-btn ${state.lessonTab === "practice" ? "active" : ""}" data-ltab="practice">${t().practiceTab}</button>
         ${lesson.reading ? `<button class="tab-btn ${state.lessonTab === "reading" ? "active" : ""}" data-ltab="reading">${t().readingTab}</button>` : ""}
+        ${hasLessonCulture ? `<button class="tab-btn ${state.lessonTab === "culture" ? "active" : ""}" data-ltab="culture">${esc(cultureTabLbl)}</button>` : ""}
       </div>
       <div id="lessonBody"></div>
     `;
@@ -4845,9 +4812,53 @@
       document.getElementById("fcNext").onclick = () => { state.fcIdx = (state.fcIdx + 1) % lesson.words.length; state.fcFlipped = false; renderLesson(root, lessonId); };
     } else if (state.lessonTab === "practice") {
       renderPracticeSuite(body, lesson);
+    } else if (state.lessonTab === "culture") {
+      renderLessonCulture(body, lesson);
     } else {
       renderLessonReading(body, lesson);
     }
+  }
+
+  function renderLessonCulture(container, lesson) {
+    const cul = window.GAGA_LESSON_CULTURE && window.GAGA_LESSON_CULTURE[lesson.id];
+    if (!cul) { container.innerHTML = ""; return; }
+    const ui = {
+      ru: { badge: "Культура Кореи · 1 минута", tipLbl: "Полезный совет", phrLbl: "Полезные выражения" },
+      uk: { badge: "Культура Кореї · 1 хвилина", tipLbl: "Корисна порада", phrLbl: "Корисні вирази" },
+      en: { badge: "Korean Culture · 1-Min Note", tipLbl: "Practical Tip", phrLbl: "Key Expressions" },
+      ko: { badge: "한국 문화 한 스푼", tipLbl: "실전 팁", phrLbl: "함께 알면 좋은 표현" }
+    }[state.lang] || { badge: "한국 문화", tipLbl: "실전 팁", phrLbl: "관련 표현" };
+    const VOL_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
+
+    container.innerHTML = `
+      <article class="lcul-card">
+        <span class="lcul-badge">${esc(ui.badge)}</span>
+        <h3 class="lcul-title">${esc(L(cul.title))}</h3>
+        <p class="lcul-body">${esc(L(cul.body))}</p>
+        ${cul.tip ? `
+          <div class="lcul-tip-box">
+            <div class="lcul-tip-lbl">${esc(ui.tipLbl)}</div>
+            <div class="lcul-tip-txt">${esc(L(cul.tip))}</div>
+          </div>
+        ` : ""}
+        ${Array.isArray(cul.phrases) && cul.phrases.length ? `
+          <div class="lcul-phr-section">
+            <div class="lcul-phr-lbl">${esc(ui.phrLbl)}</div>
+            <div class="lcul-phr-list">
+              ${cul.phrases.map(p => `
+                <button type="button" class="lcul-phr-chip" data-lcul-speak="${esc(p.ko)}">
+                  <span class="lcul-phr-ko">${VOL_ICO} ${esc(p.ko)}</span>
+                  <span class="lcul-phr-tr">${esc(L(p.tr))}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+      </article>
+    `;
+    container.querySelectorAll("[data-lcul-speak]").forEach(btn => {
+      btn.onclick = () => speakText(btn.dataset.lculSpeak);
+    });
   }
 
   function renderGrammarSuite(container, lesson) {
