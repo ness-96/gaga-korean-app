@@ -542,11 +542,19 @@
   // Audio engine: prefers pre-generated commercial MP3 (`audio/{key}.mp3`), falls back to Web Speech API
   let currentAudio = null;
   let syncStopFlag = false;
+  let autoVocabTimer = null;
+  let wsPendingTimer = null;
+  let wsSafetyTimer = null;
+  let wsGen = 0;
 
   function stopAudio() {
     syncStopFlag = true;
     state.autoVocabRunning = false;
     state.autoVocabIdx = -1;
+    if (autoVocabTimer) { clearTimeout(autoVocabTimer); autoVocabTimer = null; }
+    if (wsPendingTimer) { clearTimeout(wsPendingTimer); wsPendingTimer = null; }
+    if (wsSafetyTimer) { clearTimeout(wsSafetyTimer); wsSafetyTimer = null; }
+    wsGen++;
     if (currentAudio) { try { currentAudio.pause(); } catch (_) {} currentAudio = null; }
     if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
     state.playingMediaId = null;
@@ -584,26 +592,65 @@
 
   function speakWebSpeech(text, onEnd, customRate) {
     if (!("speechSynthesis" in window) || !text) { if (onEnd) onEnd(); return; }
-    try { window.speechSynthesis.cancel(); } catch (_) {}
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "ko-KR";
-    u.rate = typeof customRate === "number" ? customRate : state.rate;
-    const voices = window.speechSynthesis.getVoices();
-    const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ko"));
-    if (koVoice) u.voice = koVoice;
-    u.onend = () => { if (onEnd) onEnd(); };
-    u.onerror = () => { if (onEnd) onEnd(); };
-    window.speechSynthesis.speak(u);
+    const gen = ++wsGen;
+    if (wsPendingTimer) { clearTimeout(wsPendingTimer); wsPendingTimer = null; }
+    if (wsSafetyTimer) { clearTimeout(wsSafetyTimer); wsSafetyTimer = null; }
+    const needCancel = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+    if (needCancel) { try { window.speechSynthesis.cancel(); } catch (_) {} }
+    const launch = () => {
+      if (gen !== wsGen) return;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR";
+      const baseRate = typeof customRate === "number" ? customRate : state.rate;
+      u.rate = Math.max(0.65, Math.min(1.5, baseRate));
+      const voices = window.speechSynthesis.getVoices();
+      const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ko"));
+      if (koVoice) u.voice = koVoice;
+      let done = false;
+      const finish = () => {
+        if (done || gen !== wsGen) return;
+        done = true;
+        if (wsSafetyTimer) { clearTimeout(wsSafetyTimer); wsSafetyTimer = null; }
+        if (onEnd) onEnd();
+      };
+      u.onend = finish;
+      u.onerror = finish;
+      window.__gagaUtter = u;
+      wsSafetyTimer = setTimeout(finish, Math.max(4500, Math.round((text.length * 260 + 2500) / Math.max(0.65, u.rate))));
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        window.speechSynthesis.speak(u);
+      } catch (_) {
+        finish();
+      }
+    };
+    if (needCancel) wsPendingTimer = setTimeout(launch, 65);
+    else launch();
+  }
+
+  function playWordAudioAsync(id, text, onEnd, customRate) {
+    if (currentAudio) { try { currentAudio.pause(); } catch (_) {} currentAudio = null; }
+    const useRate = typeof customRate === "number" ? customRate : state.rate;
+    const audio = new Audio(`audio/${id}.mp3`);
+    audio.playbackRate = useRate;
+    currentAudio = audio;
+    let done = false;
+    const finish = (failed) => {
+      if (done) return;
+      done = true;
+      if (currentAudio === audio) currentAudio = null;
+      if (failed) speakText(text, onEnd, useRate);
+      else if (onEnd) onEnd();
+    };
+    audio.onended = () => finish(false);
+    audio.onerror = () => finish(true);
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => finish(true));
   }
 
   function playWordAudio(id, text) {
     stopAudio();
-    const audio = new Audio(`audio/${id}.mp3`);
-    audio.playbackRate = state.rate;
-    currentAudio = audio;
-    audio.onerror = () => { if (currentAudio === audio) { currentAudio = null; speakText(text); } };
-    const p = audio.play();
-    if (p && p.catch) p.catch(() => { if (currentAudio === audio) { currentAudio = null; speakText(text); } });
+    playWordAudioAsync(id, text);
   }
 
   function playSyncFrom(item, startIdx) {
@@ -4653,21 +4700,25 @@
       };
       document.getElementById("autoPlayVocabBtn").onclick = () => {
         if (state.autoVocabRunning) {
-          state.autoVocabRunning = false;
-          state.autoVocabIdx = -1;
           stopAudio();
           renderLesson(root, lessonId);
           return;
         }
+        stopAudio();
         state.autoVocabRunning = true;
         let idx = 0;
+        const ttsRate = Math.min(state.rate, 0.94);
+        function finishAll() {
+          state.autoVocabRunning = false;
+          state.autoVocabIdx = -1;
+          if (autoVocabTimer) { clearTimeout(autoVocabTimer); autoVocabTimer = null; }
+          const btn = document.getElementById("autoPlayVocabBtn");
+          if (btn) btn.textContent = t().autoPlayVocab;
+          document.querySelectorAll(".word-card.playing-card").forEach(el => el.classList.remove("playing-card"));
+        }
         function step() {
           if (!state.autoVocabRunning || idx >= lesson.words.length) {
-            state.autoVocabRunning = false;
-            state.autoVocabIdx = -1;
-            const btn = document.getElementById("autoPlayVocabBtn");
-            if (btn) btn.textContent = t().autoPlayVocab;
-            document.querySelectorAll(".word-card.playing-card").forEach(el => el.classList.remove("playing-card"));
+            finishAll();
             return;
           }
           state.autoVocabIdx = idx;
@@ -4677,11 +4728,22 @@
             if (on) el.scrollIntoView({ behavior: "smooth", block: "center" });
           });
           const w = lesson.words[idx];
-          speakText(`${w.word}. ${w.ex}`, () => {
+          const nextWord = () => {
             if (!state.autoVocabRunning) return;
             idx++;
-            setTimeout(step, 450);
-          });
+            autoVocabTimer = setTimeout(step, 950);
+          };
+          playWordAudioAsync(w.id, w.word, () => {
+            if (!state.autoVocabRunning) return;
+            if (w.ex && String(w.ex).trim()) {
+              autoVocabTimer = setTimeout(() => {
+                if (!state.autoVocabRunning) return;
+                speakText(w.ex, nextWord, ttsRate);
+              }, 550);
+            } else {
+              nextWord();
+            }
+          }, ttsRate);
         }
         document.getElementById("autoPlayVocabBtn").textContent = t().stopAuto;
         step();
