@@ -557,7 +557,8 @@
     if (!text) { if (onEnd) onEnd(); return; }
     const cleanKey = String(text).trim();
     const useRate = typeof customRate === "number" ? customRate : state.rate;
-    const mappedSrc = window.GAGA_AUDIO_MAP && window.GAGA_AUDIO_MAP[cleanKey];
+    const isDirectMp3 = /\.mp3(\?.*)?$/i.test(cleanKey);
+    const mappedSrc = isDirectMp3 ? cleanKey : (window.GAGA_AUDIO_MAP && window.GAGA_AUDIO_MAP[cleanKey]);
     if (mappedSrc) {
       if (currentAudio) { try { currentAudio.pause(); } catch (_) {} currentAudio = null; }
       if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (_) {} }
@@ -569,7 +570,7 @@
         if (done) return;
         done = true;
         if (currentAudio === audio) currentAudio = null;
-        if (failed) speakWebSpeech(cleanKey, onEnd, useRate);
+        if (failed && !isDirectMp3) speakWebSpeech(cleanKey, onEnd, useRate);
         else if (onEnd) onEnd();
       };
       audio.onended = () => finish(false);
@@ -2138,28 +2139,28 @@
     const cavFillCol = isDark ? "#0d0a12" : "#3a222b";
 
     const vMap = {
-      "ㅏ": { read: "아", jawDy: 12, px: 176, py: 254, round: false, mw: 41, openH: 40,
+      "ㅏ": { read: "아", audio: "audio/jamo_clean/mf_v_a.mp3", jawDy: 12, px: 176, py: 254, round: false, mw: 41, openH: 40,
         tip: { ru: "Откройте рот широко, язык лежит низко", uk: "Відкрийте рот широко, язик лежить низько", en: "Open your mouth wide and keep your tongue low", ko: "입을 크게 벌리고 혀를 아래로 편하게 두세요" },
         fCap: { ru: "Рот широко открыт", uk: "Рот широко відкритий", en: "Mouth wide open", ko: "입을 크게 벌림" } },
-      "ㅓ": { read: "어", jawDy: 6, px: 206, py: 234, round: false, mw: 37, openH: 28,
+      "ㅓ": { read: "어", audio: "audio/jamo_clean/mf_v_eo.mp3", jawDy: 6, px: 206, py: 234, round: false, mw: 37, openH: 28,
         tip: { ru: "Не округляйте губы — просто расслабленно приоткройте рот", uk: "Не округлюйте губи — просто розслаблено прочиніть рот", en: "Keep your lips relaxed and unrounded (not like 'o')", ko: "입술을 둥글게 말지 말고 편하게 벌리세요" },
         fCap: { ru: "Губы расслаблены (не кругом)", uk: "Губи розслаблені (не колом)", en: "Relaxed & unrounded", ko: "입술 힘 빼고 벌림 (둥글지 않게)" } },
-      "ㅗ": { read: "오", jawDy: -1, px: 210, py: 220, round: true, rx: 16, ry: 14,
+      "ㅗ": { read: "오", audio: "audio/jamo_clean/mf_v_o.mp3", jawDy: -1, px: 210, py: 220, round: true, rx: 16, ry: 14,
         tip: { ru: "Вытяните губы вперёд маленьким кружком", uk: "Витягніть губи вперед маленьким кружечком", en: "Round your lips forward into a small circle", ko: "입술을 작고 동그랗게 앞으로 모아 주세요" },
         fCap: { ru: "Губы собраны кружком", uk: "Губи зібрані кружечком", en: "Lips rounded in a circle", ko: "입술을 동그랗게 모음" } },
-      "ㅜ": { read: "우", jawDy: -7, px: 212, py: 206, round: true, rx: 11, ry: 9,
+      "ㅜ": { read: "우", audio: "audio/jamo_clean/mf_v_u.mp3", jawDy: -7, px: 212, py: 206, round: true, rx: 11, ry: 9,
         tip: { ru: "Сложите губы ещё уже, чем для ㅗ, трубочкой", uk: "Складіть губи ще вужче, ніж для ㅗ, трубочкою", en: "Pucker your lips even tighter than ㅗ", ko: "입술을 ㅗ보다 더 작고 뾰족하게 모으세요" },
         fCap: { ru: "Губы узкой трубочкой", uk: "Губи вузькою трубочкою", en: "Tightly puckered lips", ko: "입술을 아주 작게 모음" } },
-      "ㅡ": { read: "으", jawDy: -9, px: 208, py: 208, round: false, mw: 48, openH: 9,
+      "ㅡ": { read: "으", audio: "audio/jamo_clean/mf_v_eu.mp3", jawDy: -9, px: 208, py: 208, round: false, mw: 48, openH: 9,
         tip: { ru: "Растяните губы плоско в стороны, не вытягивая вперёд", uk: "Розтягніть губи пласко в боки, не витягуючи вперед", en: "Pull your lips flat sideways without rounding", ko: "입술을 둥글게 말지 말고 옆으로 평평하게 당기세요" },
         fCap: { ru: "Губы плоско в стороны", uk: "Губи пласко в боки", en: "Lips stretched flat sideways", ko: "입술을 옆으로 평평하게 당김" } },
-      "ㅣ": { read: "이", jawDy: -8, px: 140, py: 207, round: false, mw: 47, openH: 15,
+      "ㅣ": { read: "이", audio: "audio/jamo_clean/mf_v_i.mp3", jawDy: -8, px: 140, py: 207, round: false, mw: 47, openH: 15,
         tip: { ru: "Растяните уголки губ в улыбку, язык высоко спереди", uk: "Розтягніть кутики губ в усмішку, язик високо спереду", en: "Stretch corners into a smile, tongue high in front", ko: "입꼬리를 옆으로 당기고 혀를 앞쪽 위로 올리세요" },
         fCap: { ru: "Уголки губ в стороны", uk: "Кутики губ у боки", en: "Wide smile shape", ko: "입꼬리를 옆으로 당김" } },
-      "ㅐ": { read: "애", jawDy: 4, px: 146, py: 232, round: false, mw: 44, openH: 28,
+      "ㅐ": { read: "애", audio: "audio/jamo_clean/mf_v_ae.mp3", jawDy: 4, px: 146, py: 232, round: false, mw: 44, openH: 28,
         tip: { ru: "Приоткройте рот средне, язык ближе к передним зубам", uk: "Прочиніть рот середньо, язик ближче до передніх зубів", en: "Open moderately with your tongue toward the front", ko: "입을 중간 정도로 벌리고 혀를 앞쪽에 두세요" },
         fCap: { ru: "Средне открытый рот", uk: "Середньо відкритий рот", en: "Medium front opening", ko: "입을 중간 정도로 벌림" } },
-      "ㅔ": { read: "에", jawDy: -2, px: 144, py: 220, round: false, mw: 42, openH: 18,
+      "ㅔ": { read: "에", audio: "audio/jamo_clean/mf_v_e.mp3", jawDy: -2, px: 144, py: 220, round: false, mw: 42, openH: 18,
         tip: { ru: "Откройте рот чуть меньше, чем для ㅐ, звук лёгкий", uk: "Відкрийте рот трохи менше, ніж для ㅐ, звук легкий", en: "Open slightly less than ㅐ for a crisp front sound", ko: "ㅐ보다 입을 조금 덜 벌리고 가볍게 소리 내세요" },
         fCap: { ru: "Чуть уже, чем ㅐ", uk: "Трохи вужче, ніж ㅐ", en: "Slightly narrower than ㅐ", ko: "ㅐ보다 조금 덜 벌림" } }
     };
@@ -2220,7 +2221,7 @@
         <div class="wk-dw-controls">
           <div class="wk-dw-lbl" style="font-size:12px;">${esc(lb.title)}</div>
           <div class="wk-dw-row">
-            ${vowels.map(ch => `<button class="wk-dw-vchip ${ch === v ? "active" : ""}" data-dw-vowel="${ch}" data-dw-vsay="${vMap[ch].read}">${ch}</button>`).join("")}
+            ${vowels.map(ch => `<button class="wk-dw-vchip ${ch === v ? "active" : ""}" data-dw-vowel="${ch}" data-dw-vsay="${vMap[ch].audio || vMap[ch].read}">${ch}</button>`).join("")}
           </div>
           <div class="wk-dw-tip"><strong>${v} (${cur.read})</strong> · ${esc(L(cur.tip))}</div>
         </div>
@@ -3637,13 +3638,13 @@
           ${items.map(it => `
             <div class="hg-card">
               <div class="hg-top">
-                <div class="hg-glyph" style="${it.spoken ? "font-size:20px;" : ""}" data-hg-speak="${esc(it.read)}">${esc(it.char)}</div>
+                <div class="hg-glyph" style="${it.spoken ? "font-size:20px;" : ""}" data-hg-speak="${esc(it.audio || it.read)}">${esc(it.char)}</div>
                 <div style="flex:1;">
                   ${it.spoken ? `<div style="font-family:var(--font-ko);font-size:15px;font-weight:900;color:var(--primary);">→ ${esc(it.spoken)}</div>` : ""}
                   <div class="hg-phon">${["hg_vowels", "hg_consonants", "hg_double", "hg_batchim"].includes(mod.id) ? esc(it.rom) : `${esc(it.ipa)} · ${esc(it.rom)}`}</div>
                   ${!it.spoken ? `<div style="font-size:12px;color:var(--text-light);font-family:var(--font-ko);">${esc(it.read)}</div>` : ""}
                 </div>
-                <button class="mini-btn" data-hg-speak="${esc(it.read)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+                <button class="mini-btn" data-hg-speak="${esc(it.audio || it.read)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
               </div>
               <div class="hg-tip">${esc(L(it.tip))}</div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
@@ -3812,7 +3813,7 @@
             ` : ""}
           </div>
         `;
-        document.getElementById("hgQuizPlay").onclick = () => speakText(cur.read);
+        document.getElementById("hgQuizPlay").onclick = () => speakText(cur.audio || cur.read);
         body.querySelectorAll("[data-hgopt]").forEach(btn => {
           btn.onclick = () => {
             ps.picked = btn.dataset.hgopt;
@@ -3858,7 +3859,7 @@
           ` : ""}
         </div>
       `;
-      document.getElementById("hgQuizPlay").onclick = () => speakText(cur.read);
+      document.getElementById("hgQuizPlay").onclick = () => speakText(cur.audio || cur.read);
       body.querySelectorAll("[data-hgopt]").forEach(btn => {
         btn.onclick = () => {
           ps.picked = btn.dataset.hgopt;
@@ -4187,9 +4188,9 @@
       });
       animTimers.push(setTimeout(() => renderGuide(), info.strokes.length * 650 + 300));
     };
-    document.getElementById("traceSpeakBtn").onclick = () => speakText(curItem.read || curItem.char);
+    document.getElementById("traceSpeakBtn").onclick = () => speakText(curItem.audio || curItem.read || curItem.char);
     const tracePhonBtn = document.getElementById("tracePhonSpeakBtn");
-    if (tracePhonBtn) tracePhonBtn.onclick = () => speakText(curItem.read || curItem.char);
+    if (tracePhonBtn) tracePhonBtn.onclick = () => speakText(curItem.audio || curItem.read || curItem.char);
     const traceExBtn = document.getElementById("traceExSpeakBtn");
     if (traceExBtn && traceExWord) traceExBtn.onclick = () => speakText(traceExWord);
     const traceDiagToggle = document.getElementById("traceDiagToggleBtn");
@@ -4222,7 +4223,7 @@
       btn.onclick = () => {
         state.hgTraceChar = btn.dataset.tchar;
         const nextIt = traceable.find(x => x.char === state.hgTraceChar);
-        if (nextIt) speakText(nextIt.read || nextIt.char);
+        if (nextIt) speakText(nextIt.audio || nextIt.read || nextIt.char);
         renderHangulTracer(body, mod);
       };
     });

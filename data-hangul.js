@@ -30,23 +30,23 @@ window.GAGA_HANGUL = [
       {
         heading: { ru: "8 базовых гласных", uk: "8 базових голосних", en: "8 Core Vowels", ko: "기본 모음 8개" },
         items: [
-          { char: "ㅏ", read: "아", ipa: "[a]", rom: "a", tip: { ru: "Откройте рот широко и чётко скажите «а»", uk: "Відкрийте рот широко й чітко скажіть «а»", en: "Open your mouth wide and say a clear 'a'", ko: "입을 크게 벌리고 맑게 '아'" }, ex: "아이" },
-          { char: "ㅓ", read: "어", ipa: "[ʌ]", rom: "eo", tip: { ru: "НЕ округляйте губы — расслабленный звук между «о» и «а»", uk: "НЕ округлюйте губи — розслаблений звук між «о» та «а»", en: "Relax your lips (do NOT round them) — open 'eo'", ko: "입술을 동그랗게 말지 말고 편하게 '어'" }, ex: "어머니" },
-          { char: "ㅗ", read: "오", ipa: "[o]", rom: "o", tip: { ru: "Вытяните губы в маленький круг — «о»", uk: "Витягніть губи в маленьке коло — «о»", en: "Round your lips into a small circle — 'o'", ko: "입술을 작고 동그랗게 모아 '오'" }, ex: "오이" },
-          { char: "ㅜ", read: "우", ipa: "[u]", rom: "u", tip: { ru: "Вытяните губы вперёд трубочкой — «у»", uk: "Витягніть губи вперед трубочкою — «у»", en: "Push your lips forward in a tight circle — 'u'", ko: "입술을 앞으로 쭉 내밀어 '우'" }, ex: "우유" },
-          { char: "ㅡ", read: "으", ipa: "[ɯ]", rom: "eu", tip: { ru: "Растяните губы в стороны, как в лёгкой улыбке", uk: "Розтягніть губи в сторони, як у легкій усмішці", en: "Pull your lips flat sideways (like a wide smile)", ko: "입술을 옆으로 평평하게 당겨 '으'" }, ex: "으뜸" },
-          { char: "ㅣ", read: "이", ipa: "[i]", rom: "i", tip: { ru: "Уголки губ в стороны, яркий звук «и»", uk: "Кутики губ у сторони, яскравий звук «і»", en: "Smile slightly and say a bright 'ee'", ko: "입꼬리를 당겨 맑게 '이'" }, ex: "이름" },
-          { char: "ㅐ", read: "애", ipa: "[ɛ]", rom: "ae", tip: { ru: "Лёгкое «э» (в современной речи звучит почти как ㅔ)", uk: "Легке «е» (у сучасному мовленні звучить майже як ㅔ)", en: "Open 'e' (sounds almost the same as ㅔ today)", ko: "입을 가볍게 벌려 '애' (요즘은 ㅔ와 거의 같아요)" }, ex: "개" },
-          { char: "ㅔ", read: "에", ipa: "[e]", rom: "e", tip: { ru: "Чёткое «э» (почти совпадает с ㅐ)", uk: "Чітке «е» (майже збігається з ㅐ)", en: "Clean 'e' (nearly identical to ㅐ in modern speech)", ko: "입을 살짝 벌려 부드럽게 '에'" }, ex: "게" }
+          { char: "ㅏ", read: "아", audio: "audio/jamo_clean/mf_v_a.mp3", ipa: "[a]", rom: "a", tip: { ru: "Откройте рот широко и чётко скажите «а»", uk: "Відкрийте рот широко й чітко скажіть «а»", en: "Open your mouth wide and say a clear 'a'", ko: "입을 크게 벌리고 맑게 '아'" }, ex: "아이" },
+          { char: "ㅓ", read: "어", audio: "audio/jamo_clean/mf_v_eo.mp3", ipa: "[ʌ]", rom: "eo", tip: { ru: "НЕ округляйте губы — расслабленный звук между «о» и «а»", uk: "НЕ округлюйте губи — розслаблений звук між «о» та «а»", en: "Relax your lips (do NOT round them) — open 'eo'", ko: "입술을 동그랗게 말지 말고 편하게 '어'" }, ex: "어머니" },
+          { char: "ㅗ", read: "오", audio: "audio/jamo_clean/mf_v_o.mp3", ipa: "[o]", rom: "o", tip: { ru: "Вытяните губы в маленький круг — «о»", uk: "Витягніть губи в маленьке коло — «о»", en: "Round your lips into a small circle — 'o'", ko: "입술을 작고 동그랗게 모아 '오'" }, ex: "오이" },
+          { char: "ㅜ", read: "우", audio: "audio/jamo_clean/mf_v_u.mp3", ipa: "[u]", rom: "u", tip: { ru: "Вытяните губы вперёд трубочкой — «у»", uk: "Витягніть губи вперед трубочкою — «у»", en: "Push your lips forward in a tight circle — 'u'", ko: "입술을 앞으로 쭉 내밀어 '우'" }, ex: "우유" },
+          { char: "ㅡ", read: "으", audio: "audio/jamo_clean/mf_v_eu.mp3", ipa: "[ɯ]", rom: "eu", tip: { ru: "Растяните губы в стороны, как в лёгкой улыбке", uk: "Розтягніть губи в сторони, як у легкій усмішці", en: "Pull your lips flat sideways (like a wide smile)", ko: "입술을 옆으로 평평하게 당겨 '으'" }, ex: "으뜸" },
+          { char: "ㅣ", read: "이", audio: "audio/jamo_clean/mf_v_i.mp3", ipa: "[i]", rom: "i", tip: { ru: "Уголки губ в стороны, яркий звук «и»", uk: "Кутики губ у сторони, яскравий звук «і»", en: "Smile slightly and say a bright 'ee'", ko: "입꼬리를 당겨 맑게 '이'" }, ex: "이름" },
+          { char: "ㅐ", read: "애", audio: "audio/jamo_clean/mf_v_ae.mp3", ipa: "[ɛ]", rom: "ae", tip: { ru: "Лёгкое «э» (в современной речи звучит почти как ㅔ)", uk: "Легке «е» (у сучасному мовленні звучить майже як ㅔ)", en: "Open 'e' (sounds almost the same as ㅔ today)", ko: "입을 가볍게 벌려 '애' (요즘은 ㅔ와 거의 같아요)" }, ex: "개" },
+          { char: "ㅔ", read: "에", audio: "audio/jamo_clean/mf_v_e.mp3", ipa: "[e]", rom: "e", tip: { ru: "Чёткое «э» (почти совпадает с ㅐ)", uk: "Чітке «е» (майже збігається з ㅐ)", en: "Clean 'e' (nearly identical to ㅐ in modern speech)", ko: "입을 살짝 벌려 부드럽게 '에'" }, ex: "게" }
         ]
       },
       {
         heading: { ru: "Гласные с «й» (ㅑ ㅕ ㅛ ㅠ)", uk: "Голосні з «й» (ㅑ ㅕ ㅛ ㅠ)", en: "Y-Sound Vowels (ㅑ ㅕ ㅛ ㅠ)", ko: "짧은 '이'가 붙은 모음 (ㅑ ㅕ ㅛ ㅠ)" },
         items: [
-          { char: "ㅑ", read: "야", ipa: "[ja]", rom: "ya", tip: { ru: "Короткое «и» + ㅏ → «я»", uk: "Коротке «і» + ㅏ → «я»", en: "Quick 'y' + ㅏ → 'ya'", ko: "짧게 '이' + ㅏ → '야'" }, ex: "야구" },
-          { char: "ㅕ", read: "여", ipa: "[jʌ]", rom: "yeo", tip: { ru: "Короткое «и» + ㅓ (без округления губ)", uk: "Коротке «і» + ㅓ (без округлення губ)", en: "Quick 'y' + ㅓ (keep lips relaxed)", ko: "짧게 '이' + ㅓ → '여' (입술 둥글게 X)" }, ex: "여름" },
-          { char: "ㅛ", read: "요", ipa: "[jo]", rom: "yo", tip: { ru: "Короткое «и» + ㅗ (с круглыми губами)", uk: "Коротке «і» + ㅗ (з круглими губами)", en: "Quick 'y' + ㅗ (round your lips)", ko: "짧게 '이' + ㅗ → '요' (입술 동그랗게)" }, ex: "요리" },
-          { char: "ㅠ", read: "유", ipa: "[ju]", rom: "yu", tip: { ru: "Короткое «и» + ㅜ → «ю»", uk: "Коротке «і» + ㅜ → «ю»", en: "Quick 'y' + ㅜ → 'yu'", ko: "짧게 '이' + ㅜ → '유'" }, ex: "유리" }
+          { char: "ㅑ", read: "야", audio: "audio/jamo_clean/mf_v_ya.mp3", ipa: "[ja]", rom: "ya", tip: { ru: "Короткое «и» + ㅏ → «я»", uk: "Коротке «і» + ㅏ → «я»", en: "Quick 'y' + ㅏ → 'ya'", ko: "짧게 '이' + ㅏ → '야'" }, ex: "야구" },
+          { char: "ㅕ", read: "여", audio: "audio/jamo_clean/mf_v_yeo.mp3", ipa: "[jʌ]", rom: "yeo", tip: { ru: "Короткое «и» + ㅓ (без округления губ)", uk: "Коротке «і» + ㅓ (без округлення губ)", en: "Quick 'y' + ㅓ (keep lips relaxed)", ko: "짧게 '이' + ㅓ → '여' (입술 둥글게 X)" }, ex: "여름" },
+          { char: "ㅛ", read: "요", audio: "audio/jamo_clean/mf_v_yo.mp3", ipa: "[jo]", rom: "yo", tip: { ru: "Короткое «и» + ㅗ (с круглыми губами)", uk: "Коротке «і» + ㅗ (з круглими губами)", en: "Quick 'y' + ㅗ (round your lips)", ko: "짧게 '이' + ㅗ → '요' (입술 동그랗게)" }, ex: "요리" },
+          { char: "ㅠ", read: "유", audio: "audio/jamo_clean/mf_v_yu.mp3", ipa: "[ju]", rom: "yu", tip: { ru: "Короткое «и» + ㅜ → «ю»", uk: "Коротке «і» + ㅜ → «ю»", en: "Quick 'y' + ㅜ → 'yu'", ko: "짧게 '이' + ㅜ → '유'" }, ex: "유리" }
         ]
       }
     ],
@@ -89,7 +89,7 @@ window.GAGA_HANGUL = [
           { char: "ㅁ", read: "마", ipa: "[m]", rom: "m", tip: { ru: "Сомкните губы и скажите «м»", uk: "Зімкніть губи й скажіть «м»", en: "Close both lips gently — 'm'", ko: "두 입술을 붙였다 떼며 '므'" }, ex: "마음" },
           { char: "ㅂ", read: "바", ipa: "[p/b]", rom: "b / p", tip: { ru: "Мягкое «п» в начале, как «б» между гласными", uk: "М'яке «п» на початку, як «б» між голосними", en: "Soft 'p' at start, gentle 'b' between vowels", ko: "두 입술을 가볍게 붙였다 떼며 '브'" }, ex: "바다" },
           { char: "ㅅ", read: "사", ipa: "[s/ɕ]", rom: "s / sh", tip: { ru: "Лёгкое «с», перед ㅣ звучит мягче («си»)", uk: "Легке «с», перед ㅣ звучить м'якше («сі»)", en: "Gentle 's'; softer 'sh' before ㅣ", ko: "가볍게 '스', ㅣ 앞에서는 부드럽게 '시'" }, ex: "사람, 시간" },
-          { char: "ㅇ", read: "아", ipa: "[∅/ŋ]", rom: "silent / ng", tip: { ru: "В начале не читается, внизу слога — «нг»", uk: "На початку не читається, внизу складу — «нг»", en: "Silent at the start, 'ng' at the bottom", ko: "앞에서는 소리 없음, 받침에서는 '응'" }, ex: "안녕" },
+          { char: "ㅇ", read: "아", audio: "audio/jamo_clean/c_a.mp3", ipa: "[∅/ŋ]", rom: "silent / ng", tip: { ru: "В начале не читается, внизу слога — «нг»", uk: "На початку не читається, внизу складу — «нг»", en: "Silent at the start, 'ng' at the bottom", ko: "앞에서는 소리 없음, 받침에서는 '응'" }, ex: "안녕" },
           { char: "ㅈ", read: "자", ipa: "[tɕ/dʑ]", rom: "j / ch", tip: { ru: "Мягкое «ч» в начале, «дж» между гласными", uk: "М'яке «ч» на початку, «дж» між голосними", en: "Soft 'ch' at start, 'j' between vowels", ko: "혀를 입천장에 가볍게 대고 '즈'" }, ex: "자주" },
           { char: "ㅊ", read: "차", ipa: "[tɕʰ]", rom: "ch", tip: { ru: "Как ㅈ, но с сильным выдохом", uk: "Як ㅈ, але з сильним видихом", en: "Like ㅈ with a strong puff of air", ko: "바람을 세게 내뿜으며 '츠'" }, ex: "차" },
           { char: "ㅋ", read: "카", ipa: "[kʰ]", rom: "k", tip: { ru: "Как ㄱ, но с сильным выдохом", uk: "Як ㄱ, але з сильним видихом", en: "Like ㄱ with a strong puff of air", ko: "바람을 세게 내뿜으며 '크'" }, ex: "카메라" },
