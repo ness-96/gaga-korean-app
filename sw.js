@@ -1,6 +1,6 @@
 // Gaga Korean PWA Service Worker (App Shell + Runtime Media Cache + Controlled Updates)
-const SHELL_CACHE = "gaga-shell-v129";
-const MEDIA_CACHE = "gaga-media-v9";
+const SHELL_CACHE = "gaga-shell-v130";
+const MEDIA_CACHE = "gaga-media-v10";
 
 const PRECACHE_URLS = [
   "./",
@@ -22,7 +22,8 @@ const PRECACHE_URLS = [
   "./data-l1-tips.js",
   "./data-audio-map.js",
   "./data-grammar-cautions-b12.js",
-  "./data-grammar-cautions-i12.js"
+  "./data-grammar-cautions-i12.js",
+  "./data-grammar-cautions-a12.js"
 ];
 
 self.addEventListener("install", (event) => {

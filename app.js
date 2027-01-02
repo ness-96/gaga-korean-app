@@ -933,13 +933,28 @@
       }
     }
 
-    // 3. Noun + 하다/되다/적 match
+    // 3. Noun + 하다/되다/적 match (including 1-syllable nouns like 말하다/일하다)
     const haIdx = clean.search(/(하|해|했|한|할|합|되|돼|됐|된|될|됩|적)/);
-    if (haIdx >= 2) {
+    if (haIdx >= 1) {
       const nounPart = clean.slice(0, haIdx);
       if (local[nounPart]) return local[nounPart];
       if (dict.exact[nounPart]) return dict.exact[nounPart];
       if (dict.exact[nounPart + "하다"]) return dict.exact[nounPart + "하다"];
+    }
+
+    // 3b. Common Korean irregular/contracted verb & adjective prefixes
+    const irregPrefix = [
+      ["갔", "가다"], ["왔", "오다"], ["봤", "보다"], ["봐", "보다"], ["줬", "주다"], ["줘", "주다"],
+      ["됐", "되다"], ["돼", "되다"], ["했", "하다"], ["섰", "서다"], ["썼", "쓰다"], ["써", "쓰다"],
+      ["탔", "타다"], ["샀", "사다"], ["냈", "내다"], ["쳤", "치다"], ["졌", "지다"], ["폈", "피다"],
+      ["몰라", "모르다"], ["몰랐", "모르다"], ["빨라", "빠르다"], ["달라", "다르다"], ["올라", "오르다"],
+      ["불러", "부르다"], ["골라", "고르다"], ["들어", "듣다"], ["들었", "듣다"], ["걸어", "걷다"],
+      ["추워", "춥다"], ["더워", "덥다"], ["쉬워", "쉽다"], ["어려워", "어렵다"], ["가까워", "가깝다"],
+      ["아름다워", "아름답다"], ["고마워", "고맙다"], ["반가워", "반갑다"], ["무거워", "무겁다"],
+      ["가벼워", "가볍다"], ["즐거워", "즐겁다"], ["도와", "돕다"]
+    ];
+    for (const [pref, base] of irregPrefix) {
+      if (clean.startsWith(pref) && dict.exact[base]) return dict.exact[base];
     }
 
     // 4. Local glossary prefix match
