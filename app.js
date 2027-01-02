@@ -4917,10 +4917,10 @@
       nextGrammar: "다음 문법 →", allDone: "단원 문법 완료!"
     };
 
-    // Helper: format g.form into clean scannable visual rows
+    // Helper: format g.form into clean scannable visual rows (never split tight slashes like 있다/없다 or 은/는)
     const renderFormRows = (rawForm) => {
       if (!rawForm) return "";
-      const parts = String(rawForm).split(/\s*\/\s*|\s*;\s*/).map(s => s.trim()).filter(Boolean);
+      const parts = String(rawForm).split(/\s+\/\s+|\s*;\s*/).map(s => s.trim()).filter(Boolean);
       if (parts.length <= 1) {
         return `<div class="g-form-txt">${esc(rawForm)}</div>`;
       }
