@@ -10,7 +10,7 @@
   };
   const UI = {
     ru: {
-      navHome: "Главная", navCourses: "Курсы", navWeakness: "По языку", navMedia: "Чтение", navCulture: "Культура", navReview: "Повтор",
+      navHome: "Главная", navCourses: "Курсы", navWeakness: "Слабые места", navMedia: "Чтение", navCulture: "Культура", navReview: "Повтор",
       heroEyebrow: "GAGA KOREAN · v1.0", heroTitle: "Корейский шаг за шагом", heroDesc: "От фонетики с AI до мифов, культуры и 6-го уровня по стандарту NIKL.",
       dailyGoal: "Цель на сегодня", wordsDone: "слов", stagesTitle: "4 этапа обучения", immersionTitle: "Чтение и культура",
       open: "Открыть →", soon: "Скоро", grammar: "Грамматика урока", dialogueTab: "Диалог", wordsTab: "Словарь", grammarTab: "Грамматика", fcTab: "Карточки", practiceTab: "Практика (5)", readingTab: "Чтение",
@@ -333,6 +333,61 @@
 
   function t() { return UI[state.lang] || UI.ru; }
   function L(obj) { return obj ? (obj[state.lang] || obj.ru || obj.ko || "") : ""; }
+  function locListen() {
+    return { ru: "Слушать", uk: "Слухати", en: "Listen", ko: "듣기" }[state.lang] || "듣기";
+  }
+  function locPrev() {
+    return { ru: "← Назад", uk: "← Назад", en: "← Prev", ko: "← 이전" }[state.lang] || "← 이전";
+  }
+  function fmtWordCnt(n) {
+    const num = Number(n) || 0;
+    if (state.lang === "ko") return `${num}단어`;
+    if (state.lang === "en") return `${num} ${num === 1 ? "word" : "words"}`;
+    const mod10 = num % 10, mod100 = num % 100;
+    if (state.lang === "ru") {
+      if (mod10 === 1 && mod100 !== 11) return `${num} слово`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${num} слова`;
+      return `${num} слов`;
+    }
+    if (state.lang === "uk") {
+      if (mod10 === 1 && mod100 !== 11) return `${num} слово`;
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${num} слова`;
+      return `${num} слів`;
+    }
+    return `${num}`;
+  }
+  function locLevel(lv) {
+    const map = {
+      "기초": { ru: "Базовый", uk: "Базовий", en: "Foundation", ko: "기초" },
+      "초급": { ru: "Начальный", uk: "Початковий", en: "Beginner", ko: "초급" },
+      "중급": { ru: "Средний", uk: "Середній", en: "Intermediate", ko: "중급" },
+      "고급": { ru: "Продвинутый", uk: "Просунутий", en: "Advanced", ko: "고급" },
+      "초급 1": { ru: "Начальный 1", uk: "Початковий 1", en: "Beginner 1", ko: "초급 1" },
+      "초급 2": { ru: "Начальный 2", uk: "Початковий 2", en: "Beginner 2", ko: "초급 2" },
+      "중급 1": { ru: "Средний 1", uk: "Середній 1", en: "Intermediate 1", ko: "중급 1" },
+      "중급 2": { ru: "Средний 2", uk: "Середній 2", en: "Intermediate 2", ko: "중급 2" },
+      "고급 1": { ru: "Продвинутый 1", uk: "Просунутий 1", en: "Advanced 1", ko: "고급 1" },
+      "고급 2": { ru: "Продвинутый 2", uk: "Просунутий 2", en: "Advanced 2", ko: "고급 2" }
+    };
+    return map[lv] ? L(map[lv]) : (lv || "");
+  }
+  function locPos(pos) {
+    if (!pos || state.lang === "ko") return pos || "";
+    const map = {
+      "명사": { ru: "сущ.", uk: "ім.", en: "noun" },
+      "동사": { ru: "глаг.", uk: "дієсл.", en: "verb" },
+      "형용사": { ru: "прил.", uk: "прикм.", en: "adj." },
+      "부사": { ru: "нареч.", uk: "присл.", en: "adv." },
+      "대명사": { ru: "мест.", uk: "займ.", en: "pron." },
+      "조사": { ru: "частица", uk: "частка", en: "particle" },
+      "표현": { ru: "выражение", uk: "вираз", en: "phrase" },
+      "관형사": { ru: "опред.", uk: "означ.", en: "det." },
+      "수사": { ru: "числ.", uk: "числ.", en: "num." },
+      "감탄사": { ru: "межд.", uk: "вигук", en: "interj." },
+      "접속사": { ru: "союз", uk: "сполучн.", en: "conj." }
+    };
+    return map[pos] ? (map[pos][state.lang] || map[pos].en) : pos;
+  }
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
   const SUB_LEVEL_META = {
@@ -1016,12 +1071,13 @@
       <div class="pop-body">
         <div><strong>${esc(meaning)}</strong></div>
         ${pron ? `<div class="pop-pron-badge"><span>${esc(pronLbl)} <strong>${esc(pron.spoken)}</strong></span>${pron.tip ? `<small>${esc(L(pron.tip))}</small>` : ""}</div>` : ""}
-        ${g && g.ko && state.lang !== "ko" ? `<div style="margin-top:3px;font-size:12px;opacity:0.85;"><span style="display:inline-block;padding:0 5px;border-radius:4px;background:rgba(124,92,191,0.16);font-weight:700;font-size:10px;margin-right:4px;">KO</span>${esc(g.ko)}</div>` : ""}
       </div>
     `;
     pop.classList.remove("hidden");
     const left = Math.min(window.innerWidth - 292, Math.max(12, x - 40));
-    const top = Math.min(window.innerHeight - 160, Math.max(66, y + 14));
+    const popH = pop.offsetHeight || 120;
+    const maxTop = Math.max(66, window.innerHeight - 96 - popH);
+    const top = Math.min(maxTop, Math.max(66, y + 14));
     pop.style.left = `${left}px`;
     pop.style.top = `${top}px`;
 
@@ -1365,7 +1421,7 @@
 
       <div class="section-title">
         <h2>${t().stagesTitle}</h2>
-        <span class="section-sub">NIKL 1~6급</span>
+        <span class="section-sub">${esc(L({ ru: "Уровни 1–6", uk: "Рівні 1–6", en: "Levels 1–6", ko: "1~6급 커리큘럼" }))}</span>
       </div>
       <div class="home-stage-list">
         ${stages.map((s, idx) => {
@@ -1533,14 +1589,14 @@
         </div>
         <div class="ai-banner">
           <div>
-            <div style="font-size:11px;font-weight:800;opacity:0.8;">VOWEL PRACTICE</div>
+            <div style="font-size:11px;font-weight:800;opacity:0.8;">${esc(L({ ru: "ТРЕНАЖЁР ГЛАСНЫХ", uk: "ТРЕНАЖЕР ГОЛОСНИХ", en: "VOWEL PRACTICE", ko: "모음 발음 연습" }))}</div>
             <div style="font-family:var(--font-ko);font-weight:800;font-size:14.5px;">${esc(labSec.vTitle)}</div>
           </div>
           <button class="play-main-btn" id="openAiCoachTop">${t().hgAiBtn}</button>
         </div>
         <div class="ai-banner" style="margin-top:10px;background:linear-gradient(135deg,#2a1d59,#6c47ff);">
           <div>
-            <div style="font-size:11px;font-weight:800;opacity:0.8;">CONSONANT PRACTICE</div>
+            <div style="font-size:11px;font-weight:800;opacity:0.8;">${esc(L({ ru: "ТРЕНАЖЁР СОГЛАСНЫХ", uk: "ТРЕНАЖЕР ПРИГОЛОСНИХ", en: "CONSONANT PRACTICE", ko: "자음 발음 연습" }))}</div>
             <div style="font-family:var(--font-ko);font-weight:800;font-size:14.5px;">${esc(labSec.cTitle)}</div>
           </div>
           <button class="play-main-btn" id="openConsLabTop">${t().wkOpenCons}</button>
@@ -1583,7 +1639,7 @@
                 <h3 style="font-size:18px;margin-top:6px;">${esc(L(m.label))}</h3>
                 <p>${esc(L(m.desc))}</p>
                 <div class="stage-meta">
-                  <span>${list.length} · ${wordCnt} ${t().wordsDone}</span>
+                  <span>${list.length} · ${esc(fmtWordCnt(wordCnt))}</span>
                   <span>${t().open}</span>
                 </div>
               </div>
@@ -1630,7 +1686,7 @@
       const isDone = pct >= 100;
       const isCur = i === (activeIdx >= 0 ? activeIdx : 0);
       const stateCls = isDone ? "is-done" : isCur ? "is-cur" : "";
-      const badgeTxt = isDone ? pCopy.done : isCur ? pCopy.cur : pct > 0 ? `${pct}%` : `${l.words.length} ${t().wordsDone}`;
+      const badgeTxt = isDone ? pCopy.done : isCur ? pCopy.cur : pct > 0 ? `${pct}%` : fmtWordCnt(l.words.length);
 
       let chunk = `
         <div class="path-node ${stateCls}">
@@ -1639,7 +1695,7 @@
           </div>
           <button type="button" class="path-card" data-open-lesson="${l.id}">
             <div class="path-card-main">
-              <div class="lesson-num">${esc(l.level)} · Lesson ${l.num}</div>
+              <div class="lesson-num">${esc(locLevel(l.level))} · ${esc(L({ ru: `Урок ${l.num}`, uk: `Урок ${l.num}`, en: `Lesson ${l.num}`, ko: `${l.num}과` }))}</div>
               <div class="lesson-title">${esc(L(l.title))}</div>
               ${pct > 0 && pct < 100 ? `<div class="path-mini-bar"><span style="width:${pct}%"></span></div>` : ""}
             </div>
@@ -1715,7 +1771,7 @@
     root.innerHTML = `
       <div class="section-title" style="margin-top:0;">
         <h2>${t().stagesTitle}</h2>
-        <span class="section-sub">NIKL 1~6급</span>
+        <span class="section-sub">${esc(L({ ru: "Уровни 1–6", uk: "Рівні 1–6", en: "Levels 1–6", ko: "1~6급 커리큘럼" }))}</span>
       </div>
       <div class="grid-2">
         ${stages.map(s => `
@@ -1727,7 +1783,7 @@
             <h3>${L(s.title)}</h3>
             <p>${L(s.desc)}</p>
             <div class="stage-meta">
-              <span>${s.targetWords} ${t().wordsDone}</span>
+              <span>${esc(fmtWordCnt(s.targetWords))}</span>
               <span>${t().open}</span>
             </div>
           </div>
@@ -3654,7 +3710,7 @@
       ${mod.intro ? `<div class="grammar-box" style="font-size:13.5px;">${esc(L(mod.intro))}</div>` : ""}
       ${mod.aiCoachUrl ? `
         <div class="ai-banner">
-          <div style="font-size:13.5px;font-weight:700;">마이크로 따라 말하며 확인하는 모음 발음 연습</div>
+          <div style="font-size:13.5px;font-weight:700;">${esc(L({ ru: "Проверьте произношение гласных через микрофон", uk: "Перевірте вимову голосних через мікрофон", en: "Check your vowel pronunciation live with your mic", ko: "마이크로 따라 말하며 확인하는 모음 발음 연습" }))}</div>
           <button class="play-main-btn" id="hgAiCoachBtn">${t().hgAiBtn}</button>
         </div>
       ` : ""}
@@ -3859,7 +3915,7 @@
             </div>
             <div style="text-align:center;margin:12px 0 16px;">
               <div style="font-family:var(--font-ko);font-size:34px;font-weight:900;margin-bottom:10px;">${esc(cur.char)}</div>
-              <button class="play-main-btn" id="hgQuizPlay"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Listen</button>
+              <button class="play-main-btn" id="hgQuizPlay"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(locListen())}</button>
             </div>
             <div class="grid-3">
               ${ps.opts.map(o => {
@@ -3906,7 +3962,7 @@
             <span style="font-size:12.5px;color:var(--text-muted);">${t().hgQuizPrompt}</span>
           </div>
           <div style="text-align:center;margin:14px 0;">
-            <button class="play-main-btn" id="hgQuizPlay"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Listen</button>
+            <button class="play-main-btn" id="hgQuizPlay"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(locListen())}</button>
           </div>
           <div class="grid-2">
             ${ps.opts.map(o => {
@@ -4699,7 +4755,7 @@
                     <div class="art-slot" title="Custom Illustration Slot">${svg}</div>
                     <div>
                       <div class="word-ko">${esc(w.word)}</div>
-                      <div class="word-pos">${esc(w.pos)}</div>
+                      <div class="word-pos">${esc(locPos(w.pos))}</div>
                     </div>
                   </div>
                   <div class="word-actions">
@@ -4803,8 +4859,8 @@
           }
         </div>
         <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;">
-          <button class="mini-btn" id="fcListen"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Listen</button>
-          <button class="mini-btn active" id="fcNext">Next →</button>
+          <button class="mini-btn" id="fcListen"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(locListen())}</button>
+          <button class="mini-btn active" id="fcNext">${t().next}</button>
         </div>
       `;
       document.getElementById("lessonFc").onclick = () => { state.fcFlipped = !state.fcFlipped; renderLesson(root, lessonId); };
@@ -5031,6 +5087,13 @@
           `;
         }).join("")}
       </div>
+      ${state.lang !== "ko" && (lesson.id.startsWith("b1_") || lesson.id.startsWith("b2_")) ? `
+        <div class="g-beg-legend">${esc(L({
+          ru: "Подсказка: N = существительное · 받침 (патчим) = конечная согласная слога (напр., 책 → ㄱ)",
+          uk: "Підказка: N = іменник · 받침 (патчим) = кінцевий приголосний складу (напр., 책 → ㄱ)",
+          en: "Tip: N = noun · 받침 (batchim) = final consonant of a syllable (e.g., 책 → ㄱ)"
+        }))}</div>
+      ` : ""}
 
       <article class="g-card g-single-page g-accent-${ac}">
         <div class="g-card-head">
@@ -5927,7 +5990,7 @@
         <span style="font-size:12.5px;color:var(--text-muted);">${t().dictHint}</span>
       </div>
       <div style="text-align:center;margin:14px 0;">
-        <button class="play-main-btn" id="dictPlayBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> Listen</button>
+        <button class="play-main-btn" id="dictPlayBtn"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${esc(locListen())}</button>
         <div style="margin-top:8px;font-size:14px;color:var(--text-muted);font-weight:700;">${esc(L(w))}</div>
         ${ps.showHint ? `<div style="margin-top:4px;font-family:var(--font-ko);color:var(--primary);font-weight:800;">${esc(w.word[0])} ${"○".repeat(Math.max(0, w.word.length - 1))}</div>` : ""}
       </div>
@@ -6070,7 +6133,7 @@
             ${cov ? `<div class="book-cover-art"><img src="${cov}" alt="${esc(m.titleKo)}" loading="lazy" /></div>` : `<div class="book-cover-art book-art-placeholder"><span>${esc(m.titleKo.slice(0, 2))}</span></div>`}
             <div class="book-cover-inner">
               <div class="stage-card-head" style="margin-bottom:4px;">
-                <span class="book-ribbon">${esc(m.level)}</span>
+                <span class="book-ribbon">${esc(locLevel(m.level))}</span>
                 <span class="book-lvl">${pgCnt}p · ${esc(m.duration)}</span>
               </div>
               <h3 class="book-cover-title">${esc(m.titleKo)}</h3>
@@ -6121,7 +6184,7 @@
             ${cArt ? `<div class="book-cover-art"><img src="${cArt}" alt="${esc(titleKo)}" loading="lazy" /></div>` : `<div class="book-cover-art book-art-placeholder"><span>${esc(titleKo.slice(0, 2))}</span></div>`}
             <div class="book-cover-inner">
               <div class="stage-card-head" style="margin-bottom:4px;">
-                <span class="book-ribbon">${esc(c.level)}</span>
+                <span class="book-ribbon">${esc(locLevel(c.level))}</span>
                 <span class="book-lvl">${esc(L(c.tag))}</span>
               </div>
               <h3 class="book-cover-title">${esc(titleKo)}</h3>
@@ -6279,14 +6342,14 @@
 
     const pagerHtml = hasPages ? `
       <div class="podcast-pager">
-        <button class="mini-btn" data-mpage="${curPage - 1}" ${curPage === 0 ? "disabled" : ""}>← Prev</button>
+        <button class="mini-btn" data-mpage="${curPage - 1}" ${curPage === 0 ? "disabled" : ""}>${esc(locPrev())}</button>
         <div class="pager-dots">
           ${pages.map((_, pi) => `<button class="pager-dot ${pi === curPage ? "active" : ""}" data-mpage="${pi}">${pi + 1}</button>`).join("")}
           ${hasQuiz ? `<button class="pager-dot pager-dot-quiz ${isQuizPage ? "active" : ""}" data-mpage="${totalPages}">Q</button>` : ""}
         </div>
         ${(!isQuizPage && hasQuiz && curPage === totalPages - 1)
           ? `<button class="btn primary" data-mpage="${totalPages}" style="padding:7px 13px;font-size:12.5px;">${esc(qCopy.startQuiz)}</button>`
-          : `<button class="mini-btn" data-mpage="${curPage + 1}" ${curPage >= maxPageIdx ? "disabled" : ""}>Next →</button>`}
+          : `<button class="mini-btn" data-mpage="${curPage + 1}" ${curPage >= maxPageIdx ? "disabled" : ""}>${t().next}</button>`}
       </div>
     ` : "";
 
@@ -6448,7 +6511,7 @@
     root.innerHTML = `
       <div class="section-title">
         <h2>${esc(item.titleKo)}</h2>
-        <span class="pill">${esc(item.level)} · ${esc(item.duration)}</span>
+        <span class="pill">${esc(locLevel(item.level))} · ${esc(item.duration)}</span>
       </div>
       ${!isQuizPage ? `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;"> ${t().clickHint}</p>` : ""}
 
@@ -6761,7 +6824,7 @@
       root.innerHTML = `
         <div class="section-title" style="margin-top:0;">
           <h2>${esc(state.lang !== "ko" && isBegCulture ? L(c.title) : (c.titleKo || L(c.title)))}</h2>
-          <span class="pill green">${esc(L(c.tag))} · ${esc(c.level)}</span>
+          <span class="pill green">${esc(L(c.tag))} · ${esc(locLevel(c.level))}</span>
         </div>
         ${isBegCulture && state.lang !== "ko" ? `<div class="cul-beg-tip">${esc(beeUi.begTip)}</div>` : `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">${t().clickHint}</p>`}
 
@@ -6782,7 +6845,7 @@
         <article class="book-single-sheet">
           <div class="book-running-head">
             <span>${esc(L(c.title))}</span>
-            <span>${esc(c.level)}</span>
+            <span>${esc(locLevel(c.level))}</span>
           </div>
           ${CULTURE_ART[c.id] ? `<div class="book-page-art"><img src="${CULTURE_ART[c.id]}" alt="${esc(c.titleKo || L(c.title))}" /></div>` : ""}
           ${culMode === "split" ? `
@@ -6876,7 +6939,7 @@
           <div class="card clickable" data-open-cul="${c.id}">
             <div class="stage-card-head">
               <span class="pill green">${esc(L(c.tag))}</span>
-              <span class="pill">${esc(c.level)}</span>
+              <span class="pill">${esc(locLevel(c.level))}</span>
             </div>
             <h3 style="font-family:var(--font-ko);margin:8px 0 4px;">${esc(L(c.title))}</h3>
             <p style="font-size:13px;color:var(--text-muted);">${esc(L(c.summary))}</p>
@@ -7008,10 +7071,17 @@
       return;
     }
     const cur = due[0];
+    const srsDueLbl = { ru: `${due.length} к повтору`, uk: `${due.length} до повтору`, en: `${due.length} due`, ko: `${due.length}개 대기` }[state.lang] || `${due.length}`;
+    const srsTime = {
+      ru: ["1 мин", "1 дн", "3 дн"],
+      uk: ["1 хв", "1 дн", "3 дн"],
+      en: ["1m", "1d", "3d"],
+      ko: ["1분", "1일", "3일"]
+    }[state.lang] || ["1m", "1d", "3d"];
     root.innerHTML = `${tabBar}
       <div class="section-title" style="margin-top:4px;">
         <h2>${t().srsTitle}</h2>
-        <span class="pill">${due.length} due</span>
+        <span class="pill">${esc(srsDueLbl)}</span>
       </div>
       <div class="fc-card" id="srsCard">
         <div class="fc-word">${esc(cur.word)}</div>
@@ -7022,9 +7092,9 @@
         }
       </div>
       <div class="srs-btns">
-        <button class="srs-btn again" data-srs-grade="again">${t().again} (1m)</button>
-        <button class="srs-btn good" data-srs-grade="good">${t().good} (1d)</button>
-        <button class="srs-btn easy" data-srs-grade="easy">${t().easy} (3d)</button>
+        <button class="srs-btn again" data-srs-grade="again">${t().again} (${srsTime[0]})</button>
+        <button class="srs-btn good" data-srs-grade="good">${t().good} (${srsTime[1]})</button>
+        <button class="srs-btn easy" data-srs-grade="easy">${t().easy} (${srsTime[2]})</button>
       </div>
     `;
     bindTabs();

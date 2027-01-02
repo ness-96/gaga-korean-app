@@ -748,6 +748,16 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
 .g-single-page {
   margin-bottom: 16px;
 }
+.g-beg-legend {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 11px;
+  margin-bottom: 12px;
+}
 .g-use-box {
   margin-bottom: 12px;
 }
@@ -1555,7 +1565,7 @@ body {
   background: transparent;
 }
 .app-main {
-  padding: 20px 18px calc(var(--nav-h) + 46px);
+  padding: 20px 18px calc(var(--nav-h) + 96px);
 }
 .app-main > * {
   animation: gagaViewIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1767,9 +1777,10 @@ body {
   box-shadow: 0 1px 0 #4827c7, 0 3px 8px rgba(108, 71, 255, 0.22);
 }
 
-/* Sleek Horizontal Tabs */
+/* Sleek Wrapping Tabs */
 .tabs {
   gap: 8px;
+  flex-wrap: wrap;
   scrollbar-width: none;
   padding: 2px 2px 8px;
 }
