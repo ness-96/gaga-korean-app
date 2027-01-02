@@ -5967,10 +5967,9 @@
           <div class="write-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
               <div><strong style="font-family:var(--font-ko);font-size:16px;color:var(--primary);">${esc(w.word)}</strong> <span style="font-size:12.5px;color:var(--text-muted);">— ${esc(L(w))}</span></div>
-              <button class="mini-btn" data-wex="${esc(w.ex)}"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg> ${t().refEx}</button>
+              <button class="mini-btn" data-wex="${esc(w.word)}" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
             </div>
             <input class="write-input" data-wid="${w.id}" type="text" value="${esc(savedTxt)}" placeholder="${t().writePh}" />
-            <div style="font-size:11.5px;color:var(--text-light);margin-top:5px;">${t().refEx}: ${esc(w.ex)}</div>
           </div>
         `;
       }).join("")}
