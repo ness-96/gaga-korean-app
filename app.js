@@ -6501,12 +6501,20 @@
       });
       const culPlayItem = { id: `cul_${c.id}`, lines: koLines };
       const beeUi = {
-        ru: { loop: "↻ Повтор фразы", split: "Параллельно", koOnly: "Только KO" },
-        uk: { loop: "↻ Повтор фрази", split: "Паралельно", koOnly: "Лише KO" },
-        en: { loop: "↻ Loop Line", split: "Split-View", koOnly: "KO Only" },
-        ko: { loop: "↻ 1문장 반복", split: "병렬 대조", koOnly: "원문만" }
-      }[state.lang] || { loop: "↻ Loop", split: "Split-View", koOnly: "KO Only" };
-      const useSplit = state.lang !== "ko" && state.readerSplit;
+        ru: { loop: "↻ Повтор фразы", trOnly: "Русский", split: "Параллельно", koOnly: "한국어", begTip: "Для начального уровня рекомендуем сначала спокойно прочитать на русском, а затем при желании переключиться на «Параллельно» или «한국어»." },
+        uk: { loop: "↻ Повтор фрази", trOnly: "Українська", split: "Паралельно", koOnly: "한국어", begTip: "Для початкового рівня радимо спершу спокійно прочитати українською, а потім за бажанням перемкнутися на «Паралельно» або «한국어»." },
+        en: { loop: "↻ Loop Line", trOnly: "English", split: "Split-View", koOnly: "한국어", begTip: "Beginner tip: We recommend reading comfortably in English first, then trying Split-View or Korean whenever you're ready." },
+        ko: { loop: "↻ 1문장 반복", trOnly: "번역", split: "병렬 대조", koOnly: "한국어", begTip: "초급 학습자는 현지어 번역으로 문화 개념을 먼저 편하게 이해하는 것을 권장해요." }
+      }[state.lang] || { loop: "↻ Loop", trOnly: "Translation", split: "Split-View", koOnly: "한국어", begTip: "" };
+
+      const isBegCulture = c.level === "초급";
+      if (state.culModeForId !== c.id) {
+        state.culModeForId = c.id;
+        state.culViewMode = (state.lang !== "ko" && isBegCulture)
+          ? "tr"
+          : (state.lang !== "ko" && state.readerSplit ? "split" : "ko");
+      }
+      const culMode = state.lang === "ko" ? "ko" : (state.culViewMode || "ko");
       const trLangName = { ru: "Русский", uk: "Українська", en: "English" }[state.lang] || "";
       let trFlatIdx = 0;
       const trParaGroups = trParas.map(para => {
@@ -6529,10 +6537,10 @@
 
       root.innerHTML = `
         <div class="section-title" style="margin-top:0;">
-          <h2>${esc(c.titleKo || L(c.title))}</h2>
+          <h2>${esc(state.lang !== "ko" && isBegCulture ? L(c.title) : (c.titleKo || L(c.title)))}</h2>
           <span class="pill green">${esc(L(c.tag))} · ${esc(c.level)}</span>
         </div>
-        <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">${t().clickHint}</p>
+        ${isBegCulture && state.lang !== "ko" ? `<div class="cul-beg-tip">${esc(beeUi.begTip)}</div>` : `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:12px;">${t().clickHint}</p>`}
 
         <div class="player-bar player-bar-book">
           <div class="player-controls">
@@ -6541,8 +6549,9 @@
           </div>
           ${state.lang !== "ko" ? `
             <div class="bee-mode-seg" role="group">
-              <button type="button" class="bee-mode-btn ${!state.readerSplit ? "active" : ""}" data-culsplit="0">${esc(beeUi.koOnly)}</button>
-              <button type="button" class="bee-mode-btn ${state.readerSplit ? "active" : ""}" data-culsplit="1">${esc(beeUi.split)}</button>
+              <button type="button" class="bee-mode-btn ${culMode === "tr" ? "active" : ""}" data-culmode="tr">${esc(beeUi.trOnly)}</button>
+              <button type="button" class="bee-mode-btn ${culMode === "split" ? "active" : ""}" data-culmode="split">${esc(beeUi.split)}</button>
+              <button type="button" class="bee-mode-btn ${culMode === "ko" ? "active" : ""}" data-culmode="ko">${esc(beeUi.koOnly)}</button>
             </div>
           ` : ""}
         </div>
@@ -6553,7 +6562,7 @@
             <span>${esc(c.level)}</span>
           </div>
           ${CULTURE_ART[c.id] ? `<div class="book-page-art"><img src="${CULTURE_ART[c.id]}" alt="${esc(c.titleKo || L(c.title))}" /></div>` : ""}
-          ${useSplit ? `
+          ${culMode === "split" ? `
             <div class="bee-split-shell" id="syncLines">
               <div class="bee-pane bee-pane-ko">
                 <div class="bee-pane-head"><span class="bee-lang-dot"></span>한국어</div>
@@ -6564,6 +6573,8 @@
                 <div class="book-flow-tr">${culTrHtml}</div>
               </div>
             </div>
+          ` : culMode === "tr" ? `
+            <div class="book-flow-tr cul-tr-primary" id="syncLines">${culTrHtml}</div>
           ` : `
             <div class="book-flow-ko" id="syncLines">${culKoHtml}</div>
           `}
@@ -6591,9 +6602,11 @@
         state.shadowLoop = !state.shadowLoop;
         culLoopBtn.classList.toggle("active", state.shadowLoop);
       };
-      root.querySelectorAll("[data-culsplit]").forEach(btn => {
+      root.querySelectorAll("[data-culmode]").forEach(btn => {
         btn.onclick = () => {
-          state.readerSplit = btn.dataset.culsplit === "1";
+          state.culViewMode = btn.dataset.culmode;
+          if (state.culViewMode === "split") state.readerSplit = true;
+          else if (state.culViewMode === "ko") state.readerSplit = false;
           saveStore();
           renderCulture(root);
         };
