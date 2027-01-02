@@ -1,5 +1,5 @@
 // Gaga Korean PWA Service Worker (App Shell + Runtime Media Cache + Controlled Updates)
-const SHELL_CACHE = "gaga-shell-v141";
+const SHELL_CACHE = "gaga-shell-v142";
 const MEDIA_CACHE = "gaga-media-v14";
 
 const PRECACHE_URLS = [

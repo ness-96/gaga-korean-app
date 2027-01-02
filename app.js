@@ -5716,9 +5716,31 @@
   }
 
   function renderClozeQuiz(stage, lesson, flow) {
-    const pool = lesson.words.filter(w => w.ex && w.ex.includes(w.word));
-    const list = pool.length ? pool : lesson.words;
-    const roundSize = Math.min(5, list.length);
+    // Prefer strictly cumulative-controlled sentences from this lesson's dialogue & reading
+    const dlgLines = (window.GAGA_DIALOGUES && window.GAGA_DIALOGUES[lesson.id] && window.GAGA_DIALOGUES[lesson.id].lines) || [];
+    const rdLines = (lesson.reading && lesson.reading.lines) || [];
+    const safeSents = [...dlgLines, ...rdLines];
+    const safePool = [];
+    const usedWordIds = new Set();
+    for (const s of safeSents) {
+      if (!s || !s.ko) continue;
+      for (const w of lesson.words) {
+        if (usedWordIds.has(w.id)) continue;
+        if (w.word && w.word.length >= 2 && s.ko.includes(w.word)) {
+          usedWordIds.add(w.id);
+          safePool.push({
+            id: w.id, word: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko,
+            ex: s.ko, exRu: s.ru || "", exUk: s.uk || "", exEn: s.en || ""
+          });
+          break;
+        }
+      }
+      if (safePool.length >= 5) break;
+    }
+    const fallbackPool = lesson.words.filter(w => w.ex && w.ex.includes(w.word) && !usedWordIds.has(w.id));
+    const list = safePool.length >= 3 ? safePool : [...safePool, ...fallbackPool];
+    const finalList = list.length ? list : lesson.words;
+    const roundSize = Math.min(5, finalList.length);
     if (state.pIdx >= roundSize) {
       stage.innerHTML = `
         <div class="g-done-box g-inline-done">
@@ -5734,7 +5756,7 @@
       if (nm && flow) nm.onclick = () => flow.goNextMode();
       return;
     }
-    const w = list[state.pIdx % list.length];
+    const w = finalList[state.pIdx % finalList.length];
     if (state.pState.qId !== w.id) {
       const distractors = shuffleArr(lesson.words.filter(x => x.id !== w.id)).slice(0, 3);
       state.pState = { qId: w.id, opts: shuffleArr([w, ...distractors]), picked: null };
@@ -5783,7 +5805,32 @@
   }
 
   function renderScrambleQuiz(stage, lesson, flow) {
-    const list = lesson.words.filter(w => w.ex && w.ex.trim().split(/\s+/).length >= 3);
+    // Use strictly cumulative-controlled sentences from this lesson's dialogue & reading (3..7 tokens)
+    const dlgLines = (window.GAGA_DIALOGUES && window.GAGA_DIALOGUES[lesson.id] && window.GAGA_DIALOGUES[lesson.id].lines) || [];
+    const rdLines = (lesson.reading && lesson.reading.lines) || [];
+    const safeItems = [];
+    const seenKo = new Set();
+    for (const s of [...dlgLines, ...rdLines]) {
+      if (!s || !s.ko) continue;
+      const koSent = String(s.ko).trim();
+      const tokCnt = koSent.split(/\s+/).length;
+      if (tokCnt >= 3 && tokCnt <= 8 && !seenKo.has(koSent)) {
+        seenKo.add(koSent);
+        safeItems.push({
+          id: `scr_${lesson.id}_${safeItems.length}`,
+          word: koSent,
+          ex: koSent,
+          exRu: s.ru || "",
+          exUk: s.uk || "",
+          exEn: s.en || "",
+          ko: koSent
+        });
+      }
+      if (safeItems.length >= 5) break;
+    }
+    const list = safeItems.length >= 3
+      ? safeItems
+      : lesson.words.filter(w => w.ex && w.ex.trim().split(/\s+/).length >= 3);
     const roundSize = Math.min(5, list.length);
     if (state.pIdx >= roundSize) {
       stage.innerHTML = `
@@ -5806,7 +5853,7 @@
       state.pState = { qId: w.id, tokens, bank: shuffleArr(tokens.map((txt, i) => ({ txt, i }))), picked: [], status: null };
     }
     const ps = state.pState;
-    const exTr = state.lang === "uk" ? w.exUk : state.lang === "en" ? w.exEn : state.lang === "ko" ? L(w) : w.exRu;
+    const exTr = state.lang === "uk" ? w.exUk : state.lang === "en" ? w.exEn : state.lang === "ko" ? "" : w.exRu;
 
     stage.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
