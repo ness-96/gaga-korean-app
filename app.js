@@ -4818,68 +4818,119 @@
 
     const gUi = {
       ru: {
+        useLbl: "Когда используем",
         formLbl: "Как образуется",
+        vsLbl: "В чём разница?",
         cautionLbl: "На что обратить внимание",
         exLbl: "Примеры",
         practiceTitle: "Практика по этой теме",
         stepCloze: "Вставьте слово",
+        stepOx: "Верно или нет? (O / X)",
         stepConj: "Выберите форму",
+        stepDial: "Завершите диалог",
         stepBuild: "Соберите предложение",
+        oxPrompt: "Правильно ли написано это выражение?",
+        oxTrue: "○ Верно",
+        oxFalse: "× Неверно",
         doneTitle: "Тема пройдена!",
         nextGrammar: "Следующая тема →",
         allDone: "Все темы урока пройдены!"
       },
       uk: {
+        useLbl: "Коли вживаємо",
         formLbl: "Як утворюється",
+        vsLbl: "У чому різниця?",
         cautionLbl: "На що звернути увагу",
         exLbl: "Приклади",
         practiceTitle: "Практика до цієї теми",
         stepCloze: "Вставте слово",
+        stepOx: "Правильно чи ні? (O / X)",
         stepConj: "Оберіть форму",
+        stepDial: "Завершіть діалог",
         stepBuild: "Складіть речення",
+        oxPrompt: "Чи правильно написано цей вираз?",
+        oxTrue: "○ Правильно",
+        oxFalse: "× Неправильно",
         doneTitle: "Тему пройдено!",
         nextGrammar: "Наступна тема →",
         allDone: "Усі теми уроку пройдено!"
       },
       en: {
+        useLbl: "When to use",
         formLbl: "How to attach",
+        vsLbl: "What's the difference?",
         cautionLbl: "Watch out · Common mistakes",
         exLbl: "Examples",
         practiceTitle: "Quick Practice",
         stepCloze: "Fill in the blank",
+        stepOx: "True or False (O / X)",
         stepConj: "Pick the right form",
+        stepDial: "Complete the dialogue",
         stepBuild: "Build the sentence",
+        oxPrompt: "Is this Korean expression natural and correct?",
+        oxTrue: "○ Correct",
+        oxFalse: "× Incorrect",
         doneTitle: "Grammar mastered!",
         nextGrammar: "Next grammar →",
         allDone: "All lesson grammar completed!"
       },
       ko: {
+        useLbl: "이럴 때 써요",
         formLbl: "붙이는 법",
+        vsLbl: "헷갈리는 표현 비교",
         cautionLbl: "주의할 점 · 자주 하는 실수",
         exLbl: "예문",
         practiceTitle: "바로 연습하기",
         stepCloze: "빈칸 채우기",
+        stepOx: "O / X 퀴즈",
         stepConj: "알맞은 형태 고르기",
+        stepDial: "실전 대화 완성",
         stepBuild: "문장 만들기",
+        oxPrompt: "이 표현이 자연스럽고 맞을까요?",
+        oxTrue: "○ 맞아요",
+        oxFalse: "× 틀려요",
         doneTitle: "이 문법 연습 완료!",
         nextGrammar: "다음 문법 →",
         allDone: "이 과의 모든 문법을 마쳤어요!"
       }
     }[state.lang] || {
-      formLbl: "붙이는 법", cautionLbl: "주의할 점", exLbl: "예문",
-      practiceTitle: "바로 연습하기", stepCloze: "빈칸 채우기", stepConj: "형태 고르기",
-      stepBuild: "문장 만들기", doneTitle: "연습 완료!", nextGrammar: "다음 문법 →", allDone: "단원 문법 완료!"
+      useLbl: "이럴 때 써요", formLbl: "붙이는 법", vsLbl: "헷갈리는 표현 비교",
+      cautionLbl: "주의할 점", exLbl: "예문", practiceTitle: "바로 연습하기",
+      stepCloze: "빈칸 채우기", stepOx: "O / X 퀴즈", stepConj: "형태 고르기",
+      stepDial: "대화 완성", stepBuild: "문장 만들기", oxPrompt: "이 표현이 맞을까요?",
+      oxTrue: "○ 맞아요", oxFalse: "× 틀려요", doneTitle: "연습 완료!",
+      nextGrammar: "다음 문법 →", allDone: "단원 문법 완료!"
     };
 
-    // Build caution items: curated g.cautions first, otherwise auto-derive from compareTip & matching error drills
+    // Helper: format g.form into clean scannable visual rows
+    const renderFormRows = (rawForm) => {
+      if (!rawForm) return "";
+      const parts = String(rawForm).split(/\s*\/\s*|\s*;\s*/).map(s => s.trim()).filter(Boolean);
+      if (parts.length <= 1) {
+        return `<div class="g-form-txt">${esc(rawForm)}</div>`;
+      }
+      return `
+        <div class="g-form-rows">
+          ${parts.map(part => {
+            const colonIdx = part.indexOf(":");
+            if (colonIdx > 0 && colonIdx < 24) {
+              const cond = part.slice(0, colonIdx).trim();
+              const rest = part.slice(colonIdx + 1).trim();
+              return `<div class="g-form-row"><span class="g-form-cond">${esc(cond)}</span><span class="g-form-val">${esc(rest)}</span></div>`;
+            }
+            return `<div class="g-form-row"><span class="g-form-dot">●</span><span class="g-form-val">${esc(part)}</span></div>`;
+          }).join("")}
+        </div>
+      `;
+    };
+
+    // Build caution items: curated g.cautions first, otherwise auto-derive from matching error drills
     const drills = lesson.grammarDrills || {};
+    const patTokens = (g.pattern || "").replace(/[A-Za-z0-9()·~/\-+]/g, " ").split(/\s+/).filter(tok => tok.length >= 1);
     let cautions = Array.isArray(g.cautions) && g.cautions.length ? g.cautions : [];
     if (!cautions.length) {
       const derived = [];
-      const cmp = findGrammarCompareTip(g.pattern);
-      if (cmp) derived.push({ ko: cmp, ru: cmp, uk: cmp, en: cmp });
       const errList = drills.error || [];
-      const patTokens = (g.pattern || "").replace(/[A-Za-z0-9()·~/\-+]/g, " ").split(/\s+/).filter(tok => tok.length >= 1);
       errList.forEach(er => {
         const hay = `${er.bad || ""} ${er.fix || ""} ${(er.why && er.why.ko) || ""}`;
         if (patTokens.some(tok => hay.includes(tok))) {
@@ -4895,6 +4946,8 @@
       });
       cautions = derived.slice(0, 3);
     }
+
+    const compareTxt = g.compare ? L(g.compare) : (findGrammarCompareTip(g.pattern) || "");
 
     container.innerHTML = `
       <div class="g-pattern-tabs" id="gPatternTabs" role="tablist">
@@ -4921,15 +4974,25 @@
         <div class="${artHtml ? "g-card-split" : "g-card-nosplit"}">
           ${artHtml ? `<div class="g-art-frame" data-gspeak="${esc(g.ex)}">${artHtml}</div>` : ""}
           <div class="g-card-main">
-            <p class="g-desc">${esc(L(g.desc))}</p>
+            <div class="g-use-box">
+              <span class="g-use-lbl">${esc(gUi.useLbl)}</span>
+              <p class="g-desc">${esc(L(g.desc))}</p>
+            </div>
             ${g.form ? `
               <div class="g-form-box">
                 <span class="g-form-lbl">${esc(gUi.formLbl)}</span>
-                <div class="g-form-txt">${esc(L(g.form))}</div>
+                ${renderFormRows(L(g.form))}
               </div>
             ` : ""}
           </div>
         </div>
+
+        ${compareTxt ? `
+          <div class="g-vs-box">
+            <div class="g-vs-head"><span class="g-vs-badge">VS</span> ${esc(gUi.vsLbl)}</div>
+            <div class="g-vs-txt">${esc(compareTxt)}</div>
+          </div>
+        ` : ""}
 
         ${cautions.length ? `
           <div class="g-caution-box">
@@ -4989,10 +5052,17 @@
       el.onclick = () => speakText(el.dataset.gspeak);
     });
 
-    // Build focused per-grammar inline practice steps
+    // Build diverse per-grammar inline practice steps (up to 5 types: cloze, O/X, conj, dialogue, build)
     const steps = [];
     if (drills.cloze && drills.cloze[gi]) steps.push({ type: "cloze", item: drills.cloze[gi] });
+    const oxSource = cautions.find(c => c.bad && c.fix);
+    if (oxSource) steps.push({ type: "ox", item: oxSource });
     if (drills.conj && drills.conj[gi]) steps.push({ type: "conj", item: drills.conj[gi] });
+    if (drills.dial && drills.dial.length) {
+      const matchedDial = drills.dial.find(d => patTokens.some(tok => `${d.ans || ""} ${(d.why && d.why.ko) || ""}`.includes(tok)))
+        || drills.dial[gi % drills.dial.length];
+      if (matchedDial) steps.push({ type: "dial", item: matchedDial });
+    }
     if (g.ex && g.ex.trim().split(/\s+/).length >= 2) {
       steps.push({ type: "build", target: g.ex.trim(), tr: tr1 });
     }
@@ -5009,7 +5079,6 @@
       if (state.gIdx >= total) {
         if (!state.grammarDone) state.grammarDone = {};
         state.grammarDone[`${lesson.id}_${gi}`] = true;
-        // Update top tab checkmark immediately
         const activeTab = container.querySelector(`[data-gsel="${gi}"]`);
         if (activeTab) {
           activeTab.classList.add("done");
@@ -5047,14 +5116,87 @@
       }
 
       const cur = steps[state.gIdx];
-      const stepLbl = cur.type === "cloze" ? gUi.stepCloze : (cur.type === "conj" ? gUi.stepConj : gUi.stepBuild);
+      const stepLbl = cur.type === "cloze" ? gUi.stepCloze
+        : cur.type === "ox" ? gUi.stepOx
+        : cur.type === "conj" ? gUi.stepConj
+        : cur.type === "dial" ? gUi.stepDial
+        : gUi.stepBuild;
       const pct = Math.round((state.gIdx / total) * 100);
 
-      if (cur.type === "cloze" || cur.type === "conj") {
+      if (cur.type === "ox") {
+        const item = cur.item;
+        if (state.gState.oxForIdx !== state.gIdx) {
+          state.gState.oxForIdx = state.gIdx;
+          state.gState.oxIsTrue = Math.random() < 0.45;
+          delete state.gState.oxPicked;
+        }
+        const shownExpr = state.gState.oxIsTrue ? item.fix : item.bad;
+        const answered = state.gState.oxPicked !== undefined;
+        const isOk = state.gState.oxPicked === state.gState.oxIsTrue;
+
+        pracBox.innerHTML = `
+          <div class="g-prac-head">
+            <div class="g-prac-title-wrap">
+              <span class="g-prac-title">${esc(gUi.practiceTitle)}</span>
+              <span class="pill">${esc(stepLbl)}</span>
+            </div>
+            <span class="g-prac-count">${state.gIdx + 1} / ${total}</span>
+          </div>
+          <div class="goal-track" style="margin-bottom:12px;"><div class="goal-fill" style="width:${pct}%"></div></div>
+          <div class="g-prompt-card g-ox-card">
+            <div class="g-prompt-tr" style="margin-bottom:6px;">${esc(gUi.oxPrompt)}</div>
+            <div class="g-prompt-ko" id="gPromptSpeak" style="cursor:pointer;">${VOL_ICO} ${esc(shownExpr)}</div>
+          </div>
+          <div class="g-ox-btn-grid">
+            <button type="button" class="quiz-opt g-ox-choice ${answered ? (state.gState.oxIsTrue ? "ok" : (state.gState.oxPicked === true ? "bad" : "")) : ""}" data-gox="true" ${answered ? "disabled" : ""}>${esc(gUi.oxTrue)}</button>
+            <button type="button" class="quiz-opt g-ox-choice ${answered ? (!state.gState.oxIsTrue ? "ok" : (state.gState.oxPicked === false ? "bad" : "")) : ""}" data-gox="false" ${answered ? "disabled" : ""}>${esc(gUi.oxFalse)}</button>
+          </div>
+          ${answered ? `
+            <div class="g-feedback-box ${isOk ? "ok" : "bad"}">
+              <div class="g-ox-row" style="margin-bottom:6px;">
+                <span class="g-ox-bad">× ${esc(item.bad)}</span>
+                <span class="g-ox-arr">→</span>
+                <span class="g-ox-fix">○ ${esc(item.fix)}</span>
+              </div>
+              <div style="font-size:13px;">${esc(L(item))}</div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+              <button type="button" class="play-main-btn" id="gDrillNext">${t().next}</button>
+            </div>
+          ` : ""}
+        `;
+        const spk = document.getElementById("gPromptSpeak");
+        if (spk) spk.onclick = () => speakText(shownExpr);
+        pracBox.querySelectorAll("[data-gox]").forEach(btn => {
+          btn.onclick = () => {
+            const pick = btn.dataset.gox === "true";
+            state.gState.oxPicked = pick;
+            if (pick === state.gState.oxIsTrue) {
+              state.gState.score++;
+              state.todayCount++;
+              saveStore();
+              updateHeaderAndNav();
+            } else {
+              addToSRS({ word: g.pattern, ru: g.desc?.ru || "", uk: g.desc?.uk || "", en: g.desc?.en || "", ko: g.desc?.ko || "", ex: g.ex || "" });
+              showToast(t().wrongSrs);
+            }
+            speakText(item.fix);
+            renderInlinePractice();
+          };
+        });
+        const nb = document.getElementById("gDrillNext");
+        if (nb) nb.onclick = () => {
+          state.gIdx++;
+          delete state.gState.oxPicked;
+          renderInlinePractice();
+        };
+      } else if (cur.type === "cloze" || cur.type === "conj" || cur.type === "dial") {
         const item = cur.item;
         const ans = cur.type === "cloze" ? item.blank : item.ans;
-        const why = cur.type === "cloze" ? L(item.why) : L(item.rule);
-        const speakStr = cur.type === "cloze" ? item.sent.replace(/_{2,}/g, ans) : ans;
+        const why = cur.type === "conj" ? L(item.rule) : L(item.why);
+        const speakStr = cur.type === "cloze"
+          ? item.sent.replace(/_{2,}/g, ans)
+          : (cur.type === "dial" ? `${item.a} ${ans}` : ans);
 
         if (!state.gState.shuffled || state.gState.forIdx !== state.gIdx) {
           state.gState.forIdx = state.gIdx;
@@ -5065,19 +5207,39 @@
         const answered = state.gState.picked !== undefined;
         const isOk = state.gState.picked === ans;
 
-        const promptHtml = cur.type === "cloze"
-          ? `
+        let promptHtml = "";
+        if (cur.type === "cloze") {
+          promptHtml = `
             <div class="g-prompt-card">
               <div class="g-prompt-ko" id="gPromptSpeak" style="cursor:pointer;">${VOL_ICO} ${esc(item.sent).replace(/_{2,}/g, `<span class="cloze-blank">${answered ? esc(ans) : "____"}</span>`)}</div>
               ${item.hint ? `<div class="g-prompt-tr">${esc(L(item.hint))}</div>` : ""}
             </div>
-          `
-          : `
+          `;
+        } else if (cur.type === "conj") {
+          promptHtml = `
             <div class="g-conj-card" id="gPromptSpeak" style="cursor:pointer;">
               <div class="g-conj-formula">${esc(item.stem)}</div>
               <div class="g-conj-arrow">→ <span class="g-conj-res">${answered ? esc(ans) : "?"}</span></div>
             </div>
           `;
+        } else {
+          const aTr = item.aTr && state.lang !== "ko" ? (item.aTr[state.lang] || item.aTr.ru || "") : "";
+          promptHtml = `
+            <div class="g-dial-wrap">
+              <div class="g-bubble g-bubble-a" id="gPromptSpeak" style="cursor:pointer;">
+                <span class="g-bubble-tag">A</span>
+                <div>
+                  <div class="g-bubble-ko">${VOL_ICO} ${esc(item.a)}</div>
+                  ${aTr ? `<div class="g-bubble-tr">${esc(aTr)}</div>` : ""}
+                </div>
+              </div>
+              <div class="g-bubble g-bubble-b">
+                <span class="g-bubble-tag">B</span>
+                <div class="g-bubble-ko">${answered ? esc(ans) : "____________"}</div>
+              </div>
+            </div>
+          `;
+        }
 
         pracBox.innerHTML = `
           <div class="g-prac-head">
@@ -5089,7 +5251,7 @@
           </div>
           <div class="goal-track" style="margin-bottom:12px;"><div class="goal-fill" style="width:${pct}%"></div></div>
           ${promptHtml}
-          <div class="g-opt-grid">
+          <div class="g-opt-grid ${cur.type === "dial" ? "g-opt-single" : ""}">
             ${opts.map((opt, oi) => {
               let cls = "quiz-opt g-opt-btn";
               if (answered) {
