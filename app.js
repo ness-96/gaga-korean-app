@@ -5562,6 +5562,26 @@
       { id: "dict", label: t().pmDict },
       { id: "write", label: t().pmWrite }
     ];
+    const curIdx = Math.max(0, modes.findIndex(m => m.id === state.practiceMode));
+    const nextMode = modes[curIdx + 1] || null;
+    const nextPrefix = { ru: "Далее", uk: "Далі", en: "Next", ko: "다음" }[state.lang] || "다음";
+    const doneLbl = { ru: "Отлично! Этап завершён.", uk: "Чудово! Етап завершено.", en: "Great job! Round complete.", ko: "잘했어요! 이 연습을 마쳤어요." }[state.lang] || "완료!";
+
+    const goNextMode = () => {
+      if (nextMode) {
+        state.practiceMode = nextMode.id;
+        state.pIdx = 0; state.pState = {};
+        renderPracticeSuite(container, lesson);
+      } else if (lesson.reading) {
+        state.lessonTab = "reading";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+    const nextBtnLabel = nextMode
+      ? `${nextPrefix}: ${nextMode.label} →`
+      : (lesson.reading ? `${nextPrefix}: ${t().readingTab} →` : "");
+
     container.innerHTML = `
       <div class="practice-pills">
         ${modes.map(m => `<button class="practice-pill ${state.practiceMode === m.id ? "active" : ""}" data-pm="${m.id}">${m.label}</button>`).join("")}
@@ -5576,14 +5596,15 @@
       };
     });
     const stage = document.getElementById("practiceStage");
-    if (state.practiceMode === "match") renderSpeedMatch(stage, lesson);
-    else if (state.practiceMode === "cloze") renderClozeQuiz(stage, lesson);
-    else if (state.practiceMode === "scramble") renderScrambleQuiz(stage, lesson);
-    else if (state.practiceMode === "dict") renderDictationQuiz(stage, lesson);
-    else renderWritingActivity(stage, lesson);
+    const flow = { goNextMode, nextBtnLabel, doneLbl };
+    if (state.practiceMode === "match") renderSpeedMatch(stage, lesson, flow);
+    else if (state.practiceMode === "cloze") renderClozeQuiz(stage, lesson, flow);
+    else if (state.practiceMode === "scramble") renderScrambleQuiz(stage, lesson, flow);
+    else if (state.practiceMode === "dict") renderDictationQuiz(stage, lesson, flow);
+    else renderWritingActivity(stage, lesson, flow);
   }
 
-  function renderSpeedMatch(stage, lesson) {
+  function renderSpeedMatch(stage, lesson, flow) {
     if (!state.pState.left) {
       const pool = shuffleArr(lesson.words).slice(0, Math.min(5, lesson.words.length));
       state.pState = { left: pool, right: shuffleArr(pool), selL: null, selR: null, matched: new Set(), errPair: null };
@@ -5596,7 +5617,12 @@
         <span style="font-size:13px;color:var(--text-muted);font-weight:700;">${t().matchHint}</span>
         <button class="mini-btn" id="matchNewBtn">↻ ${t().reset}</button>
       </div>
-      ${allDone ? `<div class="feedback-banner ok">${t().matchDone}</div>` : ""}
+      ${allDone ? `
+        <div class="feedback-banner ok" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <span>${t().matchDone}</span>
+          ${flow && flow.nextBtnLabel ? `<button type="button" class="play-main-btn" id="pracNextModeBtn">${esc(flow.nextBtnLabel)}</button>` : ""}
+        </div>
+      ` : ""}
       <div class="match-grid">
         <div class="match-col">
           ${ps.left.map(w => {
@@ -5612,7 +5638,9 @@
         </div>
       </div>
     `;
-    document.getElementById("matchNewBtn").onclick = () => { state.pState = {}; renderSpeedMatch(stage, lesson); };
+    document.getElementById("matchNewBtn").onclick = () => { state.pState = {}; renderSpeedMatch(stage, lesson, flow); };
+    const nmBtn = document.getElementById("pracNextModeBtn");
+    if (nmBtn && flow) nmBtn.onclick = () => flow.goNextMode();
 
     function checkPair() {
       if (ps.selL && ps.selR) {
@@ -5622,23 +5650,39 @@
           if (w) speakText(w.word);
           ps.selL = null; ps.selR = null; ps.errPair = null;
           state.todayCount++; saveStore(); updateHeaderAndNav();
-          renderSpeedMatch(stage, lesson);
+          renderSpeedMatch(stage, lesson, flow);
         } else {
           ps.errPair = [ps.selL, ps.selR];
-          renderSpeedMatch(stage, lesson);
-          setTimeout(() => { ps.selL = null; ps.selR = null; ps.errPair = null; renderSpeedMatch(stage, lesson); }, 450);
+          renderSpeedMatch(stage, lesson, flow);
+          setTimeout(() => { ps.selL = null; ps.selR = null; ps.errPair = null; renderSpeedMatch(stage, lesson, flow); }, 450);
         }
       } else {
-        renderSpeedMatch(stage, lesson);
+        renderSpeedMatch(stage, lesson, flow);
       }
     }
     stage.querySelectorAll("[data-ml]").forEach(b => { b.onclick = () => { ps.selL = b.dataset.ml; checkPair(); }; });
     stage.querySelectorAll("[data-mr]").forEach(b => { b.onclick = () => { ps.selR = b.dataset.mr; checkPair(); }; });
   }
 
-  function renderClozeQuiz(stage, lesson) {
+  function renderClozeQuiz(stage, lesson, flow) {
     const pool = lesson.words.filter(w => w.ex && w.ex.includes(w.word));
     const list = pool.length ? pool : lesson.words;
+    const roundSize = Math.min(5, list.length);
+    if (state.pIdx >= roundSize) {
+      stage.innerHTML = `
+        <div class="g-done-box g-inline-done">
+          <h3>${esc((flow && flow.doneLbl) || t().correctMsg)}</h3>
+          <div class="g-inline-done-actions">
+            <button type="button" class="mini-btn" id="pracRetryBtn">↻ ${t().reset}</button>
+            ${flow && flow.nextBtnLabel ? `<button type="button" class="play-main-btn" id="pracNextModeBtn">${esc(flow.nextBtnLabel)}</button>` : ""}
+          </div>
+        </div>
+      `;
+      document.getElementById("pracRetryBtn").onclick = () => { state.pIdx = 0; state.pState = {}; renderClozeQuiz(stage, lesson, flow); };
+      const nm = document.getElementById("pracNextModeBtn");
+      if (nm && flow) nm.onclick = () => flow.goNextMode();
+      return;
+    }
     const w = list[state.pIdx % list.length];
     if (state.pState.qId !== w.id) {
       const distractors = shuffleArr(lesson.words.filter(x => x.id !== w.id)).slice(0, 3);
@@ -5652,7 +5696,7 @@
 
     stage.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="pill">${(state.pIdx % list.length) + 1} / ${list.length}</span>
+        <span class="pill">${state.pIdx + 1} / ${roundSize}</span>
         <span style="font-size:12.5px;color:var(--text-muted);">${t().clozeHint}</span>
       </div>
       <div class="cloze-sent">${blanked}</div>
@@ -5668,7 +5712,8 @@
       ${ps.picked ? `
         <div class="feedback-banner ${ps.picked === w.id ? "ok" : "bad"}">${ps.picked === w.id ? t().correctMsg : t().wrongSrs}</div>
         <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
-          <button class="mini-btn" id="clozeSpeak"></button> <button class="mini-btn active" id="clozeNext">${t().next}</button>
+          <button class="mini-btn" id="clozeSpeak" aria-label="Listen"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+          <button class="play-main-btn" id="clozeNext">${t().next}</button>
         </div>
       ` : ""}
     `;
@@ -5677,17 +5722,33 @@
         ps.picked = btn.dataset.copt;
         if (ps.picked === w.id) { state.todayCount++; saveStore(); updateHeaderAndNav(); speakText(w.ex); }
         else addToSRS({ word: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko, ex: w.ex });
-        renderClozeQuiz(stage, lesson);
+        renderClozeQuiz(stage, lesson, flow);
       };
     });
     const sp = document.getElementById("clozeSpeak");
     if (sp) sp.onclick = () => speakText(w.ex);
     const nx = document.getElementById("clozeNext");
-    if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderClozeQuiz(stage, lesson); };
+    if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderClozeQuiz(stage, lesson, flow); };
   }
 
-  function renderScrambleQuiz(stage, lesson) {
+  function renderScrambleQuiz(stage, lesson, flow) {
     const list = lesson.words.filter(w => w.ex && w.ex.trim().split(/\s+/).length >= 3);
+    const roundSize = Math.min(5, list.length);
+    if (state.pIdx >= roundSize) {
+      stage.innerHTML = `
+        <div class="g-done-box g-inline-done">
+          <h3>${esc((flow && flow.doneLbl) || t().correctMsg)}</h3>
+          <div class="g-inline-done-actions">
+            <button type="button" class="mini-btn" id="pracRetryBtn">↻ ${t().reset}</button>
+            ${flow && flow.nextBtnLabel ? `<button type="button" class="play-main-btn" id="pracNextModeBtn">${esc(flow.nextBtnLabel)}</button>` : ""}
+          </div>
+        </div>
+      `;
+      document.getElementById("pracRetryBtn").onclick = () => { state.pIdx = 0; state.pState = {}; renderScrambleQuiz(stage, lesson, flow); };
+      const nm = document.getElementById("pracNextModeBtn");
+      if (nm && flow) nm.onclick = () => flow.goNextMode();
+      return;
+    }
     const w = list[state.pIdx % list.length];
     if (state.pState.qId !== w.id) {
       const tokens = w.ex.trim().split(/\s+/);
@@ -5698,7 +5759,7 @@
 
     stage.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span class="pill">${(state.pIdx % list.length) + 1} / ${list.length}</span>
+        <span class="pill">${state.pIdx + 1} / ${roundSize}</span>
         <span style="font-size:12.5px;color:var(--text-muted);">${t().scrambleHint}</span>
       </div>
       <div style="font-size:14.5px;font-weight:700;margin-bottom:6px;"> ${esc(exTr)}</div>
@@ -5717,17 +5778,17 @@
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="mini-btn" id="scrReset">${t().reset}</button>
         <button class="mini-btn active" id="scrCheck">${t().check}</button>
-        ${ps.status ? `<button class="mini-btn active" id="scrNext">${t().next}</button>` : ""}
+        ${ps.status ? `<button class="play-main-btn" id="scrNext">${t().next}</button>` : ""}
       </div>
       ${ps.status ? `<div class="feedback-banner ${ps.status}">${ps.status === "ok" ? t().correctMsg : `${t().wrongSrs} → ${esc(w.ex)}`}</div>` : ""}
     `;
     stage.querySelectorAll("[data-pick]").forEach(b => {
-      b.onclick = () => { ps.picked.push(ps.bank[Number(b.dataset.pick)]); ps.status = null; renderScrambleQuiz(stage, lesson); };
+      b.onclick = () => { ps.picked.push(ps.bank[Number(b.dataset.pick)]); ps.status = null; renderScrambleQuiz(stage, lesson, flow); };
     });
     stage.querySelectorAll("[data-unpick]").forEach(b => {
-      b.onclick = () => { ps.picked.splice(Number(b.dataset.unpick), 1); ps.status = null; renderScrambleQuiz(stage, lesson); };
+      b.onclick = () => { ps.picked.splice(Number(b.dataset.unpick), 1); ps.status = null; renderScrambleQuiz(stage, lesson, flow); };
     });
-    document.getElementById("scrReset").onclick = () => { ps.picked = []; ps.status = null; renderScrambleQuiz(stage, lesson); };
+    document.getElementById("scrReset").onclick = () => { ps.picked = []; ps.status = null; renderScrambleQuiz(stage, lesson, flow); };
     document.getElementById("scrCheck").onclick = () => {
       const built = ps.picked.map(p => p.txt).join(" ");
       if (built === w.ex.trim()) {
@@ -5735,20 +5796,36 @@
       } else {
         ps.status = "bad"; addToSRS({ word: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko, ex: w.ex });
       }
-      renderScrambleQuiz(stage, lesson);
+      renderScrambleQuiz(stage, lesson, flow);
     };
     const nx = document.getElementById("scrNext");
-    if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderScrambleQuiz(stage, lesson); };
+    if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderScrambleQuiz(stage, lesson, flow); };
   }
 
-  function renderDictationQuiz(stage, lesson) {
+  function renderDictationQuiz(stage, lesson, flow) {
+    const roundSize = Math.min(5, lesson.words.length);
+    if (state.pIdx >= roundSize) {
+      stage.innerHTML = `
+        <div class="g-done-box g-inline-done">
+          <h3>${esc((flow && flow.doneLbl) || t().correctMsg)}</h3>
+          <div class="g-inline-done-actions">
+            <button type="button" class="mini-btn" id="pracRetryBtn">↻ ${t().reset}</button>
+            ${flow && flow.nextBtnLabel ? `<button type="button" class="play-main-btn" id="pracNextModeBtn">${esc(flow.nextBtnLabel)}</button>` : ""}
+          </div>
+        </div>
+      `;
+      document.getElementById("pracRetryBtn").onclick = () => { state.pIdx = 0; state.pState = {}; renderDictationQuiz(stage, lesson, flow); };
+      const nm = document.getElementById("pracNextModeBtn");
+      if (nm && flow) nm.onclick = () => flow.goNextMode();
+      return;
+    }
     const w = lesson.words[state.pIdx % lesson.words.length];
     if (state.pState.qId !== w.id) state.pState = { qId: w.id, val: "", status: null, showHint: false };
     const ps = state.pState;
 
     stage.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span class="pill">${(state.pIdx % lesson.words.length) + 1} / ${lesson.words.length}</span>
+        <span class="pill">${state.pIdx + 1} / ${roundSize}</span>
         <span style="font-size:12.5px;color:var(--text-muted);">${t().dictHint}</span>
       </div>
       <div style="text-align:center;margin:14px 0;">
@@ -5760,12 +5837,12 @@
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
         <button class="mini-btn" id="dictHintBtn">${t().hint}</button>
         <button class="mini-btn active" id="dictCheckBtn">${t().check}</button>
-        ${ps.status ? `<button class="mini-btn active" id="dictNextBtn">${t().next}</button>` : ""}
+        ${ps.status ? `<button class="play-main-btn" id="dictNextBtn">${t().next}</button>` : ""}
       </div>
       ${ps.status ? `<div class="feedback-banner ${ps.status}">${ps.status === "ok" ? `${t().correctMsg} (${esc(w.word)})` : `${t().wrongSrs} → ${esc(w.word)}`}</div>` : ""}
     `;
     document.getElementById("dictPlayBtn").onclick = () => playWordAudio(w.id, w.word);
-    document.getElementById("dictHintBtn").onclick = () => { ps.showHint = true; renderDictationQuiz(stage, lesson); };
+    document.getElementById("dictHintBtn").onclick = () => { ps.showHint = true; renderDictationQuiz(stage, lesson, flow); };
     const inp = document.getElementById("dictInput");
     inp.oninput = () => { ps.val = inp.value; };
     document.getElementById("dictCheckBtn").onclick = () => {
@@ -5776,13 +5853,13 @@
       } else {
         ps.status = "bad"; addToSRS({ word: w.word, ru: w.ru, uk: w.uk, en: w.en, ko: w.ko, ex: w.ex });
       }
-      renderDictationQuiz(stage, lesson);
+      renderDictationQuiz(stage, lesson, flow);
     };
     const nx = document.getElementById("dictNextBtn");
-    if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderDictationQuiz(stage, lesson); };
+    if (nx) nx.onclick = () => { state.pIdx++; state.pState = {}; renderDictationQuiz(stage, lesson, flow); };
   }
 
-  function renderWritingActivity(stage, lesson) {
+  function renderWritingActivity(stage, lesson, flow) {
     const sampleWords = lesson.words.slice(0, 4);
     stage.innerHTML = `
       <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">${t().writeHint}</p>
@@ -5799,12 +5876,19 @@
           </div>
         `;
       }).join("")}
+      ${flow && flow.nextBtnLabel ? `
+        <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+          <button type="button" class="play-main-btn" id="pracNextModeBtn">${esc(flow.nextBtnLabel)}</button>
+        </div>
+      ` : ""}
     `;
     stage.querySelectorAll("[data-wex]").forEach(b => { b.onclick = () => speakText(b.dataset.wex); });
     stage.querySelectorAll("[data-wid]").forEach(inp => {
       inp.oninput = () => { state.writing[inp.dataset.wid] = inp.value; saveStore(); };
       inp.onblur = () => { if (inp.value.trim()) showToast(t().savedNote); };
     });
+    const nm = document.getElementById("pracNextModeBtn");
+    if (nm && flow) nm.onclick = () => flow.goNextMode();
   }
 
   const BOOK_COVERS = {
