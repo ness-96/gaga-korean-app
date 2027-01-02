@@ -2783,31 +2783,69 @@
     // Final Warmup: Tap-to-Match Mini-Game (4 pairs for phonology, 3 for others)
     const matchLimit = isPhonTrack ? 4 : 3;
     const matchItems = [];
-    const seenKo = new Set();
-    const seenTr = new Set();
-    for (const p of allPairs) {
-      if (matchItems.length >= matchLimit) break;
-      const rawR = String(p.right || "").trim();
-      const ko = isPhonTrack
-        ? (rawR.includes("×") || rawR.startsWith("[") ? cleanExpr(p.left) : (splitSpeakItems(p.speak || p.right || p.left)[0] || cleanExpr(p.left)))
-        : cleanExpr(p.right);
-      const tr = String(L(p.tr) || "").trim();
-      if (ko && tr && !seenKo.has(ko) && !seenTr.has(tr)) {
-        seenKo.add(ko);
-        seenTr.add(tr);
-        matchItems.push({ ko, tr });
+    let matchHideLeft = false;
+    let matchPrompt = {
+      ru: "Соедините корейское выражение слева с его значением справа:",
+      uk: "З'єднайте корейський вираз ліворуч із його значенням праворуч:",
+      en: "Tap a Korean card on the left, then match its meaning on the right:",
+      ko: "왼쪽 한국어 카드를 눌러 소리를 듣고, 오른쪽의 알맞은 뜻과 짝을 맞춰 보세요:"
+    };
+
+    if (isPhonTrack) {
+      const hasSoundChange = allPairs.some(p => String(p.right || "").trim().startsWith("["));
+      if (hasSoundChange) {
+        // Spelling -> actual spoken sound ([...])
+        const seenKo = new Set();
+        const seenTr = new Set();
+        for (const p of allPairs) {
+          if (matchItems.length >= matchLimit) break;
+          const rawR = String(p.right || "").trim();
+          const ko = cleanExpr(p.left);
+          if (ko && rawR.startsWith("[") && !seenKo.has(ko) && !seenTr.has(rawR)) {
+            seenKo.add(ko); seenTr.add(rawR);
+            matchItems.push({ ko, tr: rawR });
+          }
+        }
+        matchPrompt = {
+          ru: "Посмотрите на написание слева и найдите реальное произношение справа:",
+          uk: "Подивіться на написання ліворуч і знайдіть реальну вимову праворуч:",
+          en: "Match each Korean spelling on the left with how it is actually pronounced on the right:",
+          ko: "왼쪽의 표기를 보고, 오른쪽에서 실제 발음과 짝을 맞춰 보세요:"
+        };
+      } else {
+        // Listen-only sound buttons (▶ 소리 1..4) -> exact Korean word on the right
+        matchHideLeft = true;
+        for (const w of allPhonWords) {
+          if (matchItems.length >= matchLimit) break;
+          matchItems.push({ ko: w, tr: w });
+        }
+        matchPrompt = {
+          ru: "Нажмите на кнопку звука слева, послушайте и найдите это слово справа:",
+          uk: "Натисніть кнопку звуку ліворуч, послухайте та знайдіть це слово праворуч:",
+          en: "Tap a sound button on the left to listen, then match the exact Korean word on the right:",
+          ko: "왼쪽의 소리 버튼을 눌러 듣고, 오른쪽에서 똑같은 글자를 찾아 짝을 맞춰 보세요:"
+        };
+      }
+    } else {
+      const seenKo = new Set();
+      const seenTr = new Set();
+      for (const p of allPairs) {
+        if (matchItems.length >= matchLimit) break;
+        const ko = cleanExpr(p.right);
+        const tr = String(L(p.tr) || "").trim();
+        if (ko && tr && !seenKo.has(ko) && !seenTr.has(tr)) {
+          seenKo.add(ko);
+          seenTr.add(tr);
+          matchItems.push({ ko, tr });
+        }
       }
     }
     if (matchItems.length >= 2) {
       const rightOrder = matchItems.map((_, idx) => (idx + 1) % matchItems.length);
       warmups.push({
         type: "match",
-        prompt: {
-          ru: "Соедините корейское выражение слева с его значением справа:",
-          uk: "З'єднайте корейський вираз ліворуч із його значенням праворуч:",
-          en: "Tap a Korean card on the left, then match its meaning on the right:",
-          ko: "왼쪽 한국어 카드를 눌러 소리를 듣고, 오른쪽의 알맞은 뜻과 짝을 맞춰 보세요:"
-        },
+        hideLeft: matchHideLeft,
+        prompt: matchPrompt,
         items: matchItems,
         rightOrder,
         ans: "matched",
@@ -2940,7 +2978,9 @@
                     ${curW.items.map((it, idx) => {
                       const isOk = matchSt.matched.includes(idx);
                       const isSel = matchSt.selL === idx;
-                      return `<button type="button" class="wk-match-btn ${isOk ? "ok" : (isSel ? "sel" : "")}" data-wk-ml="${idx}" ${isOk ? "disabled" : ""}>▶ ${esc(it.ko)}</button>`;
+                      const sndLbl = { ru: `Звук ${idx + 1}`, uk: `Звук ${idx + 1}`, en: `Sound ${idx + 1}`, ko: `소리 ${idx + 1}` }[state.lang] || `소리 ${idx + 1}`;
+                      const leftTxt = curW.hideLeft ? (isOk ? `✓ ${esc(it.ko)}` : `▶ ${esc(sndLbl)}`) : `▶ ${esc(it.ko)}`;
+                      return `<button type="button" class="wk-match-btn ${isOk ? "ok" : (isSel ? "sel" : "")}" data-wk-ml="${idx}" ${isOk ? "disabled" : ""}>${leftTxt}</button>`;
                     }).join("")}
                   </div>
                   <div class="wk-match-col">
