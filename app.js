@@ -235,8 +235,11 @@
     activeStageId: "beginner",
     subLevel: { beginner: 1, intermediate: 1, advanced: 1 },
     lessonTab: "dialogue",
-    grammarView: "study", // study | practice
-    grammarMode: "cloze", // cloze | conj | error | dial | produce
+    grammarView: "study", // legacy
+    grammarMode: "cloze",
+    grammarLessonId: null,
+    grammarSelIdx: 0,
+    grammarDone: {},
     gIdx: 0,
     gState: {},
     mediaFilter: "all",
@@ -4795,397 +4798,428 @@
   function renderGrammarSuite(container, lesson) {
     const grammars = lesson.grammar || [];
     if (!grammars.length) return;
-    const isPractice = state.grammarView === "practice";
-
-    container.innerHTML = `
-      <div class="g-subtabs">
-        <button class="practice-pill ${!isPractice ? "active" : ""}" data-gview="study">${t().gStudyTab}</button>
-        <button class="practice-pill ${isPractice ? "active" : ""}" data-gview="practice">${t().gPracticeTab}</button>
-      </div>
-      <div id="grammarSuiteBody"></div>
-    `;
-
-    container.querySelectorAll("[data-gview]").forEach(btn => {
-      btn.onclick = () => {
-        state.grammarView = btn.dataset.gview;
-        state.gIdx = 0; state.gState = {};
-        renderGrammarSuite(container, lesson);
-      };
-    });
-
-    const subBody = document.getElementById("grammarSuiteBody");
-    if (!isPractice) {
-      renderGrammarNotes(subBody, grammars, lesson.id);
-    } else {
-      renderGrammarPractice(subBody, lesson, grammars);
+    if (state.grammarLessonId !== lesson.id) {
+      state.grammarLessonId = lesson.id;
+      state.grammarSelIdx = 0;
+      state.gIdx = 0;
+      state.gState = {};
     }
-  }
-
-  function renderGrammarNotes(container, grammars, lessonId) {
+    if (state.grammarSelIdx >= grammars.length) state.grammarSelIdx = 0;
+    const gi = state.grammarSelIdx;
+    const g = grammars[gi];
     const accents = ["violet", "coral", "emerald", "amber"];
+    const ac = accents[gi % accents.length];
     const art = window.GAGA_GRAMMAR_ART;
-    container.innerHTML = `
-      <div class="g-card-list">
-        ${grammars.map((g, gi) => {
-          const ac = accents[gi % accents.length];
-          const tr1 = g.exTr && state.lang !== "ko" ? (g.exTr[state.lang] || g.exTr.ru || "") : "";
-          const tr2 = g.ex2Tr && state.lang !== "ko" ? (g.ex2Tr[state.lang] || g.ex2Tr.ru || "") : "";
-          const artHtml = art && art.getHtml ? art.getHtml(lessonId || "", gi, g.pattern) : "";
-          return `
-            <article class="g-card g-accent-${ac}">
-              <div class="g-card-head">
-                <div class="g-card-title-wrap">
-                  <span class="g-num-badge">0${gi + 1}</span>
-                  <h3 class="g-pattern-title">${esc(g.pattern)}</h3>
-                </div>
-                <button class="mini-btn" data-gspeak="${esc(g.ex)}" title="Listen"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
-              </div>
-              <div class="${artHtml ? "g-card-split" : "g-card-nosplit"}">
-                ${artHtml ? `<div class="g-art-frame" data-gspeak="${esc(g.ex)}">${artHtml}</div>` : ""}
-                <div class="g-card-main">
-                  <p class="g-desc">${esc(L(g.desc))}</p>
-                  ${g.form ? `
-                    <div class="g-form-box">
-                      <span class="g-form-lbl"> ${t().gFormLbl}</span>
-                      <div class="g-form-txt">${esc(L(g.form))}</div>
-                    </div>
-                  ` : ""}
-                  ${findGrammarCompareTip(g.pattern) ? `
-                    <div class="g-compare-box">
-                      <div class="g-compare-title">${t().compareTitle}</div>
-                      <div>${esc(findGrammarCompareTip(g.pattern))}</div>
-                    </div>
-                  ` : ""}
-                </div>
-              </div>
-              <div class="g-ex-list">
-                <div class="g-ex-item" data-gspeak="${esc(g.ex)}">
-                  <span class="g-ex-play"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
-                  <div>
-                    <div class="g-ex-ko">${esc(g.ex)}</div>
-                    ${tr1 ? `<div class="g-ex-tr">${esc(tr1)}</div>` : ""}
-                  </div>
-                </div>
-                ${g.ex2 ? `
-                  <div class="g-ex-item" data-gspeak="${esc(g.ex2)}">
-                    <span class="g-ex-play"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
-                    <div>
-                      <div class="g-ex-ko">${esc(g.ex2)}</div>
-                      ${tr2 ? `<div class="g-ex-tr">${esc(tr2)}</div>` : ""}
-                    </div>
-                  </div>
-                ` : ""}
-              </div>
-            </article>
-          `;
-        }).join("")}
-      </div>
-    `;
-    container.querySelectorAll("[data-gspeak]").forEach(el => {
-      el.onclick = () => speakText(el.dataset.gspeak);
-    });
-  }
-
-  function renderGrammarPractice(container, lesson, grammars) {
-    const drills = lesson.grammarDrills || {};
-    const modes = [
-      { id: "cloze", lbl: t().gModeCloze },
-      { id: "conj", lbl: t().gModeConj },
-      { id: "error", lbl: t().gModeError },
-      { id: "dial", lbl: t().gModeDial },
-      { id: "produce", lbl: t().gModeProduce }
-    ];
-    if (!modes.some(m => m.id === state.grammarMode)) state.grammarMode = "cloze";
-
-    container.innerHTML = `
-      <div class="practice-pills">
-        ${modes.map(m => `<button class="practice-pill ${state.grammarMode === m.id ? "active" : ""}" data-gmode="${m.id}">${m.lbl}</button>`).join("")}
-      </div>
-      <div class="practice-stage g-practice-stage" id="gPracticeStage"></div>
-    `;
-    container.querySelectorAll("[data-gmode]").forEach(btn => {
-      btn.onclick = () => {
-        state.grammarMode = btn.dataset.gmode;
-        state.gIdx = 0; state.gState = {};
-        renderGrammarPractice(container, lesson, grammars);
-      };
-    });
-
-    const stage = document.getElementById("gPracticeStage");
+    const artHtml = art && art.getHtml ? art.getHtml(lesson.id || "", gi, g.pattern) : "";
+    const tr1 = g.exTr && state.lang !== "ko" ? (g.exTr[state.lang] || g.exTr.ru || "") : "";
+    const tr2 = g.ex2Tr && state.lang !== "ko" ? (g.ex2Tr[state.lang] || g.ex2Tr.ru || "") : "";
     const VOL_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
     const TROPHY_ICO = `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>`;
 
-    const renderDone = (score, total) => {
-      const pct = Math.round((score / Math.max(1, total)) * 100);
-      stage.innerHTML = `
-        <div class="g-done-box">
-          <div class="g-done-emoji">${TROPHY_ICO}</div>
-          <h3>${t().gDoneTitle}</h3>
-          <div class="g-done-score">${t().gScore}: <strong>${score} / ${total}</strong> (${pct}%)</div>
-          <button class="play-main-btn" id="gDrillRetry">${t().gRetry}</button>
-        </div>
-      `;
-      document.getElementById("gDrillRetry").onclick = () => {
-        state.gIdx = 0; state.gState = {};
-        renderGrammarPractice(container, lesson, grammars);
-      };
+    const gUi = {
+      ru: {
+        formLbl: "Как образуется",
+        cautionLbl: "На что обратить внимание",
+        exLbl: "Примеры",
+        practiceTitle: "Практика по этой теме",
+        stepCloze: "Вставьте слово",
+        stepConj: "Выберите форму",
+        stepBuild: "Соберите предложение",
+        doneTitle: "Тема пройдена!",
+        nextGrammar: "Следующая тема →",
+        allDone: "Все темы урока пройдены!"
+      },
+      uk: {
+        formLbl: "Як утворюється",
+        cautionLbl: "На що звернути увагу",
+        exLbl: "Приклади",
+        practiceTitle: "Практика до цієї теми",
+        stepCloze: "Вставте слово",
+        stepConj: "Оберіть форму",
+        stepBuild: "Складіть речення",
+        doneTitle: "Тему пройдено!",
+        nextGrammar: "Наступна тема →",
+        allDone: "Усі теми уроку пройдено!"
+      },
+      en: {
+        formLbl: "How to attach",
+        cautionLbl: "Watch out · Common mistakes",
+        exLbl: "Examples",
+        practiceTitle: "Quick Practice",
+        stepCloze: "Fill in the blank",
+        stepConj: "Pick the right form",
+        stepBuild: "Build the sentence",
+        doneTitle: "Grammar mastered!",
+        nextGrammar: "Next grammar →",
+        allDone: "All lesson grammar completed!"
+      },
+      ko: {
+        formLbl: "붙이는 법",
+        cautionLbl: "주의할 점 · 자주 하는 실수",
+        exLbl: "예문",
+        practiceTitle: "바로 연습하기",
+        stepCloze: "빈칸 채우기",
+        stepConj: "알맞은 형태 고르기",
+        stepBuild: "문장 만들기",
+        doneTitle: "이 문법 연습 완료!",
+        nextGrammar: "다음 문법 →",
+        allDone: "이 과의 모든 문법을 마쳤어요!"
+      }
+    }[state.lang] || {
+      formLbl: "붙이는 법", cautionLbl: "주의할 점", exLbl: "예문",
+      practiceTitle: "바로 연습하기", stepCloze: "빈칸 채우기", stepConj: "형태 고르기",
+      stepBuild: "문장 만들기", doneTitle: "연습 완료!", nextGrammar: "다음 문법 →", allDone: "단원 문법 완료!"
     };
 
-    const runChoiceDrill = (list, config) => {
-      if (!list || !list.length) {
-        stage.innerHTML = `<p class="g-hint-line">Drills loading...</p>`;
-        return;
-      }
-      if (state.gState.score === undefined) state.gState.score = 0;
-      if (state.gIdx >= list.length) { renderDone(state.gState.score, list.length); return; }
+    // Build caution items: curated g.cautions first, otherwise auto-derive from compareTip & matching error drills
+    const drills = lesson.grammarDrills || {};
+    let cautions = Array.isArray(g.cautions) && g.cautions.length ? g.cautions : [];
+    if (!cautions.length) {
+      const derived = [];
+      const cmp = findGrammarCompareTip(g.pattern);
+      if (cmp) derived.push({ ko: cmp, ru: cmp, uk: cmp, en: cmp });
+      const errList = drills.error || [];
+      const patTokens = (g.pattern || "").replace(/[A-Za-z0-9()·~/\-+]/g, " ").split(/\s+/).filter(tok => tok.length >= 1);
+      errList.forEach(er => {
+        const hay = `${er.bad || ""} ${er.fix || ""} ${(er.why && er.why.ko) || ""}`;
+        if (patTokens.some(tok => hay.includes(tok))) {
+          derived.push({
+            bad: er.bad,
+            fix: er.fix,
+            ko: (er.why && er.why.ko) || "",
+            ru: (er.why && er.why.ru) || (er.why && er.why.ko) || "",
+            uk: (er.why && er.why.uk) || (er.why && er.why.ko) || "",
+            en: (er.why && er.why.en) || (er.why && er.why.ko) || ""
+          });
+        }
+      });
+      cautions = derived.slice(0, 3);
+    }
 
-      const item = list[state.gIdx];
-      if (!state.gState.shuffled || state.gState.forIdx !== state.gIdx) {
-        state.gState.forIdx = state.gIdx;
-        state.gState.shuffled = [...item.opts].sort(() => Math.random() - 0.5);
-        delete state.gState.picked;
-      }
-      const opts = state.gState.shuffled;
-      const ans = config.getAns(item);
-      const answered = state.gState.picked !== undefined;
-      const isOk = state.gState.picked === ans;
-      const pct = Math.round((state.gIdx / list.length) * 100);
+    container.innerHTML = `
+      <div class="g-pattern-tabs" id="gPatternTabs" role="tablist">
+        ${grammars.map((item, idx) => {
+          const isDone = Boolean(state.grammarDone && state.grammarDone[`${lesson.id}_${idx}`]);
+          return `
+            <button type="button" class="g-pat-btn ${idx === gi ? "active" : ""} ${isDone ? "done" : ""}" data-gsel="${idx}" role="tab" aria-selected="${idx === gi ? "true" : "false"}">
+              <span class="g-pat-num">${isDone ? "✓" : `0${idx + 1}`}</span>
+              <span class="g-pat-lbl">${esc(item.pattern)}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
 
-      stage.innerHTML = `
-        <div class="g-progress-wrap">
-          <div class="g-progress-meta">
-            <span>${state.gIdx + 1} / ${list.length}</span>
-            <span>${t().gScore}: ${state.gState.score}</span>
+      <article class="g-card g-single-page g-accent-${ac}">
+        <div class="g-card-head">
+          <div class="g-card-title-wrap">
+            <span class="g-num-badge">0${gi + 1}</span>
+            <h3 class="g-pattern-title">${esc(g.pattern)}</h3>
           </div>
-          <div class="goal-track"><div class="goal-fill" style="width:${pct}%"></div></div>
+          <button type="button" class="mini-btn" data-gspeak="${esc(g.ex)}" title="Listen">${VOL_ICO}</button>
         </div>
-        <p class="g-hint-line">${config.hint}</p>
-        ${config.renderPrompt(item, answered, ans)}
-        <div class="g-opt-grid ${config.singleCol ? "g-opt-single" : ""}">
-          ${opts.map((opt, oi) => {
-            let cls = "quiz-opt g-opt-btn";
-            if (answered) {
-              if (opt === ans) cls += " ok";
-              else if (opt === state.gState.picked) cls += " bad";
-            }
-            return `<button class="${cls}" data-gdopt="${oi}" ${answered ? "disabled" : ""}>${esc(opt)}</button>`;
-          }).join("")}
-        </div>
-        ${answered ? `
-          <div class="g-feedback-box ${isOk ? "ok" : "bad"}">
-            <div style="font-weight:800;margin-bottom:4px;">${isOk ? t().correctMsg : esc(ans)}</div>
-            <div style="font-size:13px;">${esc(config.getWhy(item))}</div>
+
+        <div class="${artHtml ? "g-card-split" : "g-card-nosplit"}">
+          ${artHtml ? `<div class="g-art-frame" data-gspeak="${esc(g.ex)}">${artHtml}</div>` : ""}
+          <div class="g-card-main">
+            <p class="g-desc">${esc(L(g.desc))}</p>
+            ${g.form ? `
+              <div class="g-form-box">
+                <span class="g-form-lbl">${esc(gUi.formLbl)}</span>
+                <div class="g-form-txt">${esc(L(g.form))}</div>
+              </div>
+            ` : ""}
           </div>
-          <div style="display:flex;justify-content:flex-end;margin-top:12px;">
-            <button class="play-main-btn" id="gDrillNext">${t().next}</button>
+        </div>
+
+        ${cautions.length ? `
+          <div class="g-caution-box">
+            <div class="g-caution-head">${esc(gUi.cautionLbl)}</div>
+            <ul class="g-caution-list">
+              ${cautions.map(c => `
+                <li class="g-caution-item">
+                  ${c.bad && c.fix ? `
+                    <div class="g-ox-row">
+                      <span class="g-ox-bad">× ${esc(c.bad)}</span>
+                      <span class="g-ox-arr">→</span>
+                      <span class="g-ox-fix">○ ${esc(c.fix)}</span>
+                    </div>
+                  ` : ""}
+                  <div class="g-caution-txt">${esc(L(c))}</div>
+                </li>
+              `).join("")}
+            </ul>
           </div>
         ` : ""}
-      `;
 
-      const spk = document.getElementById("gPromptSpeak");
-      if (spk) spk.onclick = () => speakText(config.getSpeak(item, ans));
+        <div class="g-ex-section">
+          <div class="g-section-mini-lbl">${esc(gUi.exLbl)}</div>
+          <div class="g-ex-list">
+            <div class="g-ex-item" data-gspeak="${esc(g.ex)}">
+              <span class="g-ex-play">${VOL_ICO}</span>
+              <div>
+                <div class="g-ex-ko">${esc(g.ex)}</div>
+                ${tr1 ? `<div class="g-ex-tr">${esc(tr1)}</div>` : ""}
+              </div>
+            </div>
+            ${g.ex2 ? `
+              <div class="g-ex-item" data-gspeak="${esc(g.ex2)}">
+                <span class="g-ex-play">${VOL_ICO}</span>
+                <div>
+                  <div class="g-ex-ko">${esc(g.ex2)}</div>
+                  ${tr2 ? `<div class="g-ex-tr">${esc(tr2)}</div>` : ""}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      </article>
 
-      stage.querySelectorAll("[data-gdopt]").forEach(btn => {
-        btn.onclick = () => {
-          const picked = opts[Number(btn.dataset.gdopt)];
-          state.gState.picked = picked;
-          if (picked === ans) {
-            state.gState.score++;
+      <section class="g-inline-practice" id="gInlinePractice"></section>
+    `;
+
+    container.querySelectorAll("[data-gsel]").forEach(btn => {
+      btn.onclick = () => {
+        state.grammarSelIdx = Number(btn.dataset.gsel);
+        state.gIdx = 0;
+        state.gState = {};
+        renderGrammarSuite(container, lesson);
+      };
+    });
+    container.querySelectorAll("[data-gspeak]").forEach(el => {
+      el.onclick = () => speakText(el.dataset.gspeak);
+    });
+
+    // Build focused per-grammar inline practice steps
+    const steps = [];
+    if (drills.cloze && drills.cloze[gi]) steps.push({ type: "cloze", item: drills.cloze[gi] });
+    if (drills.conj && drills.conj[gi]) steps.push({ type: "conj", item: drills.conj[gi] });
+    if (g.ex && g.ex.trim().split(/\s+/).length >= 2) {
+      steps.push({ type: "build", target: g.ex.trim(), tr: tr1 });
+    }
+
+    const pracBox = document.getElementById("gInlinePractice");
+    if (!steps.length) {
+      pracBox.style.display = "none";
+      return;
+    }
+
+    function renderInlinePractice() {
+      if (state.gState.score === undefined) state.gState.score = 0;
+      const total = steps.length;
+      if (state.gIdx >= total) {
+        if (!state.grammarDone) state.grammarDone = {};
+        state.grammarDone[`${lesson.id}_${gi}`] = true;
+        // Update top tab checkmark immediately
+        const activeTab = container.querySelector(`[data-gsel="${gi}"]`);
+        if (activeTab) {
+          activeTab.classList.add("done");
+          const numEl = activeTab.querySelector(".g-pat-num");
+          if (numEl) numEl.textContent = "✓";
+        }
+        const hasNext = gi + 1 < grammars.length;
+        const pct = Math.round((state.gState.score / Math.max(1, total)) * 100);
+        pracBox.innerHTML = `
+          <div class="g-done-box g-inline-done">
+            <div class="g-done-emoji">${TROPHY_ICO}</div>
+            <h3>${hasNext ? esc(gUi.doneTitle) : esc(gUi.allDone)}</h3>
+            <div class="g-done-score">${t().gScore}: <strong>${state.gState.score} / ${total}</strong> (${pct}%)</div>
+            <div class="g-inline-done-actions">
+              <button type="button" class="mini-btn" id="gInlineRetry">${t().gRetry}</button>
+              ${hasNext ? `<button type="button" class="play-main-btn" id="gInlineNextPat">${esc(gUi.nextGrammar)} (${esc(grammars[gi + 1].pattern)})</button>` : ""}
+            </div>
+          </div>
+        `;
+        document.getElementById("gInlineRetry").onclick = () => {
+          state.gIdx = 0; state.gState = {};
+          renderInlinePractice();
+        };
+        const nxt = document.getElementById("gInlineNextPat");
+        if (nxt) {
+          nxt.onclick = () => {
+            state.grammarSelIdx = gi + 1;
+            state.gIdx = 0; state.gState = {};
+            renderGrammarSuite(container, lesson);
+            const tabsEl = document.getElementById("gPatternTabs");
+            if (tabsEl) tabsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          };
+        }
+        return;
+      }
+
+      const cur = steps[state.gIdx];
+      const stepLbl = cur.type === "cloze" ? gUi.stepCloze : (cur.type === "conj" ? gUi.stepConj : gUi.stepBuild);
+      const pct = Math.round((state.gIdx / total) * 100);
+
+      if (cur.type === "cloze" || cur.type === "conj") {
+        const item = cur.item;
+        const ans = cur.type === "cloze" ? item.blank : item.ans;
+        const why = cur.type === "cloze" ? L(item.why) : L(item.rule);
+        const speakStr = cur.type === "cloze" ? item.sent.replace(/_{2,}/g, ans) : ans;
+
+        if (!state.gState.shuffled || state.gState.forIdx !== state.gIdx) {
+          state.gState.forIdx = state.gIdx;
+          state.gState.shuffled = [...item.opts].sort(() => Math.random() - 0.5);
+          delete state.gState.picked;
+        }
+        const opts = state.gState.shuffled;
+        const answered = state.gState.picked !== undefined;
+        const isOk = state.gState.picked === ans;
+
+        const promptHtml = cur.type === "cloze"
+          ? `
+            <div class="g-prompt-card">
+              <div class="g-prompt-ko" id="gPromptSpeak" style="cursor:pointer;">${VOL_ICO} ${esc(item.sent).replace(/_{2,}/g, `<span class="cloze-blank">${answered ? esc(ans) : "____"}</span>`)}</div>
+              ${item.hint ? `<div class="g-prompt-tr">${esc(L(item.hint))}</div>` : ""}
+            </div>
+          `
+          : `
+            <div class="g-conj-card" id="gPromptSpeak" style="cursor:pointer;">
+              <div class="g-conj-formula">${esc(item.stem)}</div>
+              <div class="g-conj-arrow">→ <span class="g-conj-res">${answered ? esc(ans) : "?"}</span></div>
+            </div>
+          `;
+
+        pracBox.innerHTML = `
+          <div class="g-prac-head">
+            <div class="g-prac-title-wrap">
+              <span class="g-prac-title">${esc(gUi.practiceTitle)}</span>
+              <span class="pill">${esc(stepLbl)}</span>
+            </div>
+            <span class="g-prac-count">${state.gIdx + 1} / ${total}</span>
+          </div>
+          <div class="goal-track" style="margin-bottom:12px;"><div class="goal-fill" style="width:${pct}%"></div></div>
+          ${promptHtml}
+          <div class="g-opt-grid">
+            ${opts.map((opt, oi) => {
+              let cls = "quiz-opt g-opt-btn";
+              if (answered) {
+                if (opt === ans) cls += " ok";
+                else if (opt === state.gState.picked) cls += " bad";
+              }
+              return `<button type="button" class="${cls}" data-gdopt="${oi}" ${answered ? "disabled" : ""}>${esc(opt)}</button>`;
+            }).join("")}
+          </div>
+          ${answered ? `
+            <div class="g-feedback-box ${isOk ? "ok" : "bad"}">
+              <div style="font-weight:800;margin-bottom:4px;">${isOk ? t().correctMsg : esc(ans)}</div>
+              <div style="font-size:13px;">${esc(why)}</div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+              <button type="button" class="play-main-btn" id="gDrillNext">${t().next}</button>
+            </div>
+          ` : ""}
+        `;
+
+        const spk = document.getElementById("gPromptSpeak");
+        if (spk) spk.onclick = () => speakText(speakStr);
+
+        pracBox.querySelectorAll("[data-gdopt]").forEach(btn => {
+          btn.onclick = () => {
+            const picked = opts[Number(btn.dataset.gdopt)];
+            state.gState.picked = picked;
+            if (picked === ans) {
+              state.gState.score++;
+              state.todayCount++;
+              saveStore();
+              updateHeaderAndNav();
+            } else {
+              addToSRS({ word: g.pattern, ru: g.desc?.ru || "", uk: g.desc?.uk || "", en: g.desc?.en || "", ko: g.desc?.ko || "", ex: g.ex || "" });
+              showToast(t().wrongSrs);
+              recordMistake({
+                id: `gr_${lesson.id}_${gi}_${cur.type}`,
+                source: `${lesson.level} · ${lesson.titleKo}`,
+                prompt: g.pattern,
+                opts: opts,
+                ans: opts.indexOf(ans),
+                speak: speakStr
+              });
+            }
+            speakText(speakStr);
+            renderInlinePractice();
+          };
+        });
+        const nb = document.getElementById("gDrillNext");
+        if (nb) nb.onclick = () => {
+          state.gIdx++;
+          delete state.gState.picked;
+          renderInlinePractice();
+        };
+      } else {
+        // Step 3: Sentence Builder
+        const target = cur.target;
+        const tokens = target.split(/\s+/);
+        if (!state.gState.pool || state.gState.forIdx !== state.gIdx) {
+          const prevScore = state.gState.score || 0;
+          state.gState = {
+            score: prevScore,
+            forIdx: state.gIdx,
+            pool: tokens.map((tok, i) => ({ tok, i })).sort(() => Math.random() - 0.5),
+            picked: [],
+            checked: null,
+            scored: false
+          };
+        }
+        const st = state.gState;
+        pracBox.innerHTML = `
+          <div class="g-prac-head">
+            <div class="g-prac-title-wrap">
+              <span class="g-prac-title">${esc(gUi.practiceTitle)}</span>
+              <span class="pill">${esc(stepLbl)}</span>
+            </div>
+            <span class="g-prac-count">${state.gIdx + 1} / ${total}</span>
+          </div>
+          <div class="goal-track" style="margin-bottom:12px;"><div class="goal-fill" style="width:${pct}%"></div></div>
+          ${cur.tr ? `<div class="g-prompt-tr" style="margin-bottom:10px;font-weight:600;color:var(--text);">${esc(cur.tr)}</div>` : ""}
+          <div class="scramble-box" id="gBuildBox">
+            ${st.picked.length
+              ? st.picked.map((idx, pos) => `<button type="button" class="chip picked" data-grm="${pos}">${esc(st.pool[idx].tok)}</button>`).join("")
+              : `<span style="color:var(--text-light);font-size:13px;">...</span>`}
+          </div>
+          <div class="chip-pool" style="margin-top:10px;">
+            ${st.pool.map((item, idx) => `<button type="button" class="chip ${st.picked.includes(idx) ? "used" : ""}" data-gadd="${idx}" ${st.picked.includes(idx) ? "disabled" : ""}>${esc(item.tok)}</button>`).join("")}
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="play-main-btn" id="gBuildCheck">${t().check}</button>
+            <button type="button" class="mini-btn" id="gBuildReset">${t().reset}</button>
+            <button type="button" class="mini-btn" id="gBuildSpeak">${VOL_ICO} ${t().hint}</button>
+            ${st.checked !== null ? `<button type="button" class="play-main-btn" id="gBuildFinish" style="margin-left:auto;">${t().next}</button>` : ""}
+          </div>
+          ${st.checked !== null ? `
+            <div class="g-feedback-box ${st.checked ? "ok" : "bad"}" style="margin-top:12px;">
+              <strong>${st.checked ? t().correctMsg : esc(target)}</strong>
+            </div>
+          ` : ""}
+        `;
+        pracBox.querySelectorAll("[data-gadd]").forEach(btn => {
+          btn.onclick = () => { st.picked.push(Number(btn.dataset.gadd)); st.checked = null; renderInlinePractice(); };
+        });
+        pracBox.querySelectorAll("[data-grm]").forEach(btn => {
+          btn.onclick = () => { st.picked.splice(Number(btn.dataset.grm), 1); st.checked = null; renderInlinePractice(); };
+        });
+        document.getElementById("gBuildReset").onclick = () => { st.picked = []; st.checked = null; renderInlinePractice(); };
+        document.getElementById("gBuildSpeak").onclick = () => speakText(target);
+        document.getElementById("gBuildCheck").onclick = () => {
+          const built = st.picked.map(i => st.pool[i].tok).join(" ");
+          st.checked = built === target;
+          if (st.checked && !st.scored) {
+            st.scored = true;
+            st.score = (st.score || 0) + 1;
             state.todayCount++;
             saveStore();
             updateHeaderAndNav();
-          } else {
-            const gRef = grammars[state.gIdx % grammars.length];
-            if (gRef) {
-              addToSRS({ word: gRef.pattern, ru: gRef.desc?.ru || "", uk: gRef.desc?.uk || "", en: gRef.desc?.en || "", ko: gRef.desc?.ko || "", ex: gRef.ex || "" });
-              showToast(t().wrongSrs);
-            }
-            recordMistake({
-              id: `gr_${lesson.id}_${state.gMode}_${state.gIdx}`,
-              source: `${lesson.level} · ${lesson.titleKo}`,
-              prompt: item.q || item.prompt || (gRef ? gRef.pattern : lesson.titleKo),
-              opts: opts,
-              ans: opts.indexOf(ans),
-              speak: config.getSpeak(item, ans)
-            });
           }
-          speakText(config.getSpeak(item, ans));
-          renderGrammarPractice(container, lesson, grammars);
+          speakText(target);
+          renderInlinePractice();
         };
-      });
-      const nb = document.getElementById("gDrillNext");
-      if (nb) nb.onclick = () => {
-        state.gIdx++;
-        delete state.gState.picked;
-        renderGrammarPractice(container, lesson, grammars);
-      };
-    };
-
-    if (state.grammarMode === "cloze") {
-      runChoiceDrill(drills.cloze, {
-        hint: t().gClozeHint,
-        getAns: it => it.blank,
-        getWhy: it => L(it.why),
-        getSpeak: (it, ans) => it.sent.replace(/_{2,}/g, ans),
-        renderPrompt: (it, answered, ans) => {
-          const htmlSent = esc(it.sent).replace(/_{2,}/g, `<span class="cloze-blank">${answered ? esc(ans) : "____"}</span>`);
-          const gIdx = state.gIdx % grammars.length;
-          const gRef = grammars[gIdx];
-          const artHtml = window.GAGA_GRAMMAR_ART && window.GAGA_GRAMMAR_ART.getHtml && gRef ? window.GAGA_GRAMMAR_ART.getHtml(lesson.id, gIdx, gRef.pattern) : "";
-          return `
-            <div class="g-prompt-card ${artHtml ? "g-prompt-with-art" : ""}">
-              ${artHtml ? `<div class="g-art-frame g-art-drill">${artHtml}</div>` : ""}
-              <div>
-                <div class="g-prompt-ko" id="gPromptSpeak" style="cursor:pointer;">${VOL_ICO} ${htmlSent}</div>
-                ${it.hint ? `<div class="g-prompt-tr">${esc(L(it.hint))}</div>` : ""}
-              </div>
-            </div>
-          `;
-        }
-      });
-    } else if (state.grammarMode === "conj") {
-      runChoiceDrill(drills.conj, {
-        hint: t().gConjHint,
-        getAns: it => it.ans,
-        getWhy: it => L(it.rule),
-        getSpeak: (it, ans) => ans,
-        renderPrompt: (it, answered, ans) => `
-          <div class="g-conj-card" id="gPromptSpeak" style="cursor:pointer;">
-            <div class="g-conj-formula">${esc(it.stem)}</div>
-            <div class="g-conj-arrow">→ <span class="g-conj-res">${answered ? esc(ans) : "?"}</span></div>
-          </div>
-        `
-      });
-    } else if (state.grammarMode === "error") {
-      runChoiceDrill(drills.error, {
-        hint: t().gErrorHint,
-        singleCol: true,
-        getAns: it => it.fix,
-        getWhy: it => L(it.why),
-        getSpeak: (it, ans) => ans,
-        renderPrompt: (it) => `
-          <div class="g-error-card">
-            <span class="pill" style="background:var(--danger-soft);color:var(--danger);margin-bottom:6px;">${t().gBadLbl}</span>
-            <div class="g-error-bad">${esc(it.bad)}</div>
-          </div>
-        `
-      });
-    } else if (state.grammarMode === "dial") {
-      runChoiceDrill(drills.dial, {
-        hint: t().gDialHint,
-        singleCol: true,
-        getAns: it => it.ans,
-        getWhy: it => L(it.why),
-        getSpeak: (it, ans) => `${it.a} ${ans}`,
-        renderPrompt: (it, answered, ans) => {
-          const aTr = it.aTr && state.lang !== "ko" ? (it.aTr[state.lang] || it.aTr.ru || "") : "";
-          const gIdx = state.gIdx % grammars.length;
-          const gRef = grammars[gIdx];
-          const artHtml = window.GAGA_GRAMMAR_ART && window.GAGA_GRAMMAR_ART.getHtml && gRef ? window.GAGA_GRAMMAR_ART.getHtml(lesson.id, gIdx, gRef.pattern) : "";
-          return `
-            ${artHtml ? `<div class="g-art-frame g-art-dial">${artHtml}</div>` : ""}
-            <div class="g-dial-wrap">
-              <div class="g-bubble g-bubble-a" id="gPromptSpeak" style="cursor:pointer;">
-                <span class="g-bubble-tag">A</span>
-                <div>
-                  <div class="g-bubble-ko">${VOL_ICO} ${esc(it.a)}</div>
-                  ${aTr ? `<div class="g-bubble-tr">${esc(aTr)}</div>` : ""}
-                </div>
-              </div>
-              <div class="g-bubble g-bubble-b">
-                <span class="g-bubble-tag">B</span>
-                <div class="g-bubble-ko">${answered ? esc(ans) : "____________"}</div>
-              </div>
-            </div>
-          `;
-        }
-      });
-    } else {
-      // Mode 5: Sentence Builder + Auto-Saved Writing (Production)
-      const g = grammars[state.gIdx % grammars.length];
-      const target = g.ex.trim();
-      const tokens = target.split(/\s+/);
-      if (!state.gState.pool || state.gState.forIdx !== state.gIdx) {
-        state.gState = {
-          forIdx: state.gIdx,
-          pool: tokens.map((tok, i) => ({ tok, i })).sort(() => Math.random() - 0.5),
-          picked: [],
-          checked: null
+        const fin = document.getElementById("gBuildFinish");
+        if (fin) fin.onclick = () => {
+          state.gIdx++;
+          renderInlinePractice();
         };
       }
-      const st = state.gState;
-      const tr = g.exTr && state.lang !== "ko" ? (g.exTr[state.lang] || g.exTr.ru || "") : "";
-      const wKey = `gwrite_${lesson.id}_${state.gIdx % grammars.length}`;
-      const wVal = state.writing[wKey] || "";
-      stage.innerHTML = `
-        <div class="g-progress-wrap">
-          <div class="g-progress-meta">
-            <span class="pill">${(state.gIdx % grammars.length) + 1} / ${grammars.length}</span>
-            <span class="pill green" style="font-family:var(--font-ko);">${esc(g.pattern)}</span>
-          </div>
-        </div>
-        <p class="g-hint-line">${t().gBuildHint}</p>
-        <div class="g-prompt-card" style="margin-bottom:12px;">
-          <div style="font-size:13.5px;font-weight:700;color:var(--primary);margin-bottom:4px;">${esc(L(g.desc))}</div>
-          ${tr ? `<div class="g-prompt-tr">${esc(tr)}</div>` : ""}
-        </div>
-        <div class="scramble-box" id="gBuildBox">
-          ${st.picked.length
-            ? st.picked.map((idx, pos) => `<button class="chip picked" data-grm="${pos}">${esc(st.pool[idx].tok)}</button>`).join("")
-            : `<span style="color:var(--text-light);font-size:13px;">...</span>`}
-        </div>
-        <div class="chip-pool" style="margin-top:10px;">
-          ${st.pool.map((item, idx) => `<button class="chip ${st.picked.includes(idx) ? "used" : ""}" data-gadd="${idx}" ${st.picked.includes(idx) ? "disabled" : ""}>${esc(item.tok)}</button>`).join("")}
-        </div>
-        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center;">
-          <button class="play-main-btn" id="gBuildCheck">${t().check}</button>
-          <button class="mini-btn" id="gBuildReset">${t().reset}</button>
-          <button class="mini-btn" id="gBuildSpeak">${VOL_ICO} ${t().hint}</button>
-          <button class="mini-btn active" id="gBuildNext" style="margin-left:auto;">${t().next}</button>
-        </div>
-        ${st.checked !== null ? `
-          <div class="g-feedback-box ${st.checked ? "ok" : "bad"}" style="margin-top:12px;">
-            <strong>${st.checked ? t().correctMsg : esc(target)}</strong>
-          </div>
-        ` : ""}
-        <div class="g-write-card" style="margin-top:16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-            <span style="font-family:var(--font-ko);font-weight:800;font-size:14.5px;color:var(--primary);">${esc(g.pattern)} · ${t().writePh}</span>
-            <span class="pill ${wVal.trim() ? "green" : "gray"}" id="gwStatSingle">${wVal.trim() ? t().savedNote : "Draft"}</span>
-          </div>
-          <textarea class="write-area" id="gwSingleTa" rows="2" placeholder="${t().writePh}">${esc(wVal)}</textarea>
-        </div>
-      `;
-      stage.querySelectorAll("[data-gadd]").forEach(btn => {
-        btn.onclick = () => { st.picked.push(Number(btn.dataset.gadd)); st.checked = null; renderGrammarPractice(container, lesson, grammars); };
-      });
-      stage.querySelectorAll("[data-grm]").forEach(btn => {
-        btn.onclick = () => { st.picked.splice(Number(btn.dataset.grm), 1); st.checked = null; renderGrammarPractice(container, lesson, grammars); };
-      });
-      document.getElementById("gBuildReset").onclick = () => { st.picked = []; st.checked = null; renderGrammarPractice(container, lesson, grammars); };
-      document.getElementById("gBuildSpeak").onclick = () => speakText(target);
-      document.getElementById("gBuildCheck").onclick = () => {
-        const built = st.picked.map(i => st.pool[i].tok).join(" ");
-        st.checked = built === target;
-        if (st.checked) { speakText(target); state.todayCount++; saveStore(); updateHeaderAndNav(); }
-        renderGrammarPractice(container, lesson, grammars);
-      };
-      document.getElementById("gBuildNext").onclick = () => {
-        state.gIdx = (state.gIdx + 1) % grammars.length;
-        state.gState = {};
-        renderGrammarPractice(container, lesson, grammars);
-      };
-      const ta = document.getElementById("gwSingleTa");
-      if (ta) ta.oninput = () => {
-        state.writing[wKey] = ta.value;
-        saveStore();
-        const stEl = document.getElementById("gwStatSingle");
-        if (stEl) {
-          stEl.textContent = ta.value.trim() ? t().savedNote : "Draft";
-          stEl.className = `pill ${ta.value.trim() ? "green" : "gray"}`;
-        }
-      };
     }
+
+    renderInlinePractice();
   }
 
   function renderLessonReading(container, lesson) {

@@ -690,6 +690,182 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; backgroun
   margin-bottom: 14px;
 }
 
+/* 1-Grammar-Per-Page Selector & Inline Practice */
+.g-pattern-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.g-pat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-ko);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.g-pat-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+.g-pat-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(108, 74, 214, 0.25);
+}
+.g-pat-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.g-pat-btn.active .g-pat-num {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.g-pat-btn.done:not(.active) .g-pat-num {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.g-single-page {
+  margin-bottom: 16px;
+}
+.g-caution-box {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(217, 138, 28, 0.28);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+.g-caution-head {
+  font-size: 12px;
+  font-weight: 800;
+  color: #b45309;
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+[data-theme="dark"] .g-caution-box {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.32);
+}
+[data-theme="dark"] .g-caution-head {
+  color: #fbbf24;
+}
+.g-caution-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.g-caution-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.g-ox-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ko);
+  font-size: 13px;
+  font-weight: 700;
+}
+.g-ox-bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 2px 8px;
+  border-radius: 8px;
+  text-decoration: line-through;
+}
+.g-ox-arr {
+  color: var(--text-light);
+  font-weight: 800;
+}
+.g-ox-fix {
+  background: var(--success-soft);
+  color: var(--success);
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+.g-caution-txt {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.g-ex-section {
+  margin-top: 2px;
+}
+.g-section-mini-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.g-inline-practice {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.g-prac-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.g-prac-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.g-prac-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+.g-prac-count {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.g-inline-done {
+  padding: 12px 6px;
+}
+.g-inline-done-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
 .g-card-list {
   display: flex;
   flex-direction: column;
